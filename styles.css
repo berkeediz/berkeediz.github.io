@@ -350,3 +350,144 @@ pre {
     overflow-x: auto;
   }
 }
+
+/* ABOUT PAGE — COMPACT PROFILE */
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #e5eaed;
+  border-radius: 18px;
+  padding: clamp(1.5rem, 4vw, 2.7rem);
+  margin: 1rem 0 3rem;
+  box-shadow: 0 8px 28px rgba(25, 47, 61, 0.04);
+}
+
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-kicker {
+  color: #187f83;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  margin-bottom: 1rem;
+}
+
+.profile-main h1 {
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  letter-spacing: -0.06em;
+  margin: 0 0 0.8rem;
+}
+
+.profile-main p {
+  max-width: 570px;
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  align-content: center;
+}
+
+.profile-fact {
+  background: #f5f7f8;
+  border: 1px solid #e8edef;
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.profile-fact span {
+  display: block;
+  color: #187f83;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.profile-fact strong {
+  display: block;
+  color: #1b2d3a;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.profile-fact small {
+  display: block;
+  color: #687783;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  margin-top: 0.35rem;
+}
+
+.focus-grid,
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.3rem 0 2.5rem;
+}
+
+.focus-card,
+.experience-card {
+  background: #ffffff;
+  border: 1px solid #e5eaed;
+  border-radius: 13px;
+  padding: 1.35rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.focus-card:hover,
+.experience-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(25, 47, 61, 0.06);
+}
+
+.focus-card h3 {
+  margin-top: 0;
+  font-size: 1.08rem;
+}
+
+.experience-card strong {
+  display: block;
+  color: #187f83;
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.experience-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .profile-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .profile-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .focus-grid,
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .profile-summary {
+    grid-template-columns: 1fr;
+  }
+}

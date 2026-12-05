@@ -11,14 +11,7 @@
     "href": "statik-analiz.html",
     "title": "Statik Analiz",
     "section": "",
-    "text": "Bu bölümde betonarme taşıyıcı sistemlerin modellenmesi, yapısal analiz, deprem etkileri ve mühendislik hesapları üzerine çalışmalarımı paylaşıyorum.\nProjelerde SAP2000 ile sayısal modelleme, AutoCAD ile teknik çizim ve Excel ile hesap tablolarının düzenlenmesi gibi süreçlere yer veriyorum.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAltı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı\n\n\n\nBetonarme\n\nSAP2000\n\nDeprem Analizi\n\n\n\nAltı katlı betonarme bir yapının sayısal modellenmesi, deprem etkileri altında değerlendirilmesi ve taşıyıcı elemanlarının tasarımını kapsayan üniversite ders projesi.\n\n\n\n\n\n\n\n\n\n\nEşleşen öğe yok"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "About this site"
+    "text": "Bu bölümde betonarme taşıyıcı sistemlerin modellenmesi, yapısal analiz, deprem etkileri ve mühendislik hesapları üzerine çalışmalarımı paylaşıyorum.\nProjelerde SAP2000 ile sayısal modelleme, AutoCAD ile teknik çizim ve Excel ile hesap tablolarının düzenlenmesi gibi süreçlere yer veriyorum.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAltı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı\n\n\n\nBetonarme\n\nSAP2000\n\nDeprem Analizi\n\n\n\nAltı katlı betonarme bir yapının sayısal modellenmesi, deprem etkileri altında değerlendirilmesi ve taşıyıcı elemanlarının tasarımını kapsayan üniversite ders projesi.\n\n\n\n\n\n\n\n\n\n\nEşleşen öğe yok"
   },
   {
     "objectID": "index.html",
@@ -54,6 +47,13 @@
     "title": "Berke Ediz",
     "section": "Teknik Yetkinlikler",
     "text": "Teknik Yetkinlikler\n\n\nUlaştırma ve trafik\nPTV Vissim · SIDRA Intersection\n\n\nİstatistik ve veri analizi\nSPSS · Minitab 17\n\n\nProgramlama ve bilgisayarlı görü\nPython · pandas · OpenCV · Ultralytics YOLOv8 · C/C++\n\n\nYapısal analiz ve tasarım\nSAP2000 · Sta4Cad · AutoCAD · Revit · İZODER TS 825\n\n\nSaha ve yapım yönetimi\nMetraj · Hakediş · İmalat takibi · Kalite kontrol · Saha koordinasyonu\n\n\n\nUlaştırma çalışmalarını incele · Statik analiz çalışmalarını incele · CV’yi görüntüle"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
   },
   {
     "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html",

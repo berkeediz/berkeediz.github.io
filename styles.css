@@ -1,7 +1,6 @@
 /* ==========================================================
-   BERKE EDIZ — QUIET EDITORIAL PORTFOLIO
-   Design direction: restrained, technical, content-led.
-   No gradients, floating cards, badges, or decorative motion.
+   BERKE EDIZ — QUIET EDITORIAL ENGINEERING PORTFOLIO
+   Wide canvas, controlled text measure, minimal decoration.
    ========================================================== */
 
 :root {
@@ -13,7 +12,6 @@
   --soft: #f0f3f1;
   --accent: #365f69;
   --accent-hover: #244a53;
-
   --bs-body-bg: var(--page);
   --bs-body-color: var(--ink);
   --bs-primary: var(--accent);
@@ -22,7 +20,6 @@
   --bs-border-color: var(--line);
 }
 
-/* Base typography and page surface */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -38,184 +35,139 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: #dce8e8;
-  color: var(--ink);
-}
+::selection { background: #dce8e8; color: var(--ink); }
+p { color: #46545a; margin: 0 0 1.1rem; line-height: 1.78; }
 
-p {
-  color: #46545a;
-  margin: 0 0 1.1rem;
-  line-height: 1.78;
-}
-
-/* Navigation: quiet, compact, no colored banner */
+/* Navigation */
 .navbar {
   min-height: 64px;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
-  background: rgba(248, 249, 247, 0.98) !important;
+  padding: .55rem 0;
+  background: rgba(248, 249, 247, .98) !important;
   border-bottom: 1px solid var(--line);
   box-shadow: none !important;
 }
-
 .navbar > .container,
-.navbar > .container-fluid {
-  max-width: 1180px;
-}
-
+.navbar > .container-fluid { max-width: 1280px; }
 .navbar-brand {
   color: var(--ink) !important;
   font-size: 1.04rem;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em;
 }
-
 .navbar .nav-link {
   color: #536168 !important;
-  font-size: 0.91rem;
+  font-size: .91rem;
   font-weight: 550;
-  padding: 0.45rem 0.72rem !important;
-  transition: color 0.15s ease;
+  padding: .45rem .72rem !important;
 }
-
 .navbar .nav-link:hover,
-.navbar .nav-link.active {
-  color: var(--accent) !important;
-}
-
-.navbar .nav-link.active {
-  font-weight: 700;
-}
-
+.navbar .nav-link.active { color: var(--accent) !important; }
+.navbar .nav-link.active { font-weight: 700; }
 .navbar-toggler {
   border: 1px solid var(--line) !important;
   border-radius: 3px !important;
   box-shadow: none !important;
 }
 
-/* Main content width and rhythm */
+/* Wider site canvas; text paragraphs retain a comfortable reading width. */
 #quarto-content main.content,
 main.content {
-  width: min(100% - 3rem, 1080px);
-  max-width: 1080px;
+  width: min(100% - 3.5rem, 1240px);
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 3.2rem 0 5rem;
+  padding: 3rem 0 5rem;
 }
-
-#title-block-header {
-  margin-bottom: 2.4rem;
-}
-
+#title-block-header { margin-bottom: 2.2rem; }
 .quarto-title .title {
   color: var(--ink);
   font-size: clamp(2.15rem, 4.2vw, 3.15rem);
   font-weight: 720;
-  letter-spacing: -0.055em;
+  letter-spacing: -.055em;
   line-height: 1.12;
-  margin-bottom: 0.75rem;
+  margin-bottom: .75rem;
 }
-
 .quarto-title .subtitle {
-  max-width: 740px;
+  max-width: 760px;
   color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.65;
 }
 
-/* Clear hierarchy without decorative heading treatments */
 h1, h2, h3, h4, h5 {
   color: var(--ink);
   font-weight: 680;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em;
   scroll-margin-top: 6rem;
 }
-
 h2 {
   margin-top: 3.1rem;
   margin-bottom: 1.15rem;
-  padding-bottom: 0.55rem;
+  padding-bottom: .55rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.62rem;
   line-height: 1.3;
 }
+h3 { margin-top: 2rem; margin-bottom: .65rem; font-size: 1.16rem; line-height: 1.4; }
+h4 { margin-top: 1.5rem; font-size: 1rem; }
 
-h3 {
-  margin-top: 2rem;
-  margin-bottom: 0.65rem;
-  font-size: 1.16rem;
-  line-height: 1.4;
-}
-
-h4 {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-}
-
-/* Links: simple, legible, no button-like decoration by default */
+/* Links stay understated; buttons are reserved for real actions. */
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: transparent;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
+a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
-a:hover {
-  color: var(--accent-hover);
-  text-decoration-color: currentColor;
-}
-
-/* Quarto About / profile template: editorial two-column layout */
+/* Profile: two-column layout and rectangular photo area. */
 .quarto-about-trestles {
   display: grid !important;
-  grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.65fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: start;
-  max-width: 1080px;
-  margin: 1.4rem auto 3.5rem;
+  max-width: 1240px;
+  margin: 1.2rem auto 3rem;
 }
-
 .quarto-about-trestles .about-entity {
   align-items: flex-start;
   text-align: left;
 }
-
 .quarto-about-trestles .about-image {
-  width: min(100%, 13rem) !important;
+  width: min(100%, 15rem) !important;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 2px !important;
   box-shadow: none !important;
 }
-
 .quarto-about-trestles .about-entity .about-links {
   justify-content: flex-start;
-  gap: 0.4rem 1rem;
+  gap: .35rem 1rem;
   margin-top: 1rem;
 }
-
 .quarto-about-trestles .about-entity .about-link {
   border: 0 !important;
   background: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   color: var(--accent) !important;
-  font-size: 0.88rem;
-  padding: 0.15rem 0 !important;
+  font-size: .88rem;
+  padding: .15rem 0 !important;
 }
-
 .quarto-about-trestles .about-contents {
   min-width: 0;
+  max-width: 84ch;
+}
+.quarto-about-trestles .about-contents p,
+.quarto-about-trestles .about-contents li {
+  max-width: 84ch;
 }
 
-/* Project listings: editorial rows, not floating cards */
+/* Project listings: two calm columns with hairline separators. */
 .quarto-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 0 2.5rem !important;
+  gap: 0 2.7rem !important;
 }
-
 .quarto-grid-item .card,
 .quarto-listing .card {
   height: 100%;
@@ -227,19 +179,14 @@ a:hover {
   overflow: visible;
   transition: none !important;
 }
-
 .quarto-grid-item .card:hover,
 .quarto-listing .card:hover {
   transform: none !important;
   box-shadow: none !important;
   border-color: var(--accent) !important;
 }
-
 .quarto-grid-item .card-body,
-.quarto-listing .card-body {
-  padding: 1.15rem 0 1.45rem !important;
-}
-
+.quarto-listing .card-body { padding: 1.15rem 0 1.45rem !important; }
 .quarto-grid-item .card-title,
 .quarto-listing .card-title {
   color: var(--ink);
@@ -247,173 +194,68 @@ a:hover {
   font-weight: 680;
   line-height: 1.4;
 }
-
 .quarto-grid-item .card-text,
-.quarto-listing .card-text {
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
+.quarto-listing .card-text { color: var(--muted); font-size: .92rem; line-height: 1.65; }
 .quarto-grid-item .card-img-top,
 .quarto-listing .card-img-top {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 2px !important;
 }
-
-/* Categories as plain metadata, not colorful pills */
-.quarto-category,
-.listing-category {
+.quarto-category, .listing-category {
   display: inline;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   color: var(--muted) !important;
-  font-size: 0.76rem;
+  font-size: .76rem;
   font-weight: 600;
-  letter-spacing: 0.035em;
+  letter-spacing: .035em;
   padding: 0 !important;
-  margin: 0 0.65rem 0 0;
+  margin: 0 .65rem 0 0;
 }
 
-/* Lists, tables and technical material */
-ul, ol {
-  padding-left: 1.35rem;
-}
+ul, ol { padding-left: 1.35rem; }
+li { color: #46545a; padding-left: .12rem; margin-bottom: .35rem; }
+table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: .92rem; }
+th, td { padding: .72rem .85rem; border: 1px solid var(--line); text-align: left; }
+th { color: var(--ink); background: var(--soft); font-weight: 680; }
+blockquote { margin: 1.5rem 0; padding: .25rem 0 .25rem 1.1rem; border-left: 2px solid var(--accent); color: var(--muted); }
+pre { padding: 1rem 1.1rem; background: #f0f2f1; border: 1px solid var(--line); border-radius: 2px; font-size: .88rem; }
+img { max-width: 100%; height: auto; }
 
-li {
-  color: #46545a;
-  padding-left: 0.12rem;
-  margin-bottom: 0.35rem;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--paper);
-  font-size: 0.92rem;
-}
-
-th, td {
-  padding: 0.72rem 0.85rem;
-  border: 1px solid var(--line);
-  text-align: left;
-}
-
-th {
-  color: var(--ink);
-  background: var(--soft);
-  font-weight: 680;
-}
-
-blockquote {
-  margin: 1.5rem 0;
-  padding: 0.25rem 0 0.25rem 1.1rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-}
-
-pre {
-  padding: 1rem 1.1rem;
-  background: #f0f2f1;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  font-size: 0.88rem;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Footer */
 .nav-footer {
   background: var(--page);
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.83rem;
-  padding-top: 1.2rem;
-  padding-bottom: 1.2rem;
+  font-size: .83rem;
+  padding: 1.2rem 0;
 }
+.nav-footer a { color: var(--muted); }
 
-.nav-footer a {
-  color: var(--muted);
-}
-
-/* Mobile: single column and less top/bottom whitespace */
 @media (max-width: 800px) {
   #quarto-content main.content,
-  main.content {
-    width: min(100% - 2rem, 680px);
-    padding-top: 2.2rem;
-    padding-bottom: 3.5rem;
-  }
-
-  .quarto-about-trestles {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
-  }
-
+  main.content { width: min(100% - 2rem, 720px); padding-top: 2.2rem; padding-bottom: 3.5rem; }
+  .quarto-about-trestles { grid-template-columns: 1fr; gap: 1.8rem; }
   .quarto-about-trestles .about-entity {
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     column-gap: 1.2rem;
     align-items: center;
   }
-
-  .quarto-about-trestles .about-image {
-    width: 104px !important;
-    aspect-ratio: 1 / 1;
-    grid-row: span 2;
-  }
-
-  .quarto-about-trestles .about-links {
-    grid-column: 2;
-  }
-
-  .quarto-grid {
-    grid-template-columns: 1fr !important;
-    gap: 0 !important;
-  }
-
-  h2 {
-    margin-top: 2.5rem;
-    font-size: 1.42rem;
-  }
+  .quarto-about-trestles .about-image { width: 112px !important; aspect-ratio: 1 / 1; grid-row: span 2; }
+  .quarto-about-trestles .about-links { grid-column: 2; }
+  .quarto-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
+  h2 { margin-top: 2.5rem; font-size: 1.42rem; }
 }
-
 @media (max-width: 440px) {
-  body {
-    font-size: 15px;
-  }
-
-  #quarto-content main.content,
-  main.content {
-    width: calc(100% - 1.5rem);
-  }
-
-  .quarto-title .title {
-    font-size: 2.05rem;
-  }
-
-  .quarto-about-trestles .about-entity {
-    grid-template-columns: 82px minmax(0, 1fr);
-  }
-
-  .quarto-about-trestles .about-image {
-    width: 82px !important;
-  }
+  body { font-size: 15px; }
+  #quarto-content main.content, main.content { width: calc(100% - 1.5rem); }
+  .quarto-title .title { font-size: 2.05rem; }
+  .quarto-about-trestles .about-entity { grid-template-columns: 88px minmax(0, 1fr); }
+  .quarto-about-trestles .about-image { width: 88px !important; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }

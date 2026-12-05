@@ -1,71 +1,352 @@
 
-/* ==================================
-   BERKE EDIZ - ENGINEERING PORTFOLIO
-   ================================== */
+/* =====================================================
+   BERKE EDIZ — ENGINEERING PORTFOLIO
+   Clean, calm and professional visual system
+   ===================================================== */
 
-/* Genel sayfa düzeni */
+:root {
+  --page-bg: #f5f7f8;
+  --surface: #ffffff;
+  --text-main: #1b2d3a;
+  --text-muted: #687783;
+  --accent: #187f83;
+  --accent-dark: #12666a;
+  --border: #e5eaed;
+  --shadow: 0 8px 28px rgba(25, 47, 61, 0.055);
+}
+
+/* General */
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
   line-height: 1.75;
-  letter-spacing: 0.1px;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Başlıklar */
-
-h1, h2, h3 {
-  font-weight: 650;
-  letter-spacing: -0.3px;
+p {
+  color: #465762;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
 }
 
-h2 {
-  margin-top: 2rem;
+::selection {
+  background: #d8eeee;
+  color: var(--text-main);
+}
+
+/* Navigation */
+
+.navbar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+
+.navbar-brand {
+  color: var(--text-main) !important;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.navbar .nav-link {
+  color: #52616b !important;
+  font-size: 0.94rem;
+  font-weight: 550;
+  padding-left: 0.85rem !important;
+  padding-right: 0.85rem !important;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--accent) !important;
+}
+
+.navbar-toggler {
+  border: none;
+  box-shadow: none !important;
+}
+
+/* Main content */
+
+#quarto-content main.content,
+main.content {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3.2rem 2rem 4.5rem;
+}
+
+#quarto-margin-sidebar {
+  font-size: 0.9rem;
+}
+
+/* Page titles */
+
+#title-block-header {
+  margin-bottom: 2.8rem;
+}
+
+.quarto-title .title {
+  color: var(--text-main);
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
   margin-bottom: 1rem;
 }
 
-/* Navbar */
-
-.navbar {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.quarto-title .subtitle {
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+  max-width: 760px;
 }
 
-/* Proje kartları */
-
-.quarto-grid-item .card {
-  border-radius: 10px;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.description,
+.quarto-title-meta {
+  color: var(--text-muted);
 }
 
-.quarto-grid-item .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+/* Headings */
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-main);
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  scroll-margin-top: 100px;
 }
 
-/* Kart başlıkları */
-
-.quarto-grid-item .card-title {
-  font-weight: 650;
+h2 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin-top: 3.5rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Linkler */
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+
+/* Links */
 
 a {
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-/* Mobil görünüm */
+a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Lists */
+
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+li {
+  color: #465762;
+  padding-left: 0.15rem;
+  margin-bottom: 0.45rem;
+}
+
+/* Project cards and listings */
+
+.quarto-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+}
+
+.quarto-grid-item .card,
+.quarto-listing .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: none;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.quarto-grid-item .card:hover,
+.quarto-listing .card:hover {
+  transform: translateY(-4px);
+  border-color: #c8dada;
+  box-shadow: var(--shadow);
+}
+
+.quarto-grid-item .card-title,
+.quarto-listing .card-title {
+  color: var(--text-main);
+  font-size: 1.13rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.quarto-grid-item .card-text,
+.quarto-listing .card-text {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.quarto-grid-item .card-body,
+.quarto-listing .card-body {
+  padding: 1.4rem;
+}
+
+.listing-category,
+.quarto-category {
+  display: inline-block;
+  background: #eaf3f3;
+  color: #286d70;
+  border: none;
+  border-radius: 30px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  margin: 0.2rem 0.25rem 0.2rem 0;
+}
+
+/* Images */
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+}
+
+th {
+  background: #edf2f4;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+tr:nth-child(even) {
+  background: #fafcfc;
+}
+
+/* Quotes and callouts */
+
+blockquote {
+  background: #eef5f5;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: #42545f;
+  padding: 1rem 1.3rem;
+  margin: 1.5rem 0;
+}
+
+.callout {
+  border-radius: 12px;
+}
+
+/* Code blocks */
+
+pre {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+
+.nav-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.nav-footer a {
+  color: var(--text-muted);
+}
+
+.nav-footer a:hover {
+  color: var(--accent);
+}
+
+/* Mobile layout */
 
 @media (max-width: 768px) {
-  body {
-    line-height: 1.65;
+  #quarto-content main.content,
+  main.content {
+    padding: 2rem 1.15rem 3rem;
   }
 
-  h1 {
-    font-size: 1.8rem;
+  .quarto-title .title {
+    font-size: 2.2rem;
+  }
+
+  .quarto-title .subtitle {
+    font-size: 0.98rem;
   }
 
   h2 {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
+    margin-top: 2.7rem;
+  }
+
+  .quarto-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .quarto-grid-item .card-body,
+  .quarto-listing .card-body {
+    padding: 1.15rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
   }
 }

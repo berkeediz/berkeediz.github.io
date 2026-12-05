@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://berkeediz.github.io/ulastirma.html</loc>
+    <lastmod>2026-12-05T12:09:38.054Z</lastmod>
+  </url>
+  <url>
+    <loc>https://berkeediz.github.io/statik-analiz.html</loc>
+    <lastmod>2026-12-05T12:09:56.791Z</lastmod>
+  </url>
+  <url>
     <loc>https://berkeediz.github.io/index.html</loc>
-    <lastmod>2026-12-05T11:39:12.263Z</lastmod>
+    <lastmod>2026-12-05T12:09:10.583Z</lastmod>
   </url>
   <url>
     <loc>https://berkeediz.github.io/about.html</loc>
     <lastmod>2026-12-04T09:41:18.106Z</lastmod>
+  </url>
+  <url>
+    <loc>https://berkeediz.github.io/statik-analiz/betonarme-modelleme.html</loc>
+    <lastmod>2026-12-05T12:11:48.787Z</lastmod>
+  </url>
+  <url>
+    <loc>https://berkeediz.github.io/ulastirma/yolo-arac-sayimi.html</loc>
+    <lastmod>2026-12-05T12:12:23.106Z</lastmod>
   </url>
 </urlset>

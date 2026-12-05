@@ -1,1 +1,71 @@
-/* css styles */
+
+/* ==================================
+   BERKE EDIZ - ENGINEERING PORTFOLIO
+   ================================== */
+
+/* Genel sayfa düzeni */
+
+body {
+  line-height: 1.75;
+  letter-spacing: 0.1px;
+}
+
+/* Başlıklar */
+
+h1, h2, h3 {
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+
+h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Navbar */
+
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Proje kartları */
+
+.quarto-grid-item .card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quarto-grid-item .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Kart başlıkları */
+
+.quarto-grid-item .card-title {
+  font-weight: 650;
+}
+
+/* Linkler */
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Mobil görünüm */
+
+@media (max-width: 768px) {
+  body {
+    line-height: 1.65;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

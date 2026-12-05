@@ -1,0 +1,14 @@
+[
+  {
+    "listing": "/ulastirma.html",
+    "items": [
+      "/ulastirma/yolo-arac-sayimi.html"
+    ]
+  },
+  {
+    "listing": "/statik-analiz.html",
+    "items": [
+      "/statik-analiz/betonarme-modelleme.html"
+    ]
+  }
+]

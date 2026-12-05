@@ -85,9 +85,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -194,14 +194,14 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Kategoriler</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Hepsi <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Kategoriler</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Hepsi <span class="quarto-category-count">(2)</span></div><div class="category" data-category="QmV0b25hcm1l">Betonarme <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGVwcmVtJTIwQW5hbGl6aQ==">Deprem Analizi <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U0FQMjAwMA==">SAP2000 <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Statik Analiz</h1>
-<p class="subtitle lead">Yapısal Analiz, Betonarme Tasarımı, Sayısal Modelleme ve Mühendislik Hesapları</p>
+<p class="subtitle lead">Structural Analysis · Reinforced Concrete · Numerical Modeling</p>
 </div>
 
 
@@ -218,19 +218,13 @@ window.Quarto = {
 </header>
 
 
-<p>Bu bölümde yapı statiği, betonarme taşıyıcı sistemlerin modellenmesi, mühendislik hesapları ve deprem etkileri altındaki yapısal analizler üzerine gerçekleştirdiğim çalışmaları bulabilirsiniz.</p>
-<p>Çalışmalarım SAP2000, Sta4Cad ve AutoCAD gibi mühendislik yazılımları kullanılarak yürütülen sayısal modelleme, betonarme eleman tasarımı, kesit tesirleri ve taşıyıcı sistem analizlerini kapsamaktadır.</p>
+<p>Bu bölümde betonarme taşıyıcı sistemlerin modellenmesi, yapısal analiz, deprem etkileri ve mühendislik hesapları üzerine çalışmalarımı paylaşıyorum.</p>
+<p>Projelerde SAP2000 ile sayısal modelleme, AutoCAD ile teknik çizim ve Excel ile hesap tablolarının düzenlenmesi gibi süreçlere yer veriyorum.</p>
 
 
 
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
-<div class="listing-actions-group">
-    <div class="input-group input-group-sm quarto-listing-filter">
-      <span class="input-group-text"><i class="bi bi-search"></i></span>
-      <input type="text" class="search form-control" placeholder="Filtre">
-    </div>
-</div>
 <div class="list grid quarto-listing-cols-3">
 <div class="g-col-1" data-index="0" data-listing-file-modified-sort="1796472708787">
 <a href="./statik-analiz/betonarme-modelleme.html" class="quarto-grid-link no-external-icon">
@@ -239,6 +233,36 @@ window.Quarto = {
 <div class="card-body post-contents">
 <div class="card-text listing-description">
 
+</div>
+<div class="card-attribution card-text-small start">
+<div class="listing-author">
+
+</div>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="QmV0b25hcm1lJTJDU0FQMjAwMCUyQ0RlcHJlbSUyMEFuYWxpemk=" data-listing-file-modified-sort="1796478182094" data-listing-reading-time-sort="3" data-listing-word-count-sort="406">
+<a href="./statik-analiz/betonarme-tasiyici-sistem-analizi.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./statik-analiz/assets/sap2000-model-3d.png" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('QmV0b25hcm1l'); return false;">Betonarme</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U0FQMjAwMA=='); return false;">SAP2000</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('RGVwcmVtJTIwQW5hbGl6aQ=='); return false;">Deprem Analizi</div>
+
+</div>
+<div class="card-text listing-description">
+<p>Altı katlı betonarme bir yapının sayısal modellenmesi, deprem etkileri altında değerlendirilmesi ve taşıyıcı elemanlarının tasarımını kapsayan üniversite ders projesi.</p>
 </div>
 <div class="card-attribution card-text-small start">
 <div class="listing-author">

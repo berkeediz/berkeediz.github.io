@@ -11,7 +11,14 @@
     "href": "statik-analiz.html",
     "title": "Statik Analiz",
     "section": "",
-    "text": "Bu bölümde yapı statiği, betonarme taşıyıcı sistemlerin modellenmesi, mühendislik hesapları ve deprem etkileri altındaki yapısal analizler üzerine gerçekleştirdiğim çalışmaları bulabilirsiniz.\nÇalışmalarım SAP2000, Sta4Cad ve AutoCAD gibi mühendislik yazılımları kullanılarak yürütülen sayısal modelleme, betonarme eleman tasarımı, kesit tesirleri ve taşıyıcı sistem analizlerini kapsamaktadır.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEşleşen öğe yok"
+    "text": "Bu bölümde betonarme taşıyıcı sistemlerin modellenmesi, yapısal analiz, deprem etkileri ve mühendislik hesapları üzerine çalışmalarımı paylaşıyorum.\nProjelerde SAP2000 ile sayısal modelleme, AutoCAD ile teknik çizim ve Excel ile hesap tablolarının düzenlenmesi gibi süreçlere yer veriyorum.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAltı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı\n\n\n\nBetonarme\n\nSAP2000\n\nDeprem Analizi\n\n\n\nAltı katlı betonarme bir yapının sayısal modellenmesi, deprem etkileri altında değerlendirilmesi ve taşıyıcı elemanlarının tasarımını kapsayan üniversite ders projesi.\n\n\n\n\n\n\n\n\n\n\nEşleşen öğe yok"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
   },
   {
     "objectID": "index.html",
@@ -49,10 +56,59 @@
     "text": "Teknik Yetkinlikler\n\n\nUlaştırma ve trafik\nPTV Vissim · SIDRA Intersection\n\n\nİstatistik ve veri analizi\nSPSS · Minitab 17\n\n\nProgramlama ve bilgisayarlı görü\nPython · pandas · OpenCV · Ultralytics YOLOv8 · C/C++\n\n\nYapısal analiz ve tasarım\nSAP2000 · Sta4Cad · AutoCAD · Revit · İZODER TS 825\n\n\nSaha ve yapım yönetimi\nMetraj · Hakediş · İmalat takibi · Kalite kontrol · Saha koordinasyonu\n\n\n\nUlaştırma çalışmalarını incele · Statik analiz çalışmalarını incele · CV’yi görüntüle"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
     "section": "",
-    "text": "About this site"
+    "text": "Bu çalışma, Betonarme II dersi kapsamında hazırlanan altı katlı betonarme yapı projesidir. Çalışmada taşıyıcı sistemin SAP2000 ortamında sayısal modeli oluşturulmuş; döşeme, kiriş, kolon ve perde elemanlarının tasarım süreçleri ele alınmıştır.\nHesap raporunda beton sınıfı C35, zemin sınıfı ZA ve tipik kat yüksekliği 2,80 m olarak verilmiştir. Altı kat için toplam yapı yüksekliği 16,80 m olarak değerlendirilmiştir."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#çalışmaya-genel-bakış",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#çalışmaya-genel-bakış",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "",
+    "text": "Bu çalışma, Betonarme II dersi kapsamında hazırlanan altı katlı betonarme yapı projesidir. Çalışmada taşıyıcı sistemin SAP2000 ortamında sayısal modeli oluşturulmuş; döşeme, kiriş, kolon ve perde elemanlarının tasarım süreçleri ele alınmıştır.\nHesap raporunda beton sınıfı C35, zemin sınıfı ZA ve tipik kat yüksekliği 2,80 m olarak verilmiştir. Altı kat için toplam yapı yüksekliği 16,80 m olarak değerlendirilmiştir."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-parametreleri",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-parametreleri",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Proje parametreleri",
+    "text": "Proje parametreleri\n\n\n\nParametre\nDeğer\n\n\n\n\nÇalışma türü\nÜniversite ders projesi — Betonarme II\n\n\nKat adedi\n6\n\n\nTipik kat yüksekliği\n2,80 m\n\n\nToplam yapı yüksekliği\n16,80 m\n\n\nBeton sınıfı\nC35\n\n\nZemin sınıfı\nZA\n\n\nSayısal modelleme\nSAP2000\n\n\nTeknik çizim\nAutoCAD\n\n\nYük kombinasyonları\nMicrosoft Excel"
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#sayısal-modelleme",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#sayısal-modelleme",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Sayısal modelleme",
+    "text": "Sayısal modelleme\nTaşıyıcı sistem SAP2000 kullanılarak modellenmiştir. Çalışma kapsamında malzeme ve kesit özellikleri tanımlanmış; kolon, kiriş, döşeme ve perdeler oluşturulmuş; rijit diyafram ve mesnet koşulları atanmıştır. Ölü, hareketli, kaplama, duvar ve alçıpan yükleri tanımlanarak ilgili taşıyıcı elemanlara aktarılmıştır.\nRaporda verilen başlangıç kesit tanımları arasında 30 × 50 cm kirişler, 40 × 60 cm ve 60 × 40 cm kolonlar ile 40 × 300 cm ve 300 × 40 cm perde kesitleri bulunmaktadır."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#deprem-etkileri-ve-eleman-tasarımı",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#deprem-etkileri-ve-eleman-tasarımı",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Deprem etkileri ve eleman tasarımı",
+    "text": "Deprem etkileri ve eleman tasarımı\nHesap raporunda TBDY 2018 esas alınarak deprem tasarım parametrelerinin belirlenmesi, eşdeğer deprem yüklerinin oluşturulması ve etkin göreli kat ötelemelerinin kontrol edilmesi ele alınmıştır. Raporda göreli kat ötelemesi koşulunun sağlandığı belirtilmektedir; bu ifade rapordaki hesap sonucunun aktarımıdır ve bağımsız bir mühendislik doğrulaması anlamına gelmez.\nAnaliz sonuçlarından elde edilen iç kuvvetler kullanılarak aşağıdaki eleman gruplarının tasarım süreçleri yürütülmüştür:\n\nDöşemelerde kalınlık, yük ve donatı hesabı\nKirişlerde boyuna ve enine donatı tasarımı\nKolonlarda boyuna ve enine donatı tasarımı\nBetonarme perdelerde uç bölgesi, gövde donatısı ve kesme güvenliği kontrolleri"
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#model-ve-analiz-görselleri",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#model-ve-analiz-görselleri",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Model ve analiz görselleri",
+    "text": "Model ve analiz görselleri\nAşağıdaki görseller, proje raporunda yer alan SAP2000 ekran görüntülerinden seçilmiştir.\n\n\n\n\n\n\nSAP2000 üç boyutlu taşıyıcı sistem modeli.\n\n\n\n\n\n\n\nSAP2000 modelinin düşey çerçeve görünüşü.\n\n\n\n\n\n\n\n\nSAP2000 üzerinde örnek iç kuvvet diyagramı ve sonuç penceresi."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-dosyaları",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-dosyaları",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Proje dosyaları",
+    "text": "Proje dosyaları\n\nHesap raporunu PDF olarak görüntüle / indir\nYük kombinasyonları çalışma kitabını indir (Excel)\n\nYük kombinasyonları çalışma kitabında 29 adet Linear Add kombinasyonu ve bir Envelope tanımı bulunmaktadır."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#kullanılan-araçlar",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#kullanılan-araçlar",
+    "title": "Altı Katlı Betonarme Yapının Sayısal Modellemesi ve Tasarımı",
+    "section": "Kullanılan araçlar",
+    "text": "Kullanılan araçlar\nSAP2000 — Üç boyutlu taşıyıcı sistem modellemesi, yük tanımları, analiz ve eleman tesirlerinin elde edilmesi.\nAutoCAD — Yapıya ait teknik çizim.\nMicrosoft Excel — Yük kombinasyonlarının düzenlenmesi.\n\nBu içerik bir üniversite ders projesinin kapsamını ve kullanılan modelleme yaklaşımını tanıtır. Uygulama projesi, ruhsat eki veya gerçek bir yapının güvenliğine ilişkin bağımsız onay belgesi değildir."
   }
 ]

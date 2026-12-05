@@ -159,7 +159,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./statik-analiz.html" aria-current="page"> 
-<span class="menu-text">Statik Analiz</span></a>
+<span class="menu-text">Yapısal Analiz</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./assets/Berke_Ediz_CV.pdf" target="_blank"> 
@@ -252,27 +252,19 @@ window.Quarto = {
 <div class="listing-no-matching d-none">Eşleşen öğe yok</div>
 </div></main> <!-- /main -->
 <script>
-
 (function () {
-
   document.querySelectorAll('a[href^="http"]').forEach(function (link) {
-
-    const linkUrl = new URL(link.href);
-
-
-
-    if (linkUrl.hostname !== window.location.hostname) {
-
-      link.target = "_blank";
-
-      link.rel = "noopener noreferrer";
-
+    try {
+      const url = new URL(link.href, window.location.href);
+      if (url.hostname !== window.location.hostname) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    } catch (error) {
+      // Leave malformed or unsupported links unchanged.
     }
-
   });
-
 })();
-
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

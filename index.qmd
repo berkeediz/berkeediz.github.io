@@ -1,7 +1,180 @@
+
 ---
-title: "berkeediz.github.io"
+title: "Berke Ediz"
+subtitle: "Civil Engineer | M.Sc. Candidate in Transportation Engineering"
+image: assets/profil.jpg
+about:
+  template: trestles
+  image-shape: round
+  image-width: 14em
+  links:
+    - icon: file-earmark-pdf
+      text: Özgeçmiş (CV) İndir
+      href: assets/Berke_Ediz_Genel_CV.pdf
+    - icon: github
+      text: GitHub
+      href: https://github.com/berkeediz
+    - icon: envelope
+      text: E-posta
+      href: mailto:berkeediz.ksk@gmail.com
 ---
 
-This is a Quarto website.
+## Ben Kimim?
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+Merhaba, ben **Berke Ediz**. Lisans eğitimimi **Ege Üniversitesi İnşaat Mühendisliği (%100 İngilizce)** bölümünde tamamladım. Şu anda **Dokuz Eylül Üniversitesi İnşaat Mühendisliği Bölümü, Ulaştırma Anabilim Dalı** bünyesinde yüksek lisans eğitimime devam ediyorum.
+
+Mühendislik yaklaşımımı; ulaştırma mühendisliği, veri analizi, yapısal analiz ve saha uygulamalarının kesişiminde şekillendiriyorum. Farklı mühendislik disiplinlerinde edindiğim teorik ve uygulamalı bilgileri programlama, istatistiksel modelleme ve sayısal analiz yöntemleriyle birleştirerek mühendislik problemlerine veri odaklı çözümler üretmeye odaklanıyorum.
+
+Mesleki deneyimlerim kapsamında **Beyoğlu A.Ş.** bünyesinde saha mühendisliği, **Gülermak** Buca Metro Projesi'nde altyapı ve tünel imalat süreçleri, **Barma Mühendislik** bünyesinde ise yapısal tasarım ve statik analiz çalışmalarında görev aldım. Bu süreçlerde metraj ve hakediş kontrolü, malzeme onayları, kalite kontrol, mekanik ve elektrik tesisatı imalat takibi, betonarme sistemler ve teknik dokümantasyon konularında deneyim kazandım.
+
+Akademik çalışmalarımda ise trafik akım karakteristikleri, şerit bazlı hız ve takip aralığı davranışları, istatistiksel analiz, bilgisayarlı görü ve toplu taşıma optimizasyonu üzerine yoğunlaşıyorum.
+
+## Akademik Çalışmalar ve Araştırma Alanları
+
+### 1. Trafik Akım Analizi ve İstatistiksel Modelleme
+
+Çok şeritli kentsel karayollarında trafik akım karakteristiklerini incelemek amacıyla saha verilerine dayalı kapsamlı bir istatistiksel analiz çalışması gerçekleştirdim.
+
+Üç şeritli bir şehir içi karayolu kesitinde video kayıtlarından manuel olarak elde edilen toplam **3.896 taşıt gözlem verisini** kullanarak sol, orta ve sağ şeritlerin hız ve takip aralığı davranışlarını karşılaştırdım.
+
+Çalışma kapsamında:
+
+- Tanımlayıcı istatistikler, çarpıklık ve basıklık analizleri,
+- Levene eş varyans testi,
+- Welch tek yönlü varyans analizi (ANOVA),
+- İki örneklem t-testleri,
+- Zaman ortalama hız ve mesafe ortalama hız karşılaştırmaları,
+- Şerit bazlı hız ve takip aralığı ilişkileri,
+- Olasılık dağılımlarının modellenmesi ve uyum iyiliği analizleri
+
+üzerinde çalıştım.
+
+Minitab 17 kullanarak farklı şeritlere ait hız ve takip aralığı dağılımlarının incelenmesi, maksimum olabilirlik yöntemiyle parametre tahmini ve Anderson-Darling uyum iyiliği testleri gerçekleştirdim.
+
+Bu çalışma sayesinde trafik akım teorisi, istatistiksel hipotez testleri, olasılık dağılımları ve saha verilerinin mühendislik perspektifiyle yorumlanması konularında akademik altyapımı geliştirdim.
+
+### 2. Bilgisayarlı Görü ve Otomatik Trafik Veri Analizi
+
+Geleneksel trafik sayım yöntemlerini bilgisayarlı görü ve makine öğrenmesi yaklaşımlarıyla geliştirmek amacıyla Python tabanlı görüntü işleme uygulamaları üzerinde çalışıyorum.
+
+**Python, Ultralytics YOLOv8, OpenCV ve pandas** kullanarak video kayıtlarından otomatik araç tespiti, nesne takibi, şerit bazlı araç sayımı ve hız hesaplamasına yönelik uygulamalar geliştiriyorum.
+
+Çalışmalarımda referans mesafe üzerinden kamera kalibrasyonu, araçların sanal algılama çizgilerinden geçişlerinin izlenmesi ve zamansal veriler kullanılarak hızlarının hesaplanması gibi yöntemlerden yararlanıyorum.
+
+Bu yaklaşımın temel amacı, manuel trafik sayımlarına alternatif oluşturabilecek otomatik veri toplama süreçleri geliştirmek ve elde edilen verileri ileri istatistiksel analizlerde kullanılabilir hale getirmektir.
+
+### 3. Yüksek Lisans Araştırması: Sınırlı Duraklı Otobüs Hizmetleri ve Filo Optimizasyonu
+
+Yüksek lisans araştırma önerimin konusu:
+
+**Kent İçi Toplu Taşıma Koridorlarında Sınırlı Duraklı Otobüs Hizmetlerinin ve Filo Büyüklüğünün Optimizasyonu: Büyük Veri ve Saha Gözlemleri Destekli Stokastik Simülasyon Yaklaşımı**
+
+Araştırma konusuna yönelik literatür taramamda sınırlı duraklı otobüs hizmetleri, ekspres hat tasarımı, yolcu talep dağılımları, durak seçimi, sefer sıklığı ve filo optimizasyonu üzerine uluslararası akademik çalışmaları inceliyorum.
+
+Tez önerim kapsamında; akıllı kart (AFC), araç konum belirleme (AVL/GPS) ve otomatik yolcu sayım (APC) verilerinin saha gözlemleri ve gerektiğinde manuel sayımlarla bütünleştirilmesini öngören bir araştırma yöntemi planlıyorum.
+
+Araştırmanın temel metodolojik bileşenleri şunlardır:
+
+- Elektronik toplu taşıma verilerinin temizlenmesi, işlenmesi ve bütünleştirilmesi.
+- Yolculuk zinciri (Trip Chaining) yaklaşımlarıyla iniş duraklarının tahmin edilmesi.
+- Başlangıç-Varış (O-D) talep matrislerinin oluşturulması.
+- Durak seçimi ve sefer sıklığı senaryolarının analitik olarak değerlendirilmesi.
+- Yolcu gelişleri, seyahat süreleri ve durak bekleme sürelerinin stokastik modellenmesi.
+- Araç kapasitesi, filo ihtiyacı ve işletme maliyetlerinin simülasyon yoluyla karşılaştırılması.
+
+Araştırmada, geleneksel tüm-duraklı otobüs işletimi ile sınırlı duraklı servis senaryolarının karşılaştırılması hedefleniyor. Böylece yolcu bekleme süresi, araç içi seyahat süresi ve işletme maliyetleri arasındaki dengenin değerlendirilmesi amaçlanıyor.
+
+Uzun vadede bu araştırmayı akıllı ulaşım sistemleri, toplu taşıma planlaması ve veri odaklı ulaşım optimizasyonu alanlarında geliştirmeyi hedefliyorum.
+
+### 4. Yapısal Analiz ve Betonarme Tasarımı
+
+İnşaat mühendisliğinin yapısal tasarım alanında SAP2000, Sta4Cad ve AutoCAD kullanarak statik analiz, sayısal modelleme ve teknik çizim süreçlerinde deneyim kazandım.
+
+Betonarme II dersi kapsamında gerçekleştirdiğim altı katlı betonarme yapı projesinde taşıyıcı sistemin SAP2000 modelini oluşturarak döşeme, kiriş, kolon ve perde tasarım süreçlerini yürüttüm.
+
+Çalışmada C35 beton sınıfı ve ZA zemin sınıfı üzerinden taşıyıcı sistem elemanları tanımlandı; yük kombinasyonları, deprem etkileri, eşdeğer deprem yükleri, iç kuvvetler ve göreli kat ötelemesi kontrolleri incelendi.
+
+TBDY 2018 kapsamında yürüttüğüm hesaplamalarla betonarme tasarım, deprem mühendisliği ve yapısal analiz konularındaki teorik bilgimi uygulamalı bir akademik projeyle destekledim.
+
+## Mesleki ve Teknik Deneyimler
+
+### Beyoğlu A.Ş. — Saha Mühendisi
+*Kasım 2024 – Şubat 2025*
+
+Çiğli 80. Yıl İlkokulu projesinde ince işler kapsamında saha takibi, iş programı, metraj ve hakediş kontrolü süreçlerinde görev aldım. Mekanik ve elektrik tesisatı imalatları, malzeme onayları ve şantiye koordinasyonu konularında deneyim kazandım.
+
+### Gülermak — Stajyer Mühendis
+*Buca Metro Projesi | Ağustos 2024 – Eylül 2024*
+
+Buca Metro Projesi kapsamında hafriyat, precast beton üretimi ve TBM ile tünel imalat süreçlerini takip ettim. Yedi farklı şantiyede teknik dokümantasyon, günlük ilerleme raporları ve kalite kontrol süreçlerinde görev aldım.
+
+### Barma Mühendislik — Stajyer Mühendis
+*Yapısal Tasarım ve Analiz | Ağustos 2022 – Eylül 2022*
+
+Yapıların statik analizleri, teknik çizim kontrolleri, mühendislik hesaplamaları ve raporlama süreçlerinde görev aldım. SAP2000, AutoCAD ve Sta4Cad programlarını kullanarak yapısal tasarım ekibine destek sağladım.
+
+## Teknik Yetkinlikler
+
+### Ulaştırma ve Trafik Mühendisliği
+- PTV Vissim
+- PTV Visum
+- Trafik akım teorisi
+- Şerit bazlı hız ve takip aralığı analizi
+- Trafik verilerinin işlenmesi ve değerlendirilmesi
+- Toplu taşıma planlaması ve optimizasyonu
+
+### Programlama ve Bilgisayarlı Görü
+- Python
+- pandas
+- OpenCV
+- Ultralytics YOLOv8
+- C / C++
+
+### İstatistik ve Veri Analizi
+- Minitab 17
+- SPSS
+- Tanımlayıcı istatistik ve hipotez testleri
+- Levene testi ve Welch ANOVA
+- İki örneklem t-testleri
+- Korelasyon analizi
+- Olasılık dağılımı ve uyum iyiliği analizleri
+- Maksimum olabilirlik tahmini
+
+### Yapısal Analiz ve Teknik Tasarım
+- SAP2000
+- Sta4Cad
+- AutoCAD
+- Revit
+- İZODER TS 825
+- Betonarme eleman tasarımı
+- Statik analiz ve deprem hesapları
+- Teknik çizim ve mühendislik dokümantasyonu
+
+### Saha ve Yapım Yönetimi
+- Metraj ve hakediş kontrolü
+- İş programı ve imalat takibi
+- Malzeme onay ve kalite kontrol süreçleri
+- Mekanik ve elektrik tesisatı imalat takibi
+- Precast beton ve TBM tünel imalat süreçleri
+- Saha koordinasyonu ve teknik raporlama
+
+### Web ve Teknik Yayınlama
+- Quarto ile kişisel web sitesi geliştirme
+- Markdown
+- YAML ile sayfa yapılandırma ve içerik düzenleme
+
+## Akademik ve Mesleki Hedeflerim
+
+Kariyerimi ulaştırma mühendisliği, akıllı ulaşım sistemleri ve veri odaklı mühendislik uygulamaları üzerine geliştirmeyi hedefliyorum.
+
+Uzun vadeli akademik hedefim, **araştırma görevlisi olarak akademik çalışmalarda yer almak ve doktora eğitimime devam etmek**. Trafik akım teorisi, toplu taşıma optimizasyonu, bilgisayarlı görü ve sayısal ulaşım modellemesi alanlarında bilimsel çalışmalar üretmek istiyorum.
+
+Bununla birlikte, inşaat mühendisliğinin yapısal analiz, saha mühendisliği ve teknik tasarım alanlarında edindiğim altyapıyı koruyarak disiplinler arası mühendislik problemlerine analitik çözümler geliştirmeyi amaçlıyorum.
+
+## Açık Bilim ve Teknik Paylaşım
+
+Bu kişisel web sitesini, mühendislik çalışmalarımı ve akademik gelişimimi paylaşabileceğim bir teknik portföy olarak konumlandırıyorum.
+
+GitHub üzerinden Python projelerimi, veri analiz çalışmalarımı ve mühendislik uygulamalarımı; bu platform üzerinden ise araştırma süreçlerimi, teknik değerlendirmelerimi ve proje çıktılarımı paylaşmayı hedefliyorum.
+
+Açık kaynaklı araçlar, yeniden üretilebilir analizler ve şeffaf teknik dokümantasyon aracılığıyla araştırmacılar ve mühendislerle bilgi alışverişinde bulunmayı önemsiyorum.

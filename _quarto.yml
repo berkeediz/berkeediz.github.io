@@ -1,21 +1,37 @@
 project:
   type: website
+  output-dir: _site
 
 website:
-  title: "berkeediz.github.io"
+  title: "Berke Ediz"
+  description: "İnşaat Mühendisi | Ulaştırma Anabilim Dalı Yüksek Lisans Öğrencisi"
+  site-url: "https://berkeediz.github.io"
+  
   navbar:
+    background: primary
     left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+      - text: "Ben Kimim?"
+        href: index.qmd
+      - text: "Özgeçmiş (CV)"
+        href: assets/Berke_Ediz_CV.pdf
+    right:
+      - icon: github
+        href: https://github.com/berkeediz
+        aria-label: GitHub
+      - icon: envelope
+        href: mailto:berkeediz.ksk@gmail.com
+        aria-label: E-posta
+
+  page-footer:
+    left: "© 2026 Berke Ediz"
+    right: "İzmir, Türkiye"
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
-    css: styles.css
-    toc: true
+      light: flatly
+      dark: darkly
+    toc: false
+    smooth-scroll: true
 
-
-
+lang: tr

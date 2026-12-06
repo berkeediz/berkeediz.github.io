@@ -6,8 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Berke Ediz">
+<meta name="description" content="Kaza kaynaklı şerit kapanmasının trafik akımı, kapasite düşüşü, kuyruk oluşumu ve şok dalgaları üzerindeki olası etkilerinin kısa video kaydı ve literatür üzerinden değerlendirilmesi.">
 
-<title>yolo-arac-sayimi – Berke Ediz</title>
+<title>Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi – Berke Ediz</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -129,10 +131,21 @@ cookieconsent.run({
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Hakkımda</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../ulastirma.html"> 
-<span class="menu-text">Ulaştırma</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ulaştırma" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ulaştırma</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ulaştırma">    
+        <li>
+    <a class="dropdown-item" href="../ulastirma.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../kaza-kaynakli-serit-kapanmasi.qmd">
+ <span class="dropdown-text">Kaza Kaynaklı Şerit Kapanması</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../statik-analiz.html"> 
 <span class="menu-text">Statik Analiz</span></a>
@@ -171,13 +184,115 @@ cookieconsent.run({
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi</h1>
+<p class="subtitle lead">Şok dalgaları ve kapasite düşüşü üzerine video tabanlı bir gözlem</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Ulaştırma Mühendisliği</div>
+    <div class="quarto-category">Trafik Akımı</div>
+    <div class="quarto-category">Darboğaz Analizi</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Kaza kaynaklı şerit kapanmasının trafik akımı, kapasite düşüşü, kuyruk oluşumu ve şok dalgaları üzerindeki olası etkilerinin kısa video kaydı ve literatür üzerinden değerlendirilmesi.
+  </div>
+</div>
 
 
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Yazar</div>
+    <div class="quarto-title-meta-contents">
+             <p>Berke Ediz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Yayınlanma Tarihi</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6 Aralık 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
 
 
+</header>
 
 
+<section id="giriş" class="level2">
+<h2 class="anchored" data-anchor-id="giriş">1. Giriş</h2>
+<p>Trafik kazaları, karayollarında beklenmeyen kapasite kayıplarına ve trafik akışında bozulmalara neden olabilir. Özellikle çok şeritli yollarda bir şeridin kaza nedeniyle trafiğe kapanması, araçların kullanılabilir şeritlere yönelmesini ve belirli bir noktada birleşmesini gerektirir. Bu süreç; takip mesafeleri, hızlar ve sürücülerin birleşme davranışları üzerinden trafik akımını etkileyebilir.</p>
+<p>Şerit kapanması sonucunda oluşan yoğunluk yalnızca olay noktasında kalmayabilir. Araçların yavaşlamasıyla meydana gelen kuyruk, trafik koşullarındaki değişimin yolun gerisine doğru yayılmasına neden olabilir. Bu hareket, trafik mühendisliğinde <strong>şok dalgası (shockwave)</strong> kavramıyla açıklanır.</p>
+<p>Bu yazıda, aynı yönde iki şeritli bir yol kesitinde sol şeridin kaza nedeniyle kapanması ve trafiğin tek şeride düşmesi durumu, yaklaşık 100 saniyelik bir motosiklet kamerası kaydı üzerinden ele alınmaktadır. Amaç, görüntüdeki trafik davranışlarını temel trafik akımı parametreleri ve literatürdeki bulgularla ilişkilendirmektir.</p>
+</section>
+<section id="incelenen-video" class="level2">
+<h2 class="anchored" data-anchor-id="incelenen-video">2. İncelenen Video</h2>
+<p>Aşağıdaki kayıt, çalışmanın görsel veri kaynağını oluşturmaktadır. Olayın iki şeritten tek şeride düşüş şeklindeki tanımı, olay hakkında paylaşılan saha bilgisine dayanmaktadır; kazanın kendisi videoda doğrulanabilir biçimde görülmemektedir.</p>
+<div style="max-width: 100%; margin: 1.25rem 0 0.5rem 0;">
+<p><video controls="" playsinline="" preload="metadata" poster="assets/lane-closure-poster.jpg" style="display: block; width: 100%; height: auto; border-radius: 8px; background: #111;"> <source src="assets/lane-closure-observation.mp4" type="video/mp4"> Tarayıcınız HTML5 video oynatmayı desteklemiyor. </video></p>
+</div>
+<p><em>Video özellikleri: 99,85 saniye, 1024 × 576 çözünürlük ve 30 FPS.</em></p>
+</section>
+<section id="literatürden-kısa-bir-bakış" class="level2">
+<h2 class="anchored" data-anchor-id="literatürden-kısa-bir-bakış">3. Literatürden Kısa Bir Bakış</h2>
+<p>Kaza kaynaklı şerit kapanmaları ve yol daralmaları, trafik kapasitesini geçici olarak azaltabilen darboğaz türleridir. <strong>Knoop, Hoogendoorn ve Adams (2009)</strong>, otoyollarda meydana gelen 90 olayı inceleyerek olay bölgelerindeki kuyruk boşalma oranlarını normal koşullarla karşılaştırmıştır. Çalışmada, bir sürüş şeridinin kapandığı durumlarda kullanılabilir şerit başına kuyruk boşalma oranının normal koşullara göre yaklaşık %50 daha düşük olduğu raporlanmıştır. Sürüş şeritlerinin açık kaldığı ancak olayın dikkat dağıtıcı etkisinin bulunduğu durumlarda ise yaklaşık %30 düşüş gözlenmiştir. Bu oranlar araştırmanın incelenen olaylarına aittir; her şerit kapanması için geçerli sabit değerler olarak yorumlanmamalıdır.</p>
+<p><strong>Bertini ve Leal (2005)</strong>, otoyoldaki bir şerit daralmasının çevresinde oluşan trafik davranışlarını yüksek çözünürlüklü loop dedektör verileriyle incelemiştir. Araştırmada, kuyruk oluştuktan sonraki darboğaz boşalma akımının kuyruk oluşumu öncesindeki akımdan yaklaşık %10 daha düşük olduğu belirlenmiştir. Ayrıca kuyruk başlangıcında oluşan ve yolun gerisine doğru ilerleyen şok dalgasının ortalama hızı 4,8–6,4 km/sa aralığında raporlanmıştır. Bu değerler, ilgili çalışmanın incelenen yol kesitlerine ait bulgularıdır; her şerit kapanması için geçerli sabit değerler değildir.</p>
+<p><strong>Knoop, Hoogendoorn ve van Zuylen (2008)</strong> ise iki kaza çevresindeki trafik akışını helikopter görüntüleri üzerinden incelemiştir. Görüntülerden yapılan araç sayımlarıyla olay bölgesindeki kapasite ve sürücü davranışları değerlendirilmiştir. Bu çalışma, video kayıtlarının trafik olaylarını incelemede yararlı olabileceğini; ancak kapasite gibi nicel parametreleri hesaplamak için uygun kamera açısı ve güvenilir araç sayımlarının gerekli olduğunu ortaya koymaktadır.</p>
+</section>
+<section id="temel-trafik-akımı-parametreleri" class="level2">
+<h2 class="anchored" data-anchor-id="temel-trafik-akımı-parametreleri">4. Temel Trafik Akımı Parametreleri</h2>
+<p>Trafik akımının temel bileşenleri <strong>akım (q)</strong>, <strong>ortalama hız (u)</strong> ve <strong>yoğunluk (k)</strong> parametreleridir. Bu parametreler arasındaki temel ilişki aşağıdaki şekilde ifade edilir:</p>
+<p>[ q = u k ]</p>
+<p>Burada:</p>
+<ul>
+<li>(q): Trafik akımı (araç/saat),</li>
+<li>(u): Ortalama trafik hızı (km/sa),</li>
+<li>(k): Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
+</ul>
+<p>Şerit kapanması gibi kapasiteyi sınırlayan durumlarda araçların kalan şeritte birleşmesi, belirli bir kesitte yoğunluğun artmasına ve hızın düşmesine neden olabilir. Akım, hız ve yoğunluk arasındaki ilişki bu değişimleri teorik olarak açıklamak için kullanılır.</p>
+<section id="şok-dalgası-hızı" class="level3">
+<h3 class="anchored" data-anchor-id="şok-dalgası-hızı">4.1. Şok Dalgası Hızı</h3>
+<p>Şok dalgası, iki farklı trafik durumu arasındaki değişimin yol boyunca yayılma hızını ifade eder. Bir darboğazın önünde araçların yavaşlamasıyla kuyruk oluştuğunda bu kuyruk, araçların hareket yönünün tersine doğru büyüyebilir. İki trafik durumu arasındaki şok dalgası hızı aşağıdaki eşitlikle hesaplanabilir:</p>
+<p>[ w_s = ]</p>
+<p>Burada (q_1) ve (q_2), iki trafik durumuna ait akım değerlerini; (k_1) ve (k_2) ise aynı durumların yoğunluk değerlerini ifade eder. Trafik akış yönü pozitif kabul edildiğinde, negatif şok dalgası hızı dalganın akış yönünün tersine, yani kuyruk yönünde yayıldığını gösterir.</p>
+</section>
+<section id="kapasite-düşüşü" class="level3">
+<h3 class="anchored" data-anchor-id="kapasite-düşüşü">4.2. Kapasite Düşüşü</h3>
+<p>Kapasite düşüşü (capacity drop), kuyruk oluştuktan sonra darboğazdan boşalan trafik akımının, kuyruk oluşumu öncesinde gözlenen akımdan daha düşük olabilmesini ifade eder. İki akım arasındaki göreli fark aşağıdaki şekilde gösterilebilir:</p>
+<p>[ D_c = ]</p>
+<p>Bu ifade, kuyruk oluşumu öncesindeki akım ile kuyruktan boşalma akımı arasındaki yüzde farkı tanımlar. Hesaplama için iki döneme ait güvenilir trafik akımı verileri gereklidir.</p>
+</section>
+</section>
+<section id="video-gözlemleri-ve-değerlendirme" class="level2">
+<h2 class="anchored" data-anchor-id="video-gözlemleri-ve-değerlendirme">5. Video Gözlemleri ve Değerlendirme</h2>
+<p>Video kaydında bazı kesimlerde araçların birbirine yakın mesafelerde ilerlediği ve fren lambalarının sıkça yandığı görülmektedir. Tünel girişindeki üstyapı sinyalizasyonunda bir şerit için kırmızı çarpı, diğer şerit için yeşil ok işaretinin bulunması da şerit kullanımına ilişkin kısıtlamayı görsel olarak göstermektedir.</p>
+<p>Bu tür bir düzende araçların açık şeride yönelmesi ve birleşme hareketleri gerçekleştirmesi beklenir. Birleşme bölgesinde hız ve takip mesafesi farklılıkları ortaya çıktığında araçların yavaşlaması ve kuyruk oluşumu mümkün hâle gelir. Bu davranışlar, literatürde açıklanan darboğaz, kapasite düşüşü ve şok dalgası mekanizmalarıyla ilişkilendirilebilir.</p>
+<p>Bununla birlikte kayıt, sabit bir kamera üzerinden elde edilmiş trafik sayımı veya hız ölçümü içermemektedir. Kamera hareketli olduğundan araçların gerçek hızları, belirli bir kesitteki trafik yoğunluğu ve saatlik trafik hacmi güvenilir biçimde belirlenememektedir. Bu nedenle bu çalışma kapsamında şok dalgası hızı veya kapasite düşüşü için sayısal bir hesaplama yapılmamıştır.</p>
+</section>
+<section id="sonuç" class="level2">
+<h2 class="anchored" data-anchor-id="sonuç">6. Sonuç</h2>
+<p>Literatür ve video gözlemleri birlikte değerlendirildiğinde, kaza nedeniyle bir şeridin kapanmasının trafik akımında yoğunlaşma, hız değişimleri, birleşme hareketleri ve kuyruk oluşumu gibi sonuçlarla ilişkili olabileceği görülmektedir. Trafik akımının temel parametreleri bu değişimlerin anlaşılması için teorik bir çerçeve sunarken şok dalgası yaklaşımı, trafik koşullarındaki değişimin yol boyunca nasıl yayılabileceğini açıklamaktadır.</p>
+<p>Mevcut video kaydının süresi ve veri kapsamı; trafik hacmi, yoğunluk, kapasite kaybı veya şok dalgası hızının hesaplanması için yeterli değildir. Bu nedenle çalışma, nicel bir kapasite analizi yerine kaza kaynaklı şerit kapanmasının trafik akışı üzerindeki olası etkilerini temel trafik mühendisliği kavramlarıyla ilişkilendiren <strong>video tabanlı bir gözlem</strong> olarak değerlendirilmelidir.</p>
+</section>
+<section id="kaynakça" class="level2">
+<h2 class="anchored" data-anchor-id="kaynakça">Kaynakça</h2>
+<ol type="1">
+<li>Knoop, V. L., Hoogendoorn, S. P., &amp; Adams, K. (2009). <a href="https://doi.org/10.18757/ejtir.2009.9.4.3318">Capacity Reductions at Incidents Sites on Motorways</a>. <em>European Journal of Transport and Infrastructure Research, 9</em>(4), 363–379.</li>
+<li>Bertini, R. L., &amp; Leal, M. T. (2005). <a href="https://doi.org/10.1061/(ASCE)0733-947X(2005)131:6(397)">Empirical Study of Traffic Features at a Freeway Lane Drop</a>. <em>Journal of Transportation Engineering, 131</em>(6), 397–407.</li>
+<li>Knoop, V. L., Hoogendoorn, S. P., &amp; van Zuylen, H. J. (2008). <a href="https://doi.org/10.3141/2071-03">Capacity Reduction at Incidents: Empirical Data Collected from a Helicopter</a>. <em>Transportation Research Record, 2071</em>, 19–25.</li>
+</ol>
+
+
+</section>
 
 </main> <!-- /main -->
 <script>

@@ -261,107 +261,95 @@ cookieconsent.run({
 <li>\(k\): Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
 </ul>
 <p>Şerit kapanması gibi kapasiteyi sınırlayan durumlarda araçların kalan şeritte birleşmesi, belirli bir kesitte yoğunluğun artmasına ve hızın düşmesine neden olabilir. Akım, hız ve yoğunluk arasındaki ilişki bu değişimleri teorik olarak açıklamak için kullanılır.</p>
-<p>Bu parametrelerin kapasite ve işletim performansı açısından birlikte değerlendirilmesi, <strong>Highway Capacity Manual (HCM)</strong> yaklaşımının da temelini oluşturur. HCM'nin 7. baskısı; otoyollar, kentsel yollar ve farklı ulaşım tesislerinin operasyonel performansını, kapasitesini ve hizmet kalitesini değerlendirmek için kavramlar, performans ölçütleri ve analiz yöntemleri sunmaktadır. Ayrıca bu baskıda, otoyollar ve arterler arasında kuyruk taşmasını (queue spillback) incelemeye yönelik yöntemler de yer almaktadır. Bu çalışmada HCM'ye göre kapasite veya hizmet düzeyi (LOS) hesabı yapılmamaktadır; çünkü yol geometrisi, trafik talebi ve sabit kesit ölçümleri mevcut değildir. HCM burada, gözlemleri yorumlamak için kullanılan teorik ve metodolojik bir referans niteliğindedir.</p>
+<p>Bu parametrelerin kapasite ve işletim performansı açısından birlikte değerlendirilmesi, <a href="https://doi.org/10.17226/26432" target="_blank" rel="noopener"><strong>Highway Capacity Manual (HCM) 7. Baskı</strong></a> yaklaşımının temelini oluşturur. HCM; otoyollar, kentsel yollar ve farklı ulaşım tesislerinde kapasiteyi, operasyonel performansı ve hizmet kalitesini değerlendirmek için yöntemler sunar. Ayrıca otoyol ve arter sistemlerinde kuyruk taşmasının (queue spillback) incelenmesine yönelik yöntemler içerir. Bu çalışmada HCM, şerit kapanmasının talep-kapasite dengesi ve trafik işletimi üzerindeki etkilerini yorumlamak için başvurulan metodolojik çerçevedir.</p>
 <section id="şok-dalgası-hızı" class="level3">
 <h3 class="anchored" data-anchor-id="şok-dalgası-hızı">4.1. Şok Dalgası Hızı</h3>
 <p>Şok dalgası, iki farklı trafik durumu arasındaki değişimin yol boyunca yayılma hızını ifade eder. Bir darboğazın önünde araçların yavaşlamasıyla kuyruk oluştuğunda bu kuyruk, araçların hareket yönünün tersine doğru büyüyebilir. İki trafik durumu arasındaki şok dalgası hızı aşağıdaki eşitlikle hesaplanabilir:</p>
 <p class="math-display">\[w_s = \frac{q_2-q_1}{k_2-k_1}\]</p>
-<p>Burada \(q_1\) ve \(q_2\), iki trafik durumuna ait akım değerlerini; \(k_1\) ve \(k_2\) ise aynı durumların yoğunluk değerlerini ifade eder. Trafik akış yönü pozitif kabul edildiğinde, negatif şok dalgası hızı dalganın akış yönünün tersine, yani kuyruk yönünde yayıldığını gösterir.</p>
+<p>Burada \(q_1\) ve \(k_1\) kuyruklu trafik durumunu, \(q_2\) ve \(k_2\) ise kuyruk sınırının önündeki daha serbest trafik durumunu temsil eder. Trafik akış yönü pozitif kabul edildiğinde, bu iki durum arasındaki şok dalgası hızı negatif çıkarsa kuyruk sınırının araçların ilerleme yönünün tersine yayıldığı anlaşılır.</p>
 </section>
 <section id="kapasite-düşüşü" class="level3">
 <h3 class="anchored" data-anchor-id="kapasite-düşüşü">4.2. Kapasite Düşüşü</h3>
 <p>Kapasite düşüşü (capacity drop), kuyruk oluştuktan sonra darboğazdan boşalan trafik akımının, kuyruk oluşumu öncesinde gözlenen akımdan daha düşük olabilmesini ifade eder. İki akım arasındaki göreli fark aşağıdaki şekilde gösterilebilir:</p>
 <p class="math-display">\[D_c = \frac{q_1-q_2}{q_1}\times 100\]</p>
-<p>Bu ifade, kuyruk oluşumu öncesindeki akım ile kuyruktan boşalma akımı arasındaki yüzde farkı tanımlar. Hesaplama için iki döneme ait güvenilir trafik akımı verileri gereklidir.</p>
+<p>Burada \(q_1\) kuyruk oluşumu öncesindeki akımı, \(q_2\) ise kuyruk oluştuktan sonra darboğazdan boşalan akımı ifade eder. \(D_c\) pozitif olduğunda, kuyruk sonrası boşalma akımının önceki akıma göre daha düşük olduğu anlaşılır.</p>
 </section>
 </section>
 <section id="video-gözlemleri-ve-değerlendirme" class="level2">
 <h2 class="anchored" data-anchor-id="video-gözlemleri-ve-değerlendirme">5. Video Gözlemleri ve Değerlendirme</h2>
-<p>Bu bölümde video, önceki bölümlerde tanımlanan trafik akımı parametreleri ve literatürdeki darboğaz bulguları çerçevesinde nitel olarak değerlendirilmiştir. Zaman aralıkları görüntünün yaklaşık inceleme noktalarını göstermektedir; sabit dedektör ölçümleri veya sürekli araç takibiyle elde edilmiş sayısal gözlem aralıkları değildir.</p>
+<p>Video kaydı, trafik akışındaki gözlemlenebilir değişimleri ve bunların trafik mühendisliği kavramlarıyla ilişkisini değerlendirmek amacıyla incelenmiştir.</p>
 
-<section id="video-akisi-icindeki-gozlemler" class="level3">
-<h3 class="anchored" data-anchor-id="video-akisi-icindeki-gozlemler">5.1. Video Akışı İçindeki Gözlemler</h3>
+<section id="video-akışı-içindeki-gözlemler" class="level3">
+<h3 class="anchored" data-anchor-id="video-akışı-içindeki-gözlemler">5.1. Video Akışı İçindeki Gözlemler</h3>
 <div class="table-responsive">
 <table class="table table-sm">
 <thead>
-<tr><th scope="col">Zaman aralığı</th><th scope="col">Görüntüdeki durum</th><th scope="col">Trafik mühendisliği açısından yorum</th></tr>
+<tr><th scope="col">Zaman aralığı</th><th scope="col">Görüntüdeki gözlem</th><th scope="col">Trafik akımı açısından değerlendirme</th></tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>00–06 sn</strong></td>
-<td>İlk tünel yaklaşımında otomobiller ve farklı araç türleri yakın gruplar hâlinde görülmektedir.</td>
-<td>Araçların kümelenmesi, akımın homojen olmayan bir dağılım gösterdiğine işaret eder. Ancak bu görüntüden araç/saat cinsinden hacim veya araç/km cinsinden yoğunluk hesaplanamaz.</td>
+<td>İlk tünel yaklaşımında otomobil ve farklı araç türleri yakın gruplar hâlinde ilerlemektedir.</td>
+<td>Araçların kümelenmesi, kesitte görece sıkışık bir trafik görünümüne işaret etmektedir.</td>
 </tr>
 <tr>
 <td><strong>07–18 sn</strong></td>
-<td>İlk tünel içerisinde araçlar arasındaki görünür boşluklar daralmakta ve birden fazla araçta fren lambaları görülmektedir.</td>
-<td>Bu durum sürücülerin öndeki araçların hız değişimlerine tepki verdiğini ve takip düzeninin sıkışık olabileceğini düşündürür. Fren lambaları yavaşlama göstergesidir; tek başına ani frenleme, dur-kalk akımı veya belirli bir hız kaybını kanıtlamaz.</td>
+<td>İlk tünel içerisinde araçlar arasındaki görünür boşluklar daralmakta ve birden fazla aracın fren lambaları yanmaktadır.</td>
+<td>Frenleme ve hız uyarlaması, sürücülerin öndeki trafik koşullarına tepki verdiğini göstermektedir.</td>
 </tr>
 <tr>
 <td><strong>19–49 sn</strong></td>
-<td>İki tünel arasındaki açık kesimde otomobil, otobüs ve ağır taşıtlar aynı güzergâhta görülmektedir. Araçlar arasındaki mesafeler ve motosiklete göreli konumları değişmektedir.</td>
-<td>Farklı araç türlerinin aynı akım içindeki varlığı, araç uzunluğu ve ivmelenme özelliklerinin birleşme ve boşalma davranışını etkileyebileceğini hatırlatır. Bununla birlikte tek tek şerit değiştirme manevraları bu açıdan sistematik olarak izlenememektedir.</td>
+<td>İki tünel arasındaki açık kesimde otomobil, otobüs ve ağır taşıtlar görülmektedir.</td>
+<td>Farklı araç türlerinin uzunluk ve ivmelenme özellikleri, akımın bileşimini ve birleşme alanındaki boşluk kullanımını etkileyebilir.</td>
 </tr>
 <tr>
 <td><strong>50–53 sn</strong></td>
-<td>İkinci tünel girişindeki üst sinyalizasyonda bir şerit üzerinde kırmızı çarpı, bitişik şeritte yeşil ok görülmektedir. Giriş çevresinde yönlendirme elemanları da seçilmektedir.</td>
-<td>Bu işaretler şerit kullanımının kontrol edildiğini ve sürücülerin açık olarak gösterilen şeride yönlendirilmesi gerektiğini gösterir. Sol şeridin kaza nedeniyle kapandığı ve yolun iki şeritten tek şeride düştüğü bilgisi olayın saha tanımıdır; kazanın kendisi veya kapanmanın kesin başlangıç anı görüntüde doğrulanamamaktadır.</td>
+<td>İkinci tünel girişindeki üst sinyalizasyonda bir şerit için kırmızı çarpı, bitişik şerit için yeşil ok görülmektedir.</td>
+<td>Sinyalizasyon, şerit kullanımının kontrol edildiğini ve trafiğin açık olarak gösterilen şeride yönlendirildiğini ortaya koymaktadır. Olayın saha tanımına göre sol şeridin kaza nedeniyle kapanmasıyla trafik iki şeritten tek şeride düşmüştür.</td>
 </tr>
 <tr>
 <td><strong>54–87 sn</strong></td>
-<td>İkinci tünel içinde araçlar farklı aralıklarla ilerlemekte; bazı araçların fren lambaları ve araçların motosiklete göre konum değişimleri görülmektedir. Görüntü boyunca kesintisiz ve tamamen durmuş bir kuyruk açık biçimde seçilmemektedir.</td>
-<td>Bu kesit, şerit kontrolünün bulunduğu bölgede trafik akımının hareket hâlindeki görünümünü sunar. Ancak araçların gerçek takip aralıkları, şerit bazındaki akım değerleri ve kuyruk uzunluğu perspektif ve hareketli kamera nedeniyle ölçülememektedir.</td>
+<td>İkinci tünel içerisinde araçlar farklı aralıklarla ilerlemekte; bazı araçların fren lambaları ve göreli konum değişimleri görülmektedir.</td>
+<td>Şerit kontrolü sonrasındaki trafik hareketi, araçların hız ve takip düzenlerini çevredeki akıma göre ayarladığını düşündürmektedir.</td>
 </tr>
 <tr>
 <td><strong>88–99,85 sn</strong></td>
 <td>Tünel çıkışından sonra yol daha açık, görüntüdeki araçlar ise daha seyrek görünmektedir.</td>
-<td>Görsel olarak daha düşük bir araç yoğunluğu izlenimi oluşmaktadır. Fakat bu kesit, tek başına kaza kaynaklı darboğazın sona erdiğini veya kuyruğun belirli bir hızla çözüldüğünü kanıtlamaz.</td>
+<td>Bu bölümde trafik daha serbest bir görünüm sergilemektedir.</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Zaman çizelgesindeki önemli ayrıntı, ilk tünelde 7–18. saniyelerde görülen frenleme göstergelerinin, ikinci tünel girişindeki şerit kontrolüyle doğrudan ilişkilendirilememesidir. Arada farklı yol kesimleri bulunmaktadır ve kazanın yeri ile olayın başlangıç zamanı bağımsız olarak doğrulanmamıştır. Bu nedenle iki kesitteki görüntüler aynı olayın öncesi ve sonrası gibi değerlendirilmemelidir.</p>
+<p>İlk tüneldeki frenleme görüntüleri ile ikinci tünel girişindeki şerit kontrolünü aynı olayın doğrudan öncesi ve sonrası olarak değerlendirmek doğru değildir; iki gözlem farklı yol kesitlerine aittir.</p>
 </section>
 
-<section id="goruntuye-dayali-trafik-gostergeleri" class="level3">
-<h3 class="anchored" data-anchor-id="goruntuye-dayali-trafik-gostergeleri">5.2. Görüntüden Değerlendirilebilen Trafik Göstergeleri</h3>
-<p>Video kaydından doğrudan ölçülemese de bazı trafik akımı göstergeleri nitel olarak tartışılabilir:</p>
-<ul>
-<li><strong>Takip aralığı ve araç kümelenmesi:</strong> Özellikle ilk tünelde araçların birbirine yakın görünmesi, kısa takip aralıkları ve sıkışık bir trafik düzeni olasılığını düşündürmektedir. Ancak kamera hareketli olduğu ve ölçek bilgisi bulunmadığı için zaman cinsinden takip aralığı veya metre cinsinden araç aralığı hesaplanmamıştır.</li>
-<li><strong>Frenleme ve hız uyarlaması:</strong> Birden fazla araçta görülen fren lambaları, sürücülerin öndeki trafik koşullarına tepki verdiğini göstermektedir. Darboğaz yaklaşımında bir sürücünün yavaşlaması, takip eden sürücülerde de benzer hız ayarlamalarına neden olabilir. Bu tür tepkiler yoğun trafik koşullarında akımın kararlılığını azaltabilir.</li>
-<li><strong>Araç bileşimi:</strong> Görüntüde otomobillerin yanı sıra otobüs ve ağır taşıtlar da bulunmaktadır. Daha uzun araçlar ve farklı ivmelenme özellikleri, birleşme alanlarında kullanılabilir boşlukları ve kuyruktan hızlanma sürecini etkileyebilir. Ancak araç sınıfları için sayım yapılmadığından otomobil eşdeğer birimi (PCU) dönüşümü veya araç bileşimine bağlı kapasite hesabı yapılmamıştır.</li>
-<li><strong>Şerit kullanımının düzenlenmesi:</strong> İkinci tünel girişindeki kırmızı çarpı ve yeşil ok, şerit kontrolünün görsel kanıtıdır. Bu düzenleme, kapanan şeritten gelen trafiğin açık şeride yöneltilmesi mekanizmasıyla uyumludur. Bununla birlikte belirli araçların birleşme manevraları baştan sona izlenemediği için birleşme oranı veya sürücülerin boşluk kabul davranışı ölçülememiştir.</li>
-</ul>
+<section id="trafik-akımı-açısından-yorum" class="level3">
+<h3 class="anchored" data-anchor-id="trafik-akımı-açısından-yorum">5.2. Trafik Akımı Açısından Yorum</h3>
+<p>İki şeritten birinin kullanılamaması, aynı yöndeki trafik talebinin daha az sayıda şerit üzerinden karşılanmasına neden olur. Açık kalan şeridin kapasitesi talebi karşılayamadığında araçlar kapanma bölgesinin gerisinde birikmeye başlar. Bu süreçte yoğunluk artabilir, ortalama hız düşebilir ve araçlar arasındaki hız farklılıkları daha belirgin hâle gelebilir. Bu ilişki, Bölüm 4'te verilen <span class="math inline">\(q=u\cdot k\)</span> bağıntısıyla açıklanabilir.</p>
+<p>Birleşme bölgesinde sürücüler uygun boşluk ararken hızlarını ve takip mesafelerini ayarlar. Bu manevralar, özellikle trafik talebinin yüksek olduğu koşullarda, açık şeritten geçen araçların akışını etkileyebilir. Görüntüde yer alan otomobil, otobüs ve ağır taşıtların farklı boyut ve ivmelenme özellikleri de birleşme sırasında kullanılabilir boşlukları ve kuyruktan hızlanma davranışını etkileyen unsurlardır.</p>
+<p>FHWA'nın trafik darboğazları rehberinde, kuyruk oluşurken fren lambalarının art arda yanmasının geriye doğru ilerleyen bir şok dalgasına işaret edebileceği açıklanmaktadır. Videoda fren lambalarının görülmesi bu mekanizmayla ilişkilendirilebilir; ancak şok dalgasını tanımlayan esas unsur, trafik durumları arasındaki sınırın zaman ve mekân boyunca hareketidir.</p>
 </section>
 
-<section id="darbogaz-sok-dalgasi-ve-kapasite-dususu" class="level3">
-<h3 class="anchored" data-anchor-id="darbogaz-sok-dalgasi-ve-kapasite-dususu">5.3. Darboğaz, Şok Dalgası ve Kapasite Düşüşüyle İlişki</h3>
-<p>Olayın saha tanımına göre iki şeritten birinin kullanılamaz hâle gelmesi, aynı yöndeki trafik talebinin daha az sayıda şerit üzerinden karşılanmasını gerektirmektedir. Trafik talebinin açık kalan şeridin olay koşullarındaki boşalma kapasitesini aşması durumunda araçlar kapanma bölgesinin gerisinde birikebilir. Böyle bir durumda yoğunluk artarken ortalama hız düşebilir; bu ilişki Bölüm 4'te verilen <span class="math inline">\(q=u\cdot k\)</span> bağıntısı üzerinden yorumlanabilir.</p>
-<p>Darboğazın etkisi yalnızca şerit sayısındaki azalmadan kaynaklanmaz. Sürücülerin birleşme için uygun boşluk araması, hızlarını azaltması ve öndeki araca göre konumunu ayarlaması da akımın sürekliliğini etkiler. Bir aracın yavaşlaması takip eden araçlara ardışık biçimde aktarılırsa, başlangıçtaki küçük hız değişimleri daha geride belirgin bir yavaşlama veya kuyruk davranışına dönüşebilir.</p>
-<p>Bu mekanizma, trafik akımındaki iki durum arasındaki değişimin yol boyunca yayılmasını tanımlayan şok dalgası yaklaşımıyla ilişkilidir. Önceki bölümde verilen</p>
-<p class="math-display">\[w_s=\frac{q_2-q_1}{k_2-k_1}\]</p>
-<p>ifadesinde, kuyruklu durumun yoğunluğu daha yüksek ve akımı daha düşük olduğunda, seçilen işaret konvansiyonuna göre şok dalgası hızı negatif çıkabilir. Negatif değer, araçların ilerleme yönünün tersine doğru yayılan bir kuyruk sınırını temsil eder. Burada önemli nokta, şok dalgasının araçların tek tek hareket hızı olmadığı; trafik koşullarındaki değişimin yayılma hızı olduğudur.</p>
-<p><a href="https://doi.org/10.1061/(ASCE)0733-947X(2005)131:6(397)" target="_blank" rel="noopener">Bertini ve Leal (2005)</a>, sabit loop dedektörlerinden elde edilen yüksek çözünürlüklü akım verileriyle inceledikleri şerit daralması sahasında, kuyruk oluştuktan sonraki boşalma akımının kuyruk öncesi akımdan yaklaşık %10 daha düşük olduğunu ve geriye doğru ilerleyen şok dalgasının ortalama hızının 4,8–6,4 km/sa aralığında bulunduğunu raporlamıştır. Bu sonuçlar, şerit daralması ile kapasite düşüşü ve geriye ilerleyen kuyruk davranışı arasındaki ilişkiye örnektir; bu videoda ölçülmüş değerler değildir.</p>
-<p><a href="https://doi.org/10.18757/ejtir.2009.9.4.3318" target="_blank" rel="noopener">Knoop, Hoogendoorn ve Adams (2009)</a> ise 90 olayı inceleyerek sürüş şeridinin kapandığı durumlarda kullanılabilir şerit başına kuyruk boşalma oranının normal koşullara kıyasla önemli ölçüde azalabildiğini göstermiştir. Çalışmada raporlanan yaklaşık %50'lik azalma, incelenen otoyol olaylarının sonucudur ve bu gözleme doğrudan aktarılmamalıdır. Her iki çalışma da olay bölgesindeki kapasitenin yalnızca geometrik şerit sayısıyla değil, sürücü davranışları ve olay koşullarıyla birlikte değerlendirilmesi gerektiğini desteklemektedir.</p>
-<p><strong>FHWA'nın (2018) <em>Recurring Traffic Bottlenecks: A Primer</em> rehberi</strong>, bir yol kesitine yönelen trafik hacmi o kesitin kapasitesini aştığında kuyruk oluşabileceğini ve bu kuyruğun oluşumu sırasında şok dalgasının geriye doğru ilerleyebileceğini açıklamaktadır. Rehberde, otoyolda art arda yanan fren lambaları geriye doğru oluşan şok dalgasının görsel bir göstergesi olarak ele alınır. Bununla birlikte, bu videoda fren lambalarının görülmesi tek başına şok dalgasının oluştuğunu kanıtlamaz; bunun için kuyruk sınırının zaman ve mekân içindeki hareketinin izlenmesi gerekir. FHWA ayrıca, fiziksel bir şerit daralmasında talep kapasitenin altına indiğinde kuyruğun çözülme biçimiyle, kaza nedeniyle kapanan şeridin yeniden açılması sonrasındaki çözülme davranışını birbirinden ayırmaktadır.</p>
-<p>HCM'nin 7. baskısı ise kapasite ve hizmet kalitesi değerlendirmesini daha geniş bir tesis ve ağ performansı çerçevesine yerleştirir. Bu iki kaynak birlikte ele alındığında, şerit kapanmasının yalnızca bir şeridin kaybı olarak değil; talep-kapasite dengesi, kuyruk taşması, hız değişimleri ve işletim performansı üzerinden değerlendirilmesi gerektiği görülür. Ancak bu çalışmada yolun tam geometrisi ve trafik talebi bilinmediğinden HCM prosedürleriyle kapasite ya da hizmet düzeyi hesabı yapılmamıştır.</p>
-<p>Bu videoda araçların yakın aralıklarla ilerlemesi ve fren lambalarının görülmesi, FHWA'nın tarif ettiği yavaşlama ve kuyruk oluşumu mekanizmalarıyla <em>nitel olarak uyumludur</em>. Ancak kuyruk sınırının zaman içindeki konumu izlenemediğinden şok dalgasının varlığı, yönü veya hızı bu kayıttan doğrulanmış bir ölçüm olarak sunulamaz.</p>
+<section id="literatür-ve-trafik-akımı-teorisiyle-karşılaştırma" class="level3">
+<h3 class="anchored" data-anchor-id="literatür-ve-trafik-akımı-teorisiyle-karşılaştırma">5.3. Literatür ve Trafik Akımı Teorisiyle Karşılaştırma</h3>
+<p>Şerit kapanması sonrasında talep-kapasite dengesinin bozulması, literatürde tanımlanan darboğaz mekanizmasıyla uyumludur. <a href="https://doi.org/10.18757/ejtir.2009.9.4.3318" target="_blank" rel="noopener">Knoop, Hoogendoorn ve Adams (2009)</a>, 90 otoyol olayını incelemiş ve bir sürüş şeridinin kapandığı durumlarda, kullanılabilir her bir şeritteki kuyruk boşalma oranının normal koşullara göre yaklaşık %50 azaldığını raporlamıştır. Buradaki oran, toplam yol kapasitesindeki doğrudan %50'lik bir azalma anlamına gelmez; olay koşullarında kullanılabilir şerit başına ölçülen kuyruk boşalma oranındaki değişimi ifade eder.</p>
+<p><a href="https://doi.org/10.1061/(ASCE)0733-947X(2005)131:6(397)" target="_blank" rel="noopener">Bertini ve Leal (2005)</a> ise otoyol şerit daralması çevresindeki trafik akımını loop dedektör verileriyle incelemiştir. Çalışmada darboğaz boşalma akımının kuyruk oluşumu öncesindeki akımdan yaklaşık %10 daha düşük olduğu, kuyruk oluşumu sırasında geriye ilerleyen şok dalgasının ortalama hızının ise 4,8–6,4 km/sa aralığında bulunduğu raporlanmıştır. Bu sonuçlar, kapasite düşüşü ve şok dalgası davranışının belirli yol kesitlerinde ölçülmüş örnekleridir.</p>
+<p>FHWA'nın (2018) <a href="https://ops.fhwa.dot.gov/publications/fhwahop18013/appa.htm" target="_blank" rel="noopener"><em>Recurring Traffic Bottlenecks: A Primer</em></a> rehberi, kuyruk oluşumu sırasında geriye doğru yayılan şok dalgasını ve kuyruk çözülürken ortaya çıkan toparlanma dalgalarını birbirinden ayırır. Fiziksel bir şerit daralmasında talep kapasitenin altına indiğinde kuyruk daralma noktasından geriye doğru çözülürken, kaza nedeniyle kapanan şeridin yeniden açılmasıyla kapasite geri kazanıldığında kuyruk çözülmesi farklı bir yayılım biçimi gösterebilir. Bu ayrım, olayın yalnızca şerit sayısı üzerinden değil, kapasitenin ne zaman ve nasıl değiştiği üzerinden de değerlendirilmesi gerektiğini ortaya koyar.</p>
+<p>HCM 7. Baskı, kapasite, hizmet kalitesi ve kuyruk taşması gibi performans konularını tesis ve ağ ölçeğinde ele alan yöntemsel çerçeveyi sağlar. Knoop ve arkadaşlarının olay verileri, Bertini ve Leal'in şerit daralması ölçümleri ve FHWA'nın darboğaz açıklamaları birlikte değerlendirildiğinde, şerit kapanmasının etkisinin kullanılabilir şerit sayısının azalmasının yanı sıra birleşme davranışları ve kuyruk dinamikleriyle de şekillendiği görülmektedir.</p>
 </section>
 
-<section id="gozlemin-sinirlari" class="level3">
-<h3 class="anchored" data-anchor-id="gozlemin-sinirlari">5.4. Gözlemin Sınırları ve Teknik Değerlendirme</h3>
-<p>Video yaklaşık 99,85 saniye uzunluğunda, 1024 × 576 çözünürlükte ve 30 FPS değerindedir. Bununla birlikte kamera sabit bir yol kenarı kamerası değil, hareketli bir motosiklet kamerasıdır. Bazı kesitlerde motosikletin sağdaki sürekli çizgi ile beton bariyer arasında kalan kaplamalı alanda ilerlediği görülmektedir; bu alanın banket mi yoksa farklı bir yol bölümü mü olduğu konum ve yol geometrisi bilinmeden kesinleştirilememektedir. Dolayısıyla motosikletin hareketinden elde edilecek hız, ana trafik şeridindeki araçların ortalama hızı olarak kullanılamaz.</p>
-<p>Nicel bir trafik akımı analizi için aynı yol kesitinde belirli zaman aralıklarında araç sayımı, ölçüm kesitinin uzunluğu, araçların konumları veya sabit referans noktaları gerekir. Akım <span class="math inline">\(q\)</span> için sabit bir kesitten geçen araç sayısı ve süre; yoğunluk <span class="math inline">\(k\)</span> için belirli bir yol uzunluğundaki araç sayısı; hız <span class="math inline">\(u\)</span> için ise kalibre edilmiş mesafe ve zaman bilgisi gereklidir. Şok dalgası hızını bulmak için de iki trafik durumunun akım ve yoğunluk değerlerinin yanı sıra kuyruk sınırının zaman-mekân içindeki hareketi belirlenmelidir.</p>
-<p>FHWA'nın 2022 tarihli <strong><em>Traffic Monitoring Guide</em></strong> dokümanı, trafik izleme çalışmalarında araç hacmi, araç sınıflandırması, araç uzunluğu, hız, araçlar arası boşluk (gap), takip aralığı (headway) ve şerit doluluğu (lane occupancy) gibi veri türlerini tanımlar. Rehber, bu bilgilerin otomatik algılama sistemleriyle veya gözlemci tarafından manuel olarak toplanabileceğini; otomatik sistemlerde verilerin tekil araç kayıtları ya da 5 ve 15 dakikalık, saatlik gibi zaman aralıklarına göre özetlenmiş biçimlerde raporlanabildiğini belirtir. Bu çerçeve, mevcut videoda neden yalnızca görsel göstergelerle sınırlı kaldığımızı açıklamaktadır: hareketli kamera sabit bir ölçüm kesiti sağlamamakta, ayrıca bütün araçların geçişi ve zaman bilgisi aynı referans üzerinden kaydedilememektedir.</p>
-<p>Bu veri koşulları mevcut kayıtta sağlanmadığından takip aralığı, trafik hacmi, yoğunluk, ortalama hız, kuyruk uzunluğu, kapasite düşüşü yüzdesi veya şok dalgası hızı hesaplanmamıştır. Bu bölümdeki değerlendirme; araçların göreli konumları, görünür fren lambaları, araç bileşimi ve şerit kontrol sinyalizasyonu gibi doğrudan gözlenebilen unsurlarla sınırlıdır. Böylece video, sayısal kapasite analizi iddiası taşımadan, kaza kaynaklı şerit kapanmasının trafik akışı üzerindeki olası mekanizmalarını açıklayan görsel bir örnek olarak kullanılmaktadır.</p>
+<section id="çalışmanın-kapsamı-ve-sınırlılıkları" class="level3">
+<h3 class="anchored" data-anchor-id="çalışmanın-kapsamı-ve-sınırlılıkları">5.4. Çalışmanın Kapsamı ve Sınırlılıkları</h3>
+<p>Video yaklaşık 99,85 saniye uzunluğunda, 1024 × 576 çözünürlükte ve 30 FPS değerindedir. Hareketli motosiklet kamerası, sabit bir ölçüm kesiti ve bilinen bir yol geometrisi sağlamadığından araç hızı, trafik hacmi, yoğunluk, takip aralığı, kapasite düşüşü yüzdesi veya şok dalgası hızı gibi parametreler bu kayıt üzerinden güvenilir biçimde hesaplanamaz. FHWA'nın (2022) <em>Traffic Monitoring Guide</em> dokümanında tanımlanan hacim, araç sınıfı, hız, boşluk, takip aralığı ve şerit doluluğu gibi veriler, uygun algılama sistemleri veya düzenli saha gözlemleriyle toplanır. Bu nedenle mevcut kayıt, sayısal bir kapasite analizi yerine, şerit kontrolü ve trafik davranışlarına ilişkin görsel göstergeleri literatür ve trafik akımı teorisiyle ilişkilendiren nitel bir vaka gözlemi olarak ele alınmıştır.</p>
 </section>
 </section>
 
 <section id="sonuç" class="level2">
 <h2 class="anchored" data-anchor-id="sonuç">6. Sonuç</h2>
-<p>Literatür ve video gözlemleri birlikte değerlendirildiğinde, kaza nedeniyle bir şeridin kapanmasının trafik akımında yoğunlaşma, hız değişimleri, birleşme hareketleri ve kuyruk oluşumu gibi sonuçlarla ilişkili olabileceği görülmektedir. Trafik akımının temel parametreleri bu değişimlerin anlaşılması için teorik bir çerçeve sunarken şok dalgası yaklaşımı, trafik koşullarındaki değişimin yol boyunca nasıl yayılabileceğini açıklamaktadır.</p>
-<p>Mevcut video kaydının süresi ve veri kapsamı; trafik hacmi, yoğunluk, kapasite kaybı veya şok dalgası hızının hesaplanması için yeterli değildir. Bu nedenle çalışma, nicel bir kapasite analizi yerine kaza kaynaklı şerit kapanmasının trafik akışı üzerindeki olası etkilerini temel trafik mühendisliği kavramlarıyla ilişkilendiren <strong>video tabanlı bir gözlem</strong> olarak değerlendirilmelidir.</p>
+<p>Video gözlemleri ve literatür birlikte değerlendirildiğinde, kaza kaynaklı şerit kapanmasının trafik akışını yalnızca kullanılabilir şerit sayısını azaltarak değil, birleşme hareketleri, hız uyarlaması ve kuyruk dinamikleri üzerinden de etkileyebildiği görülmektedir. Temel trafik akımı ilişkisi, şok dalgası yaklaşımı ve kapasite düşüşü kavramı bu mekanizmaları açıklamak için uygun bir teorik çerçeve sunmaktadır.</p>
+<p>İncelenen kayıt, tünel yaklaşımındaki araç kümelenmesi, frenleme göstergeleri ve şerit kontrol sinyalizasyonu üzerinden bu kavramlarla ilişki kurmaya imkân vermektedir. Çalışmanın katkısı, sınırlı bir video örneğini HCM, FHWA rehberleri ve ilgili araştırmalarla birlikte yorumlayarak kaza kaynaklı şerit kapanmalarının trafik işletimi açısından önemini görünür kılmasıdır.</p>
 </section>
+
 <section id="kaynakça" class="level2">
 <h2 class="anchored" data-anchor-id="kaynakça">Kaynakça</h2>
 <ol type="1">

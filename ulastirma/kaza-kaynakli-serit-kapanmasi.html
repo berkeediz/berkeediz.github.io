@@ -109,6 +109,8 @@ cookieconsent.run({
 
 
 <link rel="stylesheet" href="../styles.css">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -251,24 +253,24 @@ cookieconsent.run({
 <section id="temel-trafik-akımı-parametreleri" class="level2">
 <h2 class="anchored" data-anchor-id="temel-trafik-akımı-parametreleri">4. Temel Trafik Akımı Parametreleri</h2>
 <p>Trafik akımının temel bileşenleri <strong>akım (q)</strong>, <strong>ortalama hız (u)</strong> ve <strong>yoğunluk (k)</strong> parametreleridir. Bu parametreler arasındaki temel ilişki aşağıdaki şekilde ifade edilir:</p>
-<p>[ q = u k ]</p>
+<p class="math-display">\[q = u \cdot k\]</p>
 <p>Burada:</p>
 <ul>
-<li>(q): Trafik akımı (araç/saat),</li>
-<li>(u): Ortalama trafik hızı (km/sa),</li>
-<li>(k): Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
+<li>\(q\): Trafik akımı (araç/saat),</li>
+<li>\(u\): Ortalama trafik hızı (km/sa),</li>
+<li>\(k\): Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
 </ul>
 <p>Şerit kapanması gibi kapasiteyi sınırlayan durumlarda araçların kalan şeritte birleşmesi, belirli bir kesitte yoğunluğun artmasına ve hızın düşmesine neden olabilir. Akım, hız ve yoğunluk arasındaki ilişki bu değişimleri teorik olarak açıklamak için kullanılır.</p>
 <section id="şok-dalgası-hızı" class="level3">
 <h3 class="anchored" data-anchor-id="şok-dalgası-hızı">4.1. Şok Dalgası Hızı</h3>
 <p>Şok dalgası, iki farklı trafik durumu arasındaki değişimin yol boyunca yayılma hızını ifade eder. Bir darboğazın önünde araçların yavaşlamasıyla kuyruk oluştuğunda bu kuyruk, araçların hareket yönünün tersine doğru büyüyebilir. İki trafik durumu arasındaki şok dalgası hızı aşağıdaki eşitlikle hesaplanabilir:</p>
-<p>[ w_s = ]</p>
-<p>Burada (q_1) ve (q_2), iki trafik durumuna ait akım değerlerini; (k_1) ve (k_2) ise aynı durumların yoğunluk değerlerini ifade eder. Trafik akış yönü pozitif kabul edildiğinde, negatif şok dalgası hızı dalganın akış yönünün tersine, yani kuyruk yönünde yayıldığını gösterir.</p>
+<p class="math-display">\[w_s = \frac{q_2-q_1}{k_2-k_1}\]</p>
+<p>Burada \(q_1\) ve \(q_2\), iki trafik durumuna ait akım değerlerini; \(k_1\) ve \(k_2\) ise aynı durumların yoğunluk değerlerini ifade eder. Trafik akış yönü pozitif kabul edildiğinde, negatif şok dalgası hızı dalganın akış yönünün tersine, yani kuyruk yönünde yayıldığını gösterir.</p>
 </section>
 <section id="kapasite-düşüşü" class="level3">
 <h3 class="anchored" data-anchor-id="kapasite-düşüşü">4.2. Kapasite Düşüşü</h3>
 <p>Kapasite düşüşü (capacity drop), kuyruk oluştuktan sonra darboğazdan boşalan trafik akımının, kuyruk oluşumu öncesinde gözlenen akımdan daha düşük olabilmesini ifade eder. İki akım arasındaki göreli fark aşağıdaki şekilde gösterilebilir:</p>
-<p>[ D_c = ]</p>
+<p class="math-display">\[D_c = \frac{q_1-q_2}{q_1}\times 100\]</p>
 <p>Bu ifade, kuyruk oluşumu öncesindeki akım ile kuyruktan boşalma akımı arasındaki yüzde farkı tanımlar. Hesaplama için iki döneme ait güvenilir trafik akımı verileri gereklidir.</p>
 </section>
 </section>

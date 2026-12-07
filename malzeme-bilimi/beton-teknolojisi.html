@@ -290,7 +290,14 @@ window.Quarto = {
 <div class="math display">\\[f_{cm}>f_{ck}+4\\ \\mathrm{N/mm^2}\\qquad f_{ci}>f_{ck}-4\\ \\mathrm{N/mm^2}\\]</div>
 <p>Dayanım normal dağılımla modellenir. Varyasyon katsayısı:</p><div class="math display">\\[V=\\frac{s}{\\mu}\\times100\\%\\]</div>
 <p>Kaynakta ACI yaklaşımı için hedef ortalama dayanım bağıntıları:</p><div class="math display">\\[\\sigma_{cr}=\\sigma'_c+t s\\qquad\\text{veya}\\qquad\\sigma_{cr}=\\frac{\\sigma'_c}{1-tV}\\]</div>
-<p>Ek koşul olarak <span class="math inline">\\(s&lt;3{,}5\\ \\mathrm{MPa}\\)</span> ise <span class="math inline">\\(\\sigma_{cr}=\\sigma'_c-3{,}5+2{,}33s\\)</span> verilir. TS EN 13791 kapsamında karot değerlendirmesinde numune yaşı, çapı, boy/çap oranı, donatının kesilmemesi ve başlıklandırma koşulları dikkate alınır.</p>
+<p>ACI yapı yönetmeliğinde, sonuçların \\(\\sigma'_c-3{,}5\\;\\mathrm{MPa}\\) altına düşme olasılığı ve ardışık üç deney ortalamasının \\(\\sigma'_c\\) altına düşme olasılığı 1/100 ile sınırlandırılır. Kaynakta verilen koşullu hedef dayanım bağıntısı:
+<div class="math display">\\[
+\\sigma_{cr}=\\begin{cases}
+\\sigma'_c-3{,}5+2{,}33s, & s<3{,}5\\;\\mathrm{MPa}\\\\[4pt]
+\\sigma'_c+\\dfrac{2{,}33s}{3}, & s\\geq3{,}5\\;\\mathrm{MPa}
+\\end{cases}
+\\]</div>
+Varyasyon katsayısı küçüldükçe hedeflenen ortalama dayanım azalır; sıkı kalite kontrol daha ekonomik beton üretimini destekler. Kaynakta sürekliliğin izlenmesi için bireysel dayanım, 5'li hareketli ortalama ve 10'lu hareketli aralık grafikleri kullanılır. Hareketli aralık ifadesi \\(R_M=\\sigma_{cr}v_1d_2\\) olarak verilmiştir; iki silindir için \\(0{,}0564\\sigma_{cr}\\), üç silindir için \\(0{,}08465\\sigma_{cr}\\) değerleri belirtilmiştir.</p>
 <hr><p><small>Bu içerik, sağlanan “Beton Teknolojisi: Bileşenlerinden Kalite Kontrolüne Kapsamlı Mühendislik Rehberi” dokümanının bölüm yapısı ve teknik gösterimleri esas alınarak web yayınına aktarılmıştır. Standart uygulamalarında yürürlükteki standart metni ve proje koşulları esas alınmalıdır.</small></p></main> <!-- /main -->
 <script>
 (function () {

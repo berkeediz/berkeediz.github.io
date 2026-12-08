@@ -15,7 +15,9 @@ categories:
 .notlar-giris p:last-child{margin-bottom:0}
 .notlar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;margin:1.2rem 0 2rem}
 .not-karti{overflow:hidden;border:1px solid var(--bs-border-color);border-radius:1rem;background:var(--bs-body-bg);box-shadow:0 5px 18px rgba(20,35,50,.045)}
-.not-figure{margin:0}.not-gorsel{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:var(--bs-tertiary-bg)}
+.not-figure{margin:0}.not-gorsel{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:var(--bs-tertiary-bg)}
+.not-karti .not-figure:has(img[src*="traffic-flow-relationships"]){max-width:480px;margin-inline:auto}
+.not-karti img[src*="traffic-flow-relationships"]{width:100%;height:auto;max-height:none;object-fit:contain}
 .not-gorsel.sema{height:190px;padding:1rem;object-fit:contain}
 .not-icerik{padding:1.2rem 1.25rem 1.15rem}
 .not-etiket{display:inline-block;margin-bottom:.65rem;padding:.24rem .58rem;border-radius:999px;background:var(--bs-tertiary-bg);color:var(--bs-primary);font-size:.7rem;font-weight:700;letter-spacing:.035em}

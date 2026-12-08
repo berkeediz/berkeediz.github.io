@@ -3,93 +3,127 @@ title: "Berke Ediz"
 subtitle: "İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
 image: assets/profil.jpg
 description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
-about:
-  template: trestles
-  image-shape: round
-  image-width: 14em
-  links:
-    - icon: file-earmark-text
-      text: Özgeçmiş
-      href: cv.qmd
-    - icon: github
-      text: GitHub
-      href: https://github.com/berkeediz
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/berke-ediz-463a79191/
-    - icon: envelope
-      text: E-posta
-      href: mailto:berkeediz.ksk@gmail.com
 ---
 
-# BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU
+::: {.home-hero}
+::: {.home-portrait}
+![Berke Ediz](assets/profil.jpg){.profile-photo}
+:::
+
+::: {.home-intro}
+<p class="eyebrow">BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU</p>
+
+# Berke Ediz
+
+### İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi
 
 **Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.**
 
 İnşaat mühendisliği altyapımı; ulaştırma mühendisliği, saha deneyimi, yapısal analiz ve yazılım tabanlı veri işleme çalışmalarıyla birleştiriyorum. Bu portfolyo, akademik gelişimimi ve mesleki uygulamalarımı aynı çerçevede sunmak için hazırlanmıştır.
 
-<div class="portfolio-pillars" aria-label="Portfolyonun üç ana ekseni">
-  <div>
-    <span>01 · AKADEMİK</span>
-    <strong>Araştırma ve analiz</strong>
-    <p>Trafik akımı, istatistiksel değerlendirme ve ulaşım planlaması.</p>
-  </div>
-  <div>
-    <span>02 · MÜHENDİSLİK</span>
-    <strong>Proje ve uygulama</strong>
-    <p>Saha mühendisliği, yapısal modelleme ve teknik dokümantasyon.</p>
-  </div>
-  <div>
-    <span>03 · TEKNOLOJİ</span>
-    <strong>Yazılım ve veri</strong>
-    <p>Python, bilgisayarlı görü ve mühendislik verilerinin işlenmesi.</p>
-  </div>
-</div>
+::: {.home-links}
+[Özgeçmiş](cv.qmd) · [GitHub](https://github.com/berkeediz) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [E-posta](mailto:berkeediz.ksk@gmail.com)
+:::
+:::
+:::
+
+## Portfolyonun Üç Ana Ekseni
+
+::: {.portfolio-pillars}
+::: {.pillar}
+**01 · AKADEMİK**
+
+### Araştırma ve analiz
+
+Trafik akımı, istatistiksel değerlendirme ve ulaşım planlaması.
+:::
+::: {.pillar}
+**02 · MÜHENDİSLİK**
+
+### Proje ve uygulama
+
+Saha mühendisliği, yapısal modelleme ve teknik dokümantasyon.
+:::
+::: {.pillar}
+**03 · TEKNOLOJİ**
+
+### Yazılım ve veri
+
+Python, bilgisayarlı görü ve mühendislik verilerinin işlenmesi.
+:::
+:::
 
 ## Eğitim
 
-**Dokuz Eylül Üniversitesi** — İnşaat Mühendisliği, Ulaştırma Anabilim Dalı  
-Yüksek Lisans · Eylül 2026 – Devam ediyor
+::: {.experience-list}
+::: {.experience-item}
+**Dokuz Eylül Üniversitesi**  
+İnşaat Mühendisliği · Ulaştırma Anabilim Dalı
 
-**Ege Üniversitesi** — İnşaat Mühendisliği  
+Yüksek Lisans · Eylül 2026 – Devam ediyor
+:::
+::: {.experience-item}
+**Ege Üniversitesi**  
+İnşaat Mühendisliği
+
 Lisans · %100 İngilizce · Eylül 2019 – Haziran 2026
+:::
+:::
 
 ## Mesleki Deneyim
 
+::: {.experience-list}
+::: {.experience-item}
 **Beyoğlu A.Ş. — Saha Mühendisi**  
-*Kasım 2024 – Şubat 2025*  
+*Kasım 2024 – Şubat 2025*
+
 Çiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.
-
+:::
+::: {.experience-item}
 **Gülermak — Stajyer Mühendis**  
-*Buca Metro Projesi · Ağustos – Eylül 2024*  
-TBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.
+*Buca Metro Projesi · Ağustos – Eylül 2024*
 
+TBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.
+:::
+::: {.experience-item}
 **Barma Mühendislik — Stajyer Mühendis**  
-*Yapısal Tasarım ve Analiz · Ağustos – Eylül 2022*  
+*Yapısal Tasarım ve Analiz · Ağustos – Eylül 2022*
+
 SAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları.
+:::
+:::
 
 ## Seçilmiş Çalışmalar
 
-<div class="project-list">
-  <article>
-    <span>ULAŞTIRMA · BİLGİSAYARLI GÖRÜ</span>
-    <h3>YOLOv8 ile araç tespiti ve şerit bazlı sayım</h3>
-    <p>Video üzerinde araçların tespiti, takip edilmesi ve şerit bölgeleri üzerinden sayım yaklaşımı. Sayfada örnek uygulama videosu ve yöntemin sınırları açıklanır.</p>
-    [Çalışmayı incele](ulastirma/yolov8-arac-tespiti.qmd)
-  </article>
-  <article>
-    <span>ULAŞTIRMA · TRAFİK AKIMI</span>
-    <h3>Kaza kaynaklı şerit kapanmasının trafik akımına etkisi</h3>
-    <p>Şerit kontrolü, birleşme davranışı, kuyruk oluşumu ve şok dalgaları üzerine video tabanlı nitel vaka gözlemi.</p>
-    [Çalışmayı incele](ulastirma/kaza-kaynakli-serit-kapanmasi.qmd)
-  </article>
-  <article>
-    <span>YAPISAL ANALİZ · SAP2000</span>
-    <h3>Altı katlı betonarme yapı modellemesi</h3>
-    <p>Betonarme II dersi kapsamında taşıyıcı sistemin SAP2000 ile modellenmesi, yük kombinasyonları ve eleman tasarım süreci.</p>
-    [Çalışmayı incele](statik-analiz/betonarme-tasiyici-sistem-analizi.qmd)
-  </article>
-</div>
+::: {.project-list}
+::: {.project-card}
+**ULAŞTIRMA · BİLGİSAYARLI GÖRÜ**
+
+### YOLOv8 ile araç tespiti ve şerit bazlı sayım
+
+Video üzerinde araçların tespiti, takip edilmesi ve şerit bölgeleri üzerinden sayım yaklaşımı. Sayfada örnek uygulama videosu ve yöntemin sınırları açıklanır.
+
+[Çalışmayı incele](ulastirma/yolov8-arac-tespiti.qmd)
+:::
+::: {.project-card}
+**ULAŞTIRMA · TRAFİK AKIMI**
+
+### Kaza kaynaklı şerit kapanmasının trafik akımına etkisi
+
+Şerit kontrolü, birleşme davranışı, kuyruk oluşumu ve şok dalgaları üzerine video tabanlı nitel vaka gözlemi.
+
+[Çalışmayı incele](ulastirma/kaza-kaynakli-serit-kapanmasi.qmd)
+:::
+::: {.project-card}
+**YAPISAL ANALİZ · SAP2000**
+
+### Altı katlı betonarme yapı modellemesi
+
+Betonarme II dersi kapsamında taşıyıcı sistemin SAP2000 ile modellenmesi, yük kombinasyonları ve eleman tasarım süreci.
+
+[Çalışmayı incele](statik-analiz/betonarme-tasiyici-sistem-analizi.qmd)
+:::
+:::
 
 ## Araştırma Alanları
 
@@ -101,11 +135,33 @@ SAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendisli
 
 ## Teknik Yetkinlikler
 
-**Ulaştırma ve trafik:** PTV Vissim, PTV Visum, trafik akım analizi, toplu taşıma planlaması  
-**Programlama ve bilgisayarlı görü:** Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++  
-**İstatistik ve veri analizi:** Minitab 17, SPSS, hipotez testleri, olasılık dağılımları  
-**Yapısal analiz ve tasarım:** SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825  
-**Saha ve yapım yönetimi:** Metraj, hakediş, imalat takibi, kalite kontrol ve saha koordinasyonu
+::: {.skills-grid}
+::: {.skill-item}
+**Ulaştırma ve trafik**
+
+PTV Vissim, PTV Visum, trafik akım analizi, toplu taşıma planlaması
+:::
+::: {.skill-item}
+**Programlama ve bilgisayarlı görü**
+
+Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++
+:::
+::: {.skill-item}
+**İstatistik ve veri analizi**
+
+Minitab 17, SPSS, hipotez testleri, olasılık dağılımları
+:::
+::: {.skill-item}
+**Yapısal analiz ve tasarım**
+
+SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825
+:::
+::: {.skill-item}
+**Saha ve yapım yönetimi**
+
+Metraj, hakediş, imalat takibi, kalite kontrol ve saha koordinasyonu
+:::
+:::
 
 ## İletişim
 

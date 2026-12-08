@@ -4,30 +4,41 @@ project:
 
 website:
   title: "Berke Ediz"
-  description: "İnşaat Mühendisi | Ulaştırma Anabilim Dalı Yüksek Lisans Öğrencisi"
+  description: "İnşaat mühendisi ve ulaştırma mühendisliği yüksek lisans öğrencisinin akademik ve mesleki portfolyosu."
   site-url: "https://berkeediz.github.io"
-
+  open-graph: true
+  twitter-card: true
   navbar:
     background: primary
     left:
-      - text: "Ben Kimim?"
+      - text: "Ana Sayfa"
         href: index.qmd
       - text: "Ulaştırma"
         menu:
           - text: "Genel Bakış"
             href: ulastirma.qmd
+          - text: "YOLOv8 ile Araç Tespiti"
+            href: ulastirma/yolov8-arac-tespiti.qmd
+          - text: "Kaza Kaynaklı Şerit Kapanması"
+            href: ulastirma/kaza-kaynakli-serit-kapanmasi.qmd
           - text: "Ulaştırmadan İlginç Notlar"
             href: ulastirma/ulasimdan-ilginc-notlar.qmd
-      - text: "Özgeçmiş (CV)"
-        href: assets/Berke_Ediz_CV.pdf
+      - text: "Statik Analiz"
+        href: statik-analiz.qmd
+      - text: "Malzeme Bilimi"
+        href: malzeme-bilimi.qmd
+      - text: "Özgeçmiş"
+        href: cv.qmd
     right:
       - icon: github
         href: https://github.com/berkeediz
         aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/berke-ediz-463a79191/
+        aria-label: LinkedIn
       - icon: envelope
         href: mailto:berkeediz.ksk@gmail.com
         aria-label: E-posta
-
   page-footer:
     left: "© 2026 Berke Ediz"
     right: "İzmir, Türkiye"
@@ -37,7 +48,11 @@ format:
     theme:
       light: flatly
       dark: darkly
-    toc: false
+    toc: true
     smooth-scroll: true
+    code-copy: true
+    lang: tr
 
 lang: tr
+execute:
+  freeze: auto

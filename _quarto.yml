@@ -3,13 +3,17 @@ project:
   output-dir: _site
 
 website:
-  title: "Berke Ediz"
-  description: "İnşaat mühendisi ve ulaştırma mühendisliği yüksek lisans öğrencisinin akademik ve mesleki portfolyosu."
+  title: "Berke Ediz | Mühendislik Portfolyosu"
+  description: "Berke Ediz'in inşaat mühendisliği, ulaştırma mühendisliği, veri analizi ve mühendislik uygulamalarına odaklanan akademik ve mesleki portfolyosu."
   site-url: "https://berkeediz.github.io"
   open-graph: true
   twitter-card: true
   navbar:
-    background: primary
+    title: "Berke Ediz"
+    background: light
+    foreground: dark
+    pinned: true
+    collapse: true
     left:
       - text: "Ana Sayfa"
         href: index.qmd
@@ -23,24 +27,36 @@ website:
             href: ulastirma/kaza-kaynakli-serit-kapanmasi.qmd
           - text: "Ulaştırmadan İlginç Notlar"
             href: ulastirma/ulasimdan-ilginc-notlar.qmd
+          - text: "Ulaştırma Trivia"
+            href: ulastirma/ulastirma-trivia.qmd
       - text: "Statik Analiz"
-        href: statik-analiz.qmd
+        menu:
+          - text: "Genel Bakış"
+            href: statik-analiz.qmd
+          - text: "Altı Katlı Betonarme Yapı"
+            href: statik-analiz/betonarme-tasiyici-sistem-analizi.qmd
       - text: "Malzeme Bilimi"
-        href: malzeme-bilimi.qmd
+        menu:
+          - text: "Genel Bakış"
+            href: malzeme-bilimi.qmd
+          - text: "Beton Teknolojisi"
+            href: malzeme-bilimi/beton-teknolojisi.qmd
       - text: "Özgeçmiş"
         href: cv.qmd
     right:
       - icon: github
         href: https://github.com/berkeediz
+        target: _blank
         aria-label: GitHub
       - icon: linkedin
         href: https://www.linkedin.com/in/berke-ediz-463a79191/
+        target: _blank
         aria-label: LinkedIn
       - icon: envelope
         href: mailto:berkeediz.ksk@gmail.com
         aria-label: E-posta
   page-footer:
-    left: "© 2026 Berke Ediz"
+    left: "© 2026 Berke Ediz · Mühendislik Portfolyosu"
     right: "İzmir, Türkiye"
 
 format:
@@ -48,12 +64,14 @@ format:
     theme:
       light: flatly
       dark: darkly
-    toc: true
+    css: styles.css
+    toc: false
     smooth-scroll: true
     code-copy: true
     lang: tr
     include-in-header: _includes/google-site-verification.html
 
 lang: tr
+
 execute:
   freeze: auto

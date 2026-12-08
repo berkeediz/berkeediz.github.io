@@ -1,0 +1,13 @@
+---
+title: "Ulaştırma Mühendisliği"
+subtitle: "Trafik akımı, ulaşım planlaması ve mühendislik uygulamaları"
+listing:
+  contents: ulastirma/
+  sort: "date desc"
+  type: grid
+  categories: true
+  filter-ui: true
+  fields: [image, title, description, date, categories]
+---
+
+Bu bölümde ulaştırma mühendisliği alanındaki çalışmalarımı, saha gözlemlerimi ve teknik notlarımı paylaşıyorum. Trafik akımı, karayolu üstyapısı, yol güvenliği ve ulaşım planlaması gibi konulara ilişkin yeni içerikler eklendikçe burada listelenecektir.

@@ -1,0 +1,67 @@
+---
+title: "YOLOv8 ile Araç Tespiti ve Şerit Bazlı Sayım"
+subtitle: "Video tabanlı nesne takibi ve trafik verisi üretimi"
+author: "Berke Ediz"
+date: 2026-12-08
+description: "YOLOv8 ile yol görüntüsünde araçların tespiti, kimlik bazında takibi ve sanal çizgi üzerinden şerit bazlı sayım örneği."
+image: ../assets/profil.jpg
+categories:
+  - Ulaştırma Mühendisliği
+  - Bilgisayarlı Görü
+  - Python
+---
+
+## Çalışmanın amacı
+
+Bu örnekte, sabit bir yol kamerasından alınan görüntü üzerinde araçların otomatik olarak tespit edilmesi ve takip edilmesi gösteriliyor. Amaç, video görüntüsünü trafik analizi için kullanılabilecek gözlemlere dönüştürmek.
+
+<div style="border:1px solid var(--bs-border-color);border-radius:14px;padding:1rem;background:var(--bs-tertiary-bg);">
+<svg viewBox="0 0 960 520" role="img" aria-label="YOLOv8 araç tespiti, takip kutuları, çalışma bölgesi ve sanal sayım çizgisini gösteren şematik görsel" style="width:100%;height:auto;">
+<rect width="960" height="520" rx="12" fill="#dce5e8"/>
+<rect x="28" y="28" width="904" height="464" rx="10" fill="#bac7c8"/>
+<path d="M28 120 L932 120 M28 390 L932 390" stroke="#eef2f2" stroke-width="9"/>
+<path d="M28 255 H932" stroke="#f7f7f7" stroke-width="5" stroke-dasharray="32 24"/>
+<path d="M180 480 L270 80 L655 80 L790 480" fill="none" stroke="#d946ef" stroke-width="5"/>
+<path d="M95 310 H765" stroke="#dc2626" stroke-width="7"/>
+<g fill="#1e3a8a" fill-opacity=".12" stroke="#1d4ed8" stroke-width="5">
+<rect x="230" y="270" width="92" height="145" rx="5"/>
+<rect x="376" y="205" width="75" height="115" rx="5"/>
+<rect x="520" y="166" width="68" height="104" rx="5"/>
+<rect x="635" y="295" width="92" height="140" rx="5"/>
+</g>
+<g fill="#1d4ed8" font-size="19" font-family="Arial,sans-serif" font-weight="700">
+<text x="233" y="258">ID: 31</text><text x="378" y="193">ID: 42</text><text x="522" y="154">ID: 48</text><text x="638" y="283">ID: 52</text>
+</g>
+<g fill="#111827" font-size="18" font-family="Arial,sans-serif">
+<text x="35" y="50" fill="#16a34a">Şerit 1: Araç</text><text x="35" y="75" fill="#16a34a">Şerit 2: Araç</text><text x="35" y="100" fill="#16a34a">Şerit 3: Araç</text>
+<text x="780" y="305" fill="#b91c1c" font-weight="700">Sanal sayım çizgisi</text>
+</g></svg>
+<p style="margin:.6rem 0 0;font-size:.8rem;color:var(--bs-secondary-color);">Şematik gösterim. Gerçek örnek videoda araç tespit kutuları, kimlik etiketleri, çalışma bölgesi ve şerit sayaçları görüntü üzerine işlenmiştir.</p>
+</div>
+
+## Örnek videoda görülen iş akışı
+
+Yüklenen yaklaşık 25,6 saniyelik örnek kayıtta:
+
+- Araçlar tespit kutuları ile işaretleniyor.
+- Takip edilen araçlara kimlik numaraları atanıyor.
+- Yol görüntüsündeki çalışma alanı çokgen bir bölgeyle sınırlandırılıyor.
+- Sanal sayım çizgisini geçen araçlar izleniyor.
+- Ekranın sol üstünde üç şerit için araç sayaçları gösteriliyor.
+- Bazı araçların yanında kimlik ve hız etiketleri yer alıyor.
+
+## Kullanılan yaklaşım
+
+YOLO ailesi gerçek zamanlı nesne tespiti için kullanılır. Bu örnekte tespit çıktıları nesne takibi ve çizgi geçişi mantığıyla birleştirilerek araçların görüntü içindeki hareketleri izleniyor. Bölge ve çizgi tanımları, sayımın seçilen yol kesiti içinde yapılmasına yardımcı oluyor.
+
+## Sonraki geliştirme adımları
+
+Bu örneği ölçülebilir bir mühendislik çalışmasına dönüştürmek için sonraki aşamalarda:
+
+1. Manuel sayım ile otomatik sayım sonuçlarını aynı zaman aralıklarında karşılaştırmak.
+2. Şerit bazında yanlış pozitif ve kaçırılan araç sayılarını hesaplamak.
+3. Sayım doğruluğu, precision, recall ve F1 gibi ölçütleri raporlamak.
+4. Hız hesabı yapılacaksa kamera kalibrasyonu ve bilinen referans mesafesiyle ölçüm ölçeğini belirlemek.
+5. Farklı trafik yoğunlukları ve kamera açıları için sistemi test etmek.
+
+Bu sayfada yalnızca örnek videoda görülebilen işlevler tanıtılmaktadır. Henüz bağımsız bir doğruluk testi veya manuel sayımla karşılaştırma sonucu raporlanmamıştır.

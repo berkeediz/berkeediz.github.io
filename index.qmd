@@ -2,14 +2,14 @@
 title: "Berke Ediz"
 subtitle: "İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
 image: assets/profil.jpg
-description: "Berke Ediz'in akademik ve mesleki portfolyosu: ulaştırma mühendisliği, trafik analizi, bilgisayarlı görü, saha mühendisliği ve yapısal analiz."
+description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
 about:
   template: trestles
   image-shape: round
   image-width: 14em
   links:
     - icon: file-earmark-text
-      text: Özgeçmişi görüntüle
+      text: Özgeçmiş
       href: cv.qmd
     - icon: github
       text: GitHub
@@ -22,19 +22,37 @@ about:
       href: mailto:berkeediz.ksk@gmail.com
 ---
 
-## Ben Kimim?
+# BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU
 
-Merhaba, ben **Berke Ediz**. Lisans eğitimimi **Ege Üniversitesi İnşaat Mühendisliği (%100 İngilizce)** bölümünde tamamladım. Şu anda **Dokuz Eylül Üniversitesi İnşaat Mühendisliği Bölümü, Ulaştırma Anabilim Dalı** bünyesinde yüksek lisans eğitimime devam ediyorum.
+**Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.**
 
-Mühendislik yaklaşımımı ulaştırma mühendisliği, veri analizi, yapısal analiz ve saha uygulamalarının kesişiminde geliştiriyorum. Trafik verilerinin incelenmesi, video tabanlı araç tespiti ve sayısal modelleme gibi konularda çalışıyorum.
+İnşaat mühendisliği altyapımı; ulaştırma mühendisliği, saha deneyimi, yapısal analiz ve yazılım tabanlı veri işleme çalışmalarıyla birleştiriyorum. Bu portfolyo, akademik gelişimimi ve mesleki uygulamalarımı aynı çerçevede sunmak için hazırlanmıştır.
+
+<div class="portfolio-pillars" aria-label="Portfolyonun üç ana ekseni">
+  <div>
+    <span>01 · AKADEMİK</span>
+    <strong>Araştırma ve analiz</strong>
+    <p>Trafik akımı, istatistiksel değerlendirme ve ulaşım planlaması.</p>
+  </div>
+  <div>
+    <span>02 · MÜHENDİSLİK</span>
+    <strong>Proje ve uygulama</strong>
+    <p>Saha mühendisliği, yapısal modelleme ve teknik dokümantasyon.</p>
+  </div>
+  <div>
+    <span>03 · TEKNOLOJİ</span>
+    <strong>Yazılım ve veri</strong>
+    <p>Python, bilgisayarlı görü ve mühendislik verilerinin işlenmesi.</p>
+  </div>
+</div>
 
 ## Eğitim
 
 **Dokuz Eylül Üniversitesi** — İnşaat Mühendisliği, Ulaştırma Anabilim Dalı  
-Yüksek Lisans
+Yüksek Lisans · Eylül 2026 – Devam ediyor
 
 **Ege Üniversitesi** — İnşaat Mühendisliği  
-Lisans · %100 İngilizce
+Lisans · %100 İngilizce · Eylül 2019 – Haziran 2026
 
 ## Mesleki Deneyim
 
@@ -52,23 +70,26 @@ SAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendisli
 
 ## Seçilmiş Çalışmalar
 
-::: {.callout-note}
-**YOLOv8 ile şerit bazlı araç tespiti ve sayımı**  
-Video üzerinde araçların tespit kutuları ve kimlikleriyle izlenmesi, tanımlı bölge ve sanal çizgi kullanılarak şerit bazında sayım yapılması.  
-[Çalışmayı incele](ulastirma/yolov8-arac-tespiti.qmd)
-:::
-
-::: {.callout-note}
-**Kaza kaynaklı şerit kapanmasının trafik akımına etkisi**  
-Tünel yaklaşımındaki şerit kontrolü, araçların birleşme davranışı ve trafik akım teorisinin video gözlemleriyle birlikte değerlendirilmesi.  
-[Çalışmayı incele](ulastirma/kaza-kaynakli-serit-kapanmasi.qmd)
-:::
-
-::: {.callout-note}
-**Altı katlı betonarme yapı analizi**  
-SAP2000 ile taşıyıcı sistem modellemesi, yük kombinasyonları, deprem etkileri ve betonarme eleman tasarımı.  
-[Çalışmayı incele](statik-analiz/betonarme-tasiyici-sistem-analizi.qmd)
-:::
+<div class="project-list">
+  <article>
+    <span>ULAŞTIRMA · BİLGİSAYARLI GÖRÜ</span>
+    <h3>YOLOv8 ile araç tespiti ve şerit bazlı sayım</h3>
+    <p>Video üzerinde araçların tespiti, takip edilmesi ve şerit bölgeleri üzerinden sayım yaklaşımı. Sayfada örnek uygulama videosu ve yöntemin sınırları açıklanır.</p>
+    [Çalışmayı incele](ulastirma/yolov8-arac-tespiti.qmd)
+  </article>
+  <article>
+    <span>ULAŞTIRMA · TRAFİK AKIMI</span>
+    <h3>Kaza kaynaklı şerit kapanmasının trafik akımına etkisi</h3>
+    <p>Şerit kontrolü, birleşme davranışı, kuyruk oluşumu ve şok dalgaları üzerine video tabanlı nitel vaka gözlemi.</p>
+    [Çalışmayı incele](ulastirma/kaza-kaynakli-serit-kapanmasi.qmd)
+  </article>
+  <article>
+    <span>YAPISAL ANALİZ · SAP2000</span>
+    <h3>Altı katlı betonarme yapı modellemesi</h3>
+    <p>Betonarme II dersi kapsamında taşıyıcı sistemin SAP2000 ile modellenmesi, yük kombinasyonları ve eleman tasarım süreci.</p>
+    [Çalışmayı incele](statik-analiz/betonarme-tasiyici-sistem-analizi.qmd)
+  </article>
+</div>
 
 ## Araştırma Alanları
 
@@ -85,3 +106,7 @@ SAP2000 ile taşıyıcı sistem modellemesi, yük kombinasyonları, deprem etkil
 **İstatistik ve veri analizi:** Minitab 17, SPSS, hipotez testleri, olasılık dağılımları  
 **Yapısal analiz ve tasarım:** SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825  
 **Saha ve yapım yönetimi:** Metraj, hakediş, imalat takibi, kalite kontrol ve saha koordinasyonu
+
+## İletişim
+
+Mesleki ve akademik konular hakkında iletişim kurmak için [e-posta gönderebilirsiniz](mailto:berkeediz.ksk@gmail.com).

@@ -15,7 +15,7 @@ format:
     code-copy: true
 ---
 
-Kapsamlı Mühendislik Rehberi Beton, inşaat mühendisliği pratiğinde en yaygın kullanılan yapı malzemesi olmasına karşın, davranış açısından son derece karmaşık bir kompozittir. Makroskopik ölçekte dahi heterojen bir aglomera olan beton; yükleme öncesinde dahi bünyesinde mikroçatlaklar barındırır, özellikleri yaş ve nem hareketleriyle sürekli değişir ve hem elastik hem inelastik, hem sünek hem de gevrek davranışlar sergileyebilir. Bu rehber, çimentonun kimyasal hidratasyonundan karışım tasarımına, taze beton reolojisinden kür yöntemlerine, mekanik ve zamana bağlı şekil değiştirmelerden durabilite mekanizmalarına ve istatistiksel kalite kontrole kadar betonu "beton" yapan tüm mühendislik esaslarını bir araya getirmektedir.
+Beton, inşaat mühendisliği pratiğinde en yaygın kullanılan yapı malzemesi olmasına karşın, davranış açısından son derece karmaşık bir kompozittir. Makroskopik ölçekte dahi heterojen bir aglomera olan beton; yükleme öncesinde dahi bünyesinde mikroçatlaklar barındırır, özellikleri yaş ve nem hareketleriyle sürekli değişir ve hem elastik hem inelastik, hem sünek hem de gevrek davranışlar sergileyebilir. Bu rehber, çimentonun kimyasal hidratasyonundan karışım tasarımına, taze beton reolojisinden kür yöntemlerine, mekanik ve zamana bağlı şekil değiştirmelerden durabilite mekanizmalarına ve istatistiksel kalite kontrole kadar betonu "beton" yapan tüm mühendislik esaslarını bir araya getirmektedir.
 
 ## Betonun Doğası ve Bileşenleri
 
@@ -29,7 +29,7 @@ bağlayıcı matris.
 
 ### Portland Çimentosu ve Hidratasyon Kimyası
 
-Portland çimentosu klinkeri, kalkerli (kireçtaşı) ve killi hammaddelerin döner fırında pişirilmesiyle elde edilir. Çimentonun kütlesinin %90'ından fazlasını oluşturan ana oksitler CaO, SiO2, Al2O3 ve Fe2O3 ile öğütme sırasında eklenen alçı taşından (CaSO4 · 2H2O) gelen SO3'tür. Minör oksitler (MgO, serbest CaO, Na2O, K2O) dayanıma doğrudan katkı sağlamaz; ancak yüksek miktardaki serbest CaO ve MgO sertleşmiş betonda geç sönme yoluyla zararlı genleşmelere ve çatlamalara yol açabilir. Benzer şekilde çözünmeyen kalıntı (IR) fırındaki reaksiyonların tamamlanma derecesini, kızdırma kaybı (LOI) ise uygunsuz depolama sonucu oluşan ön-hidratasyon ve ön-karbonatlaşmayı gösterir. Klinker içinde dört ana bileşen oluşur:
+Portland çimentosu klinkeri, kalkerli (kireçtaşı) ve killi hammaddelerin döner fırında pişirilmesiyle elde edilir. Çimentonun kütlesinin %90'ından fazlasını oluşturan ana oksitler CaO, $\\mathrm{SiO_2}$, $\\mathrm{Al_2O_3}$ ve $\\mathrm{Fe_2O_3}$ ile öğütme sırasında eklenen alçı taşından ($\\mathrm{CaSO_4\\cdot2H_2O}$) gelen SO3'tür. Minör oksitler (MgO, serbest CaO, $\\mathrm{Na_2O}$, $\\mathrm{K_2O}$) dayanıma doğrudan katkı sağlamaz; ancak yüksek miktardaki serbest CaO ve MgO sertleşmiş betonda geç sönme yoluyla zararlı genleşmelere ve çatlamalara yol açabilir. Benzer şekilde çözünmeyen kalıntı (IR) fırındaki reaksiyonların tamamlanma derecesini, kızdırma kaybı (LOI) ise uygunsuz depolama sonucu oluşan ön-hidratasyon ve ön-karbonatlaşmayı gösterir. Klinker içinde dört ana bileşen oluşur:
 
 Temel Mühendislik
 
@@ -39,7 +39,7 @@ Bileşen                      Kimyasal Formül       Kısa Gösterim            
 
 Hızla hidratasyona girer ve sertleşir; ilk
 
-- Trikalsiyum silikat (Alit)   3CaO · SiO2           C3S                      50 – 70                   prizden ve erken
+- Trikalsiyum silikat (Alit)   3CaO · $\\mathrm{SiO_2}$           $\\mathrm{C_3S}$                      50 – 70                   prizden ve erken
 
 dayanımdan sorumludur.
 
@@ -47,11 +47,11 @@ Yavaş hidratasyona girer ve sertleşir; 7
 
 - Dikalsiyum silikat
 
-2CaO · SiO2 C2S 15 – 30 günden sonraki ileri (Belit) yaş dayanımına katkı sağlar.
+2CaO · $\\mathrm{SiO_2}$ $\\mathrm{C_2S}$ 15 – 30 günden sonraki ileri (Belit) yaş dayanımına katkı sağlar.
 
 İlk günlerde yüksek hidratasyon ısısı açığa
 
-- Trikalsiyum alüminat         3CaO · Al2O3          C3A                      5 – 10
+- Trikalsiyum alüminat         3CaO · $\\mathrm{Al_2O_3}$          $\\mathrm{C_3A}$                      5 – 10
 
 çıkarır; düşük oranları sülfat direncini artırır.
 
@@ -65,9 +65,9 @@ Klinkerleşme sıcaklığını
 
 - Tetrakalsiyum                                                                                         düşürür; dayanıma
 
-4CaO · Al2O3 · Fe2O3 C4AF 5 – 15 alüminoferrit katkısı azdır, gri rengi verir.
+4CaO · $\\mathrm{Al_2O_3}$ · $\\mathrm{Fe_2O_3}$ $\\mathrm{C_4AF}$ 5 – 15 alüminoferrit katkısı azdır, gri rengi verir.
 
-Silikatların (C3S ve C2S) su (H) ile reaksiyonu sonucunda bağlayıcı ana ürün olan kalsiyum silikat hidrat (C-S-H) jeli ve kristal yapıda kalsiyum hidroksit (CH) oluşur. C3S daha fazla CH üretirken, dayanım ve bağlayıcılığı sağlayan esas faz C- S-H jelidir. C3S hidratasyonu kalorimetrik olarak beş aşamada ilerler: ilk 15 dakikalık hızlı ısı çıkışı (Aşama 1), betonun plastik halde kalmasını sağlayan birkaç saatlik durgunluk/uyku periyodu (Aşama 2), ilk prizin tamamlanıp son prize geçildiği hızlanma periyodu (Aşama 3), yavaşlama periyodu (Aşama 4) ve 12–24 saat içinde ulaşılan kararlı durum (Aşama 5). C3A bileşeni suyla çok şiddetli reaksiyona girer. Bunu kontrol etmek için klinkere alçı taşı eklenir; alçı taşı C3A çevresinde bir difüzyon bariyeri oluşturan etrenjit oluşturarak ani prizi önler. Sülfat iyonları tükendiğinde etrenjit monosülfoalüminata dönüşür. Alçı taşının yetersiz olması ani prize, aşırı olması ise genleşme ve çatlamaya neden olur. Normal bir Portland çimentosunun toplam hidratasyon ısısı 80–120 cal/g mertebesindedir; bu ısının yaklaşık yarısı ilk 1–3 günde, dörtte üçü ise ilk 7 günde açığa çıkar. Hidratasyon ısısı yaklaşık olarak şu ampirik bağıntı ile tahmin edilebilir:
+Silikatların ($\\mathrm{C_3S}$ ve $\\mathrm{C_2S}$) su (H) ile reaksiyonu sonucunda bağlayıcı ana ürün olan kalsiyum silikat hidrat (C-S-H) jeli ve kristal yapıda kalsiyum hidroksit (CH) oluşur. $\\mathrm{C_3S}$ daha fazla CH üretirken, dayanım ve bağlayıcılığı sağlayan esas faz C- S-H jelidir. $\\mathrm{C_3S}$ hidratasyonu kalorimetrik olarak beş aşamada ilerler: ilk 15 dakikalık hızlı ısı çıkışı (Aşama 1), betonun plastik halde kalmasını sağlayan birkaç saatlik durgunluk/uyku periyodu (Aşama 2), ilk prizin tamamlanıp son prize geçildiği hızlanma periyodu (Aşama 3), yavaşlama periyodu (Aşama 4) ve 12–24 saat içinde ulaşılan kararlı durum (Aşama 5). $\\mathrm{C_3A}$ bileşeni suyla çok şiddetli reaksiyona girer. Bunu kontrol etmek için klinkere alçı taşı eklenir; alçı taşı $\\mathrm{C_3A}$ çevresinde bir difüzyon bariyeri oluşturan etrenjit oluşturarak ani prizi önler. Sülfat iyonları tükendiğinde etrenjit monosülfoalüminata dönüşür. Alçı taşının yetersiz olması ani prize, aşırı olması ise genleşme ve çatlamaya neden olur. Normal bir Portland çimentosunun toplam hidratasyon ısısı 80–120 cal/g mertebesindedir; bu ısının yaklaşık yarısı ilk 1–3 günde, dörtte üçü ise ilk 7 günde açığa çıkar. Hidratasyon ısısı yaklaşık olarak şu ampirik bağıntı ile tahmin edilebilir:
 
 ### Hidrate Çimento Hamurunun Mikroyapısı
 
@@ -151,7 +151,7 @@ Burada λp hamurun viskoz sürtünme katsayısıdır. Taze hamurun akış davran
 
 ### İşlenebilirlik, Ayrışma ve Terleme
 
-Kıvam (consistency) karışımın yalnızca akışkanlık veya ıslaklık derecesiyken, işlenebilirlik (workability) yerleştirme kolaylığını ve ayrışmaya karşı direnci kapsayan daha geniş bir mühendislik özelliğidir. Karıştırma sonrası ilk yarım saatte C3S ve C3A'nın yavaş süren hidratasyonu ve buharlaşma nedeniyle en hızlı çökme kaybı (slump loss) yaşanır; yüksek sıcaklık bu kaybı şiddetlendirir. Çok ince öğütülmüş çimentolar aynı s/ç oranında daha fazla ıslatma suyu istedikleri için işlenebilirliği azaltırlar.
+Kıvam (consistency) karışımın yalnızca akışkanlık veya ıslaklık derecesiyken, işlenebilirlik (workability) yerleştirme kolaylığını ve ayrışmaya karşı direnci kapsayan daha geniş bir mühendislik özelliğidir. Karıştırma sonrası ilk yarım saatte $\\mathrm{C_3S}$ ve $\\mathrm{C_3A}$'nın yavaş süren hidratasyonu ve buharlaşma nedeniyle en hızlı çökme kaybı (slump loss) yaşanır; yüksek sıcaklık bu kaybı şiddetlendirir. Çok ince öğütülmüş çimentolar aynı s/ç oranında daha fazla ıslatma suyu istedikleri için işlenebilirliği azaltırlar.
 
 -   Ayrışma (Segregation): İri tanelerin harçtan ayrılarak heterojen bir yapı oluşturmasıdır; ağır tanelerin dibe
 
@@ -163,13 +163,13 @@ dayanıksız bir şerbet tabakası (laitance) oluşturur, iri agrega ve donatı 
 
 ### Priz ve Anormal Priz Davranışları
 
-Priz (setting), taze betonun akışkanlıktan rijitliğe geçiş sürecidir ve ölçülebilir dayanım gelişimi olan sertleşmeyle karıştırılmamalıdır. İlk priz C3S hidratasyonunun 3. aşamasının başlangıcına, son priz ise orta noktasına karşılık gelir.
+Priz (setting), taze betonun akışkanlıktan rijitliğe geçiş sürecidir ve ölçülebilir dayanım gelişimi olan sertleşmeyle karıştırılmamalıdır. İlk priz $\\mathrm{C_3S}$ hidratasyonunun 3. aşamasının başlangıcına, son priz ise orta noktasına karşılık gelir.
 
 -   Yalancı Priz (False Set): Karıştırmadan kısa süre sonra görülen, ancak ek su katmadan yeniden karıştırmayla
 
 akışkanlığın geri kazanılabildiği sertleşmedir. Sıcak klinkerle (100–190°C) öğütülen alçı taşının yarı hidratlı hale () dönüşüp suyla yeniden alçı oluşturmasından veya depolama sırasında karbonatlaşan alkalilerin CaCO 3 çökeltmesinden kaynaklanır.
 
--   Ani Priz (Flash Set): Yetersiz alçı taşı durumunda C3A'nın suyla çok hızlı tepkimeye girerek yüksek ısı açığa
+-   Ani Priz (Flash Set): Yetersiz alçı taşı durumunda $\\mathrm{C_3A}$'nın suyla çok hızlı tepkimeye girerek yüksek ısı açığa
 
 çıkarması ve yeniden karıştırmayla geri döndürülemeyen bir katılaşma oluşturmasıdır. Çimentonun şantiyeye 60°C'nin üzerinde sıcak gelmesi de ani priz riskini doğurur.
 
@@ -235,13 +235,13 @@ agrega iskeleti boyutsal olarak kararlı olduğu için çimento hamurunun serbes
 
 kendine kuruma / self-desiccation) oluşur. Belirgin hacim küçülmesi özellikle s/ç < 0,3 olan yüksek dayanımlı betonlarda ve silis dumanı gibi yapıyı yoğunlaştıran puzolanların kullanımında gözlenir.
 
--   Karbonatlaşma Rötresi: Hidrate çimentonun atmosferik CO2 ile reaksiyonu sonucu oluşur, tamamen tersinmezdir
+-   Karbonatlaşma Rötresi: Hidrate çimentonun atmosferik $\\mathrm{CO_2}$ ile reaksiyonu sonucu oluşur, tamamen tersinmezdir
 
-ve en yüksek değerine yaklaşık %50 bağıl nemde ulaşır (yüksek nemde gözenekler suyla dolu olduğu için CO2 giremez, çok düşük nemde ise reaksiyon için yeterli su bulunmaz).
+ve en yüksek değerine yaklaşık %50 bağıl nemde ulaşır (yüksek nemde gözenekler suyla dolu olduğu için $\\mathrm{CO_2}$ giremez, çok düşük nemde ise reaksiyon için yeterli su bulunmaz).
 
 -   Sünme (Creep): Sürekli yük altındaki zamana bağlı şekil değiştirmedir. Kuruma olmadan gerçekleşen temel sünme
 
-ve eşzamanlı kuruma ile oluşan kuruma sünmesi bileşenlerinden oluşur. Özgül sünme s/ç oranı, sıcaklık, serbest nem ve C3A içeriği arttıkça artar; nemli kür süresi uzadıkça ve agrega rijitliği arttıkça azalır.
+ve eşzamanlı kuruma ile oluşan kuruma sünmesi bileşenlerinden oluşur. Özgül sünme s/ç oranı, sıcaklık, serbest nem ve $\\mathrm{C_3A}$ içeriği arttıkça artar; nemli kür süresi uzadıkça ve agrega rijitliği arttıkça azalır.
 
 ## Betonun Durabilitesi (Dayanıklılığı)
 
@@ -267,11 +267,11 @@ doluysa oluşan buz büyük bir hidrolik basınç yaratır. Bu hasarı önlemek 
 
 -   Agrega Sağlamlığı ve Aşınma: Kil topakları, yumuşak kumtaşları veya gözenekli çörtler gibi sağlam olmayan
 
-agregalar yüzeyde patlamalara (pop-out) ve D-cracking çatlaklarına yol açar. Sağlamlık, Na2SO4 veya MgSO4 çözeltilerinde 5 çevrimlik daldırma-kurutma deneyiyle (TS 706 / ASTM C33 sınırları) test edilir.
+agregalar yüzeyde patlamalara (pop-out) ve D-cracking çatlaklarına yol açar. Sağlamlık, $\\mathrm{Na_2SO_4}$ veya $\\mathrm{MgSO_4}$ çözeltilerinde 5 çevrimlik daldırma-kurutma deneyiyle (TS 706 / ASTM C33 sınırları) test edilir.
 
--   Alkali-Agrega Reaksiyonu (AAR): Çimento alkalileri (%Na2O + 0,658%K2O) ile agregadaki reaktif silisli mineraller
+-   Alkali-Agrega Reaksiyonu (AAR): Çimento alkalileri (%$\\mathrm{Na_2O}$ + 0,658%$\\mathrm{K_2O}$) ile agregadaki reaktif silisli mineraller
 
-(ASR), kristalin kuvarslı kayaçlar (alkali-silikat) veya dolomitik kireçtaşları (ACR) arasında oluşan genleşen jelin su emerek betonu çatlatmasıdır. Kontrolü için düşük alkalili çimento (<%0,6 Na2Oeq), toplam beton alkalisinin 3 kg/m3 altında tutulması, puzolan kullanımı, düşük s/ç oranı ve nem kontrolü uygulanır.
+(ASR), kristalin kuvarslı kayaçlar (alkali-silikat) veya dolomitik kireçtaşları (ACR) arasında oluşan genleşen jelin su emerek betonu çatlatmasıdır. Kontrolü için düşük alkalili çimento (<%0,6 $\\mathrm{Na_2O}$eq), toplam beton alkalisinin 3 kg/m3 altında tutulması, puzolan kullanımı, düşük s/ç oranı ve nem kontrolü uygulanır.
 
 ## Standartlar ve İstatistiksel Kalite Kontrol
 

@@ -16,6 +16,7 @@ REQUIRED = [
     "ulastirma/ulasimdan-ilginc-notlar.html",
     "statik-analiz.html",
     "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+    "statik-analiz/autocad-rehberi.html",
     "malzeme-bilimi.html",
     "malzeme-bilimi/beton-teknolojisi.html",
     "assets/yolo-arac-tespiti.mp4",

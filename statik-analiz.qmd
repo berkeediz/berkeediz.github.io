@@ -1,6 +1,6 @@
 ---
 title: "Statik Analiz ve Betonarme Yapı Modelleme"
-description: "SAP2000 ile betonarme taşıyıcı sistemlerin modellenmesi, deprem etkileri ve yapısal analiz çalışmaları."
+description: "SAP2000 ile betonarme taşıyıcı sistemlerin modellenmesi, deprem etkileri, yapısal analiz çalışmaları ve AutoCAD ile proje çizimi."
 listing:
   contents: statik-analiz/
   sort: "date desc"

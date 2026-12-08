@@ -1,0 +1,387 @@
+---
+title: "AutoCAD Rehberi: Arayüzden Pafta Çıktısına İnşaat Mühendisliği İçin Kapsamlı Kılavuz"
+subtitle: "Temel komutlar, proje çizimi, ölçülendirme, layout ve sık yapılan hatalar"
+author: "Berke Ediz"
+date: 2026-12-08
+description: "İnşaat ve mimari projeler için AutoCAD arayüzü, temel komutlar, layer düzeni, aks-kolon-kiriş çizimi, ölçülendirme, pafta hazırlığı, kısayollar ve sık hatalar."
+categories:
+  - "AutoCAD"
+  - "Teknik Çizim"
+  - "Statik Analiz"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+---
+
+Bu rehber, AutoCAD'i inşaat mühendisliği ve mimari proje çizimi için kullanacak öğrenciler ve yeni başlayan mühendisler için hazırlanmıştır. Amaç, komutları ezberletmek yerine **düzenli, ölçeğe uygun ve teslim edilebilir bir çizim** üretme alışkanlığı kazandırmaktır. Komut adları ve kısayollar AutoCAD'in genel kullanımına dayanır; arayüzdeki konumlar ve bazı varsayılan ayarlar sürüme göre değişebilir.
+
+## 1. Arayüzü Tanımak
+
+| Bölüm | Görevi |
+|---|---|
+| **Uygulama menüsü / Dosya** | Aç, kaydet, farklı kaydet, yazdır, dışa aktar |
+| **Hızlı erişim araç çubuğu** | Sık kullanılan komutlara tek tıkla erişim |
+| **Ribbon (şerit)** | Home, Insert, Annotate, Layout, View gibi sekmelerde komut grupları |
+| **Çizim alanı** | Çizimin yapıldığı alan; alt kısımda **Model** ve **Layout** sekmeleri |
+| **Komut satırı** | Komut yazılır, komutun istediği seçenekler ve mesajlar burada görünür |
+| **Durum çubuğu** | Snap, Ortho, Polar, Object Snap gibi çizim yardımcıları |
+| **ViewCube / Navigasyon çubuğu** | 3B görünüm ve pan/zoom araçları |
+
+**Önemli alışkanlık:** Komut satırını sürekli takip edin. AutoCAD bir sonraki adımda ne istediğini orada yazar; çoğu hata, bu mesajı okumadan tıklamaktan doğar.
+
+### Fare ve temel hareketler
+
+- **Tekerlek döndürme:** Zoom
+- **Tekerleğe basılı tutup sürükleme:** Pan
+- **Tekerleğe çift tıklama:** Tüm çizime zoom (Zoom Extents)
+- **Sağ tık / Enter / Boşluk:** Komutu onaylar veya son komutu tekrarlar
+- **Esc:** Komutu veya seçimi iptal eder
+
+## 2. Yeni Çizime Başlarken
+
+### 2.1. Birim seçimi
+
+`UNITS` komutuyla çizim birimi belirlenir. Önemli olan, tüm çizimde **tek bir birim** kullanmaktır. Türkiye'de inşaat projelerinde çoğunlukla **1 birim = 1 cm** veya **1 birim = 1 mm** tercih edilir; bazı ofisler metre kullanır. Birim, ileride ölçek ve yazı yüksekliği hesabını doğrudan etkiler (bkz. Bölüm 8).
+
+### 2.2. Şablon (template) kullanımı
+
+Her çizime sıfırdan başlamak yerine kendi şablonunuzu hazırlayın ve `.dwt` olarak kaydedin. İyi bir şablon şunları içerir:
+
+- Birim ayarı ve çizim sınırları
+- Hazır layer listesi (renk, çizgi tipi, çizgi kalınlığı atanmış)
+- Yazı stilleri ve ölçü stilleri
+- Hazır pafta (layout) ve antet (başlık bloğu)
+
+### 2.3. Kaydetme ve yedekleme
+
+- `Ctrl+S` ile sık kaydedin; `SAVETIME` ile otomatik kayıt aralığını ayarlayın.
+- Önemli aşamalarda `SAVEAS` ile numaralı kopya alın (`proje_v1`, `proje_v2`).
+- Eski AutoCAD sürümüyle çalışacak birine gönderecekseniz `SAVEAS` ile uygun eski DWG biçimini seçin.
+- Dosya bozulursa `RECOVER` ile onarmayı deneyin; `.bak` ve otomatik kayıt dosyaları son çare olabilir.
+
+## 3. Çizim Yardımcıları
+
+Hassas çizimin temeli, farenin "tahmini" yerine **geometrik noktaları yakalamasıdır**.
+
+| Araç | Kısayol | İşlevi |
+|---|---|---|
+| **Grid** | F7 | Ekranda nokta/çizgi ızgarası gösterir |
+| **Snap** | F9 | İmleci sabit adımlara oturtur |
+| **Ortho** | F8 | Çizimi yatay/dikeye zorlar |
+| **Polar Tracking** | F10 | Belirli açılarda (örn. 45°, 90°) kılavuz gösterir |
+| **Object Snap** | F3 | Uç nokta, orta nokta, kesişim gibi noktaları yakalar |
+| **Object Snap Tracking** | F11 | Yakalanan noktalardan türetilmiş kılavuz çizgileri verir |
+| **Dynamic Input** | F12 | İmleç yanında mesafe/açı girişi sağlar |
+
+**Object Snap** ayarları için `OSNAP` yazıp (veya durum çubuğundaki oka tıklayıp) şunları açık tutun: *Endpoint, Midpoint, Center, Intersection, Perpendicular, Nearest* (yalnızca gerektiğinde). Hepsini birden açmak, imlecin istenmeyen noktalara kaymasına neden olur.
+
+### Koordinat girişi
+
+| Giriş türü | Yazım | Örnek |
+|---|---|---|
+| Mutlak | `x,y` | `100,50` |
+| Göreli kartezyen | `@dx,dy` | `@300,0` |
+| Göreli kutupsal | `@mesafe<açı` | `@250<45` |
+| Doğrudan mesafe | Yön ver, sayıyı yaz, Enter | Ortho açıkken sağa çek, `400` yaz |
+
+Doğrudan mesafe girişi (direct distance entry), mimari/inşaat çiziminde en hızlı yöntemdir.
+
+## 4. Temel Çizim ve Düzenleme Komutları
+
+### 4.1. Çizim komutları
+
+| Komut | Kısayol | Kullanım |
+|---|---|---|
+| `LINE` | L | Tek tek bağımsız doğru parçaları |
+| `POLYLINE` | PL | Birbirine bağlı, tek nesne olan çizgi/yay zinciri |
+| `RECTANG` | REC | Dikdörtgen (kolon, kiriş kesiti, kapı boşluğu) |
+| `CIRCLE` | C | Daire (yuvarlak kolon, donatı kesiti) |
+| `ARC` | A | Yay |
+| `ELLIPSE` | EL | Elips |
+| `POLYGON` | POL | Düzgün çokgen |
+| `SPLINE` | SPL | Eğri (genelde harita/arazi çizgilerinde) |
+| `HATCH` | H | Taralı alan |
+| `MTEXT` / `TEXT` | T / DT | Çok satırlı / tek satırlı yazı |
+
+**LINE yerine POLYLINE:** Duvar, kolon veya döşeme kenarı gibi kapalı şekilleri polyline ile çizmek; alan hesabı, tarama ve `OFFSET` işlemlerini çok kolaylaştırır. Ayrı çizgilerle çizilmiş bir şekli `JOIN` veya `PEDIT` > `Join` ile polyline'a çevirebilirsiniz.
+
+### 4.2. Düzenleme (modify) komutları
+
+| Komut | Kısayol | Ne yapar |
+|---|---|---|
+| `MOVE` | M | Nesneyi taşır |
+| `COPY` | CO | Nesneyi çoğaltır |
+| `ROTATE` | RO | Döndürür (`Reference` seçeneğiyle mevcut açıdan hedefe) |
+| `SCALE` | SC | Ölçekler (`Reference` seçeneği çok işe yarar) |
+| `MIRROR` | MI | Simetri alır |
+| `OFFSET` | O | Paralel kopya (duvar kalınlığı, kiriş kenarı, pas payı) |
+| `TRIM` | TR | Kesişen nesneleri budar |
+| `EXTEND` | EX | Nesneyi sınıra kadar uzatır |
+| `FILLET` | F | Köşeyi yuvarlar; yarıçap `0` ise köşeyi birleştirir |
+| `CHAMFER` | CHA | Köşeyi pah kırar |
+| `STRETCH` | S | Çapraz pencereyle seçilen kısmı gererek uzatır/kısaltır |
+| `ARRAY` | AR | Dikdörtgen, kutupsal veya yol boyunca dizi |
+| `EXPLODE` | X | Polyline, blok veya ölçüyü parçalara ayırır |
+| `ERASE` | E | Siler |
+| `BREAK` | BR | Nesnede boşluk açar |
+| `MATCHPROP` | MA | Bir nesnenin özelliklerini diğerine kopyalar |
+
+**İpuçları**
+
+- `TRIM` ve `EXTEND` komutlarında ilk istekte **Enter** basarsanız tüm nesneler sınır kabul edilir; çizimleri hızla temizlersiniz.
+- `OFFSET` yapmadan önce mesafeyi yazın; aks, kolon ve duvar çiziminde en çok kullanılan komuttur.
+- `STRETCH` için nesneleri **sağdan sola (crossing)** pencereyle seçmelisiniz.
+- Seçim: soldan sağa pencere nesnenin **tamamını**, sağdan sola pencere **değen** nesneleri seçer.
+
+### 4.3. Sorgulama komutları
+
+| Komut | Kısayol | Çıktı |
+|---|---|---|
+| `DIST` | DI | İki nokta arası mesafe ve açı |
+| `AREA` | AA | Alan ve çevre (nesne seçerek veya köşe tıklayarak) |
+| `LIST` | LI | Nesnenin tüm özellikleri |
+| `ID` | | Noktanın koordinatı |
+| `PROPERTIES` | Ctrl+1 | Özellik paleti; nesneyi sayısal olarak düzenler |
+
+## 5. Layer (Katman) Düzeni
+
+Layer, çizimin omurgasıdır. Doğru kurulmuş bir layer yapısı; kolay seçim, doğru kalınlıkta çıktı ve temiz paylaşım sağlar.
+
+### 5.1. Layer kuralları
+
+1. Her nesne türü kendi layer'ında olmalı (aks, kolon, duvar, ölçü, yazı…).
+2. Renk, çizgi tipi ve çizgi kalınlığını **nesne üzerinde değil, layer üzerinde** belirleyin; nesne özelliklerini `ByLayer` bırakın.
+3. `0` layer'ı **boş bırakılır** veya yalnızca blok tanımı için kullanılır.
+4. Çizim tamamlanınca `LAYER` paletinde gereksiz layer'lar `PURGE` ile temizlenir.
+5. Çizimde `Defpoints` layer'ı otomatik oluşur; yazdırılmaz, buraya çizim yapmayın.
+
+### 5.2. Örnek layer listesi (inşaat/mimari proje)
+
+| Layer | İçerik | Çizgi tipi | Not |
+|---|---|---|---|
+| `AKS` | Aks çizgileri | CENTER (nokta-çizgi) | İnce çizgi |
+| `AKS_YAZI` | Aks daireleri ve isimleri | Continuous | |
+| `KOLON` | Kolon kesitleri | Continuous | Kalın çizgi, genelde dolgulu |
+| `PERDE` | Perde duvarlar | Continuous | Kalın çizgi |
+| `KIRIS` | Kiriş kenarları | HIDDEN veya Continuous | Kalıp planında kesik çizgi sık kullanılır |
+| `DUVAR` | Dolgu duvar | Continuous | Orta kalınlık |
+| `DOGRAMA` | Kapı ve pencere | Continuous | |
+| `MERDIVEN` | Merdiven | Continuous | |
+| `OLCU` | Ölçülendirme | Continuous | İnce |
+| `YAZI` | Notlar, oda adları | Continuous | |
+| `TARAMA` | Hatch | Continuous | İnce, ayrı layer tarama gizlemeyi kolaylaştırır |
+| `KOT` | Kot işaretleri | Continuous | |
+| `PAFTA` | Çerçeve ve antet | Continuous | Yalnızca layout'ta |
+| `VIEWPORT` | Layout pencereleri | Continuous | **Plot: kapalı** |
+
+Layer komutları: `LAYER` (LA) paleti, `LAYISO` (seçilenin layer'ını yalnız bırakır), `LAYUNISO` (geri alır), `LAYFRZ` (dondurur), `LAYOFF` (kapatır). `Freeze` ile `Off` arasındaki fark: dondurulan layer yeniden hesaplanmaz, büyük çizimlerde performansı artırır.
+
+### 5.3. Çizgi tipi ölçeği
+
+Aks çizgisi ekranda düz çizgi gibi görünüyorsa sorun genelde **ölçektedir**:
+
+- `LTSCALE`: Genel çizgi tipi ölçeği (çizim birimine ve ölçeğe göre ayarlanır).
+- `PSLTSCALE`: Layout'ta çizgi tipi ölçeğinin paper space'e göre mi, model space'e göre mi çalışacağını belirler.
+- `CELTSCALE`: Yalnızca yeni çizilen nesneler için çizgi tipi ölçeği.
+
+Çizim cm'de ise çizgi tipi uzunlukları ekranda çok kısa görünebilir; `LTSCALE` değerini büyütüp `REGEN` (RE) ile yenileyin.
+
+## 6. Yazı ve Ölçü Stilleri
+
+### 6.1. Yazı stili
+
+`STYLE` (ST) komutuyla yazı stili oluşturulur. Türkçe karakterler (ğ, ş, İ, ı) bazı SHX yazı tiplerinde bozuk çıkabilir; **TrueType** yazı tipi (örneğin Arial) veya Türkçe destekleyen bir yazı tipi tercih edin.
+
+**Yazı yüksekliği hesabı:** Yazdırılan çıktıda okunur yazı yüksekliği genellikle **2,5 mm** veya **3,5 mm**'dir. Model uzayında bu yüksekliğe ulaşmak için çarpım gerekir (bkz. Bölüm 8.2).
+
+### 6.2. Ölçü stili
+
+`DIMSTYLE` (D) ile stil yönetilir. Ölçü stilinde ayarlanması gerekenler:
+
+- **Lines:** Ölçü çizgisi uzantısı, referans noktasından boşluk (offset from origin)
+- **Symbols and Arrows:** Ok başı (mimari/inşaatta genelde eğik çizgi `Architectural tick` veya dolu ok)
+- **Text:** Yazı stili, yükseklik, çizgiyle hizalama
+- **Fit:** Ölçü ölçeği (`Use overall scale of` veya **Annotative**)
+- **Primary Units:** Ondalık ayırıcı (Türkiye için virgül), hassasiyet, birim
+
+### 6.3. Ölçü komutları
+
+| Komut | Kısayol | Kullanım |
+|---|---|---|
+| `DIMLINEAR` | DLI | Yatay/düşey ölçü |
+| `DIMALIGNED` | DAL | Eğik çizgi boyunca ölçü |
+| `DIMCONTINUE` | DCO | Zincir ölçü (aks aralıkları) |
+| `DIMBASELINE` | DBA | Aynı başlangıçtan toplam ölçüler |
+| `DIMRADIUS` / `DIMDIAMETER` | DRA / DDI | Yarıçap ve çap |
+| `DIMANGULAR` | DAN | Açı |
+| `QDIM` | | Seçili nesnelere hızlı ölçü |
+| `MLEADER` | MLD | Çok satırlı açıklama oku |
+
+**Altın kural:** Ölçüyü **çizilen geometriye** göre koyun; ölçü değerini elle değiştirmeyin (override). Aksi hâlde geometri değişince ölçü yanlış kalır.
+
+## 7. Blok, Xref ve Düzenli Çizim
+
+### 7.1. Bloklar
+
+Tekrar eden elemanları (kapı, pencere, aks balonu, kot işareti, donatı sembolü) **blok** hâline getirin:
+
+- `BLOCK` (B): Çizim içinde blok tanımlar.
+- `INSERT` (I): Blok yerleştirir.
+- `WBLOCK` (W): Bloğu ayrı DWG dosyası olarak kaydeder, kütüphane yapmak için idealdir.
+- `BEDIT`: Bloğu düzenler; değişiklik tüm kopyalara yansır.
+- **Nitelikli bloklar (attribute):** Aks ismi veya kot değeri gibi değişen metinler için `ATTDEF` ile tanımlanır.
+
+Blok oluştururken nesneleri **`0` layer'ında** çizerseniz blok, yerleştirildiği layer'ın rengini alır; bu da düzeni korur.
+
+### 7.2. Xref (dış referans)
+
+Mimari altlığı veya başka disiplinin çizimini kopyalamak yerine `XREF` ile bağlamak, güncellemelerin otomatik gelmesini sağlar. Dosya yollarını **relative path** olarak bağlayın; çizimi gönderirken `ETRANSMIT` ile ilgili tüm dosyaları paketleyin.
+
+### 7.3. Temizlik komutları
+
+| Komut | Amaç |
+|---|---|
+| `PURGE` (PU) | Kullanılmayan layer, blok, stil ve çizgi tiplerini siler |
+| `OVERKILL` | Üst üste binen ve tekrarlı çizgileri temizler |
+| `AUDIT` | Çizim veritabanı hatalarını kontrol eder |
+| `FLATTEN` / `Z=0` | Yanlışlıkla yüksekliği (Z) sıfır olmayan nesneleri düzleştirir |
+| `QSELECT` | Özelliğe göre toplu seçim (örn. belirli renkteki tüm nesneler) |
+
+## 8. Ölçek ve Pafta (Layout) Hazırlığı
+
+Profesyonel çalışma düzeni: **Model uzayında gerçek ölçüde (1:1) çizin, Layout (paper space) içinde ölçekleyip yazdırın.**
+
+### 8.1. Layout oluşturma adımları
+
+1. Alttaki **Layout** sekmesine geçin (veya `LAYOUT` komutuyla yeni layout açın).
+2. `PAGESETUP` ile yazıcı/PDF, kağıt boyutu (örneğin A1, A3) ve çizgi kalınlığı tablosu (CTB/STB) seçin.
+3. Antet ve çerçeveyi bu layout'a yerleştirin (genelde blok olarak).
+4. `MVIEW` (MV) ile **viewport** (görünüm penceresi) oluşturun.
+5. Viewport içine çift tıklayarak (veya `MS`) model uzayına girin, çizimi konumlandırın; sonra viewport **dışına** çift tıklayarak (veya `PS`) çıkın.
+6. Viewport ölçeğini ayarlayın ve **kilitleyin** (`Display Locked`); böylece yanlışlıkla zoom yapıp ölçeği bozmazsınız.
+7. `VIEWPORT` layer'ını **plot kapalı** yapın; pencere çerçevesi çıktıda görünmesin.
+
+### 8.2. Birim ve ölçek ilişkisi
+
+Layout'ta kağıt birimi milimetredir. Çizim birimine göre viewport ölçeği ve ölçü/yazı büyüklükleri şöyle bulunur. Örnek: **1/100 ölçekli** çıktı.
+
+| Çizim birimi | Viewport ölçeği | Yazı yüksekliği (kağıtta 2,5 mm için) | `DIMSCALE` |
+|---|---|---|---|
+| 1 birim = 1 mm | 1:100 | 250 birim | 100 |
+| 1 birim = 1 cm | 1:10 | 25 birim | 10 |
+| 1 birim = 1 m | 10:1 | 0,25 birim | 0,1 |
+
+Genel mantık: **kağıtta kaç mm**'nin **çizimde bir birime** karşılık geldiğini bulun. Örneğin 1 cm = 10 mm gerçek boyut, 1/100 ölçekte kağıtta 0,1 mm yer kaplar; bu yüzden viewport ölçeği `1:10` (kağıt:çizim) olur. Aynı ölçeği çıktıya yazdırırken çizimin üzerinde kontrol etmek için **bilinen bir ölçüyü** (örneğin 1 m'lik bir çizgi) gerçekten cetvelle ölçmek iyi bir kontrol yöntemidir.
+
+**Annotative** (ek açıklamalı) ölçü ve yazı stilleri kullanırsanız yazı ve ölçü büyüklükleri viewport ölçeğine göre otomatik uyarlanır; birden fazla ölçekli pafta hazırlarken tercih edilir.
+
+### 8.3. Çizgi kalınlıkları ve yazdırma
+
+- **CTB** (renge bağlı) veya **STB** (isim bağlı) tablosu, hangi renk/layer'ın kaç mm kalınlıkta basılacağını belirler.
+- Önerilen genel hiyerarşi: ince (0,13–0,18 mm) ölçü ve tarama; orta (0,25–0,35 mm) duvar ve doğrama; kalın (0,50–0,70 mm) kesit ve kolon çizgileri.
+- `Plot` penceresinde mutlaka **Preview** ile kontrol edin.
+- PDF için `DWG To PDF.pc3` sürücüsünü kullanın. Çok sayfalı paftalar için `PUBLISH` komutu pratiktir.
+- Çıktıdan önce `Plot area` seçeneğini **Layout** yapın, ölçeği **1:1** bırakın; ölçeği viewport belirler.
+
+## 9. İnşaat Projesinde Adım Adım Çizim Akışı
+
+Aşağıdaki sıra, bir betonarme yapının kalıp planı veya mimari planı için güvenli bir iş akışıdır.
+
+1. **Şablonu açın**, birim ve layer'ları kontrol edin.
+2. **Aksları çizin.** `AKS` layer'ında bir yatay ve bir düşey aks çizin; `OFFSET` veya `ARRAY` ile diğerlerini aks aralıklarına göre çoğaltın. Aks uçlarına isim balonlarını (blok) yerleştirin.
+3. **Kolonları yerleştirin.** Kolon kesitini `RECTANG` ile **bir kere** çizip blok yapın ve aks kesişimlerine `INSERT`/`COPY` ile yerleştirin. Merkezden mi, kenardan mı hizalandığını proje kararına göre sabit tutun.
+4. **Perde ve duvarları çizin.** `PLINE` + `OFFSET` ile duvar iç/dış yüzlerini çıkarın; `TRIM` ve `FILLET` (yarıçap 0) ile köşeleri temizleyin.
+5. **Kirişleri çizin.** Aks üzerinden iki yana `OFFSET` yaparak kiriş genişliğini oluşturun; kolon içine giren kısımları `TRIM` ile temizleyin.
+6. **Döşemeleri ve boşlukları işleyin.** Merdiven, asansör ve şaft boşluklarını ayrı layer'da gösterin.
+7. **Doğramayı yerleştirin.** Kapı ve pencere bloklarını duvara `INSERT` ile ekleyin; duvarda açılacak boşluğu `TRIM`/`BREAK` ile açın.
+8. **Tarama uygulayın.** Beton kesitleri için `AR-CONC`, genel kesit için `ANSI31` gibi desenler kullanılır; `HPSCALE` ile tarama sıklığını ayarlayın.
+9. **Ölçülendirin.** Önce zincir aks ölçüleri, sonra toplam ölçü, ardından eleman ölçüleri.
+10. **Yazı ve kot ekleyin.** Oda adları, kolon/kiriş etiketleri (örneğin K101, KR201), kot sembolleri.
+11. **Layout hazırlayın.** Viewport ve ölçek ayarı, antet, bilgi tablosu.
+12. **Kontrol edin.** `OVERKILL`, `PURGE`, layer kontrolü ve PDF önizleme.
+
+### 9.1. Betonarme detay çiziminde dikkat edilecekler
+
+- Kolon ve kiriş **donatı detaylarını** (etriye, sık etriye bölgeleri, kanca açıları, bindirme boyları) projenizin dayandığı yönetmelik ve proje notlarına göre çizin. Türk projelerinde TBDY ve TS 500 hükümleri esas alınır; **değerleri çizimden değil yönetmelikten kontrol edin.**
+- Donatıyı genellikle **polyline** olarak çizip kalınlığını `PLINE > Width` ile verirsiniz; kesitte donatı çubukları daire veya dolu daire (`DONUT`) ile gösterilir.
+- Donatı pozlarını ve imalat listelerini **tablo** (`TABLE`) komutuyla veya hazır blok/şablonla düzenleyin.
+- Statik analiz programından (SAP2000, ETABS) alınan geometriyi referans alacaksanız, program çıktısındaki eleman boyutlarıyla çizimin birebir aynı olduğunu **çapraz kontrol** edin.
+
+## 10. SAP2000 ve Diğer Yazılımlarla Çalışmak
+
+- SAP2000 ve benzeri programlar, geometriyi çoğunlukla **DXF/DWG** altlıktan alabilir. Altlığı hazırlarken yalnızca aks ve eleman eksenlerini ayrı layer'a koyup gereksiz çizimleri temizleyin.
+- Dışa aktarırken veya içe aktarırken **birimlerin aynı olduğunu** doğrulayın; birim uyumsuzluğu en yaygın hatadır.
+- Z koordinatı olmayan temiz bir 2B altlık, programa aktarımda sorun çıkarmaz (`FLATTEN` kullanın).
+- Çizgilerin uç noktalarının gerçekten birleştiğinden emin olun (`OSNAP` ile çizin; yaklaşık çizilmiş uçlar aktarımda kopukluk yaratır).
+
+## 11. Kısayol ve Fonksiyon Tuşları Özeti
+
+### Fonksiyon tuşları ve Ctrl kombinasyonları
+
+| Tuş | İşlev |
+|---|---|
+| F1 | Yardım |
+| F2 | Komut metin penceresi |
+| F3 | Object Snap |
+| F7 / F8 / F9 / F10 / F11 / F12 | Grid / Ortho / Snap / Polar / Object Snap Tracking / Dynamic Input |
+| Ctrl+1 | Özellik paleti |
+| Ctrl+C / Ctrl+V | Kopyala / yapıştır |
+| Ctrl+Shift+C | Taban noktasıyla kopyala |
+| Ctrl+Shift+V | Blok olarak yapıştır |
+| Ctrl+Z / Ctrl+Y | Geri al / yinele |
+| Ctrl+S / Ctrl+Shift+S | Kaydet / farklı kaydet |
+| Ctrl+P | Yazdır |
+| Ctrl+9 | Komut satırını aç/kapat |
+| Ctrl+0 | Temiz ekran |
+| Esc | İptal |
+
+### Komut kısayolları (kısa liste)
+
+`L` Line · `PL` Polyline · `REC` Rectang · `C` Circle · `A` Arc · `H` Hatch · `T` Mtext · `M` Move · `CO` Copy · `RO` Rotate · `SC` Scale · `MI` Mirror · `O` Offset · `TR` Trim · `EX` Extend · `F` Fillet · `S` Stretch · `AR` Array · `X` Explode · `E` Erase · `J` Join · `LA` Layer · `B` Block · `I` Insert · `D` Dimstyle · `DI` Dist · `Z` Zoom · `P` Pan · `RE` Regen · `PU` Purge · `MV` Mview
+
+Kendi kısayollarınızı `ALIASEDIT` komutu ile tanımlayabilirsiniz.
+
+## 12. Sık Yapılan Hatalar ve Çözümleri
+
+| Sorun | Olası neden | Çözüm |
+|---|---|---|
+| Çizgiler birleşmiyor, boşluk kalıyor | Object Snap kapalıydı | Çizimi `OSNAP` açıkken tekrarlayın; `JOIN`/`PEDIT` kullanın |
+| Aks çizgisi düz görünüyor | `LTSCALE` uygun değil | `LTSCALE` değerini ayarlayıp `REGEN` yapın |
+| Yazı çok küçük/büyük | Ölçek hesabı yapılmamış | Bölüm 8.2'deki hesabı uygulayın veya annotative kullanın |
+| Ölçü değeri yanlış | Değer elle değiştirilmiş veya birim yanlış | Ölçüyü sıfırlayın, `DIMSTYLE` birimlerini kontrol edin |
+| Türkçe karakter `?` çıkıyor | SHX yazı tipi | TrueType yazı tipine geçin |
+| Çıktı çok kalın/ince | CTB/STB yanlış, layer renkleri karışık | Layer renklerini düzenleyin, plot stil tablosunu kontrol edin |
+| Viewport çerçevesi basılıyor | Layer plot açık | `VIEWPORT` layer'ını plot kapalı yapın |
+| Çizim çok yavaş | Gereksiz nesne, tekrarlı çizgi, büyük hatch | `OVERKILL`, `PURGE`, gereksiz taramaları temizleyin |
+| Nesne başka yerde görünüyor | Çizim origine çok uzak | Çizimi origin yakınına taşıyın (`MOVE`); uzak koordinatlar hassasiyeti bozar |
+| Seçemediğim nesne var | Layer kilitli veya dondurulmuş | `LAYER` paletinden kilidi/dondurmayı açın |
+| Dosya açılmıyor | Dosya bozulmuş | `RECOVER` komutunu deneyin; yedek dosyayı kullanın |
+| Tarama çok sık/seyrek | Tarama ölçeği uygun değil | `HATCH` özelliklerinde ölçeği değiştirin (`HPSCALE`) |
+| Eski sürüm dosyayı açamıyor | DWG sürümü yeni | `SAVEAS` ile uygun eski DWG biçimini seçin |
+
+## 13. Öğrenme Planı Önerisi
+
+1. **1. hafta:** Arayüz, koordinat girişi, `LINE`, `PLINE`, `OFFSET`, `TRIM`, `MOVE`, `COPY`. Basit bir oda planı çizin.
+2. **2. hafta:** Layer, blok, ölçülendirme, yazı stili. Bir konut planını layer düzeniyle çizin.
+3. **3. hafta:** Aks-kolon-kiriş planı, `ARRAY`, `HATCH`, `XREF`.
+4. **4. hafta:** Layout, viewport, ölçek, CTB ve PDF çıktısı; tam bir paftayı baştan sona hazırlayın.
+5. **Sürekli:** Kendi şablonunuzu ve blok kütüphanenizi geliştirin; her projeden sonra sık hatalarınızı listeleyin.
+
+## Kontrol Listesi (Teslim Öncesi)
+
+- [ ] Birim doğru ve çizim 1:1 ölçüde mi?
+- [ ] Tüm nesneler doğru layer'da mı, renk/çizgi tipi `ByLayer` mı?
+- [ ] Ölçüler geometriye bağlı mı (elle değiştirilmiş değer yok)?
+- [ ] Yazılar okunur boyutta ve Türkçe karakterler doğru mu?
+- [ ] Viewport ölçeği doğru ve kilitli mi; viewport layer'ı plot kapalı mı?
+- [ ] `PURGE`, `OVERKILL` ve `AUDIT` yapıldı mı?
+- [ ] PDF önizlemesi kontrol edildi ve bilinen bir ölçü cetvelle doğrulandı mı?
+- [ ] Dosya adı, sürüm numarası ve antet bilgileri tamam mı?
+
+## Kaynak
+
+Genel AutoCAD kullanım bilgisi ve Autodesk'in [AutoCAD yardım belgeleri](https://help.autodesk.com/view/ACD/) esas alınmıştır. Komut seçenekleri ve varsayılan ayarlar sürüme göre değişebilir; ayrıntılı davranış için kullandığınız sürümün yardım belgesine bakın. Betonarme detaylandırmada ilgili yönetmelik (TBDY, TS 500) hükümleri esastır.
+
+<small>Bu sayfa eğitim ve teknik bilgilendirme amaçlıdır.</small>

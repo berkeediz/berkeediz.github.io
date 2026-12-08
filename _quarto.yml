@@ -35,6 +35,8 @@ website:
             href: statik-analiz.qmd
           - text: "Altı Katlı Betonarme Yapı"
             href: statik-analiz/betonarme-tasiyici-sistem-analizi.qmd
+          - text: "AutoCAD Rehberi"
+            href: statik-analiz/autocad-rehberi.qmd
       - text: "Malzeme Bilimi"
         menu:
           - text: "Genel Bakış"

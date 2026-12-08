@@ -3,6 +3,7 @@ title: "Ulaştırmadan İlginç Notlar"
 subtitle: "Yolun üzerinde fark ettiğimiz küçük ayrıntılardan, trafik akımının büyük sorularına."
 author: "Berke Ediz"
 date: 2026-12-08
+image: https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg
 description: "Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar."
 categories:
   - Ulaştırma Mühendisliği

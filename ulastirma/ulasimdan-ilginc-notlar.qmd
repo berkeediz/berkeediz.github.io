@@ -129,7 +129,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Bank_001.JPG" alt="Yatay kurpta dever verilmiş yolda ilerleyen kamyon" loading="lazy"><figcaption>Kaliforniya, CA-92 ile I-880 bağlantısında banketli rampa · Fotoğraf: Coolcaesar / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Banked_ramp_from_CA-92_east_to_I-880_north.jpg" target="_blank" rel="noopener">Fotoğraf ve lisans</a> · CC BY-SA 4.0</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Bank_001.JPG" alt="Yatay kurpta dever verilmiş yolda ilerleyen kamyon" loading="lazy"><figcaption>Kaliforniya, CA-92 ile I-880 bağlantısında deverli bağlantı rampası · Fotoğraf: Coolcaesar / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Banked_ramp_from_CA-92_east_to_I-880_north.jpg" target="_blank" rel="noopener">Fotoğraf ve lisans</a> · CC BY-SA 4.0</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Karayolu geometrisi · Yatay kurp</span>
 <h2>07. Virajda yolun dış kenarı neden daha yüksek?</h2>
@@ -144,7 +144,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 <div class="not-icerik">
 <span class="not-etiket">Yol üstyapısı · Islak hava</span>
 <h2>08. Kurp girişinde biriken su neden tehlikelidir?</h2>
-<p>Viraj girişlerinde veya yolun drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu yüzeyde birikebilir. Fotoğraftaki örnekte, banketli kurbun girişinde suyun yeterince tahliye edilememesi büyük bir su birikintisi oluşturmuş.</p>
+<p>Viraj girişlerinde veya yolun drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu yüzeyde birikebilir. Fotoğraftaki örnekte, deverli kurbun girişinde suyun yeterince tahliye edilememesi büyük bir su birikintisi oluşturmuş.</p>
 <p>Lastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu nedenle yol yüzeyindeki suyun nasıl tahliye edildiği, özellikle kurplarda, yalnızca konfor değil doğrudan güvenlik meselesidir.</p>
 <div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety">ABD Federal Karayolu İdaresi – Yağış ve yol güvenliği</a></div>
 </div>

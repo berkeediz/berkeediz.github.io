@@ -18,7 +18,7 @@ Bu örnek çalışma, video görüntüsünde taşıtların otomatik tespit edilm
 ## Örnek uygulama videosu
 
 <figure class="figure">
-  <video controls playsinline preload="metadata" poster="../assets/yolo-arac-tespiti-poster.jpg" style="display:block;width:100%;height:auto;border-radius:8px;background:#111;">
+  <video controls playsinline preload="metadata" width="1280" height="662" aria-label="YOLOv8 araç tespiti ve şerit bazlı sayım örnek videosu" poster="../assets/yolo-arac-tespiti-poster.jpg" style="display:block;width:100%;height:auto;max-height:720px;object-fit:contain;border-radius:8px;background:#101416;">
     <source src="../assets/yolo-arac-tespiti.mp4" type="video/mp4">
     Tarayıcınız HTML5 video oynatmayı desteklemiyor.
     <a href="../assets/yolo-arac-tespiti.mp4">Videoyu açın.</a>

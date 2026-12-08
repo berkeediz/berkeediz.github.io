@@ -1,247 +1,190 @@
 ---
 title: "Ulaştırmadan İlginç Notlar"
-subtitle: "Ulaşım sistemlerinin arkasındaki mühendislik ayrıntılarına kısa bir bakış."
+subtitle: "Yolun üzerinde fark ettiğimiz küçük ayrıntılardan, trafik akımının büyük sorularına."
 author: "Berke Ediz"
 date: 2026-12-08
-description: "Ulaştırma mühendisliği, trafik akımı, yol üstyapısı ve ulaşım planlaması üzerine dokuz kısa bilgi."
+description: "Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar."
 categories:
   - Ulaştırma Mühendisliği
   - Teknik Notlar
 ---
 
 <style>
-.notlar-giris {
-  padding: 1.6rem 1.8rem;
-  margin: 0 0 1.5rem 0;
-  border: 1px solid var(--bs-border-color);
-  border-left: 5px solid var(--bs-primary);
-  border-radius: 1rem;
-  background: var(--bs-tertiary-bg);
-}
-.notlar-giris p:last-child { margin-bottom: 0; }
-.notlar-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 2rem 0;
-}
-.not-karti {
-  height: 100%;
-  padding: 1.3rem;
-  border: 1px solid var(--bs-border-color);
-  border-radius: 1rem;
-  background: var(--bs-body-bg);
-  box-shadow: 0 5px 18px rgba(20, 35, 50, 0.045);
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-.not-karti:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 24px rgba(20, 35, 50, 0.09);
-}
-.not-etiket {
-  display: inline-block;
-  margin-bottom: .75rem;
-  padding: .25rem .6rem;
-  border-radius: 999px;
-  background: var(--bs-tertiary-bg);
-  color: var(--bs-primary);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-.not-karti h2 {
-  margin-top: 0;
-  margin-bottom: .75rem;
-  font-size: 1.22rem;
-  line-height: 1.35;
-}
-.not-karti p { line-height: 1.68; }
-.not-karti .kaynak {
-  margin-top: 1rem;
-  padding-top: .75rem;
-  border-top: 1px solid var(--bs-border-color);
-  font-size: .82rem;
-}
-.not-karti .kaynak p { margin-bottom: 0; }
-.notlar-son {
-  padding-top: .75rem;
-  border-top: 1px solid var(--bs-border-color);
-  color: var(--bs-secondary-color);
-  font-size: .9rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .not-karti { transition: none; }
-  .not-karti:hover { transform: none; }
-}
+.notlar-giris{padding:1.3rem 1.5rem;margin:0 0 1.4rem;border:1px solid var(--bs-border-color);border-left:4px solid var(--bs-primary);border-radius:1rem;background:var(--bs-tertiary-bg)}
+.notlar-giris p:last-child{margin-bottom:0}
+.notlar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;margin:1.2rem 0 2rem}
+.not-karti{overflow:hidden;border:1px solid var(--bs-border-color);border-radius:1rem;background:var(--bs-body-bg);box-shadow:0 5px 18px rgba(20,35,50,.045)}
+.not-gorsel{display:block;width:100%;height:190px;object-fit:cover;background:var(--bs-tertiary-bg)}
+.not-gorsel.sema{padding:1rem;object-fit:contain}
+.not-icerik{padding:1.2rem 1.25rem 1.15rem}
+.not-etiket{display:inline-block;margin-bottom:.65rem;padding:.24rem .58rem;border-radius:999px;background:var(--bs-tertiary-bg);color:var(--bs-primary);font-size:.7rem;font-weight:700;letter-spacing:.035em}
+.not-karti h2{margin:.05rem 0 .7rem;font-size:1.17rem;line-height:1.35}
+.not-karti p{line-height:1.65}
+.not-karti p:last-child{margin-bottom:0}
+.not-karti .kaynak{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--bs-border-color);font-size:.78rem;color:var(--bs-secondary-color)}
+.not-karti .kaynak a{overflow-wrap:anywhere}
+.not-karti figcaption{padding:.35rem .8rem;font-size:.7rem;color:var(--bs-secondary-color);background:var(--bs-tertiary-bg)}
+.notlar-son{padding-top:.7rem;border-top:1px solid var(--bs-border-color);font-size:.88rem;color:var(--bs-secondary-color)}
+@media(prefers-reduced-motion:no-preference){.not-karti{transition:transform .16s ease,box-shadow .16s ease}.not-karti:hover{transform:translateY(-3px);box-shadow:0 9px 24px rgba(20,35,50,.09)}}
 </style>
 
 ::: {.notlar-giris}
-Ulaşım sistemleri yalnızca yollar, araçlar ve duraklardan ibaret değildir. Yol yüzeyindeki küçük bir deformasyon, sürücülerin güzergâh tercihleri ya da trafikte yayılan bir yavaşlama dalgası, bize sistemin nasıl çalıştığı hakkında önemli ipuçları verebilir.
+Bazen bir otobüs durağındaki asfalt izi, bazen de otoyolda sebepsiz gibi görünen bir yavaşlama… Ulaşım sistemleri, dikkatli bakınca pek çok ipucu veriyor.
 
-Bu sayfada ulaştırma mühendisliğinden günlük hayatta karşılaşabileceğimiz örnekleri, temel kavramları ve şaşırtıcı araştırma sonuçlarını bir araya getiriyorum.
+Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konularını kısa kısa paylaşıyorum. Bazıları sahadan, bazılarıysa trafik teorisinin biraz şaşırtıcı taraflarından.
 :::
 
 ::: {.notlar-grid}
 
-::: {.not-karti}
+<article class="not-karti">
+<img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg" alt="Otobüs durağında otobüs tekerleklerinin geçtiği yerde oluşmuş asfalt tekerlek izi" loading="lazy">
+<figcaption>Portland, ABD'de bir otobüs durağında tekerlek izi deformasyonu · Fotoğraf: Atan2 / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Saha gözlemi · Yol üstyapısı</span>
-
-## 01. Bir otobüsün nerede durduğunu asfaltın izlerinden anlayabilir misiniz?
-
-Otobüs duraklarında tekrarlanan ağır taşıt yükleri, frenleme ve yeniden hızlanma hareketleri asfalt kaplamada zamanla deformasyon oluşturabilir. Otobüs tekerleklerinin sık kullandığı hatlarda tekerlek izleri; durma ve frenleme bölgelerinde ise yüzey itilmeleri ve dalgalanmalar görülebilir.
-
-Bu izlerin konumu ve biçimi incelenerek otobüslerin durağa hangi hattan yanaştığı ve genellikle hangi bölgede durduğu hakkında fikir edinilebilir. Elbette kaplamadaki deformasyon tek başına kesin bir duruş noktası göstermez; saha gözlemi ve araç hareketleriyle birlikte değerlendirilmelidir.
-
-<div class="kaynak">
-
-**Kaynaklar:** [NACTO – Otobüs duraklarında kaplama deformasyonu ve beton durak alanları](https://nacto.org/publication/transit-street-design-guide/station-stop-elements/bus-pads/) · [Victoria Ulaştırma İdaresi – Otobüs durağı tasarım rehberi](https://www.vicroads.vic.gov.au/-/media/files/technical-documents-new/miscellaneous-guidelines/shoulderbusstopguidelinesmar2007.ashx)
-
+<h2>01. Otobüs durağında asfaltın izini takip edin</h2>
+<p>Bir otobüs durağında asfaltın neden diğer bölümlere göre daha çabuk bozulduğunu hiç fark ettiniz mi? Otobüs aynı noktaya tekrar tekrar yanaşıyor, fren yapıyor ve yolcu aldıktan sonra yeniden hızlanıyor. Bu ağır ve tekrarlı yükler zamanla tekerlek izleri, çökmeler ve yüzeyde dalgalanmalar oluşturabiliyor.</p>
+<p>Deformasyonun nerede yoğunlaştığına bakarak otobüslerin hangi hattan yanaştığı ve durakta en çok hangi bölgeyi kullandığı hakkında fikir yürütülebilir. Tek başına kesin bir duruş noktası vermez; ama saha gözlemi için oldukça iyi bir ipucudur.</p>
+<div class="kaynak">Kaynak: <a href="https://nacto.org/publication/transit-street-design-guide/station-stop-elements/bus-pads/">NACTO – Otobüs duraklarında kaplama düzenlemesi</a> · Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Portlandroadrut.jpg">Wikimedia Commons</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
-<span class="not-etiket">Ulaşım teorisi · Ağ analizi</span>
-
-## 02. Yeni bir yol bağlantısı trafiği daha kötü hâle getirebilir mi?
-
-Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda kullanıcıların güzergâh tercihlerini değiştirdiğini ve ağdaki denge yolculuk sürelerini artırabildiğini açıklar.
-
-Bunun temelinde sürücülerin kendi yolculuk sürelerini en aza indirmeye çalışması vardır. Her sürücü için avantajlı görünen seçimler, bütün ağ açısından daha uzun yolculuk süreleri doğurabilir. Bu sonuç her yeni yol projesinde ortaya çıkmaz; ağın yapısına, bağlantıların özelliklerine ve trafik dağılımına bağlıdır.
-
-**Bu paradoksu** ileride yayımlayacağım ayrı bir yazıda, örnek bir yol ağı ve matematiksel hesaplamalar üzerinden daha ayrıntılı inceleyeceğim.
-
-<div class="kaynak">
-
-**Kaynak:** [Braess, Nagurney ve Wakolbinger – Trafik Planlaması Üzerine Bir Paradoks (2005)](https://doi.org/10.1287/trsc.1050.0127)
-
+<article class="not-karti">
+<svg class="not-gorsel sema" viewBox="0 0 640 360" role="img" aria-label="İki güzergâh ve aralarındaki kısa bağlantıyı gösteren Braess Paradoksu yol ağı şeması">
+<rect width="640" height="360" rx="18" fill="#eef3f6"/>
+<g stroke="#526b7c" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M90 275 L285 80 L550 275"/>
+<path d="M90 275 L285 275 L550 275" stroke="#d28b43"/>
+<path d="M285 80 L285 275" stroke="#268b83" stroke-dasharray="13 13"/>
+</g>
+<g fill="#19354b" stroke="white" stroke-width="7">
+<circle cx="90" cy="275" r="22"/><circle cx="285" cy="80" r="22"/><circle cx="285" cy="275" r="22"/><circle cx="550" cy="275" r="22"/>
+</g>
+<g fill="#19354b" font-size="22" font-family="Arial,sans-serif" font-weight="700">
+<text x="58" y="326">A</text><text x="271" y="42">B</text><text x="267" y="326">C</text><text x="556" y="326">D</text>
+</g>
+<text x="320" y="170" fill="#237b75" font-size="18" font-family="Arial,sans-serif">Ek bağlantı</text>
+<text x="320" y="198" fill="#526b7c" font-size="15" font-family="Arial,sans-serif">Şematik gösterim</text>
+</svg>
+<figcaption>Braess Paradoksu'nu anlatmak için hazırlanmış basitleştirilmiş ağ şeması</figcaption>
+<div class="not-icerik">
+<span class="not-etiket">Trafik teorisi · Ağ analizi</span>
+<h2>02. Yeni bir yol, yolculuğu uzatabilir mi?</h2>
+<p>İlk duyduğumda bana da ters gelmişti: Bir ağa yeni yol ekliyorsunuz ama bazı durumlarda herkesin yolculuğu uzuyor. Braess Paradoksu tam olarak bu olasılığı anlatıyor.</p>
+<p>Sürücüler kendi yolculuk sürelerini kısaltmak için en avantajlı görünen rotayı seçiyor. Fakat herkes aynı tercihe yöneldiğinde, ağın genel dengesi daha kötü bir hâl alabiliyor. Elbette bu her yeni yol yapıldığında olacak diye bir kural değil; yol ağının yapısına ve bağlantıların özelliklerine bağlı.</p>
+<p>Bu paradoksu ileride ayrı bir yazıda, küçük bir yol ağı üzerinde adım adım ve sayısal bir örnekle daha ayrıntılı anlatacağım.</p>
+<div class="kaynak">Kaynak: <a href="https://doi.org/10.1287/trsc.1050.0127">Braess, Nagurney ve Wakolbinger – A Paradox of Traffic Planning</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
+<article class="not-karti">
+<img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Traffic_jam_on_major_roads.jpg" alt="Yoğun araç trafiği ve çok şeritli bir yol" loading="lazy">
+<figcaption>Yoğun saatlerde karayolu trafiği · Fotoğraf: Benbeezy / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Ulaşım planlaması · Yol kapasitesi</span>
-
-## 03. Daha fazla yol yapmak trafiği artırabilir mi?
-
-Yeni yollar ve ilave şeritler kısa vadede ulaşım kapasitesini artırabilir. Ancak kapasite artışı, daha önce başka ulaşım türlerini kullanan kişilerin otomobile yönelmesine, yolculukların farklı saatlere veya güzergâhlara kaymasına da neden olabilir.
-
-Bu durum **uyarılmış talep** olarak adlandırılır. Böylece yeni kapasitenin bir bölümü zaman içinde oluşan ek trafik tarafından kullanılabilir. Bu nedenle trafik sorunlarını değerlendirirken yalnızca yol kapasitesine değil, yolculuk talebine ve ulaşım seçeneklerine de bakmak gerekir.
-
-<div class="kaynak">
-
-**Kaynak:** [Duranton ve Turner – ABD Şehirlerinde Karayolu Sıkışıklığının Temel Yasası (American Economic Review, 2011)](https://doi.org/10.1257/aer.101.6.2616)
-
+<h2>03. Daha fazla şerit trafiği kesin olarak çözer mi?</h2>
+<p>Trafik sıkışınca ilk akla gelen çözümlerden biri yolu genişletmek. Kısa vadede ek şeritler rahatlama sağlayabilir; ancak hikâye her zaman burada bitmiyor.</p>
+<p>Yolculuk daha kolay hâle gelince bazı kişiler otomobile geçebiliyor, yolculuk saatini değiştirebiliyor ya da daha önce kullanmadığı bir rotayı seçebiliyor. Zamanla oluşan bu ek kullanıma <strong>uyarılmış talep</strong> deniyor. Yani kapasite artışı, kendi yeni trafiğini de yaratabiliyor.</p>
+<p>Bu yüzden bir yol projesini değerlendirirken “kaç şerit ekliyoruz?” sorusunun yanında “bu değişiklik yolculuk davranışını nasıl etkiler?” sorusunu da sormak gerekiyor.</p>
+<div class="kaynak">Kaynak: <a href="https://doi.org/10.1257/aer.101.6.2616">Duranton ve Turner – The Fundamental Law of Road Congestion (2011)</a> · Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Traffic_jam_on_major_roads.jpg">Wikimedia Commons</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
+<article class="not-karti">
+<img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Traffic_jam_on_the_highway_%2828733397590%29.jpg" alt="Otoyolda yavaşlayan ve sıklaşan araç trafiği" loading="lazy">
+<figcaption>Otoyol trafiği · Fotoğraf: Susanne Nilsson / Wikimedia Commons (CC BY-SA 2.0)</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Trafik akımı · Şok dalgaları</span>
-
-## 04. Trafik sıkışıklığı için mutlaka kaza olması gerekir mi?
-
-Yoğun trafikte öndeki bir sürücünün küçük bir hız değişikliği yapması, arkadaki sürücülerin de frenlemesine yol açabilir. Sürücülerin tepki süreleri ve takip mesafeleri nedeniyle bu küçük değişimler büyüyerek dur-kalk hareketine dönüşebilir.
-
-Böyle bir sıkışıklık dalgası, araçların ilerleme yönünün tersine doğru yayılabilir. Yani araçlar ileri giderken trafik kuyruğu geriye doğru hareket edebilir. Trafik akımındaki bu kararsızlık, belirgin bir kaza veya yol çalışması olmadan da sıkışıklık oluşmasına yol açabilir.
-
-<div class="kaynak">
-
-**Kaynaklar:** [MIT – Hayalet trafik sıkışıklıkları ve hareket eden trafik dalgaları](https://math.mit.edu/sites/traffic/) · [Sugiyama ve çalışma arkadaşları – Darboğaz olmadan trafik sıkışıklığı oluşumu (2008)](https://doi.org/10.1088/1367-2630/10/3/033001)
-
+<h2>04. Ortada kaza yokken trafik neden durur?</h2>
+<p>Otoyolda ilerlerken bir anda herkesin yavaşladığı, birkaç dakika sonra da hiçbir şey olmamış gibi trafiğin açıldığı anları yaşamışsınızdır. Bazen bunun arkasında kaza ya da yol çalışması değil, küçük bir frenleme zinciri vardır.</p>
+<p>Öndeki sürücü hafifçe yavaşlar; arkadaki biraz daha sert fren yapar. Bu hareket araçtan araca aktarılır ve bir süre sonra trafik dalgası geriye doğru yayılır. Araçlar ileri giderken sıkışıklığın ters yönde ilerlemesi kulağa tuhaf gelse de trafik akımında görülen durumlardan biridir.</p>
+<div class="kaynak">Kaynak: <a href="https://doi.org/10.1088/1367-2630/10/3/033001">Sugiyama ve arkadaşları – Traffic jams without bottlenecks (2008)</a> · Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Traffic_jam_on_the_highway_(28733397590).jpg">Wikimedia Commons</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
-<span class="not-etiket">Trafik mühendisliği · Temel bağıntılar</span>
-
-## 05. Trafik hacmi, yoğunluk ve hız nasıl ilişkilidir?
-
-Trafik akımını tanımlayan temel değişkenlerden trafik hacmi, yoğunluk ve hız arasında basit ama önemli bir ilişki bulunur:
-
-\[
-q = k \times u
-\]
-
-Burada **q** trafik hacmini (araç/saat), **k** trafik yoğunluğunu (araç/km), **u** ise uzay ortalama hızı (km/saat) ifade eder.
-
-Bu bağıntı, trafik hacminin yalnızca araç sayısına bağlı olmadığını gösterir. Aynı trafik hacmi, farklı hız ve yoğunluk bileşimleriyle gerçekleşebilir. Bu nedenle bir yolun performansını değerlendirirken bu üç değişken birlikte incelenmelidir.
-
-<div class="kaynak">
-
-**Kaynak:** [Hindistan Teknoloji Enstitüsü Bombay – Trafik akımının temel ilişkileri](https://www.civil.iitb.ac.in/tvm/nptel/512_FundRel.html)
-
+<article class="not-karti">
+<svg class="not-gorsel sema" viewBox="0 0 640 360" role="img" aria-label="Trafik hacmi, hız ve yoğunluk arasındaki ilişkiyi simgeleyen yol şeması">
+<rect width="640" height="360" rx="18" fill="#eef3f6"/>
+<path d="M0 225 H640" stroke="#526b7c" stroke-width="86"/>
+<path d="M0 225 H640" stroke="#ffffff" stroke-width="4" stroke-dasharray="25 20"/>
+<g fill="#d28b43" stroke="#fff" stroke-width="4">
+<rect x="95" y="173" width="92" height="40" rx="10"/><rect x="278" y="173" width="92" height="40" rx="10"/><rect x="461" y="173" width="92" height="40" rx="10"/>
+</g>
+<g fill="#19354b" font-size="24" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
+<text x="320" y="75">q = k × u</text>
+<text x="140" y="300">Hacim</text><text x="320" y="300">Yoğunluk</text><text x="507" y="300">Hız</text>
+</g>
+</svg>
+<figcaption>Trafik akımının üç temel değişkeni · Şematik gösterim</figcaption>
+<div class="not-icerik">
+<span class="not-etiket">Trafik mühendisliği · Temel ilişki</span>
+<h2>05. Trafik hacmi, yoğunluk ve hız birlikte okunmalı</h2>
+<p>Trafiği sayarken yalnızca bir saatte kaç aracın geçtiğine bakmak çoğu zaman yeterli değil. Araçların ne kadar hızlı ilerlediği ve yolun belirli bir uzunluğunda kaç aracın bulunduğu da önemli.</p>
+<p>Temel ilişkiyi şöyle yazıyoruz:</p>
+<p class="math display">\[q = k \times u\]</p>
+<p>Burada <strong>q</strong> trafik hacmi (araç/saat), <strong>k</strong> yoğunluk (araç/km), <strong>u</strong> ise uzay ortalama hızıdır (km/saat). Aynı hacim, farklı hız ve yoğunluk değerleriyle oluşabilir. Bu yüzden trafik akımını değerlendirirken üç değişkene birlikte bakmak gerekir.</p>
+<div class="kaynak">Kaynak: <a href="https://www.civil.iitb.ac.in/tvm/nptel/512_FundRel.html">IIT Bombay – Fundamental Relationships of Traffic Flow</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
+<article class="not-karti">
+<img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Roundabout.jpg" alt="Merkezi ada ve çevresindeki dolaşım yolu ile dönel kavşak" loading="lazy">
+<figcaption>Tiflis'te bir dönel kavşak · Fotoğraf: Wim Koolhoven / Wikimedia Commons (CC BY-SA 2.0)</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Yol güvenliği · Kavşak tasarımı</span>
-
-## 06. Dönel kavşaklar neden daha güvenli olabilir?
-
-Modern dönel kavşaklarda kavşağa yaklaşan araçların hızını düşüren geometrik düzenlemeler bulunur. Kavşak içindeki dolaşım düzeni de geleneksel kesişimlere göre araçların çatışma noktalarını azaltır.
-
-Daha düşük hızlar ve daha az çatışma noktası, özellikle ağır yaralanmalı ve ölümlü kazaların azaltılmasına katkı sağlayabilir. Bununla birlikte güvenlik performansı kavşak geometrisine, trafik hacmine, yaya ve bisikletli düzenlemelerine bağlıdır.
-
-<div class="kaynak">
-
-**Kaynak:** [ABD Federal Karayolu İdaresi – Dönel kavşaklar ve yol güvenliği](https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts)
-
+<h2>06. Dönel kavşağın güvenlik açısından farkı ne?</h2>
+<p>Dönel kavşaklarda sürücüler genellikle kavşağa daha düşük hızla yaklaşmak zorunda kalır. Ayrıca araçların kesişme biçimi, geleneksel dört kollu kavşaklara göre daha az ve daha düşük şiddetli çatışma noktası oluşturacak şekilde düzenlenir.</p>
+<p>Bu iki özellik, özellikle ciddi yaralanma ve ölümle sonuçlanan kazaları azaltmaya yardımcı olabilir. Yine de her dönel kavşak otomatik olarak güvenlidir demek doğru olmaz; geometri, görüş mesafesi, yaya geçişleri ve bisiklet bağlantıları tasarımın önemli parçalarıdır.</p>
+<div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts">ABD Federal Karayolu İdaresi – Dönel kavşaklar</a> · Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Roundabout.jpg">Wikimedia Commons</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
+<article class="not-karti">
+<svg class="not-gorsel sema" viewBox="0 0 640 360" role="img" aria-label="Virajda dış kenarı daha yüksek tasarlanmış yolun enkesit şeması">
+<rect width="640" height="360" rx="18" fill="#eef3f6"/>
+<path d="M80 235 L560 145" stroke="#19354b" stroke-width="34" stroke-linecap="round"/>
+<path d="M80 235 L560 145" stroke="#f8f9fa" stroke-width="3" stroke-dasharray="22 18"/>
+<path d="M80 235 L80 275 M560 145 L560 275" stroke="#526b7c" stroke-width="5"/>
+<path d="M80 275 H560" stroke="#8aa0af" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M320 205 L320 275" stroke="#d28b43" stroke-width="4"/>
+<path d="M305 220 L320 205 L335 220" fill="none" stroke="#d28b43" stroke-width="4"/>
+<g fill="#19354b" font-size="22" font-family="Arial,sans-serif" font-weight="700">
+<text x="90" y="315">İç kenar</text><text x="455" y="115">Dış kenar</text><text x="340" y="245">Dever</text>
+</g>
+</svg>
+<figcaption>Dever verilmiş yol enkesiti · Ölçeksiz şematik çizim</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Karayolu geometrisi · Yatay kurp</span>
-
-## 07. Virajlarda yolun kenarları neden farklı yüksekliktedir?
-
-Bazı yatay kurplarda yolun dış kenarı iç kenarından daha yüksek olacak şekilde tasarlanır. **Dever** adı verilen bu düzenleme, taşıt virajı takip ederken ortaya çıkan yanal etkilerin karşılanmasına yardımcı olur.
-
-Dever ve lastik-yol arasındaki sürtünme birlikte değerlendirilir. Uygun dever tasarımı, özellikle yüksek hızlı yollarda taşıtın viraj içindeki hareketinin daha güvenli ve dengeli olmasına katkı sağlar. Dever miktarı belirlenirken kurp yarıçapı, tasarım hızı ve yolun özellikleri dikkate alınır.
-
-<div class="kaynak">
-
-**Kaynak:** [ABD Federal Karayolu İdaresi – Yatay kurplar ve dever](https://highways.dot.gov/safety/speed-management/speed-concepts-informational-guide/chapter-4-engineering-and-technical)
-
+<h2>07. Virajda yolun dış kenarı neden daha yüksek?</h2>
+<p>Virajlı yollarda bazen asfalt yüzeyinin bir yana doğru eğimli olduğunu fark etmişsinizdir. Dış kenarın iç kenardan daha yüksek tasarlanmasına <strong>dever</strong> denir.</p>
+<p>Bu eğim, taşıt virajı dönerken oluşan yanal etkiyi karşılamaya yardımcı olur. Ne kadar dever verileceği; kurp yarıçapı, tasarım hızı ve lastik-yol sürtünmesi gibi etkenlere göre belirlenir. Yani virajdaki bu eğim, yalnızca suyu kenara akıtmak için değildir.</p>
+<div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/speed-management/speed-concepts-informational-guide/chapter-4-engineering-and-technical">ABD Federal Karayolu İdaresi – Yatay kurpların tasarımı</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
-<span class="not-etiket">Yol üstyapısı · Islak hava güvenliği</span>
-
-## 08. Tekerlek izlerinde biriken su neden tehlikelidir?
-
-Ağır taşıt trafiği ve kaplamadaki kalıcı deformasyonlar, yol yüzeyinde tekerlek izi kanalları oluşturabilir. Yağış sırasında bu kanallarda su birikmesi, lastik ile kaplama arasındaki temas koşullarını bozabilir.
-
-Su filminin kalınlaşması, lastik-yol sürtünmesini azaltarak frenlemeyi zorlaştırabilir ve suda kızaklama riskini artırabilir. Bu nedenle tekerlek izi deformasyonları yalnızca sürüş konforu açısından değil, yüzey drenajı ve trafik güvenliği açısından da önemlidir.
-
-<div class="kaynak">
-
-**Kaynak:** [ABD Federal Karayolu İdaresi – Yağış, yol drenajı ve yol güvenliği](https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety)
-
+<article class="not-karti">
+<img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg" alt="Otobüs durağında ağır taşıt yükleri nedeniyle oluşmuş asfalt tekerlek izi" loading="lazy">
+<figcaption>Tekrarlı tekerlek yüklerinin kaplamada oluşturduğu iz · Fotoğraf: Atan2 / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+<div class="not-icerik">
+<span class="not-etiket">Yol üstyapısı · Islak hava</span>
+<h2>08. Tekerlek izlerinde su birikmesi neden önemlidir?</h2>
+<p>Kaplamada zamanla oluşan tekerlek izi kanalları yağmur suyunun yol yüzeyinde birikmesine neden olabilir. Özellikle suyun tahliye edilemediği kesimlerde bu durum sürüş güvenliğini etkiler.</p>
+<p>Lastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu yüzden tekerlek izi yalnızca konforla ilgili bir bozukluk değil; drenaj ve güvenlik açısından da takip edilmesi gereken bir üstyapı sorunudur.</p>
+<div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety">ABD Federal Karayolu İdaresi – Yağış ve yol güvenliği</a></div>
 </div>
-:::
+</article>
 
-::: {.not-karti}
+<article class="not-karti">
+<img class="not-gorsel" src="https://www.thehenryford.org/_next/image?q=75&url=https%3A%2F%2Fthfemu.s3.amazonaws.com%2FCollectionImages%2F_detail%2Fphotos%2Fthf5681.jpg&w=3840" alt="1920 yılında kullanılan erken dönem üç renkli trafik sinyalinin müze koleksiyonundaki örneği" loading="lazy">
+<figcaption>1920 tarihli üç renkli trafik sinyali · Koleksiyon: The Henry Ford</figcaption>
+<div class="not-icerik">
 <span class="not-etiket">Ulaşım tarihi · Trafik kontrolü</span>
-
-## 09. İlk elektrikli trafik sinyalleri yalnızca iki renkten oluşuyordu!
-
-1914 yılında Cleveland'da kullanılan erken dönem elektrikli trafik sinyalleri kırmızı ve yeşil ışıklardan oluşuyordu. Bu sistemde ışıklar, trafik görevlisi tarafından bir kontrol noktasından yönetiliyordu.
-
-1920 yılında Detroit'te kullanılan üç renkli trafik sinyaliyle sarı ışık da sisteme dâhil oldu. Böylece sürücülere kırmızı ışığa geçiş öncesinde uyarı verilmesini sağlayan yaklaşımın erken örneklerinden biri ortaya çıktı.
-
-Günlük hayatta sıradan gördüğümüz trafik ışıkları, aslında uzun bir mühendislik ve trafik yönetimi gelişiminin sonucudur.
-
-<div class="kaynak">
-
-**Kaynaklar:** [ABD Federal Karayolu İdaresi – Trafik işaretleri ve sinyalizasyonun tarihsel gelişimi](https://mutcd.fhwa.dot.gov/kno-history.htm) · [Cleveland Polis Müzesi – İlk elektrikli trafik sinyalleri](https://www.clevelandpolicemuseum.org/historical/early-electric-traffic-signals/)
-
+<h2>09. Trafik ışıkları da zaman içinde değişti</h2>
+<p>Bugün alıştığımız kırmızı-sarı-yeşil düzeni ilk günden beri böyle değildi. Elektrikli trafik sinyallerinin ilk örneklerinde kırmızı ve yeşil ışık kullanılıyordu.</p>
+<p>1920'de Detroit'te William Potts'un geliştirdiği üç renkli ve dört yönlü sinyal, sarı ışığın da trafik kontrolüne katıldığı önemli örneklerden biri oldu. Sarı ışık, sürücüye ışığın değişmek üzere olduğunu haber veriyordu.</p>
+<div class="kaynak">Kaynak: <a href="https://www.thehenryford.org/collections/explore/artifact/227457">The Henry Ford – First Tri-Color, Four-Directional Traffic Signal, 1920</a></div>
 </div>
-:::
+</article>
 
 :::
 
-<div class="notlar-son">
-
-Bu sayfa, ulaştırma mühendisliğine dair kısa notların ve saha gözlemlerinin bir araya getirildiği yaşayan bir bilgi alanıdır. Yeni konular ve daha ayrıntılı teknik yazılar zaman içinde eklenecektir.
-
-</div>
+<div class="notlar-son">Bu sayfa zaman içinde yeni saha gözlemleri ve kısa teknik notlarla güncellenecek. İlginç bir yol detayı gördüğünüzde, belki de arkasında anlatmaya değer bir mühendislik konusu vardır.</div>

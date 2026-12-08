@@ -1,79 +1,52 @@
 ---
-title: "Beton Teknolojisi: Bileşenlerinden Kalite Kontrolüne"
-subtitle: "Çimento, karışım tasarımı, taze beton, dayanım ve durabilite"
+title: "Beton Teknolojisi"
+subtitle: "Betonun bileşenleri, karışım oranlama, dayanım ve kalite kontrol"
 author: "Berke Ediz"
-description: "Betonun bileşenleri, hidratasyonu, karışım tasarımı, taze ve sertleşmiş beton özellikleri ile kalite kontrolü üzerine mühendislik rehberi."
+description: "Beton teknolojisinin temel ilkeleri ve standartların doğru kullanımına ilişkin teknik notlar."
 categories:
-  - "Malzeme Bilimi"
-  - "Beton Teknolojisi"
+  - Malzeme Bilimi
+  - Beton Teknolojisi
 ---
 
-```{=html}
-<p>Beton, inşaat mühendisliğinde yaygın kullanılan ancak çok fazlı ve heterojen yapısı nedeniyle karmaşık davranış gösteren bir kompozittir. Bu rehber; çimento hidratasyon kimyası, karışım tasarımı, taze beton reolojisi, kür, mekanik özellikler, boyutsal kararlılık, durabilite ve istatistiksel kalite kontrol konularını ele alır.</p>
-<h2>1. Betonun Doğası ve Bileşenleri</h2>
-<p>Beton; daha rijit ve elastik davranan agrega iskeleti ile zamana ve yüke bağlı davranış gösterebilen çimento hamuru matrisinden oluşur.</p>
-<h3>1.1. Portland Çimentosu ve Hidratasyon Kimyası</h3>
-<p>Portland çimentosu klinkerinin ana oksitleri <span class="math inline">\(\mathrm{CaO}\)</span>, <span class="math inline">\(\mathrm{SiO_2}\)</span>, <span class="math inline">\(\mathrm{Al_2O_3}\)</span>, <span class="math inline">\(\mathrm{Fe_2O_3}\)</span> ve alçı taşından gelen <span class="math inline">\(\mathrm{SO_3}\)</span>'tür. Alçı taşı kimyasal formülü <span class="math inline">\(\mathrm{CaSO_4\cdot2H_2O}\)</span>'dur. Serbest <span class="math inline">\(\mathrm{CaO}\)</span> ve <span class="math inline">\(\mathrm{MgO}\)</span> yüksek miktarda bulunduğunda geç sönme, genleşme ve çatlamaya neden olabilir.</p>
-<table class="table table-striped"><thead><tr><th>Bileşen</th><th>Formül</th><th>Kısaltma</th><th>Kütlece oran</th><th>Özellik</th></tr></thead><tbody>
-<tr><td>Trikalsiyum silikat (Alit)</td><td>\(3\mathrm{CaO}\cdot\mathrm{SiO_2}\)</td><td>\(\mathrm{C_3S}\)</td><td>50–70%</td><td>Hızlı hidratasyon ve erken dayanım.</td></tr>
-<tr><td>Dikalsiyum silikat (Belit)</td><td>\(2\mathrm{CaO}\cdot\mathrm{SiO_2}\)</td><td>\(\mathrm{C_2S}\)</td><td>15–30%</td><td>Yavaş hidratasyon, ileri yaş dayanımı.</td></tr>
-<tr><td>Trikalsiyum alüminat</td><td>\(3\mathrm{CaO}\cdot\mathrm{Al_2O_3}\)</td><td>\(\mathrm{C_3A}\)</td><td>5–10%</td><td>Yüksek erken hidratasyon ısısı.</td></tr>
-<tr><td>Tetrakalsiyum alüminoferrit</td><td>\(4\mathrm{CaO}\cdot\mathrm{Al_2O_3}\cdot\mathrm{Fe_2O_3}\)</td><td>\(\mathrm{C_4AF}\)</td><td>5–15%</td><td>Klinkerleşme sıcaklığını düşürür, gri renge katkı verir.</td></tr>
-</tbody></table>
-<p>Silikatların suyla reaksiyonu C-S-H jeli ve kalsiyum hidroksit (CH) oluşturur. Dayanım ve bağlayıcılığı esas olarak C-S-H sağlar. <span class="math inline">\(\mathrm{C_3A}\)</span> reaksiyonunu düzenlemek için alçı taşı eklenir; etrenjit oluşumu ani prizi önlemeye yardımcı olur. Kaynakta verilen hidratasyon ısısı bağıntısı:</p>
-<div class="math display">\[Q_h\;(\mathrm{cal/g})=136(\%\mathrm{C_3S})+62(\%\mathrm{C_2S})+200(\%\mathrm{C_3A})+30(\%\mathrm{C_4AF})\]</div>
-<h3>1.2. Hidrate Çimento Hamurunun Mikroyapısı</h3>
-<p>100 g kuru çimentonun tam hidratasyonu için yaklaşık 23 g kimyasal bağlı su ve 19,0 ml jel suyu gerekir. Tam hidratasyon için verilen yaklaşık kütlece <span class="math inline">\(s/ç=0{,}42\)</span> verilir. Bağlantılı kapiler boşluklar geçirimlilik, donma direnci ve dayanımı etkiler.</p>
-<h3>1.3. Agregalar</h3>
-<p>Agregalar beton hacminin %65–75'ini oluşturur. Tane şekli, yüzey dokusu ve granülometri işlenebilirliği ve hamur ihtiyacını etkiler. Tasarımda agrega nemi SSD referansına göre düzeltilir; fırın kurusu, hava kurusu, doygun yüzey kuru ve ıslak durumlar net karışım suyunu değiştirir. İnce agregadaki su menisküsleri kum kabarmasına (bulking) neden olabilir. Doğal agregalarda özgül ağırlık genellikle 2,4–2,8; basınç dayanımı 65–270 MPa, elastisite modülü 6,9–69 GPa aralığındadır. Isıl genleşme katsayısı yaklaşık <span class="math inline">\((7–13)\times10^{-6}/^\circ\mathrm C\)</span> aralığındadır.</p>
-<h3>1.4. Kimyasal ve Mineral Katkılar</h3>
-<ul><li>Hava sürükleyiciler kararlı mikro hava kabarcıkları oluşturarak işlenebilirliği ve donma-çözülme direncini destekler.</li><li>Su azaltıcılar ve süperakışkanlaştırıcılar çimento taneciklerini dağıtarak aynı kıvamın daha az suyla elde edilmesini sağlar.</li><li>Priz hızlandırıcılar ve geciktiriciler priz ve erken dayanım gelişimini düzenler.</li><li>Uçucu kül, silis dumanı ve doğal puzolanlar CH ile tepkimeye girerek ek C-S-H jeli oluşumuna katkıda bulunur. Kaynakta şematik reaksiyon: <div class="math display">\[x\,\mathrm{CH}+y\,\mathrm S+z\,\mathrm H\longrightarrow\mathrm{C}_{x}\mathrm{S}_{y}\mathrm{H}_{x+z}\]</div></li></ul>
-<h2>2. Beton Karışım Tasarımı</h2>
-<p>Karışım tasarımı ekonomi, yerleştirilebilirlik, dayanım ve durabilite dengesine göre malzeme ve miktarların belirlenmesidir.</p>
-<h3>2.1. TS 802 ve ACI Tasarım Adımları</h3>
-<ol><li><strong>Maksimum agrega boyutu:</strong> <span class="math inline">\(D_{\max}\)</span>; kiriş/kolon en küçük boyutunun 1/5'i, döşeme kalınlığının 1/3'ü ve donatılar arası net aralığın 3/4'ünden küçük seçilir.</li><li><strong>Granülometri ve kıvam:</strong> TS 802'ye göre 3. ve 4. bölgeler uygun, zorunlu hâllerde 2. bölge kullanılabilir, 5. bölge yasak olarak belirtilir. Pompalanan betonlarda FM 2,30–3,10 aralığındadır.</li><li><strong>Su/çimento oranı:</strong> Hedef ortalama dayanım <span class="math inline">\(f_{cm}=f_{ck}+1{,}48\sigma\)</span> ve çevresel etki sınıfının maksimum <span class="math inline">\(s/ç\)</span> sınırı birlikte kontrol edilir.</li><li><strong>Mutlak hacim hesabı:</strong> Kaynak denklemindeki terimler:
-<div class="math display">\[\frac{c}{\rho_c}+\frac{p}{\rho_p}+\frac{k}{\rho_k}+w+\frac{W_a}{\bar\rho_a}+10A=1000\;\mathrm{dm^3}\]</div></li></ol>
-<p><span class="math inline">\(c,p,k,W_a\)</span> çimento, mineral katkı, kimyasal katkı ve agrega kütlelerini; <span class="math inline">\(\rho\)</span> yoğunlukları; <span class="math inline">\(w\)</span> su hacmini, <span class="math inline">\(A\)</span> hava içeriğini ifade eder.</p>
-<h3>2.2. Nem Düzeltmesi ve Deneme Harmanı</h3>
-<p>SSD ağırlıkları gerçek agrega nemine göre düzeltilir. Deneme harmanında çökme, birim ağırlık, hava içeriği ve verim kontrol edilir. Karışım tasarımı kaynaklarında her 10 mm çökme değişimi için su miktarında 2,5 kg; her %1 hava değişimi için 3 kg/m³ düzeltme belirtilir.</p>
-<h2>3. Taze Betonun Reolojisi, İşlenebilirlik ve Priz</h2>
-<p>Newtonyen sıvı için <span class="math inline">\(\tau=\eta\,d\gamma/dt\)</span>; Bingham modeli için <span class="math inline">\(\sigma-\sigma_0=\lambda_p\,d\varepsilon/dt\)</span> bağıntıları kullanılır. İşlenebilirlik yerleştirme kolaylığı ve ayrışmaya karşı direnci kapsar. Ayrışma iri tanelerin harçtan ayrılması; terleme ise katı taneler çökerken suyun yüzeye yükselmesidir. Priz akışkanlıktan rijitliğe geçiştir. Yalancı priz yeniden karıştırmayla geri dönebilir; ani priz ise <span class="math inline">\(\mathrm{C_3A}\)</span>'nın çok hızlı reaksiyonuyla oluşabilir. Yarı hidratlı alçı taşı <span class="math inline">\(\mathrm{CaSO_4\cdot\frac12H_2O}\)</span>, kalsiyum karbonat <span class="math inline">\(\mathrm{CaCO_3}\)</span> olarak gösterilir.</p>
-<h2>4. Betonun Kürü ve Hidratasyonun Yönetimi</h2>
-<p>Kür, hidratasyonun sürmesi için nem ve sıcaklığın kontrolüdür. Buharlaşma bağıl nem, ortam sıcaklığı, rüzgâr ve beton-çevre sıcaklık farkına bağlıdır. Temel yöntemler yüzeye su sağlama (göllendirme, püskürtme, ıslak örtü), nem kaybını önleme (kür membranı veya polietilen örtü) ve buhar kürüdür. Aralıklı sulamada betonun kuruması yüzey çatlaklarına yol açabilir.</p>
-<h2>5. Sertleşmiş Betonun Mekanik Özellikleri</h2>
-<p>Betonun çekme ve kesme dayanımı basınç dayanımına göre düşüktür. Bazı beton mekaniği kaynaklarında içsel sürtünme açısı yaklaşık <span class="math inline">\(\phi\approx20^\circ\)</span> ve kırılma düzlemi açısı <span class="math inline">\(\alpha=45^\circ-\phi/2\)</span> olarak verilir. Jel/boşluk oranı ve dayanım bağıntıları:</p>
-<div class="math display">\[X=\frac{2{,}1\alpha C V_c}{\alpha C V_c+V_o+A_o}\qquad\text{ve}\qquad\sigma_c=AX^n\]</div>
-<p>Yarma çekme deneyi:</p><div class="math display">\[\sigma_t=\frac{2P}{\pi LD}\]</div>
-<p>Dört noktalı eğilmede kırılma orta üçte birlik bölgede ise:</p><div class="math display">\[\sigma_r=\frac{PL}{bd^2}\]</div>
-<p>Kırılma bu bölgenin dışında ancak açıklığın %5'i içinde ise:</p><div class="math display">\[\sigma_r=\frac{3Pa}{bd^2}\]</div>
-<p>Normal ağırlıklı beton için kullanılan ampirik elastisite modülü bağıntısı <span class="math inline">\(E=0{,}043\rho^{1{,}5}\sqrt{\sigma_c}\)</span> olarak verilir. Poisson oranı 0,15–0,20 aralığındadır; kayma ve hacimsel modüller:</p>
-<div class="math display">\[G=\frac{E}{2(1+\mu)}\qquad K=\frac{E}{3(1-2\mu)}\]</div>
-<p>Dört elemanlı viskoelastik modelde <span class="math inline">\(\varepsilon_t=\varepsilon_e+\varepsilon_d+\varepsilon_v\)</span> kullanılır.</p>
-<h2>6. Boyutsal Kararlılık (Rötre ve Sünme)</h2>
-<p>Plastik rötre yüzeyden buharlaşan suyun terleme suyunu aşmasıyla; kuruma rötresi sertleşmiş betondaki nem kaybıyla oluşur. Otojen rötre hidratasyonun içsel suyu tüketmesiyle, karbonatlaşma rötresi ise hidrate çimentonun atmosferik <span class="math inline">\(\mathrm{CO_2}\)</span> ile reaksiyonuyla gelişir. Sünme sürekli yük altındaki zamana bağlı şekil değiştirmedir; temel sünme ve kuruma sünmesi bileşenlerinden oluşur.</p>
-<h2>7. Betonun Durabilitesi</h2>
-<p>Doygun ortamda Darcy yasası:</p><div class="math display">\[\frac{dq}{dt}=\frac{K\,\Delta H\,A}{L\,\mu}\]</div>
-<p>Başlıca bozulma mekanizmaları yıkanma ve çiçeklenme, sülfat etkisi, donma-çözülme, agrega sağlamlığı/aşınma ve alkali-agrega reaksiyonudur. Donma sırasında su hacmi yaklaşık %9 artar. Alkali eşdeğeri hesabında <span class="math inline">\(\%\mathrm{Na_2O}+0{,}658\,\%\mathrm{K_2O}\)</span> ifadesi kullanılır; reaktif silisli agregalar genleşen jel oluşumuna ve çatlamaya neden olabilir.</p>
-<h2>8. Standartlar ve İstatistiksel Kalite Kontrol</h2>
-<p>TS EN 206-1; beton bileşenleri, taze ve sertleşmiş özellikler, üretim kontrolü ve uygunluk kriterlerini tanımlar. Çevresel etki sınıfları X0, XC, XS, XD, XF ve XA gruplarını kapsar. TS EN 206 kapsamında kimlik deneyleri için:</p>
-<div class="math display">\[f_{cm}>f_{ck}+4\ \mathrm{N/mm^2}\qquad f_{ci}>f_{ck}-4\ \mathrm{N/mm^2}\]</div>
-<p>Dayanım normal dağılımla modellenir. Varyasyon katsayısı:</p><div class="math display">\[V=\frac{s}{\mu}\times100\%\]</div>
-<p>ACI yaklaşımında hedef ortalama dayanım, standart sapma ve varyasyon katsayısı üzerinden belirlenir:</p><div class="math display">\[\sigma_{cr}=\sigma'_c+t s\qquad\text{veya}\qquad\sigma_{cr}=\frac{\sigma'_c}{1-tV}\]</div>
-<p>ACI yapı yönetmeliğinde, sonuçların \(\sigma'_c-3{,}5\;\mathrm{MPa}\) altına düşme olasılığı ve ardışık üç deney ortalamasının \(\sigma'_c\) altına düşme olasılığı 1/100 ile sınırlandırılır. Kaynakta verilen koşullu hedef dayanım bağıntısı:
-<div class="math display">\[
-\sigma_{cr}=\begin{cases}
-\sigma'_c-3{,}5+2{,}33s, & s<3{,}5\;\mathrm{MPa}\\[4pt]
-\sigma'_c+\dfrac{2{,}33s}{3}, & s\geq3{,}5\;\mathrm{MPa}
-\end{cases}
-\]</div>
-Varyasyon katsayısı küçüldükçe hedeflenen ortalama dayanım azalır; sıkı kalite kontrol daha ekonomik beton üretimini destekler. Üretim sürekliliğinin izlenmesinde bireysel dayanım, 5'li hareketli ortalama ve 10'lu hareketli aralık grafikleri kullanılır. Hareketli aralık ifadesi \(R_M=\sigma_{cr}v_1d_2\) olarak verilmiştir; iki silindir için \(0{,}0564\sigma_{cr}\), üç silindir için \(0{,}08465\sigma_{cr}\) değerleri belirtilmiştir.</p>
-<h2>Kaynakça ve başvurulan standartlar</h2>
-<ul>
-<li>American Concrete Institute. <em>ACI 318-19: Building Code Requirements for Structural Concrete</em>, özellikle Bölüm 5.3 (beton dayanımına ilişkin kabul ve hedef ortalama dayanım hükümleri). <a href="https://www.concrete.org/frequentlyaskedquestions.aspx?faqid=739" target="_blank" rel="noopener">ACI teknik açıklaması</a>.</li>
-<li>American Concrete Institute. <em>ACI 214R-11: Guide to Evaluation of Strength Test Results of Concrete</em>. Beton basınç dayanımı sonuçlarının istatistiksel değerlendirilmesi.</li>
-<li>American Concrete Institute. <em>ACI 308R-16: Guide to External Curing of Concrete</em>. Kür uygulamalarının değerlendirilmesi.</li>
-<li>ASTM International. <em>ASTM C39/C39M</em>. Silindirik beton numunelerinin basınç dayanımı deneyi.</li>
-<li>Türk Standardları Enstitüsü. <em>TS 802</em> ve <em>TS EN 206</em>. Beton karışım tasarımı ve beton özellikleri/uygunluk hükümleri. Uygulamada ilgili güncel baskılar esas alınmalıdır.</li>
-</ul>
-<p><small>Bu sayfa eğitim ve teknik bilgilendirme amaçlıdır. Karışım tasarımı ve yapısal uygulamalarda geçerli standartların güncel hükümleri ile proje koşulları esas alınmalıdır.</small></p>
-```
+## Kapsam
+
+Beton; agrega iskeleti, çimento esaslı bağlayıcı hamur, su ve gerektiğinde mineral veya kimyasal katkılardan oluşan çok fazlı bir kompozit malzemedir. Beton teknolojisi; bileşenlerin özelliklerini, karışımın oranlanmasını, taze betonun işlenebilirliğini, hidratasyonu, sertleşmiş betonun mekanik davranışını ve dayanıklılığını birlikte değerlendirir.
+
+## Karışım tasarımının temel yaklaşımı
+
+Karışım oranları yalnızca hedef basınç dayanımına göre belirlenmez. İşlenebilirlik, yerleştirme ve sıkıştırma yöntemi, agrega granülometrisi, çevresel etki sınıfı, geçirimsizlik ve dayanıklılık gereksinimleri de birlikte dikkate alınır. ACI PRC-211.1-22, normal ve yüksek yoğunluklu betonlar için mutlak hacim esaslı bir oranlama yaklaşımı ve deneme harmanlarıyla doğrulama yöntemini açıklar.
+
+Karışım tasarımından elde edilen miktarlar ilk tahmindir. Gerçek malzemelerle yapılan laboratuvar ve saha deneme harmanları üzerinden kıvam, hava içeriği, birim hacim kütle ve sertleşmiş beton özellikleri kontrol edilerek oranlar gerektiğinde düzeltilir.
+
+## Dayanım kavramları: f'c, f'cr ve standart sapma
+
+- **f'c:** Proje veya şartnamede belirtilen karakteristik basınç dayanımıdır.
+- **f'cr:** Karışım oranlarının belirlenmesinde hedeflenen gerekli ortalama basınç dayanımıdır. İstatistiksel değişkenlik nedeniyle f'c değerinden daha yüksek seçilir.
+- **s:** Uygun ve karşılaştırılabilir dayanım deneylerinden elde edilen örnek standart sapmadır. Dayanım değişkenliğini MPa cinsinden ifade eder.
+
+Gerekli ortalama dayanımın seçilmesi ile sertleşmiş betonun kabul deneyleri aynı işlem değildir. Birincisi karışımın hedef ortalama dayanımını belirler; ikincisi üretilen betonun şartname ve kod kabul ölçütlerini karşılayıp karşılamadığını değerlendirir.
+
+### ACI formülleri hakkında önemli not
+
+Önceki taslakta yer alan tek satırlı ve olasılık ifadeleriyle karışmış bağıntılar kaldırılmıştır. ACI'nin önceki baskılarında, yeterli deney kaydı bulunduğunda f'c değeri 35 MPa ve altında olan betonlar ile 35 MPa üzerindeki betonlar için farklı denklem çiftleri kullanılmış; her çiftte daha büyük f'cr değeri esas alınmıştır. Bu eşitlikler, ilgili baskının deney kayıtlarına ilişkin koşulları ve tanımları dikkate alınmadan güncel koda doğrudan taşınmamalıdır.
+
+Bu nedenle bu sayfada ACI CODE-318-25'in tam metni ve ilgili güncel hükümleri doğrudan karşılaştırılmadan sayısal f'cr denklemi yayımlanmamaktadır. ACI CODE-318-25 güncel yapısal beton kodudur; ACI PRC-211.1-22 ise beton karışım oranlarının belirlenmesi için rehberdir. Standart baskısı ve kullanım amacı her denklemle birlikte belirtilmelidir.
+
+## Taze ve sertleşmiş beton
+
+Taze betonun işlenebilirliği; su/bağlayıcı malzeme oranı, agrega boyutu ve gradasyonu, bağlayıcı miktarı, katkılar ve yerleştirme yöntemiyle ilişkilidir. Ayrışma, iri agreganın harçtan ayrılması; terleme ise katı parçacıklar çökerken suyun yüzeye yükselmesidir.
+
+Hidratasyon, çimento esaslı bağlayıcıların suyla reaksiyona girerek zaman içinde sertleşen bir yapı oluşturmasıdır. Kür, hidratasyonun devamı için sıcaklık ve nem koşullarının yönetilmesini sağlar. Sertleşmiş betonun dayanımı kadar geçirimsizlik, donma-çözülme, sülfat etkisi, alkali-agrega reaksiyonu ve rötre gibi durabilite başlıkları da önemlidir.
+
+## Deney ve kalite kontrol
+
+Beton üretiminde taze beton ve sertleşmiş beton deneyleri birlikte değerlendirilir. Basınç dayanımı deneyinde silindirik numunelerin hazırlanması, kürlenmesi ve yüklenmesi için ASTM C39/C39M gibi ilgili deney standartlarına başvurulur. Deney sonuçlarının istatistiksel yorumu, örnek sayısı ve numunelerin aynı üretim koşullarını temsil edip etmediği dikkate alınarak yapılmalıdır.
+
+## Başvurulan güncel kaynaklar
+
+- [ACI CODE-318-25 — Building Code for Structural Concrete](https://www.concrete.org/topicsinconcrete/318buildingcodeportal.aspx) — yapısal betonun malzeme, tasarım ve detaylandırma gerekleri.
+- [ACI PRC-211.1-22 — Selecting Proportions for Normal-Density and High-Density Concrete](https://www.concrete.org/store/productdetail.aspx?ItemID=211122&Language=English&Units=US_Units) — karışım oranlama yöntemi ve deneme harmanları.
+- [ACI — How is the required strength selected, measured, and obtained?](https://www.concrete.org/frequentlyaskedquestions.aspx?faqid=739) — belirtilen dayanım, gerekli ortalama dayanım, üretim değişkenliği ve ASTM C39 ilişkisi.
+- [ASTM C39/C39M](https://www.astm.org/c0039_c0039m.html) — silindirik beton numunelerinde basınç dayanımı deneyi.
+
+<small>Bu sayfa eğitim ve teknik bilgilendirme amaçlıdır. Proje tasarımı, üretim şartnamesi veya uygunluk kararı için ilgili standartların geçerli baskıları, proje şartları ve yetkili mühendis değerlendirmesi esas alınmalıdır.</small>

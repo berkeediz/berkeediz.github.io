@@ -52,6 +52,7 @@ format:
     smooth-scroll: true
     code-copy: true
     lang: tr
+    include-in-header: _includes/google-site-verification.html
 
 lang: tr
 execute:

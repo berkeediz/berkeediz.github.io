@@ -1,0 +1,54 @@
+---
+title: "Özgeçmiş"
+subtitle: "Berke Ediz · İnşaat Mühendisi"
+description: "Berke Ediz'in eğitim geçmişi, mesleki deneyimleri, mühendislik projeleri ve teknik yetkinlikleri."
+---
+
+## Profil
+
+İnşaat mühendisliği lisans eğitimini Ege Üniversitesi'nde tamamlamış, Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı'nda yüksek lisans eğitimine devam eden mühendis. Ulaştırma mühendisliği, trafik analizi, bilgisayarlı görü, saha mühendisliği ve yapısal analiz konularına odaklanır.
+
+## Eğitim
+
+**Dokuz Eylül Üniversitesi**  
+İnşaat Mühendisliği · Ulaştırma Anabilim Dalı · Yüksek Lisans
+
+**Ege Üniversitesi**  
+İnşaat Mühendisliği · %100 İngilizce · Lisans
+
+## Mesleki Deneyim
+
+**Beyoğlu A.Ş. — Saha Mühendisi**  
+*Kasım 2024 – Şubat 2025*  
+Çiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.
+
+**Gülermak — Stajyer Mühendis**  
+*Buca Metro Projesi · Ağustos – Eylül 2024*  
+TBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.
+
+**Barma Mühendislik — Stajyer Mühendis**  
+*Yapısal Tasarım ve Analiz · Ağustos – Eylül 2022*  
+SAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları.
+
+## Projeler
+
+- **YOLOv8 ile araç tespiti ve şerit bazlı sayım:** Video tabanlı nesne tespiti, takip, bölge tanımlama ve sanal çizgi üzerinden araç sayımı.
+- **Kaza kaynaklı şerit kapanması:** Trafik akım teorisi, kuyruk oluşumu ve şok dalgası davranışının video gözlemleri ve literatür üzerinden değerlendirilmesi.
+- **Altı katlı betonarme yapı analizi:** SAP2000 ile taşıyıcı sistem modellemesi, yük kombinasyonları, deprem etkileri ve betonarme eleman tasarımı.
+- **Toplu taşıma araştırma önerisi:** Sınırlı duraklı otobüs hizmetleri ve filo büyüklüğünün veri destekli değerlendirilmesi.
+
+## Teknik Yetkinlikler
+
+| Alan | Araçlar ve yöntemler |
+|---|---|
+| Ulaştırma ve trafik | PTV Vissim, PTV Visum, trafik akım analizi |
+| Programlama ve bilgisayarlı görü | Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++ |
+| İstatistik ve veri analizi | Minitab 17, SPSS, hipotez testleri, olasılık dağılımları |
+| Yapısal analiz | SAP2000, Sta4Cad, AutoCAD, Revit |
+| Saha ve yapım yönetimi | Metraj, hakediş, imalat takibi, kalite kontrol |
+
+## İletişim
+
+- E-posta: [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/)
+- [GitHub](https://github.com/berkeediz)

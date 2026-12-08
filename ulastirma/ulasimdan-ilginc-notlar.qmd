@@ -3,7 +3,7 @@ title: "Ulaştırmadan İlginç Notlar"
 subtitle: "Yolun üzerinde fark ettiğimiz küçük ayrıntılardan, trafik akımının büyük sorularına."
 author: "Berke Ediz"
 date: 2026-12-08
-image: ../assets/otobus-duragi-deformasyon.jpg
+image: https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg
 description: "Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar."
 categories:
   - Ulaştırma Mühendisliği
@@ -40,7 +40,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 ::: {.notlar-grid}
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="../assets/otobus-duragi-deformasyon.jpg" alt="Otobüs durağında tekrarlı tekerlek yükleriyle oluşmuş asfalt deformasyonu" loading="lazy"><figcaption>Otobüs durağındaki tekerlek izi deformasyonu · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg" alt="Otobüs durağında tekrarlı tekerlek yükleriyle oluşmuş asfalt deformasyonu" loading="lazy"><figcaption>Portland, Oregon’da otobüs durağındaki tekerlek izi · Fotoğraf: Atan2 / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Portlandroadrut.jpg" target="_blank" rel="noopener">Fotoğraf ve lisans</a> · CC BY-SA 4.0</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Saha gözlemi · Yol üstyapısı</span>
 <h2>01. Otobüs durağında asfaltın izini takip edin</h2>
@@ -104,7 +104,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="../assets/traffic-flow-relationships.jpg" alt="Araç yoğunluğu, ortalama hız ve trafik hacmi arasındaki ilişkileri gösteren üç grafik" loading="lazy"><figcaption>Trafik hacmi, hız ve yoğunluk arasındaki temel ilişkiler · Görsel: Berke Ediz arşivi</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://magic.tongji.edu.cn/__local/A/0D/79/0B5DA1E963AC0CD61E34CF57834_90E93D35_3C84C.png" alt="Araç yoğunluğu, ortalama hız ve trafik hacmi arasındaki ilişkileri gösteren üç grafik" loading="lazy"><figcaption>Trafik akımının temel diyagramları · Görsel: Tongji Üniversitesi, MAGIC Veri Seti · <a href="https://magic.tongji.edu.cn/english/ACHIEVEMENTS/MAGIC_Dataset.htm" target="_blank" rel="noopener">Kaynak</a></figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Trafik mühendisliği · Temel ilişki</span>
 <h2>05. Trafik hacmi, yoğunluk ve hız birlikte okunmalı</h2>
@@ -129,7 +129,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="../assets/dever-yol-kurbu.jpg" alt="Yatay kurpta dever verilmiş yolda ilerleyen kamyon" loading="lazy"><figcaption>Yatay kurpta dever uygulaması · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Banked_ramp_from_CA-92_east_to_I-880_north.jpg" alt="Yatay kurpta dever verilmiş yolda ilerleyen kamyon" loading="lazy"><figcaption>Kaliforniya, CA-92 ile I-880 bağlantısında banketli rampa · Fotoğraf: Coolcaesar / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Banked_ramp_from_CA-92_east_to_I-880_north.jpg" target="_blank" rel="noopener">Fotoğraf ve lisans</a> · CC BY-SA 4.0</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Karayolu geometrisi · Yatay kurp</span>
 <h2>07. Virajda yolun dış kenarı neden daha yüksek?</h2>
@@ -140,12 +140,12 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="../assets/tekerlek-izinde-su.jpg" alt="Yağış sonrası kaplamadaki tekerlek izi boyunca birikmiş su" loading="lazy"><figcaption>Tekerlek izi içinde biriken yağmur suyu · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/200907201000_Vattenplaningsrisk.jpg" alt="Yağış sonrası kaplamadaki tekerlek izi boyunca birikmiş su" loading="lazy"><figcaption>Banketli kurp girişinde yetersiz drenaj eğimi nedeniyle biriken su · Fotoğraf: Easyrider / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:200907201000_Vattenplaningsrisk.jpg" target="_blank" rel="noopener">Kaynak</a> · Kamu malı</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Yol üstyapısı · Islak hava</span>
-<h2>08. Tekerlek izlerinde su birikmesi neden önemlidir?</h2>
-<p>Kaplamada zamanla oluşan tekerlek izi kanalları yağmur suyunun yol yüzeyinde birikmesine neden olabilir. Özellikle suyun tahliye edilemediği kesimlerde bu durum sürüş güvenliğini etkiler.</p>
-<p>Lastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu yüzden tekerlek izi yalnızca konforla ilgili bir bozukluk değil; drenaj ve güvenlik açısından da takip edilmesi gereken bir üstyapı sorunudur.</p>
+<h2>08. Viraj girişinde biriken su neden tehlikelidir?</h2>
+<p>Viraj girişlerinde veya yolun drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu yüzeyde birikebilir. Fotoğraftaki örnekte, banketli kurbun girişinde suyun yeterince tahliye edilememesi büyük bir su birikintisi oluşturmuş.</p>
+<p>Lastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu nedenle yol yüzeyindeki suyun nasıl tahliye edildiği, özellikle kurplarda, yalnızca konfor değil doğrudan güvenlik meselesidir.</p>
 <div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety">ABD Federal Karayolu İdaresi – Yağış ve yol güvenliği</a></div>
 </div>
 </article>

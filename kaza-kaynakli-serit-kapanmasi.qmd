@@ -1,0 +1,11 @@
+---
+title: "Kaza Kaynaklı Şerit Kapanması"
+description: "Bu çalışma Ulaştırma bölümüne taşınmıştır."
+format:
+  html:
+    toc: false
+---
+
+<meta http-equiv="refresh" content="0; url=ulastirma/kaza-kaynakli-serit-kapanmasi.html">
+
+Bu çalışmanın güncel adresi: [Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi](ulastirma/kaza-kaynakli-serit-kapanmasi.html).

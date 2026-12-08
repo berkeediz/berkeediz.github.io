@@ -1,0 +1,13 @@
+---
+title: "Malzeme Bilimi"
+description: "Beton teknolojisi ve yapı malzemeleri üzerine teknik içerikler, deneyler ve kalite kontrol yaklaşımları."
+listing:
+  contents: malzeme-bilimi/
+  sort: "date desc"
+  type: grid
+  categories: true
+  filter-ui: true
+  fields: [image, title, description, date, categories]
+---
+
+Bu bölümde beton ve yapı malzemelerinin bileşenleri, üretim süreçleri, mekanik davranışları ve kalite kontrolüne ilişkin teknik notlar yer alıyor.

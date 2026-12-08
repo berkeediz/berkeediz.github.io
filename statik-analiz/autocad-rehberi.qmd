@@ -19,6 +19,13 @@ Bu rehber, AutoCAD'i inşaat mühendisliği ve mimari proje çizimi için kullan
 
 ## 1. Arayüzü Tanımak
 
+<figure>
+  <img src="https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/images/GUID-0892D401-B2EA-498F-9769-83BAD7C5A42A.png" alt="AutoCAD 2025 ana arayüzü; şerit menü, çizim alanı ve durum çubuğu" style="width:100%;height:auto;border:1px solid #d8dee8;border-radius:10px;">
+  <figcaption>AutoCAD arayüzünden örnek: üstteki şerit menü komutları sekme ve panellerde toplar; alttaki durum çubuğu çizim yardımcılarına erişim sağlar. Görüntü: Autodesk.</figcaption>
+</figure>
+
+## 1. Arayüzü Tanımak
+
 | Bölüm | Görevi |
 |---|---|
 | **Uygulama menüsü / Dosya** | Aç, kaydet, farklı kaydet, yazdır, dışa aktar |
@@ -60,6 +67,13 @@ Her çizime sıfırdan başlamak yerine kendi şablonunuzu hazırlayın ve `.dwt
 - Önemli aşamalarda `SAVEAS` ile numaralı kopya alın (`proje_v1`, `proje_v2`).
 - Eski AutoCAD sürümüyle çalışacak birine gönderecekseniz `SAVEAS` ile uygun eski DWG biçimini seçin.
 - Dosya bozulursa `RECOVER` ile onarmayı deneyin; `.bak` ve otomatik kayıt dosyaları son çare olabilir.
+
+## 3. Çizim Yardımcıları
+
+<figure>
+  <img src="https://cdn.jwplayer.com/thumbs/63UjeCWQ-1920.jpg" alt="AutoCAD çizim alanı ve durum çubuğunda Grid ve Snap araçları" style="width:100%;height:auto;border:1px solid #d8dee8;border-radius:10px;">
+  <figcaption>Çizim alanında imleç ve ızgara görünümü. Grid, Snap, Ortho, Polar ve Object Snap seçenekleri durum çubuğundan yönetilebilir. Görüntü: AutoCAD 2025 eğitim videosundan kare.</figcaption>
+</figure>
 
 ## 3. Çizim Yardımcıları
 
@@ -151,6 +165,13 @@ Layer, çizimin omurgasıdır. Doğru kurulmuş bir layer yapısı; kolay seçim
 
 ### 5.1. Layer kuralları
 
+<figure>
+  <img src="https://gifluent.com/wp-content/uploads/2024/11/Layer-Featured-Image-2048x1402.png" alt="AutoCAD Layer Properties Manager panelinde layer listesi ve özellik sütunları" style="width:100%;height:auto;border:1px solid #d8dee8;border-radius:10px;">
+  <figcaption>Layer Properties Manager; katman görünürlüğü, kilidi, rengi, çizgi tipi, çizgi kalınlığı ve plot ayarları tek listede yönetilir. Görüntü: GIFluent, AutoCAD arayüzü.</figcaption>
+</figure>
+
+### 5.1. Layer kuralları
+
 1. Her nesne türü kendi layer'ında olmalı (aks, kolon, duvar, ölçü, yazı…).
 2. Renk, çizgi tipi ve çizgi kalınlığını **nesne üzerinde değil, layer üzerinde** belirleyin; nesne özelliklerini `ByLayer` bırakın.
 3. `0` layer'ı **boş bırakılır** veya yalnızca blok tanımı için kullanılır.
@@ -195,6 +216,13 @@ Aks çizgisi ekranda düz çizgi gibi görünüyorsa sorun genelde **ölçektedi
 `STYLE` (ST) komutuyla yazı stili oluşturulur. Türkçe karakterler (ğ, ş, İ, ı) bazı SHX yazı tiplerinde bozuk çıkabilir; **TrueType** yazı tipi (örneğin Arial) veya Türkçe destekleyen bir yazı tipi tercih edin.
 
 **Yazı yüksekliği hesabı:** Yazdırılan çıktıda okunur yazı yüksekliği genellikle **2,5 mm** veya **3,5 mm**'dir. Model uzayında bu yüksekliğe ulaşmak için çarpım gerekir (bkz. Bölüm 8.2).
+
+### 6.2. Ölçü stili
+
+<figure>
+  <img src="https://api.pageplace.de/preview/DT0400.9780443299728_A49203172/preview-9780443299728_A49203172.pdf#page=32" alt="AutoCAD ölçülendirme ve arayüz araçlarının yer aldığı eğitim sayfası" style="width:100%;height:auto;border:1px solid #d8dee8;border-radius:10px;">
+  <figcaption>Annotate sekmesi, ölçü ve açıklama araçlarını bir araya getirir. Bu görsel arayüzdeki araç gruplarını tanımak için kullanılmıştır. Kaynak: AutoCAD eğitim materyali.</figcaption>
+</figure>
 
 ### 6.2. Ölçü stili
 
@@ -252,6 +280,13 @@ Mimari altlığı veya başka disiplinin çizimini kopyalamak yerine `XREF` ile 
 ## 8. Ölçek ve Pafta (Layout) Hazırlığı
 
 Profesyonel çalışma düzeni: **Model uzayında gerçek ölçüde (1:1) çizin, Layout (paper space) içinde ölçekleyip yazdırın.**
+
+### 8.1. Layout oluşturma adımları
+
+<figure>
+  <img src="https://forums.autodesk.com/t5/image/serverpage/image-id/1012951i5A9727C31265970F?v=v2" alt="AutoCAD Page Setup penceresinde PDF yazıcısı, kağıt boyutu ve plot ölçeği ayarları" style="width:100%;height:auto;border:1px solid #d8dee8;border-radius:10px;">
+  <figcaption>Page Setup örneği: PDF yazıcısı, kağıt ölçüsü, plot alanı ve 1:1 kâğıt ölçeği burada belirlenir. Görüntü: Autodesk Community.</figcaption>
+</figure>
 
 ### 8.1. Layout oluşturma adımları
 

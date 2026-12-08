@@ -1,0 +1,13 @@
+---
+title: "Statik Analiz ve Betonarme Yapı Modelleme"
+description: "SAP2000 ile betonarme taşıyıcı sistemlerin modellenmesi, deprem etkileri ve yapısal analiz çalışmaları."
+listing:
+  contents: statik-analiz/
+  sort: "date desc"
+  type: grid
+  categories: true
+  filter-ui: true
+  fields: [image, title, description, date, categories]
+---
+
+Bu bölümde betonarme taşıyıcı sistemlerin sayısal modellenmesi, yük tanımları, deprem etkileri ve yapısal analiz üzerine yaptığım çalışmaları paylaşıyorum. Her proje sayfasında kullanılan yöntemleri, model görsellerini ve mevcut proje çıktılarından seçilmiş belgeleri bulabilirsiniz.

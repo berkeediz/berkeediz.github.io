@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Berke Ediz">
+<meta name="description" content="Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı, yol üstyapısı ve ulaşım planlaması üzerine dokuz kısa bilgi.">
+
+<title>Ulaştırmadan İlginç Notlar – Berke Ediz</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-22b17b667a88d201911c30c3c1047fb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-G6P9VRE4MH"></script>
+
+<script type="text/plain" cookie-consent="tracking">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-G6P9VRE4MH', { 'anonymize_ip': true});
+</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"tr"
+  });
+});
+</script> 
+  
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="google-site-verification" content="O_dWMtIjt1sFLoWXTJX_8NQAbugl-w5geSu10DjbXMw">
+
+
+<link rel="stylesheet" href="../styles.css">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Internet sitesi">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Berke Ediz</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Gezinmeyi değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Hakkımda</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ulaştırma" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ulaştırma</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ulaştırma">    
+        <li>
+    <a class="dropdown-item" href="../ulastirma.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/kaza-kaynakli-serit-kapanmasi.html">
+ <span class="dropdown-text">Kaza Kaynaklı Şerit Kapanması</span></a>
+  </li>  
+    
+        <li>
+    <a class="dropdown-item" href="./ulasimdan-ilginc-notlar.html">
+ <span class="dropdown-text">Ulaştırmadan İlginç Notlar</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../statik-analiz.html"> 
+<span class="menu-text">Statik Analiz</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../assets/Berke_Ediz_CV.pdf" target="_blank"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/berke-ediz-463a79191/" target="_blank"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/berkeediz" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:berkeediz.ksk@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="E-posta">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ulaştırmadan İlginç Notlar</h1>
+<p class="subtitle lead">Ulaşım sistemlerinin arkasındaki mühendislik ayrıntılarına kısa bir bakış</p>
+<div class="quarto-categories">
+<div class="quarto-category">Ulaştırma Mühendisliği</div>
+<div class="quarto-category">Teknik Notlar</div>
+</div>
+</div>
+<div><div class="description">Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı, yol üstyapısı ve ulaşım planlaması üzerine dokuz kısa bilgi.</div></div>
+<div class="quarto-title-meta">
+<div>
+<div class="quarto-title-meta-heading">Yazar</div>
+<div class="quarto-title-meta-contents"><p>Berke Ediz</p></div>
+</div>
+<div>
+<div class="quarto-title-meta-heading">Yayınlanma Tarihi</div>
+<div class="quarto-title-meta-contents"><p class="date">8 Aralık 2026</p></div>
+</div>
+</div>
+</header>
+
+<style>
+.notlar-giris{padding:1.35rem 1.5rem;margin:0 0 1.35rem;border:1px solid var(--bs-border-color);border-left:5px solid var(--bs-primary);border-radius:1rem;background:var(--bs-tertiary-bg)}
+.notlar-giris p:last-child{margin-bottom:0}
+.notlar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;margin:1.25rem 0 2rem}
+.not-karti{height:100%;padding:1.3rem;border:1px solid var(--bs-border-color);border-radius:1rem;background:var(--bs-body-bg);box-shadow:0 5px 18px rgba(20,35,50,.045)}
+.not-etiket{display:inline-block;margin-bottom:.75rem;padding:.25rem .6rem;border-radius:999px;background:var(--bs-tertiary-bg);color:var(--bs-primary);font-size:.72rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase}
+.not-karti h2{margin-top:0;margin-bottom:.75rem;font-size:1.18rem;line-height:1.35}
+.not-karti p{line-height:1.68}
+.not-karti .kaynak{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--bs-border-color);font-size:.82rem}
+.not-karti .kaynak p{margin-bottom:0}
+.not-karti a{overflow-wrap:anywhere}
+.notlar-son{padding-top:.75rem;border-top:1px solid var(--bs-border-color);color:var(--bs-secondary-color);font-size:.9rem}
+</style>
+
+<div class="notlar-giris">
+<p>Ulaşım sistemleri yalnızca yollar, araçlar ve duraklardan ibaret değildir. Yol yüzeyindeki küçük bir deformasyon, sürücülerin güzergâh tercihleri ya da trafikte yayılan bir yavaşlama dalgası, sistemin nasıl çalıştığı hakkında önemli ipuçları verebilir.</p>
+<p>Bu sayfada günlük hayatta karşılaşabileceğimiz örnekleri, temel kavramları ve ulaştırma mühendisliğinden dikkat çekici araştırma sonuçlarını bir araya getiriyorum.</p>
+</div>
+
+<div class="notlar-grid">
+<article class="not-karti">
+<span class="not-etiket">Saha gözlemi · Yol üstyapısı</span>
+<h2>01. Bir otobüsün nerede durduğunu asfaltın izlerinden anlayabilir misiniz?</h2>
+<p>Otobüs duraklarında tekrarlanan ağır taşıt yükleri, frenleme ve yeniden hızlanma hareketleri asfalt kaplamada zamanla deformasyon oluşturabilir. Otobüs tekerleklerinin sık kullandığı hatlarda tekerlek izleri; durma ve frenleme bölgelerinde ise yüzey itilmeleri ve dalgalanmalar görülebilir.</p>
+<p>Bu izlerin konumu ve biçimi incelenerek otobüslerin durağa hangi hattan yanaştığı ve genellikle hangi bölgede durduğu hakkında fikir edinilebilir. Kaplamadaki deformasyon tek başına kesin bir duruş noktası göstermez; saha gözlemi ve araç hareketleriyle birlikte değerlendirilmelidir.</p>
+<div class="kaynak"><strong>Kaynaklar:</strong> <a href="https://nacto.org/publication/transit-street-design-guide/station-stop-elements/bus-pads/" target="_blank" rel="noopener">NACTO – Otobüs duraklarında kaplama ve durak alanları</a> · <a href="https://www.vicroads.vic.gov.au/-/media/files/technical-documents-new/miscellaneous-guidelines/shoulderbusstopguidelinesmar2007.ashx" target="_blank" rel="noopener">Victoria Ulaştırma İdaresi – Otobüs durağı tasarım rehberi</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Ulaşım teorisi · Ağ analizi</span>
+<h2>02. Yeni bir yol bağlantısı trafiği daha kötü hâle getirebilir mi?</h2>
+<p>Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda kullanıcıların güzergâh tercihlerini değiştirdiğini ve ağdaki denge yolculuk sürelerini artırabildiğini açıklar.</p>
+<p>Bunun temelinde sürücülerin kendi yolculuk sürelerini en aza indirmeye çalışması vardır. Her sürücü için avantajlı görünen seçimler, bütün ağ açısından daha uzun yolculuk süreleri doğurabilir. Bu sonuç her yeni yol projesinde ortaya çıkmaz; ağın yapısına, bağlantıların özelliklerine ve trafik dağılımına bağlıdır.</p>
+<p><strong>Bu paradoksu</strong> ileride yayımlayacağım ayrı bir yazıda, örnek bir yol ağı ve matematiksel hesaplamalar üzerinden daha ayrıntılı inceleyeceğim.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://doi.org/10.1287/trsc.1050.0127" target="_blank" rel="noopener">Braess, Nagurney ve Wakolbinger – Trafik Planlaması Üzerine Bir Paradoks</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Ulaşım planlaması · Yol kapasitesi</span>
+<h2>03. Daha fazla yol yapmak trafiği artırabilir mi?</h2>
+<p>Yeni yollar ve ilave şeritler kısa vadede ulaşım kapasitesini artırabilir. Ancak kapasite artışı, daha önce başka ulaşım türlerini kullanan kişilerin otomobile yönelmesine, yolculukların farklı saatlere veya güzergâhlara kaymasına da neden olabilir.</p>
+<p>Bu durum <strong>uyarılmış talep</strong> olarak adlandırılır. Böylece yeni kapasitenin bir bölümü zaman içinde oluşan ek trafik tarafından kullanılabilir. Bu nedenle trafik sorunlarını değerlendirirken yalnızca yol kapasitesine değil, yolculuk talebine ve ulaşım seçeneklerine de bakmak gerekir.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://doi.org/10.1257/aer.101.6.2616" target="_blank" rel="noopener">Duranton ve Turner – ABD Şehirlerinde Karayolu Sıkışıklığının Temel Yasası (2011)</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Trafik akımı · Şok dalgaları</span>
+<h2>04. Trafik sıkışıklığı için mutlaka kaza olması gerekir mi?</h2>
+<p>Yoğun trafikte öndeki bir sürücünün küçük bir hız değişikliği yapması, arkadaki sürücülerin de frenlemesine yol açabilir. Sürücülerin tepki süreleri ve takip mesafeleri nedeniyle bu küçük değişimler büyüyerek dur-kalk hareketine dönüşebilir.</p>
+<p>Böyle bir sıkışıklık dalgası, araçların ilerleme yönünün tersine doğru yayılabilir. Yani araçlar ileri giderken trafik kuyruğu geriye doğru hareket edebilir. Trafik akımındaki bu kararsızlık, belirgin bir kaza veya yol çalışması olmadan da sıkışıklık oluşmasına yol açabilir.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://doi.org/10.1088/1367-2630/10/3/033001" target="_blank" rel="noopener">Sugiyama ve çalışma arkadaşları – Darboğaz olmadan trafik sıkışıklığı oluşumu (2008)</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Trafik mühendisliği · Temel bağıntılar</span>
+<h2>05. Trafik hacmi, yoğunluk ve hız nasıl ilişkilidir?</h2>
+<p>Trafik akımını tanımlayan temel değişkenlerden trafik hacmi, yoğunluk ve hız arasında basit ama önemli bir ilişki bulunur:</p>
+<p class="math display">\[q = k \times u\]</p>
+<p>Burada <strong>q</strong> trafik hacmini (araç/saat), <strong>k</strong> trafik yoğunluğunu (araç/km), <strong>u</strong> ise uzay ortalama hızı (km/saat) ifade eder.</p>
+<p>Bu bağıntı, trafik hacminin yalnızca araç sayısına bağlı olmadığını gösterir. Aynı trafik hacmi, farklı hız ve yoğunluk bileşimleriyle gerçekleşebilir. Bu nedenle bir yolun performansını değerlendirirken bu üç değişken birlikte incelenmelidir.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://www.civil.iitb.ac.in/tvm/nptel/512_FundRel.html" target="_blank" rel="noopener">Hindistan Teknoloji Enstitüsü Bombay – Trafik akımının temel ilişkileri</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Yol güvenliği · Kavşak tasarımı</span>
+<h2>06. Dönel kavşaklar neden daha güvenli olabilir?</h2>
+<p>Modern dönel kavşaklarda kavşağa yaklaşan araçların hızını düşüren geometrik düzenlemeler bulunur. Kavşak içindeki dolaşım düzeni de geleneksel kesişimlere göre araçların çatışma noktalarını azaltır.</p>
+<p>Daha düşük hızlar ve daha az çatışma noktası, özellikle ağır yaralanmalı ve ölümlü kazaların azaltılmasına katkı sağlayabilir. Bununla birlikte güvenlik performansı kavşak geometrisine, trafik hacmine, yaya ve bisikletli düzenlemelerine bağlıdır.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts" target="_blank" rel="noopener">ABD Federal Karayolu İdaresi – Dönel kavşaklar ve yol güvenliği</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Karayolu geometrisi · Yatay kurp</span>
+<h2>07. Virajlarda yolun kenarları neden farklı yüksekliktedir?</h2>
+<p>Bazı yatay kurplarda yolun dış kenarı iç kenarından daha yüksek olacak şekilde tasarlanır. <strong>Dever</strong> adı verilen bu düzenleme, taşıt virajı takip ederken ortaya çıkan yanal etkilerin karşılanmasına yardımcı olur.</p>
+<p>Dever ve lastik-yol arasındaki sürtünme birlikte değerlendirilir. Uygun dever tasarımı, özellikle yüksek hızlı yollarda taşıtın viraj içindeki hareketinin daha güvenli ve dengeli olmasına katkı sağlar. Dever miktarı belirlenirken kurp yarıçapı, tasarım hızı ve yolun özellikleri dikkate alınır.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://highways.dot.gov/safety/speed-management/speed-concepts-informational-guide/chapter-4-engineering-and-technical" target="_blank" rel="noopener">ABD Federal Karayolu İdaresi – Yatay kurplar ve dever</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Yol üstyapısı · Islak hava güvenliği</span>
+<h2>08. Tekerlek izlerinde biriken su neden tehlikelidir?</h2>
+<p>Ağır taşıt trafiği ve kaplamadaki kalıcı deformasyonlar, yol yüzeyinde tekerlek izi kanalları oluşturabilir. Yağış sırasında bu kanallarda su birikmesi, lastik ile kaplama arasındaki temas koşullarını bozabilir.</p>
+<p>Su filminin kalınlaşması, lastik-yol sürtünmesini azaltarak frenlemeyi zorlaştırabilir ve suda kızaklama riskini artırabilir. Bu nedenle tekerlek izi deformasyonları yalnızca sürüş konforu açısından değil, yüzey drenajı ve trafik güvenliği açısından da önemlidir.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety" target="_blank" rel="noopener">ABD Federal Karayolu İdaresi – Yağış, yol drenajı ve yol güvenliği</a></div>
+</article>
+
+<article class="not-karti">
+<span class="not-etiket">Ulaşım tarihi · Trafik kontrolü</span>
+<h2>09. İlk elektrikli trafik sinyalleri yalnızca iki renkten oluşuyordu!</h2>
+<p>1914 yılında Cleveland'da kullanılan erken dönem elektrikli trafik sinyalleri kırmızı ve yeşil ışıklardan oluşuyordu. Bu sistemde ışıklar, trafik görevlisi tarafından bir kontrol noktasından yönetiliyordu.</p>
+<p>1920 yılında Detroit'te kullanılan üç renkli trafik sinyaliyle sarı ışık da sisteme dâhil oldu. Böylece sürücülere kırmızı ışığa geçiş öncesinde uyarı verilmesini sağlayan yaklaşımın erken örneklerinden biri ortaya çıktı.</p>
+<p>Günlük hayatta sıradan gördüğümüz trafik ışıkları, uzun bir mühendislik ve trafik yönetimi gelişiminin sonucudur.</p>
+<div class="kaynak"><strong>Kaynak:</strong> <a href="https://mutcd.fhwa.dot.gov/kno-history.htm" target="_blank" rel="noopener">ABD Federal Karayolu İdaresi – Trafik işaretleri ve sinyalizasyonun tarihçesi</a></div>
+</article>
+</div>
+
+<div class="notlar-son">Bu sayfa, ulaştırma mühendisliğine dair kısa notların ve saha gözlemlerinin bir araya getirildiği yaşayan bir bilgi alanıdır. Yeni konular ve daha ayrıntılı teknik yazılar zaman içinde eklenecektir.</div>
+</main> <!-- /main -->
+<script>
+(function () {
+  document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+    const linkUrl = new URL(link.href);
+    if (linkUrl.hostname !== window.location.hostname) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/berkeediz\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Berke Ediz</p>
+</div>   
+    <div class="nav-footer-center">
+
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Çerez tercihleri</a></div></div>
+    <div class="nav-footer-right">
+<p>İzmir, Türkiye</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

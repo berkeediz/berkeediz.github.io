@@ -4,23 +4,24 @@ on:
   push:
     branches:
       - main
+      - release/portfolio-2026-12-08
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: quarto-pages
+  group: quarto-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
+      - name: Check out source branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
@@ -32,6 +33,7 @@ jobs:
         run: python scripts/check_site.py
 
       - name: Publish to GitHub Pages
+        if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

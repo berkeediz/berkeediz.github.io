@@ -72,7 +72,7 @@ categories:
 </section>
 <section id="deprem-etkileri-ve-eleman-tasarımı" class="level2">
 <h2 class="anchored" data-anchor-id="deprem-etkileri-ve-eleman-tasarımı">Deprem etkileri ve eleman tasarımı</h2>
-<p>Hesap raporunda TBDY 2018 esas alınarak deprem tasarım parametrelerinin belirlenmesi, eşdeğer deprem yüklerinin oluşturulması ve etkin göreli kat ötelemelerinin kontrol edilmesi ele alınmıştır. Raporda, tanımlanan model ve yük kombinasyonları altında göreli kat ötelemesi koşulunun sağlandığı belirtilmektedir.</p>
+<p>Hesap raporunda TBDY 2018 esas alınarak deprem tasarım parametrelerinin belirlenmesi, eşdeğer deprem yüklerinin oluşturulması ve etkin göreli kat ötelemelerinin kontrol edilmesi ele alınmıştır. Hesap raporunda göreli kat ötelemesi kontrolleri yer almaktadır. Ancak sayısal periyot, taban kesme kuvveti ve kat ötelemesi değerleri, ilgili rapor tablolarıyla satır satır doğrulanmadan bu sayfada sonuç olarak sunulmamaktadır.</p>
 <p>Analiz sonuçlarından elde edilen iç kuvvetler kullanılarak aşağıdaki eleman gruplarının tasarım süreçleri yürütülmüştür:</p>
 <ul>
 <li>Döşemelerde kalınlık, yük ve donatı hesabı</li>

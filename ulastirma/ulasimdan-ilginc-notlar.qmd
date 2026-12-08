@@ -3,7 +3,7 @@ title: "Ulaştırmadan İlginç Notlar"
 subtitle: "Yolun üzerinde fark ettiğimiz küçük ayrıntılardan, trafik akımının büyük sorularına."
 author: "Berke Ediz"
 date: 2026-12-08
-image: https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg
+image: ../assets/otobus-duragi-deformasyon.jpg
 description: "Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar."
 categories:
   - Ulaştırma Mühendisliği
@@ -38,8 +38,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 ::: {.notlar-grid}
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg" alt="Otobüs durağında otobüs tekerleklerinin geçtiği yerde oluşmuş asfalt tekerlek izi" loading="lazy">
-<figcaption>Portland, ABD'de bir otobüs durağında tekerlek izi deformasyonu · Fotoğraf: Atan2 / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="../assets/otobus-duragi-deformasyon.jpg" alt="Otobüs durağında tekrarlı tekerlek yükleriyle oluşmuş asfalt deformasyonu" loading="lazy"><figcaption>Otobüs durağındaki tekerlek izi deformasyonu · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Saha gözlemi · Yol üstyapısı</span>
 <h2>01. Otobüs durağında asfaltın izini takip edin</h2>
@@ -103,19 +102,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<svg class="not-gorsel sema" viewBox="0 0 640 360" role="img" aria-label="Trafik hacmi, hız ve yoğunluk arasındaki ilişkiyi simgeleyen yol şeması">
-<rect width="640" height="360" rx="18" fill="#eef3f6"/>
-<path d="M0 225 H640" stroke="#526b7c" stroke-width="86"/>
-<path d="M0 225 H640" stroke="#ffffff" stroke-width="4" stroke-dasharray="25 20"/>
-<g fill="#d28b43" stroke="#fff" stroke-width="4">
-<rect x="95" y="173" width="92" height="40" rx="10"/><rect x="278" y="173" width="92" height="40" rx="10"/><rect x="461" y="173" width="92" height="40" rx="10"/>
-</g>
-<g fill="#19354b" font-size="24" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">
-<text x="320" y="75">q = k × u</text>
-<text x="140" y="300">Hacim</text><text x="320" y="300">Yoğunluk</text><text x="507" y="300">Hız</text>
-</g>
-</svg>
-<figcaption>Trafik akımının üç temel değişkeni · Şematik gösterim</figcaption>
+<figure class="not-figure"><img class="not-gorsel" src="../assets/traffic-flow-relationships.jpg" alt="Araç yoğunluğu, ortalama hız ve trafik hacmi arasındaki ilişkileri gösteren üç grafik" loading="lazy"><figcaption>Trafik hacmi, hız ve yoğunluk arasındaki temel ilişkiler · Görsel: Berke Ediz arşivi</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Trafik mühendisliği · Temel ilişki</span>
 <h2>05. Trafik hacmi, yoğunluk ve hız birlikte okunmalı</h2>
@@ -140,19 +127,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<svg class="not-gorsel sema" viewBox="0 0 640 360" role="img" aria-label="Virajda dış kenarı daha yüksek tasarlanmış yolun enkesit şeması">
-<rect width="640" height="360" rx="18" fill="#eef3f6"/>
-<path d="M80 235 L560 145" stroke="#19354b" stroke-width="34" stroke-linecap="round"/>
-<path d="M80 235 L560 145" stroke="#f8f9fa" stroke-width="3" stroke-dasharray="22 18"/>
-<path d="M80 235 L80 275 M560 145 L560 275" stroke="#526b7c" stroke-width="5"/>
-<path d="M80 275 H560" stroke="#8aa0af" stroke-width="3" stroke-dasharray="8 8"/>
-<path d="M320 205 L320 275" stroke="#d28b43" stroke-width="4"/>
-<path d="M305 220 L320 205 L335 220" fill="none" stroke="#d28b43" stroke-width="4"/>
-<g fill="#19354b" font-size="22" font-family="Arial,sans-serif" font-weight="700">
-<text x="90" y="315">İç kenar</text><text x="455" y="115">Dış kenar</text><text x="340" y="245">Dever</text>
-</g>
-</svg>
-<figcaption>Dever verilmiş yol enkesiti · Ölçeksiz şematik çizim</figcaption>
+<figure class="not-figure"><img class="not-gorsel" src="../assets/dever-yol-kurbu.jpg" alt="Yatay kurpta dever verilmiş yolda ilerleyen kamyon" loading="lazy"><figcaption>Yatay kurpta dever uygulaması · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Karayolu geometrisi · Yatay kurp</span>
 <h2>07. Virajda yolun dış kenarı neden daha yüksek?</h2>
@@ -163,8 +138,7 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="https://commons.wikimedia.org/wiki/Special:FilePath/Portlandroadrut.jpg" alt="Otobüs durağında ağır taşıt yükleri nedeniyle oluşmuş asfalt tekerlek izi" loading="lazy">
-<figcaption>Tekrarlı tekerlek yüklerinin kaplamada oluşturduğu iz · Fotoğraf: Atan2 / Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="../assets/tekerlek-izinde-su.jpg" alt="Yağış sonrası kaplamadaki tekerlek izi boyunca birikmiş su" loading="lazy"><figcaption>Tekerlek izi içinde biriken yağmur suyu · Fotoğraf: Berke Ediz arşivi</figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Yol üstyapısı · Islak hava</span>
 <h2>08. Tekerlek izlerinde su birikmesi neden önemlidir?</h2>

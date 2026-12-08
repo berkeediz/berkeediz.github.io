@@ -92,6 +92,21 @@ Doğrudan mesafe girişi (direct distance entry), mimari/inşaat çiziminde en h
 
 ### 4.1. Çizim komutları
 
+<figure>
+  <img src="https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png" alt="AutoCAD Home sekmesi Draw panelinde Line, Polyline, Circle ve Arc araçları" loading="lazy" style="display:block;width:100%;max-width:820px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 1 — LINE ve PLINE araçlarının yeri.</strong> Home sekmesi, Draw panelindeki Line ve Polyline düğmelerini gösterir. Kaynak: <a href="https://www.autodesk.com/learn/ondemand/course/autocad-design-drafting-cert-prep/unit/abtP0THJZxybsrkMWIvhe">Autodesk Learn</a>.</figcaption>
+</figure>
+
+<figure>
+  <img src="https://cdn.educba.com/academy/wp-content/uploads/2020/05/Polyline-in-AutoCAD-4.jpg" alt="AutoCAD'de PLINE komutu etkin; bağlı çizgi geometrisi ve komut istemi" loading="lazy" style="display:block;width:100%;max-width:820px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 2 — PLINE komutunun uygulama anı.</strong> Komut satırında sonraki nokta ve Arc, Close, Halfwidth, Length, Undo, Width seçenekleri görülür. Kaynak: <a href="https://www.educba.com/polyline-in-autocad/">EDUCBA — Polyline in AutoCAD</a>.</figcaption>
+</figure>
+
+**Uygulama adımları**
+1. Bağımsız doğru parçaları için komut satırına `L` yazın; başlangıç ve bitiş noktalarını belirleyin.
+2. Birbirine bağlı tek nesne oluşturmak için `PL` yazın; ardışık noktaları seçin.
+3. Kapalı bir sınır oluşturacaksanız PLINE komutundaki `Close` seçeneğini kullanın.
+
 | Komut | Kısayol | Kullanım |
 |---|---|---|
 | `LINE` | L | Tek tek bağımsız doğru parçaları |
@@ -108,6 +123,27 @@ Doğrudan mesafe girişi (direct distance entry), mimari/inşaat çiziminde en h
 **LINE yerine POLYLINE:** Duvar, kolon veya döşeme kenarı gibi kapalı şekilleri polyline ile çizmek; alan hesabı, tarama ve `OFFSET` işlemlerini çok kolaylaştırır. Ayrı çizgilerle çizilmiş bir şekli `JOIN` veya `PEDIT` > `Join` ile polyline'a çevirebilirsiniz.
 
 ### 4.2. Düzenleme (modify) komutları
+
+<figure>
+  <img src="https://forums.autodesk.com/autodesk/attachments/autodesk/autocad-forum-es/6570/1/Screenshot%202021-05-26%2000.05.25.png" alt="AutoCAD 2020 arayüzünde OFFSET komutu ve Specify through point istemi" loading="lazy" style="display:block;width:100%;max-width:820px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 3 — OFFSET komutunun uygulama anı.</strong> Kaynak çizgi seçildikten sonra paralel kopyanın hangi tarafta oluşturulacağını belirleyen komut istemi görünür. Kaynak: <a href="https://forums.autodesk.com/t5/autocad-todos-los-productos-foro/problematica-al-usar-el-comando-offset/td-p/10340026">Autodesk Community</a>.</figcaption>
+</figure>
+
+**OFFSET uygulaması**
+1. `O` yazıp Enter'a basın ve ofset mesafesini girin.
+2. Kaynak nesneyi seçin.
+3. Paralel kopyanın oluşmasını istediğiniz tarafı tıklayın.
+
+<figure>
+  <img src="https://easywaycad.wordpress.com/wp-content/uploads/2020/08/458fa-t2.jpg" alt="AutoCAD 2021 ekranında TRIM komutu için kesme sınırı, kırpılacak nesne ve önce-sonra örneği" loading="lazy" style="display:block;width:100%;max-width:820px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 4 — TRIM öncesi ve sonrası.</strong> Kesme sınırını aşan çizginin seçilen bölümünün kaldırılması gösterilir. Kaynak: <a href="https://easywaycad.wordpress.com/2020/08/18/trim/">EasyWayCAD — Trim</a> (AutoCAD 2021 ekran görüntüsü).</figcaption>
+</figure>
+
+**TRIM / EXTEND uygulaması**
+1. `TR` komutunu başlatın; sürümünüz sınır seçimi isterse kesme sınırlarını seçip Enter'a basın.
+2. Kaldırılacak çizgi parçasını sınırın doğru tarafında tıklayın.
+3. `EX` komutuyla hedef sınırı seçip Enter'a basın; uzatılacak nesneyi seçin.
+4. Güncel sürümlerde TRIM/EXTEND hızlı mod seçenekleri değişebildiğinden komut satırındaki istemleri takip edin.
 
 | Komut | Kısayol | Ne yapar |
 |---|---|---|
@@ -145,225 +181,26 @@ Doğrudan mesafe girişi (direct distance entry), mimari/inşaat çiziminde en h
 | `ID` | | Noktanın koordinatı |
 | `PROPERTIES` | Ctrl+1 | Özellik paleti; nesneyi sayısal olarak düzenler |
 
-## 4.4. Komutları Uygulama Görselleriyle Öğrenin
+## 4.4. Uygulama Ekran Görüntüleri
 
-Aşağıdaki görseller, AutoCAD'in komut satırı mantığını ve çizim alanında oluşan sonucu birlikte gösteren **özgün şematik uygulama örnekleridir**. Bunlar AutoCAD programından alınmış ekran görüntüleri değildir; gerçek ekran görüntüsü gibi sunulmaması için özellikle şematik olarak işaretlenmiştir. Komut adımları Autodesk'in resmî AutoCAD yardım belgeleriyle uyumludur. Sürümünüze göre komut istemlerinin sırası veya görünümü küçük farklılıklar gösterebilir.
-
-<style>
-.cad-guide { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; margin:1.2rem 0 1.6rem; }
-.cad-card { border:1px solid var(--bs-border-color,#d5dbe3); border-radius:13px; overflow:hidden; background:var(--bs-body-bg,#fff); min-width:0; }
-.cad-card-wide { grid-column:1/-1; }
-.cad-card-head { padding:.8rem 1rem .55rem; border-bottom:1px solid var(--bs-border-color,#d5dbe3); }
-.cad-card-head h3 { font-size:1.02rem; margin:0 0 .25rem; }
-.cad-card-head p { font-size:.88rem; margin:0; color:var(--bs-secondary-color,#667085); }
-.cad-window { margin:.85rem; border-radius:8px; overflow:hidden; background:#1c2532; border:1px solid #465365; }
-.cad-window-bar { display:flex; align-items:center; gap:.35rem; padding:.42rem .6rem; background:#2b3748; color:#e5edf7; font:600 .72rem system-ui,sans-serif; letter-spacing:.02em; }
-.cad-dot { width:7px; height:7px; border-radius:50%; background:#8190a4; display:inline-block; }
-.cad-svg { display:block; width:100%; height:auto; }
-.cad-command { padding:.65rem .8rem; border-top:1px solid #455366; color:#d7e2ef; font: .76rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
-.cad-command strong { color:#9bd3ff; }
-.cad-steps { padding:.1rem 1rem .9rem; font-size:.9rem; }
-.cad-steps ol { margin:.25rem 0 0; padding-left:1.25rem; }
-.cad-steps li { margin:.22rem 0; }
-.cad-note { margin:.55rem 1rem 1rem; padding:.6rem .75rem; border-left:3px solid #6b9dc8; background:var(--bs-tertiary-bg,#f3f6f9); font-size:.84rem; }
-.cad-legend { display:flex; flex-wrap:wrap; gap:.8rem; padding:.4rem .8rem; color:#dce5ef; font: .72rem system-ui,sans-serif; }
-.cad-chip { display:inline-flex; align-items:center; gap:.3rem; }
-.cad-swatch { width:9px; height:9px; display:inline-block; border-radius:2px; }
-@media (max-width:760px) { .cad-guide { grid-template-columns:1fr; } .cad-card-wide { grid-column:auto; } }
-</style>
-
-<div class="cad-guide">
-
-<div class="cad-card">
-  <div class="cad-card-head">
-    <h3>1. LINE ve PLINE — çizgi çizmek</h3>
-    <p>Aynı geometriyi iki farklı nesne mantığıyla oluşturma</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> MODEL SPACE · ÇİZİM ALANI</div>
-    <svg class="cad-svg" viewBox="0 0 560 225" role="img" aria-label="LINE ile ayrı çizgi parçaları ve PLINE ile tek parça bağlı çizgi şeması">
-      <defs><pattern id="cadgrid1" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#344456" stroke-width="1"/></pattern></defs>
-      <rect width="560" height="225" fill="#1c2532"/><rect width="560" height="225" fill="url(#cadgrid1)"/>
-      <path d="M30 25V190M280 25V190" stroke="#68798d" stroke-dasharray="4 5"/>
-      <text x="145" y="28" fill="#cbd7e5" font-size="13" text-anchor="middle">LINE · ayrı nesneler</text>
-      <path d="M45 145L145 65L245 145" fill="none" stroke="#f4f7fb" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="45" cy="145" r="4" fill="#67c7ff"/><circle cx="145" cy="65" r="4" fill="#67c7ff"/><circle cx="245" cy="145" r="4" fill="#67c7ff"/>
-      <text x="145" y="179" fill="#91a3b8" font-size="11" text-anchor="middle">3 ayrı LINE nesnesi</text>
-      <text x="420" y="28" fill="#cbd7e5" font-size="13" text-anchor="middle">PLINE · tek nesne</text>
-      <path d="M315 145L415 65L515 145" fill="none" stroke="#54d6b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="315" cy="145" r="4" fill="#54d6b0"/><circle cx="415" cy="65" r="4" fill="#54d6b0"/><circle cx="515" cy="145" r="4" fill="#54d6b0"/>
-      <rect x="310" y="55" width="210" height="100" rx="6" fill="none" stroke="#54d6b0" stroke-dasharray="4 4" opacity=".55"/>
-      <text x="415" y="179" fill="#91a3b8" font-size="11" text-anchor="middle">1 bağlı PLINE nesnesi</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> LINE ↵<br>Specify first point: 0,0 ↵<br>Specify next point: @100,0 ↵<br>Specify next point: @0,60 ↵<br>Specify next point: ↵<br><br><strong>Command:</strong> PLINE ↵<br>Specify start point: 0,0 ↵<br>Specify next point: @100,0 ↵<br>Specify next point: @0,60 ↵</div>
-  </div>
-  <div class="cad-steps"><ol><li><code>LINE</code> komutunda her parça ayrı nesne olur.</li><li><code>PLINE</code> komutunda ardışık parçalar tek nesnede birleşir.</li><li>Aks, sınır ve kapalı kontur çizimlerinde PLINE; bağımsız yardımcı çizgilerde LINE tercih edin.</li></ol></div>
-  <div class="cad-note">İpucu: Polyline'ın kapalı olup olmadığını <code>Properties</code> panelinde kontrol edebilir; alan/tarama işlemleri için kapalı sınır kullanabilirsiniz.</div>
-</div>
-
-<div class="cad-card">
-  <div class="cad-card-head">
-    <h3>2. OFFSET — paralel kopya oluşturmak</h3>
-    <p>Duvar kalınlığı, kiriş kenarı ve aks yardımcı çizgileri</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> MODIFY · OFFSET</div>
-    <svg class="cad-svg" viewBox="0 0 560 225" role="img" aria-label="Tek duvar çizgisinden 20 birim mesafeyle paralel duvar çizgisi oluşturma şeması">
-      <defs><pattern id="cadgrid2" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#344456" stroke-width="1"/></pattern><marker id="cadarr2" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#ffca77" stroke-width="1"/></marker></defs>
-      <rect width="560" height="225" fill="#1c2532"/><rect width="560" height="225" fill="url(#cadgrid2)"/>
-      <path d="M90 62V170" stroke="#9eb0c4" stroke-width="4"/>
-      <path d="M130 62V170" stroke="#54d6b0" stroke-width="4"/>
-      <path d="M90 115H130" stroke="#ffca77" stroke-width="1.6" marker-start="url(#cadarr2)" marker-end="url(#cadarr2)"/>
-      <text x="110" y="101" fill="#ffca77" font-size="13" text-anchor="middle">20</text>
-      <path d="M90 181H130" stroke="#91a3b8" stroke-dasharray="3 3"/>
-      <text x="260" y="83" fill="#cbd7e5" font-size="13">1 · Kaynak çizgi seçilir</text>
-      <path d="M250 88L150 95" stroke="#91a3b8" stroke-width="1.2"/>
-      <text x="260" y="122" fill="#cbd7e5" font-size="13">2 · Mesafe = 20</text>
-      <text x="260" y="161" fill="#cbd7e5" font-size="13">3 · Hangi tarafa?</text>
-      <text x="110" y="201" fill="#91a3b8" font-size="11" text-anchor="middle">Paralel iki kenar</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> OFFSET ↵<br>Specify offset distance: 20 ↵<br>Select object to offset: [çizgiyi seç]<br>Specify point on side to offset: [sağ tarafı seç] ↵</div>
-  </div>
-  <div class="cad-steps"><ol><li><code>O</code> yazıp Enter'a basın.</li><li>Ofset mesafesini çizim biriminizde girin (örnekte 20).</li><li>Kaynak çizgiyi/nesneyi seçin ve kopyanın oluşacağı tarafı tıklayın.</li><li>İşlemi bitirmek için Enter'a basın.</li></ol></div>
-  <div class="cad-note">Önemli: Çizim birimi cm ise 20 = 20 cm; mm ise 20 = 20 mm'dir. Önce <code>UNITS</code> ayarınızı doğrulayın.</div>
-</div>
-
-<div class="cad-card cad-card-wide">
-  <div class="cad-card-head">
-    <h3>3. TRIM ve EXTEND — fazlalığı kesmek, çizgiyi sınıra uzatmak</h3>
-    <p>Bir kesme sınırı kullanarak çizgileri temizleme</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> MODIFY · TRIM / EXTEND</div>
-    <svg class="cad-svg" viewBox="0 0 900 255" role="img" aria-label="TRIM öncesi kesme sınırını aşan çizgiler ve TRIM sonrası sınıra kadar kısaltılmış çizgiler">
-      <defs><pattern id="cadgrid3" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#344456" stroke-width="1"/></pattern></defs>
-      <rect width="900" height="255" fill="#1c2532"/><rect width="900" height="255" fill="url(#cadgrid3)"/>
-      <text x="220" y="27" text-anchor="middle" fill="#cbd7e5" font-size="14">ÖNCE · sınırı aşan çizgiler</text>
-      <rect x="125" y="58" width="190" height="145" fill="none" stroke="#54d6b0" stroke-width="4"/>
-      <path d="M70 105H370M70 155H370" stroke="#f28a8a" stroke-width="3"/>
-      <path d="M450 30V225" stroke="#718197" stroke-width="1" stroke-dasharray="5 5"/>
-      <text x="675" y="27" text-anchor="middle" fill="#cbd7e5" font-size="14">SONRA · sınırda temiz bitiş</text>
-      <rect x="575" y="58" width="190" height="145" fill="none" stroke="#54d6b0" stroke-width="4"/>
-      <path d="M575 105H765M575 155H765" stroke="#f28a8a" stroke-width="3"/>
-      <text x="220" y="231" text-anchor="middle" fill="#91a3b8" font-size="11">Yeşil: kesme sınırı · Kırmızı: düzenlenecek çizgiler</text>
-      <text x="675" y="231" text-anchor="middle" fill="#91a3b8" font-size="11">TRIM fazlalıkları kaldırır · EXTEND sınırına uzatır</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> TRIM ↵<br>[Gerekiyorsa kesme sınırlarını seçin] ↵<br>Select object to trim: [fazlalığa tıklayın] ↵<br><br><strong>Command:</strong> EXTEND ↵<br>[Sınır kenarlarını seçin] ↵<br>Select object to extend: [uzatılacak çizgiye tıklayın] ↵</div>
-  </div>
-  <div class="cad-steps"><ol><li><code>TR</code> komutunu başlatın. Sürümünüz sınır seçimini sorarsa sınırları seçip Enter'a basın; Quick modda nesneyi doğrudan seçebilirsiniz.</li><li>Kesilecek parçanın, sınırın hangi tarafında kalacağını doğru yerden tıklayın.</li><li><code>EX</code> komutunda hedef sınırı seçin ve Enter'a basın; ardından uzatılacak çizgiyi seçin.</li><li>Birçok güncel sürümde TRIM/EXTEND hızlı mod seçenekleri değişebilir; komut satırındaki istemi takip edin.</li></ol></div>
-  <div class="cad-note">Kısayol: TRIM komutu sırasında Shift tuşunu basılı tutarak seçimle EXTEND davranışına geçebilirsiniz. Bu seçenek Autodesk'in güncel yardımında da açıklanır.</div>
-</div>
-
-<div class="cad-card">
-  <div class="cad-card-head">
-    <h3>4. LAYER — çizimi katmanlara ayırmak</h3>
-    <p>Her eleman grubunu ayrı yönetmek</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> LAYER PROPERTIES MANAGER · TEMSİLİ LİSTE</div>
-    <svg class="cad-svg" viewBox="0 0 560 230" role="img" aria-label="AutoCAD katman yöneticisini temsil eden layer tablosu">
-      <rect width="560" height="230" fill="#e9edf2"/>
-      <rect width="560" height="35" fill="#cbd4df"/>
-      <text x="14" y="23" font-size="12" fill="#253449" font-weight="bold">Layer Properties Manager</text>
-      <rect x="12" y="45" width="536" height="25" fill="#dbe2ea"/>
-      <g fill="#39495c" font-size="10" font-weight="bold"><text x="20" y="61">ON</text><text x="75" y="61">LAYER NAME</text><text x="240" y="61">COLOR</text><text x="325" y="61">LINETYPE</text><text x="445" y="61">LINEWEIGHT</text></g>
-      <g font-size="11" fill="#243244">
-        <rect x="12" y="72" width="536" height="32" fill="#f7f9fb"/><text x="24" y="93">●</text><text x="75" y="93">AKS</text><rect x="240" y="82" width="16" height="10" fill="#d7a73f"/><text x="325" y="93">CENTER</text><text x="445" y="93">0.13 mm</text>
-        <rect x="12" y="104" width="536" height="32" fill="#e8edf3"/><text x="24" y="125">●</text><text x="75" y="125">KOLON</text><rect x="240" y="114" width="16" height="10" fill="#e36f62"/><text x="325" y="125">Continuous</text><text x="445" y="125">0.50 mm</text>
-        <rect x="12" y="136" width="536" height="32" fill="#f7f9fb"/><text x="24" y="157">●</text><text x="75" y="157">OLCU</text><rect x="240" y="146" width="16" height="10" fill="#64a6db"/><text x="325" y="157">Continuous</text><text x="445" y="157">0.18 mm</text>
-        <rect x="12" y="168" width="536" height="32" fill="#e8edf3"/><text x="24" y="189">●</text><text x="75" y="189">YAZI</text><rect x="240" y="178" width="16" height="10" fill="#8a77c9"/><text x="325" y="189">Continuous</text><text x="445" y="189">0.18 mm</text>
-      </g>
-      <path d="M12 72H548M12 104H548M12 136H548M12 168H548M12 200H548" stroke="#c1ccd8"/>
-    </svg>
-  </div>
-  <div class="cad-steps"><ol><li><code>LA</code> veya <code>LAYER</code> yazıp Layer Properties Manager'ı açın.</li><li><strong>New Layer</strong> ile <code>AKS</code>, <code>KOLON</code>, <code>KIRIS</code>, <code>OLCU</code>, <code>YAZI</code> gibi katmanlar oluşturun.</li><li>Her katmana renk, çizgi tipi ve çizgi kalınlığı atayın.</li><li>Çizim yapmadan önce doğru katmanı <strong>Set Current</strong> ile etkinleştirin; nesne özelliklerini mümkün olduğunca <code>ByLayer</code> bırakın.</li></ol></div>
-  <div class="cad-note">Örnek değerler başlangıç şablonu içindir; ofisinizin CAD standardı ve pafta ölçeği farklı çizgi kalınlıkları gerektirebilir.</div>
-</div>
-
-<div class="cad-card">
-  <div class="cad-card-head">
-    <h3>5. DIMLINEAR — ölçü koymak</h3>
-    <p>Ölçüyü geometriye bağlayarak doğru boyutu göstermek</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> ANNOTATE · DIMENSIONS</div>
-    <svg class="cad-svg" viewBox="0 0 560 230" role="img" aria-label="Dikdörtgen planın yatay ve düşey ölçülendirme çizgileri">
-      <defs><marker id="cadarr5" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#f7ca79"/></marker></defs>
-      <rect width="560" height="230" fill="#1c2532"/>
-      <rect x="150" y="70" width="250" height="110" fill="none" stroke="#f0f4f8" stroke-width="3"/>
-      <path d="M150 70V35M400 70V35M150 42H400" stroke="#f7ca79" stroke-width="1.5" marker-start="url(#cadarr5)" marker-end="url(#cadarr5)"/>
-      <text x="275" y="29" fill="#f7ca79" font-size="14" text-anchor="middle">500</text>
-      <path d="M400 70H455M400 180H455M445 70V180" stroke="#f7ca79" stroke-width="1.5" marker-start="url(#cadarr5)" marker-end="url(#cadarr5)"/>
-      <text x="466" y="128" fill="#f7ca79" font-size="14">220</text>
-      <text x="275" y="128" fill="#91a3b8" font-size="12" text-anchor="middle">PLAN / GEOMETRİ</text>
-      <text x="275" y="207" fill="#91a3b8" font-size="11" text-anchor="middle">Örnek ölçüler çizim birimidir; ölçekli paftada yazı boyutu DIMSTYLE ile ayarlanır.</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> DIMLINEAR ↵<br>Specify first extension line origin: [ilk köşe / Endpoint]<br>Specify second extension line origin: [ikinci köşe / Endpoint]<br>Specify dimension line location: [ölçünün konumu] ↵</div>
-  </div>
-  <div class="cad-steps"><ol><li><code>DLI</code> yazıp Enter'a basın.</li><li>İlk ve ikinci ölçü başlangıç noktasını <code>OSNAP Endpoint</code> ile seçin.</li><li>Ölçü çizgisinin yerleşeceği noktayı belirleyin.</li><li>Ölçü görünümü için <code>DIMSTYLE</code> içinden yazı yüksekliği, ok ucu, hassasiyet ve ölçek ayarlarını yapın.</li></ol></div>
-  <div class="cad-note">Ölçü metnini elle değiştirerek gerçek değeri gizlemeyin. Geometri değiştiğinde ölçünün otomatik güncellenmesi için ilişkili/associative ölçülendirmeyi koruyun.</div>
-</div>
-
-<div class="cad-card">
-  <div class="cad-card-head">
-    <h3>6. BLOCK ve INSERT — tekrar eden elemanı blok yapmak</h3>
-    <p>Kolon, aks balonu, kapı veya sembolü bir kez tanımlayıp tekrar kullanmak</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> BLOCK DEFINITION · INSERT</div>
-    <svg class="cad-svg" viewBox="0 0 560 225" role="img" aria-label="Bir kolon sembolünün blok tanımlanması ve üç kez yerleştirilmesi">
-      <rect width="560" height="225" fill="#1c2532"/>
-      <text x="135" y="26" fill="#cbd7e5" font-size="13" text-anchor="middle">BLOK TANIMI</text>
-      <rect x="92" y="65" width="86" height="86" fill="none" stroke="#54d6b0" stroke-width="4"/>
-      <path d="M135 65V151M92 108H178" stroke="#54d6b0" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <circle cx="135" cy="108" r="5" fill="#ffca77"/><text x="135" y="174" fill="#91a3b8" font-size="11" text-anchor="middle">Taban noktası</text>
-      <path d="M220 105H300" stroke="#91a3b8" stroke-width="2"/><path d="M292 98L302 105L292 112" fill="none" stroke="#91a3b8" stroke-width="2"/>
-      <text x="260" y="89" fill="#91a3b8" font-size="10" text-anchor="middle">INSERT</text>
-      <text x="424" y="26" fill="#cbd7e5" font-size="13" text-anchor="middle">YERLEŞTİRİLEN BLOKLAR</text>
-      <g stroke="#54d6b0" stroke-width="4" fill="none"><rect x="350" y="64" width="42" height="42"/><rect x="440" y="64" width="42" height="42"/><rect x="350" y="133" width="42" height="42"/></g>
-      <g fill="#ffca77"><circle cx="371" cy="85" r="3"/><circle cx="461" cy="85" r="3"/><circle cx="371" cy="154" r="3"/></g>
-      <text x="424" y="202" fill="#91a3b8" font-size="11" text-anchor="middle">Tek tanım · birden çok referans</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> BLOCK ↵<br>Block name: KOLON_40x40 ↵<br>Specify insertion base point: [merkez veya köşe]<br>Select objects: [kolon geometrisi] ↵<br><br><strong>Command:</strong> INSERT ↵<br>Block: KOLON_40x40 · Insertion point: [konum]</div>
-  </div>
-  <div class="cad-steps"><ol><li>Sembol geometrisini çizin ve <code>BLOCK</code> komutunu başlatın.</li><li>Bloka anlamlı bir ad verin; yerleştirme taban noktasını seçin (kolonlarda çoğu zaman merkez kullanışlıdır).</li><li>Blok olacak nesneleri seçip onaylayın.</li><li><code>INSERT</code> ile bloğu yeni noktalara yerleştirin; kopyaları aynı blok tanımını kullanır.</li></ol></div>
-  <div class="cad-note">Blok içindeki bir nesneyi tek tek düzenlemek yerine <code>BEDIT</code> ile blok tanımını düzenleyebilirsiniz; güncelleme o bloğun tüm referanslarına yansır.</div>
-</div>
-
-<div class="cad-card cad-card-wide">
-  <div class="cad-card-head">
-    <h3>7. MVIEW + PAGESETUP — modeli paftaya taşımak</h3>
-    <p>Modeli 1:1 çiz, Layout'ta görünüm ölçeğini ayarla, PDF'yi 1:1 bas</p>
-  </div>
-  <div class="cad-window">
-    <div class="cad-window-bar"><span class="cad-dot"></span><span class="cad-dot"></span><span class="cad-dot"></span> LAYOUT · PAPER SPACE · A3 LANDSCAPE</div>
-    <svg class="cad-svg" viewBox="0 0 900 300" role="img" aria-label="A3 paftada plan görünüm penceresi, ölçek bilgisi ve antet şeması">
-      <rect width="900" height="300" fill="#1c2532"/>
-      <rect x="100" y="28" width="700" height="244" rx="2" fill="#f1f3f5" stroke="#b5c1ce" stroke-width="2"/>
-      <rect x="128" y="54" width="642" height="174" fill="#202c3a" stroke="#5d7187" stroke-width="2"/>
-      <g stroke="#cbd7e5" fill="none" stroke-width="2"><rect x="210" y="82" width="180" height="115"/><path d="M210 115H390M265 82V197M330 82V197"/><path d="M210 157H390"/></g>
-      <g fill="#e6bd74" font-size="11"><text x="224" y="74">MODEL VIEWPORT</text><text x="420" y="112">Viewport ölçeği</text><text x="420" y="135" font-size="18" font-weight="bold">1:100</text><text x="420" y="165">Display Locked: Yes</text></g>
-      <rect x="610" y="239" width="160" height="20" fill="#d9e0e7" stroke="#8c9bab"/><path d="M660 239V259M715 239V259" stroke="#8c9bab"/>
-      <g fill="#3c4d60" font-size="9"><text x="620" y="252">PROJE / PAFTA</text><text x="667" y="252">ÖLÇEK</text><text x="723" y="252">TARİH</text></g>
-      <text x="450" y="290" fill="#91a3b8" font-size="11" text-anchor="middle">Kağıt alanı ve antet Layout'ta; çizim geometrisi Model Space'te kalır.</text>
-    </svg>
-    <div class="cad-command"><strong>Command:</strong> MVIEW ↵ [Layout'ta viewport köşelerini tanımlayın]<br>Viewport içine çift tıklayın → ölçek listesinden 1:100 seçin → viewport dışına çıkın<br>Viewport sınırına sağ tık → Display Locked → Yes<br><strong>Command:</strong> PAGESETUP ↵ → DWG To PDF.pc3 → ISO A3 → Plot area: Layout → Scale: 1:1</div>
-  </div>
-  <div class="cad-steps"><ol><li>Model Space'te geometriyi gerçek boyutunda, yani 1:1 çizin.</li><li>Layout sekmesinde <code>PAGESETUP</code> ile kağıt boyutunu, yatay/dikey yönü ve PDF yazıcısını ayarlayın.</li><li><code>MVIEW</code> ile görünüm penceresi oluşturun.</li><li>Viewport içine çift tıklayıp uygun ölçeği seçin (örneğin 1:100); ardından viewport dışına çıkın.</li><li>Viewport'u seçip <strong>Display Locked = Yes</strong> yapın. Böylece yanlışlıkla zoom yaparak ölçeği bozmazsınız.</li><li>PDF alırken Plot Area = Layout ve Plot Scale = 1:1 kullanın; son kontrolü Preview ile yapın.</li></ol></div>
-  <div class="cad-note">Bu örnekteki 1:100 yalnızca temsili ölçektir. Çizim birimi, kağıt boyutu ve gerçek pafta ihtiyacına göre doğru viewport ölçeğini seçin.</div>
-</div>
-
-</div>
-
-**Autodesk resmî kaynakları:** [Temel 2B nesneler](https://help.autodesk.com/view/ACD/2027/ENU/?guid=ACD_FOUNDATIONS_MAIN5) · [Nesne düzenleme, OFFSET, TRIM ve EXTEND](https://help.autodesk.com/view/ACD/2027/ENU/?guid=ACD_FOUNDATIONS_MAIN7) · [Layer yönetimi](https://help.autodesk.com/view/ACD/2027/ENU/?guid=ACD_FOUNDATIONS_MAIN8) · [Ölçülendirme](https://help.autodesk.com/view/ACD/2027/ENU/?guid=ACD_FOUNDATIONS_MAIN10) · [BLOCK komutu](https://help.autodesk.com/view/ACD/2027/PTB/?guid=GUID-B03434BE-0F68-4E31-BA8D-640EEC1D7FC9) · [Layout ve viewport mantığı](https://help.autodesk.com/view/ACD/2023/ENU/?guid=GUID-DF5C5E9A-113E-456E-AFC4-4CEDAEE60A78).
-
----
+Aşağıdaki örnekler, ilgili komutların AutoCAD arayüzünde nerede bulunduğunu ve uygulama sırasında nasıl göründüğünü gösterir. Her görselin kaynağı ayrıca belirtilmiştir; üçüncü taraf ekran görüntülerinde haklar kaynak sahiplerine aittir.
 
 ## 5. Layer (Katman) Düzeni
 
 Layer, çizimin omurgasıdır. Doğru kurulmuş bir layer yapısı; kolay seçim, doğru kalınlıkta çıktı ve temiz paylaşım sağlar.
 
 ### 5.1. Layer kuralları
+
+<figure>
+  <img src="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-GettingStarted/images/GUID-691D6E6E-1D60-4C61-9E79-F6E4C2DBD507.png" alt="Autodesk AutoCAD Layer Properties Manager ekran görüntüsü; current layer ve kapalı katmanlar işaretlenmiş" loading="lazy" style="display:block;width:100%;max-width:680px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 5 — Layer Properties Manager.</strong> Autodesk'in örneğinde mevcut katman yeşil onay işaretiyle, kapalı katmanlar ise karartılmış ampul simgeleriyle gösterilir. Kaynak: <a href="https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-FA005756-B8F5-4A78-988F-31335A68D77C">Autodesk AutoCAD Help — Layers</a>.</figcaption>
+</figure>
+
+**Uygulama adımları**
+1. Komut satırına `LA` yazıp Layer Properties Manager'ı açın.
+2. New Layer düğmesiyle AKS, KOLON, KIRIS, OLCU ve YAZI katmanlarını oluşturun.
+3. Renk, çizgi tipi ve kalınlığı katman üzerinden tanımlayın.
+4. Çizime başlamadan önce doğru katmanı current yapın; nesne özelliklerini mümkün olduğunca ByLayer bırakın.
 
 ### 5.1. Layer kuralları
 
@@ -414,6 +251,17 @@ Aks çizgisi ekranda düz çizgi gibi görünüyorsa sorun genelde **ölçektedi
 
 ### 6.2. Ölçü stili
 
+<figure>
+  <img src="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/images/GUID-A21D7650-E028-4F40-8DD3-E02A37C1729F.png" alt="AutoCAD Dimension Style Manager standart ölçü stili penceresi" loading="lazy" style="display:block;width:100%;max-width:680px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 6 — Dimension Style Manager.</strong> Standart ölçü stili seçilebilir, geçerli yapılabilir veya Modify ile düzenlenebilir. Kaynak: <a href="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-60840416-5E03-4CCC-ACEE-1E92D078BDB5.htm">Autodesk AutoCAD Help — Dimension Style Manager</a>.</figcaption>
+</figure>
+
+**Uygulama adımları**
+1. Komut satırına `D` veya `DIMSTYLE` yazın.
+2. Düzenleyeceğiniz stili seçin ve Modify düğmesine basın.
+3. Lines, Symbols and Arrows, Text, Fit ve Primary Units sekmelerini ihtiyacınıza göre ayarlayın.
+4. OK ile kaydedin ve stili Set Current yaparak yeni ölçülerde kullanın.
+
 ### 6.2. Ölçü stili
 
 `DIMSTYLE` (D) ile stil yönetilir. Ölçü stilinde ayarlanması gerekenler:
@@ -442,6 +290,18 @@ Aks çizgisi ekranda düz çizgi gibi görünüyorsa sorun genelde **ölçektedi
 ## 7. Blok, Xref ve Düzenli Çizim
 
 ### 7.1. Bloklar
+
+<figure>
+  <img src="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/images/insight11/ill_insight11_022.png" alt="Autodesk AutoCAD Block Definition penceresi; blok adı, base point, select objects ve convert to block seçenekleri" loading="lazy" style="display:block;width:100%;max-width:680px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 7 — Block Definition penceresi.</strong> Blok adı, taban noktası, nesne seçimi ve Convert to block seçeneği Autodesk'in resmî eğitim örneğinde gösterilmiştir. Kaynak: <a href="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-OnBoarding/files/ACD_FOUNDATIONS_MAIN11.html">Autodesk — Create and Insert Blocks</a>.</figcaption>
+</figure>
+
+**Uygulama adımları**
+1. Blok haline getireceğiniz geometriyi çizin.
+2. `B` veya `BLOCK` komutunu başlatın ve anlamlı bir ad girin.
+3. Yerleştirme taban noktasını seçin; kolonlarda çoğu zaman merkez noktası kullanışlıdır.
+4. Select Objects ile geometrileri seçin, Convert to block seçeneğini kullanın ve onaylayın.
+5. `INSERT` ile bloğu çizimin farklı noktalarına yerleştirin.
 
 Tekrar eden elemanları (kapı, pencere, aks balonu, kot işareti, donatı sembolü) **blok** hâline getirin:
 
@@ -472,6 +332,18 @@ Mimari altlığı veya başka disiplinin çizimini kopyalamak yerine `XREF` ile 
 Profesyonel çalışma düzeni: **Model uzayında gerçek ölçüde (1:1) çizin, Layout (paper space) içinde ölçekleyip yazdırın.**
 
 ### 8.1. Layout oluşturma adımları
+
+<figure>
+  <img src="https://forums.autodesk.com/t5/image/serverpage/image-id/269271i096CAD1393C118CE/image-size/large?px=999&amp;v=v2" alt="AutoCAD Plot penceresinde DWG To PDF.pc3, kağıt boyutu, plot alanı ve çıktı ayarları" loading="lazy" style="display:block;width:100%;max-width:820px;height:auto;border:1px solid #d5dbe3;border-radius:9px;">
+  <figcaption><strong>Görsel 8 — PDF Plot ayarları.</strong> DWG To PDF.pc3 yazıcısı, kağıt boyutu, plot alanı ve ölçek seçenekleri gösterilir. Görüntü bir Autodesk Community kullanıcısının paylaştığı örnektir; arayüz sürümüne göre farklılık gösterebilir. Kaynak: <a href="https://forums.autodesk.com/t5/autocad-forum/solved-dwg-to-pdf-error-there-were-no-plottable-sheets-in-the-current/td-p/6538245">Autodesk Community — DWG to PDF</a>.</figcaption>
+</figure>
+
+**Uygulama adımları**
+1. Layout sekmesine geçin ve `PAGESETUP` komutunu açın.
+2. Printer/Plotter alanında DWG To PDF.pc3 seçin; ISO A3 veya proje paftasına uygun kağıt boyutunu belirleyin.
+3. Layout basılacaksa Plot Area = Layout ve Plot Scale = 1:1 kullanın.
+4. Viewport ölçeğini modelin gerektirdiği ölçekte ayarlayıp viewport'u kilitleyin.
+5. Preview ile kenar boşluklarını, çizgi kalınlıklarını ve yazıların okunurluğunu kontrol edin.
 
 ### 8.1. Layout oluşturma adımları
 
@@ -599,6 +471,8 @@ Kendi kısayollarınızı `ALIASEDIT` komutu ile tanımlayabilirsiniz.
 - [ ] `PURGE`, `OVERKILL` ve `AUDIT` yapıldı mı?
 - [ ] PDF önizlemesi kontrol edildi ve bilinen bir ölçü cetvelle doğrulandı mı?
 - [ ] Dosya adı, sürüm numarası ve antet bilgileri tamam mı?
+
+**Görsel kullanımı hakkında:** Ekran görüntüleri kaynaklarının sunucularından doğrudan görüntülenir; sayfaya kopyalanıp yeniden dağıtılmaz. Görsellerin ve kaynak sayfaların hakları ilgili içerik sahiplerine aittir. Harici kaynak görsellerinin adresi değişirse görsel bağlantısı yenilenmelidir.
 
 ## Kaynak
 

@@ -12,6 +12,8 @@ website:
     left:
       - text: "Ben Kimim?"
         href: index.qmd
+      - text: "Ulaştırmadan İlginç Notlar"
+        href: ulasim-notlari.qmd
       - text: "Özgeçmiş (CV)"
         href: assets/Berke_Ediz_CV.pdf
     right:

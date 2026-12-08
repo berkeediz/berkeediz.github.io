@@ -1,0 +1,132 @@
+---
+title: "Altı Katlı Betonarme Yapı Analizi"
+subtitle: "SAP2000 ile sayısal modelleme ve betonarme eleman tasarımı"
+author: "Berke Ediz"
+description: "Altı katlı betonarme yapı projesinin SAP2000 modeli, yük kombinasyonları, deprem etkileri ve taşıyıcı eleman tasarımı."
+image: "assets/sap2000-model-3d.png"
+categories:
+  - "Statik Analiz"
+  - "SAP2000"
+  - "Betonarme"
+---
+
+```{=html}
+<section id="çalışmaya-genel-bakış" class="level2">
+<h2 class="anchored" data-anchor-id="çalışmaya-genel-bakış">Çalışmaya genel bakış</h2>
+<p>Bu çalışma, <strong>Betonarme II</strong> dersi kapsamında hazırlanan altı katlı betonarme yapı projesidir. Çalışmada taşıyıcı sistemin SAP2000 ortamında sayısal modeli oluşturulmuş; döşeme, kiriş, kolon ve perde elemanlarının tasarım süreçleri ele alınmıştır.</p>
+<p>Hesap raporunda beton sınıfı <strong>C35</strong>, zemin sınıfı <strong>ZA</strong> ve tipik kat yüksekliği <strong>2,80 m</strong> olarak verilmiştir. Altı kat için toplam yapı yüksekliği <strong>16,80 m</strong> olarak değerlendirilmiştir.</p>
+</section>
+<section id="proje-parametreleri" class="level2">
+<h2 class="anchored" data-anchor-id="proje-parametreleri">Proje parametreleri</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parametre</th>
+<th>Değer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Çalışma türü</td>
+<td>Üniversite ders projesi — Betonarme II</td>
+</tr>
+<tr class="even">
+<td>Kat adedi</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Tipik kat yüksekliği</td>
+<td>2,80 m</td>
+</tr>
+<tr class="even">
+<td>Toplam yapı yüksekliği</td>
+<td>16,80 m</td>
+</tr>
+<tr class="odd">
+<td>Beton sınıfı</td>
+<td>C35</td>
+</tr>
+<tr class="even">
+<td>Zemin sınıfı</td>
+<td>ZA</td>
+</tr>
+<tr class="odd">
+<td>Sayısal modelleme</td>
+<td>SAP2000</td>
+</tr>
+<tr class="even">
+<td>Teknik çizim</td>
+<td>AutoCAD</td>
+</tr>
+<tr class="odd">
+<td>Yük kombinasyonları</td>
+<td>Microsoft Excel</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sayısal-modelleme" class="level2">
+<h2 class="anchored" data-anchor-id="sayısal-modelleme">Sayısal modelleme</h2>
+<p>Taşıyıcı sistem SAP2000 kullanılarak modellenmiştir. Çalışma kapsamında malzeme ve kesit özellikleri tanımlanmış; kolon, kiriş, döşeme ve perdeler oluşturulmuş; rijit diyafram ve mesnet koşulları atanmıştır. Ölü, hareketli, kaplama, duvar ve alçıpan yükleri tanımlanarak ilgili taşıyıcı elemanlara aktarılmıştır.</p>
+<p>Raporda verilen başlangıç kesit tanımları arasında <strong>30 × 50 cm kirişler</strong>, <strong>40 × 60 cm ve 60 × 40 cm kolonlar</strong> ile <strong>40 × 300 cm ve 300 × 40 cm perde kesitleri</strong> bulunmaktadır.</p>
+</section>
+<section id="deprem-etkileri-ve-eleman-tasarımı" class="level2">
+<h2 class="anchored" data-anchor-id="deprem-etkileri-ve-eleman-tasarımı">Deprem etkileri ve eleman tasarımı</h2>
+<p>Hesap raporunda TBDY 2018 esas alınarak deprem tasarım parametrelerinin belirlenmesi, eşdeğer deprem yüklerinin oluşturulması ve etkin göreli kat ötelemelerinin kontrol edilmesi ele alınmıştır. Raporda, tanımlanan model ve yük kombinasyonları altında göreli kat ötelemesi koşulunun sağlandığı belirtilmektedir.</p>
+<p>Analiz sonuçlarından elde edilen iç kuvvetler kullanılarak aşağıdaki eleman gruplarının tasarım süreçleri yürütülmüştür:</p>
+<ul>
+<li>Döşemelerde kalınlık, yük ve donatı hesabı</li>
+<li>Kirişlerde boyuna ve enine donatı tasarımı</li>
+<li>Kolonlarda boyuna ve enine donatı tasarımı</li>
+<li>Betonarme perdelerde uç bölgesi, gövde donatısı ve kesme güvenliği kontrolleri</li>
+</ul>
+</section>
+<section id="model-ve-analiz-görselleri" class="level2">
+<h2 class="anchored" data-anchor-id="model-ve-analiz-görselleri">Model ve analiz görselleri</h2>
+<p>Aşağıdaki görseller, proje raporunda yer alan SAP2000 ekran görüntülerinden seçilmiştir.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/sap2000-model-3d.png" class="img-fluid figure-img" alt="Altı katlı betonarme taşıyıcı sistemin SAP2000 üç boyutlu çerçeve modeli"></p>
+<figcaption>SAP2000 üç boyutlu taşıyıcı sistem modeli.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/sap2000-frame-elevation.png" class="img-fluid figure-img" alt="Betonarme taşıyıcı sistemin düşey çerçeve görünüşü"></p>
+<figcaption>SAP2000 modelinin düşey çerçeve görünüşü.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/sap2000-moment-diagram.png" class="img-fluid figure-img" style="width:100.0%" alt="SAP2000 üzerinde kiriş için kesme ve moment sonuçlarının gösterimi"></p>
+<figcaption>SAP2000 üzerinde örnek iç kuvvet diyagramı ve sonuç penceresi.</figcaption>
+</figure>
+</div>
+</section>
+<section id="proje-dosyaları" class="level2">
+<h2 class="anchored" data-anchor-id="proje-dosyaları">Proje dosyaları</h2>
+<ul>
+<li><a href="assets/Berke_Ediz_Betonarme_Proje_Raporu.pdf" target="_blank">Hesap raporunu PDF olarak görüntüle / indir</a></li>
+<li><a href="assets/Yuk_Kombinasyonlari.xlsx">Yük kombinasyonları çalışma kitabını indir (Excel)</a></li>
+</ul>
+<p>Yük kombinasyonları çalışma kitabında 29 adet <strong>Linear Add</strong> kombinasyonu ve bir <strong>Envelope</strong> tanımı bulunmaktadır.</p>
+</section>
+<section id="kullanılan-araçlar" class="level2">
+<h2 class="anchored" data-anchor-id="kullanılan-araçlar">Kullanılan araçlar</h2>
+<p><strong>SAP2000</strong> — Üç boyutlu taşıyıcı sistem modellemesi, yük tanımları, analiz ve eleman tesirlerinin elde edilmesi.</p>
+<p><strong>AutoCAD</strong> — Yapıya ait teknik çizim.</p>
+<p><strong>Microsoft Excel</strong> — Yük kombinasyonlarının düzenlenmesi.</p>
+<hr>
+<p><small>Bu içerik bir üniversite ders projesinin kapsamını ve kullanılan modelleme yaklaşımını tanıtır. Uygulama projesi, ruhsat eki veya gerçek bir yapının güvenliğine ilişkin bağımsız onay belgesi değildir.</small></p>
+
+
+</section>
+```

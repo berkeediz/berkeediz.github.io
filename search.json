@@ -1,0 +1,345 @@
+[
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Özgeçmiş",
+    "section": "",
+    "text": "İnşaat mühendisliği lisans eğitimini Ege Üniversitesi’nde tamamlamış, Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı’nda yüksek lisans eğitimine devam eden mühendis. Ulaştırma mühendisliği, trafik analizi, bilgisayarlı görü, saha mühendisliği ve yapısal analiz konularına odaklanır."
+  },
+  {
+    "objectID": "cv.html#profil",
+    "href": "cv.html#profil",
+    "title": "Özgeçmiş",
+    "section": "",
+    "text": "İnşaat mühendisliği lisans eğitimini Ege Üniversitesi’nde tamamlamış, Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı’nda yüksek lisans eğitimine devam eden mühendis. Ulaştırma mühendisliği, trafik analizi, bilgisayarlı görü, saha mühendisliği ve yapısal analiz konularına odaklanır."
+  },
+  {
+    "objectID": "cv.html#eğitim",
+    "href": "cv.html#eğitim",
+    "title": "Özgeçmiş",
+    "section": "Eğitim",
+    "text": "Eğitim\nDokuz Eylül Üniversitesi\nİnşaat Mühendisliği · Ulaştırma Anabilim Dalı · Yüksek Lisans\nEge Üniversitesi\nİnşaat Mühendisliği · %100 İngilizce · Lisans"
+  },
+  {
+    "objectID": "cv.html#mesleki-deneyim",
+    "href": "cv.html#mesleki-deneyim",
+    "title": "Özgeçmiş",
+    "section": "Mesleki Deneyim",
+    "text": "Mesleki Deneyim\nBeyoğlu A.Ş. — Saha Mühendisi\nKasım 2024 – Şubat 2025\nÇiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.\nGülermak — Stajyer Mühendis\nBuca Metro Projesi · Ağustos – Eylül 2024\nTBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.\nBarma Mühendislik — Stajyer Mühendis\nYapısal Tasarım ve Analiz · Ağustos – Eylül 2022\nSAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları."
+  },
+  {
+    "objectID": "cv.html#projeler",
+    "href": "cv.html#projeler",
+    "title": "Özgeçmiş",
+    "section": "Projeler",
+    "text": "Projeler\n\nYOLOv8 ile araç tespiti ve şerit bazlı sayım: Video tabanlı nesne tespiti, takip, bölge tanımlama ve sanal çizgi üzerinden araç sayımı.\nKaza kaynaklı şerit kapanması: Trafik akım teorisi, kuyruk oluşumu ve şok dalgası davranışının video gözlemleri ve literatür üzerinden değerlendirilmesi.\nAltı katlı betonarme yapı analizi: SAP2000 ile taşıyıcı sistem modellemesi, yük kombinasyonları, deprem etkileri ve betonarme eleman tasarımı.\nToplu taşıma araştırma önerisi: Sınırlı duraklı otobüs hizmetleri ve filo büyüklüğünün veri destekli değerlendirilmesi."
+  },
+  {
+    "objectID": "cv.html#teknik-yetkinlikler",
+    "href": "cv.html#teknik-yetkinlikler",
+    "title": "Özgeçmiş",
+    "section": "Teknik Yetkinlikler",
+    "text": "Teknik Yetkinlikler\n\n\n\n\n\n\n\nAlan\nAraçlar ve yöntemler\n\n\n\n\nUlaştırma ve trafik\nPTV Vissim, PTV Visum, trafik akım analizi\n\n\nProgramlama ve bilgisayarlı görü\nPython, pandas, OpenCV, Ultralytics YOLOv8, C/C++\n\n\nİstatistik ve veri analizi\nMinitab 17, SPSS, hipotez testleri, olasılık dağılımları\n\n\nYapısal analiz\nSAP2000, Sta4Cad, AutoCAD, Revit\n\n\nSaha ve yapım yönetimi\nMetraj, hakediş, imalat takibi, kalite kontrol"
+  },
+  {
+    "objectID": "cv.html#iletişim",
+    "href": "cv.html#iletişim",
+    "title": "Özgeçmiş",
+    "section": "İletişim",
+    "text": "İletişim\n\nE-posta: berkeediz.ksk@gmail.com\nLinkedIn\nGitHub"
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html",
+    "href": "ulastirma/yolov8-arac-tespiti.html",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "",
+    "text": "Bu örnek çalışma, video görüntüsünde taşıtların otomatik tespit edilmesi ve kareler arasında izlenmesi yaklaşımını gösterir. Tespitlerin şerit bölgeleri ve sanal sayım çizgileriyle birlikte kullanılması, video kayıtlarından trafik gözlemi üretmek için bir başlangıç sağlar."
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html#çalışmanın-amacı",
+    "href": "ulastirma/yolov8-arac-tespiti.html#çalışmanın-amacı",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "",
+    "text": "Bu örnek çalışma, video görüntüsünde taşıtların otomatik tespit edilmesi ve kareler arasında izlenmesi yaklaşımını gösterir. Tespitlerin şerit bölgeleri ve sanal sayım çizgileriyle birlikte kullanılması, video kayıtlarından trafik gözlemi üretmek için bir başlangıç sağlar."
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html#örnek-uygulama-videosu",
+    "href": "ulastirma/yolov8-arac-tespiti.html#örnek-uygulama-videosu",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "Örnek uygulama videosu",
+    "text": "Örnek uygulama videosu\n\n\n\nTarayıcınız HTML5 video oynatmayı desteklemiyor. Videoyu açın. \n\nGönderilen örnek kayıttan hazırlanan YOLO tabanlı araç tespiti ve şerit bölgeleri gösterimi. Video, yöntemin görsel örneğidir."
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html#iş-akışı",
+    "href": "ulastirma/yolov8-arac-tespiti.html#iş-akışı",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "İş akışı",
+    "text": "İş akışı\n\nVideo karelere ayrılarak okunur.\nYOLO modeli görüntüdeki araçları sınırlayıcı kutularla tespit eder.\nNesne takip algoritması tespitleri ardışık kareler arasında ilişkilendirir.\nGörüntü üzerinde tanımlanan şerit bölgeleri ve sanal çizgiler kullanılarak araçların konumu ve geçişleri değerlendirilir.\nTespit ve sayım çıktıları tablo hâline getirilerek sonraki trafik analizlerinde kullanılabilir."
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html#kullanılan-araçlar",
+    "href": "ulastirma/yolov8-arac-tespiti.html#kullanılan-araçlar",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "Kullanılan araçlar",
+    "text": "Kullanılan araçlar\n\nPython: Uygulama akışı ve veri işleme.\nUltralytics YOLOv8: Görüntü karelerinde araç tespiti.\nOpenCV: Video okuma, kare işleme ve görüntü üzerinde bölge tanımlama.\npandas: Gözlem ve sayım çıktılarının tablo biçiminde düzenlenmesi."
+  },
+  {
+    "objectID": "ulastirma/yolov8-arac-tespiti.html#kapsam-ve-sınırlılıklar",
+    "href": "ulastirma/yolov8-arac-tespiti.html#kapsam-ve-sınırlılıklar",
+    "title": "YOLOv8 ile Otomatik Araç Tespiti",
+    "section": "Kapsam ve sınırlılıklar",
+    "text": "Kapsam ve sınırlılıklar\nBu sayfadaki video, örnek uygulama çıktısını göstermektedir; tek başına tespit doğruluğu, sayım hatası veya saha performansı iddiası taşımaz. Nicel doğrulama için otomatik sayımların bağımsız manuel sayımlarla karşılaştırılması; precision, recall ve F1 gibi ölçütlerin raporlanması gerekir.\nGüvenilir hız tahmini için kamera geometrisinin kalibre edilmesi, görüntü düzleminde bilinen bir referans mesafenin tanımlanması ve zaman bilgisinin doğru kullanılması gerekir. Bu sayfada örnek videodan doğrulanmamış hız sonuçları yayımlanmamaktadır."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "",
+    "text": "Trafik kazaları, karayollarında beklenmeyen kapasite kayıplarına ve trafik akışında bozulmalara neden olabilir. Özellikle çok şeritli yollarda bir şeridin kaza nedeniyle trafiğe kapanması, araçların kullanılabilir şeritlere yönelmesini ve belirli bir noktada birleşmesini gerektirir. Bu süreç; takip mesafeleri, hızlar ve sürücülerin birleşme davranışları üzerinden trafik akımını etkileyebilir.\nŞerit kapanması sonucunda oluşan yoğunluk yalnızca olay noktasında kalmayabilir. Araçların yavaşlamasıyla meydana gelen kuyruk, trafik koşullarındaki değişimin yolun gerisine doğru yayılmasına neden olabilir. Bu hareket, trafik mühendisliğinde şok dalgası (shockwave) kavramıyla açıklanır.\nBu yazıda, aynı yönde iki şeritli bir yol kesitinde sol şeridin kaza nedeniyle kapanması ve trafiğin tek şeride düşmesi durumu, yaklaşık 100 saniyelik bir motosiklet kamerası kaydı üzerinden ele alınmaktadır. Amaç, görüntüdeki trafik davranışlarını temel trafik akımı parametreleri ve literatürdeki bulgularla ilişkilendirmektir."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#giriş",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#giriş",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "",
+    "text": "Trafik kazaları, karayollarında beklenmeyen kapasite kayıplarına ve trafik akışında bozulmalara neden olabilir. Özellikle çok şeritli yollarda bir şeridin kaza nedeniyle trafiğe kapanması, araçların kullanılabilir şeritlere yönelmesini ve belirli bir noktada birleşmesini gerektirir. Bu süreç; takip mesafeleri, hızlar ve sürücülerin birleşme davranışları üzerinden trafik akımını etkileyebilir.\nŞerit kapanması sonucunda oluşan yoğunluk yalnızca olay noktasında kalmayabilir. Araçların yavaşlamasıyla meydana gelen kuyruk, trafik koşullarındaki değişimin yolun gerisine doğru yayılmasına neden olabilir. Bu hareket, trafik mühendisliğinde şok dalgası (shockwave) kavramıyla açıklanır.\nBu yazıda, aynı yönde iki şeritli bir yol kesitinde sol şeridin kaza nedeniyle kapanması ve trafiğin tek şeride düşmesi durumu, yaklaşık 100 saniyelik bir motosiklet kamerası kaydı üzerinden ele alınmaktadır. Amaç, görüntüdeki trafik davranışlarını temel trafik akımı parametreleri ve literatürdeki bulgularla ilişkilendirmektir."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#incelenen-video",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#incelenen-video",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "2. İncelenen Video",
+    "text": "2. İncelenen Video\nAşağıdaki kayıt, çalışmanın görsel veri kaynağını oluşturmaktadır. Olayın iki şeritten tek şeride düşüş şeklindeki tanımı, olay hakkında paylaşılan saha bilgisine dayanmaktadır; kazanın kendisi videoda doğrulanabilir biçimde görülmemektedir.\n\n  Tarayıcınız HTML5 video oynatmayı desteklemiyor. \n\nVideo özellikleri: 99,85 saniye, 1024 × 576 çözünürlük ve 30 FPS."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#literatürden-kısa-bir-bakış",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#literatürden-kısa-bir-bakış",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "3. Literatürden Kısa Bir Bakış",
+    "text": "3. Literatürden Kısa Bir Bakış\nKaza kaynaklı şerit kapanmaları ve yol daralmaları, trafik kapasitesini geçici olarak azaltabilen darboğaz türleridir. Knoop, Hoogendoorn ve Adams (2009), otoyollarda meydana gelen 90 olayı inceleyerek olay bölgelerindeki kuyruk boşalma oranlarını normal koşullarla karşılaştırmıştır. Çalışmada, bir sürüş şeridinin kapandığı durumlarda kullanılabilir şerit başına kuyruk boşalma oranının normal koşullara göre yaklaşık %50 daha düşük olduğu raporlanmıştır. Sürüş şeritlerinin açık kaldığı ancak olayın dikkat dağıtıcı etkisinin bulunduğu durumlarda ise yaklaşık %30 düşüş gözlenmiştir. Bu oranlar araştırmanın incelenen olaylarına aittir; her şerit kapanması için geçerli sabit değerler olarak yorumlanmamalıdır.\nBertini ve Leal (2005), otoyoldaki bir şerit daralmasının çevresinde oluşan trafik davranışlarını yüksek çözünürlüklü loop dedektör verileriyle incelemiştir. Araştırmada, kuyruk oluştuktan sonraki darboğaz boşalma akımının kuyruk oluşumu öncesindeki akımdan yaklaşık %10 daha düşük olduğu belirlenmiştir. Ayrıca kuyruk başlangıcında oluşan ve yolun gerisine doğru ilerleyen şok dalgasının ortalama hızı 4,8–6,4 km/sa aralığında raporlanmıştır. Bu değerler, ilgili çalışmanın incelenen yol kesitlerine ait bulgularıdır; her şerit kapanması için geçerli sabit değerler değildir.\nKnoop, Hoogendoorn ve van Zuylen (2008) ise iki kaza çevresindeki trafik akışını helikopter görüntüleri üzerinden incelemiştir. Görüntülerden yapılan araç sayımlarıyla olay bölgesindeki kapasite ve sürücü davranışları değerlendirilmiştir. Bu çalışma, video kayıtlarının trafik olaylarını incelemede yararlı olabileceğini; ancak kapasite gibi nicel parametreleri hesaplamak için uygun kamera açısı ve güvenilir araç sayımlarının gerekli olduğunu ortaya koymaktadır."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#temel-trafik-akımı-parametreleri",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#temel-trafik-akımı-parametreleri",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "4. Temel Trafik Akımı Parametreleri",
+    "text": "4. Temel Trafik Akımı Parametreleri\nTrafik akımının temel bileşenleri akım (q), ortalama hız (u) ve yoğunluk (k) parametreleridir. Bu parametreler arasındaki temel ilişki aşağıdaki şekilde ifade edilir:\n\\[q = u \\cdot k\\]\nBurada:\n\n\\(q\\): Trafik akımı (araç/saat),\n\\(u\\): Ortalama trafik hızı (km/sa),\n\\(k\\): Trafik yoğunluğu (araç/km) olarak tanımlanır.\n\nŞerit kapanması gibi kapasiteyi sınırlayan durumlarda araçların kalan şeritte birleşmesi, belirli bir kesitte yoğunluğun artmasına ve hızın düşmesine neden olabilir. Akım, hız ve yoğunluk arasındaki ilişki bu değişimleri teorik olarak açıklamak için kullanılır.\nBu parametrelerin kapasite ve işletim performansı açısından birlikte değerlendirilmesi, Highway Capacity Manual (HCM) 7. Baskı yaklaşımının temelini oluşturur. HCM; otoyollar, kentsel yollar ve farklı ulaşım tesislerinde kapasiteyi, operasyonel performansı ve hizmet kalitesini değerlendirmek için yöntemler sunar. Ayrıca otoyol ve arter sistemlerinde kuyruk taşmasının (queue spillback) incelenmesine yönelik yöntemler içerir. Bu çalışmada HCM, şerit kapanmasının talep-kapasite dengesi ve trafik işletimi üzerindeki etkilerini yorumlamak için başvurulan metodolojik çerçevedir.\n\n4.1. Şok Dalgası Hızı\nŞok dalgası, iki farklı trafik durumu arasındaki değişimin yol boyunca yayılma hızını ifade eder. Bir darboğazın önünde araçların yavaşlamasıyla kuyruk oluştuğunda bu kuyruk, araçların hareket yönünün tersine doğru büyüyebilir. İki trafik durumu arasındaki şok dalgası hızı aşağıdaki eşitlikle hesaplanabilir:\n\\[w_s = \\frac{q_2-q_1}{k_2-k_1}\\]\nBurada \\(w_s\\) şok dalgası hızını (km/sa), \\(q_1\\) ve \\(k_1\\) kuyruklu trafik durumunu, \\(q_2\\) ve \\(k_2\\) ise kuyruk sınırının önündeki daha serbest trafik durumunu temsil eder. Trafik akış yönü pozitif kabul edildiğinde, bu iki durum arasındaki şok dalgası hızı negatif çıkarsa kuyruk sınırının araçların ilerleme yönünün tersine yayıldığı anlaşılır.\n\n\n4.2. Kapasite Düşüşü\nKapasite düşüşü (capacity drop), kuyruk oluştuktan sonra darboğazdan boşalan trafik akımının, kuyruk oluşumu öncesinde gözlenen akımdan daha düşük olabilmesini ifade eder. İki akım arasındaki göreli fark aşağıdaki şekilde gösterilebilir:\n\\[D_c = \\frac{q_1-q_2}{q_1}\\times 100\\]\nBurada \\(q_1\\) kuyruk oluşumu öncesindeki akımı, \\(q_2\\) ise kuyruk oluştuktan sonra darboğazdan boşalan akımı ifade eder. \\(D_c\\) pozitif olduğunda, kuyruk sonrası boşalma akımının önceki akıma göre daha düşük olduğu anlaşılır."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#video-gözlemleri-ve-değerlendirme",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#video-gözlemleri-ve-değerlendirme",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "5. Video Gözlemleri ve Değerlendirme",
+    "text": "5. Video Gözlemleri ve Değerlendirme\nVideo kaydı, trafik akışındaki gözlemlenebilir değişimleri ve bunların trafik mühendisliği kavramlarıyla ilişkisini değerlendirmek amacıyla incelenmiştir.\n\n\n5.1. Video Akışı İçindeki Gözlemler\n\n\n\n\n\nZaman aralığı\nGörüntüdeki gözlem\nTrafik akımı açısından değerlendirme\n\n\n\n\n00–06 sn\nİlk tünel yaklaşımında otomobil ve farklı araç türleri yakın gruplar hâlinde ilerlemektedir.\nAraçların kümelenmesi, kesitte görece sıkışık bir trafik görünümüne işaret etmektedir.\n\n\n07–18 sn\nİlk tünel içerisinde araçlar arasındaki görünür boşluklar daralmakta ve birden fazla aracın fren lambaları yanmaktadır.\nFrenleme ve hız uyarlaması, sürücülerin öndeki trafik koşullarına tepki verdiğini göstermektedir.\n\n\n19–49 sn\nİki tünel arasındaki açık kesimde otomobil, otobüs ve ağır taşıtlar görülmektedir.\nFarklı araç türlerinin uzunluk ve ivmelenme özellikleri, akımın bileşimini ve birleşme alanındaki boşluk kullanımını etkileyebilir.\n\n\n50–53 sn\nİkinci tünel girişindeki üst sinyalizasyonda bir şerit için kırmızı çarpı, bitişik şerit için yeşil ok görülmektedir.\nSinyalizasyon, şerit kullanımının kontrol edildiğini ve trafiğin açık olarak gösterilen şeride yönlendirildiğini ortaya koymaktadır. Olayın saha tanımına göre sol şeridin kaza nedeniyle kapanmasıyla trafik iki şeritten tek şeride düşmüştür.\n\n\n54–87 sn\nİkinci tünel içerisinde araçlar farklı aralıklarla ilerlemekte; bazı araçların fren lambaları ve göreli konum değişimleri görülmektedir.\nŞerit kontrolü sonrasındaki trafik hareketi, araçların hız ve takip düzenlerini çevredeki akıma göre ayarladığını düşündürmektedir.\n\n\n88–99,85 sn\nTünel çıkışından sonra yol daha açık, görüntüdeki araçlar ise daha seyrek görünmektedir.\nBu bölümde trafik daha serbest bir görünüm sergilemektedir.\n\n\n\n\n\nİlk tüneldeki frenleme görüntüleri ile ikinci tünel girişindeki şerit kontrolünü aynı olayın doğrudan öncesi ve sonrası olarak değerlendirmek doğru değildir; iki gözlem farklı yol kesitlerine aittir.\n\n\n\n5.2. Trafik Akımı Açısından Yorum\nİki şeritten birinin kullanılamaması, aynı yöndeki trafik talebinin daha az sayıda şerit üzerinden karşılanmasına neden olur. Açık kalan şeridin kapasitesi talebi karşılayamadığında araçlar kapanma bölgesinin gerisinde birikmeye başlar. Bu süreçte yoğunluk artabilir, ortalama hız düşebilir ve araçlar arasındaki hız farklılıkları daha belirgin hâle gelebilir. Bu ilişki, Bölüm 4'te verilen \\(q=u\\cdot k\\) bağıntısıyla açıklanabilir.\nBirleşme bölgesinde sürücüler uygun boşluk ararken hızlarını ve takip mesafelerini ayarlar. Bu manevralar, özellikle trafik talebinin yüksek olduğu koşullarda, açık şeritten geçen araçların akışını etkileyebilir. Görüntüde yer alan otomobil, otobüs ve ağır taşıtların farklı boyut ve ivmelenme özellikleri de birleşme sırasında kullanılabilir boşlukları ve kuyruktan hızlanma davranışını etkileyen unsurlardır.\nFHWA'nın trafik darboğazları rehberinde, kuyruk oluşurken fren lambalarının art arda yanmasının geriye doğru ilerleyen bir şok dalgasına işaret edebileceği açıklanmaktadır. Videoda fren lambalarının görülmesi bu mekanizmayla ilişkilendirilebilir; ancak şok dalgasını tanımlayan esas unsur, trafik durumları arasındaki sınırın zaman ve mekân boyunca hareketidir.\n\n\n\n5.3. Literatür ve Trafik Akımı Teorisiyle Karşılaştırma\nİncelenen video, şerit sinyalizasyonunu, araçların birleşme davranışlarını ve trafik yoğunluğundaki görsel değişimleri tartışmak için örnek oluşturmaktadır. Knoop ve arkadaşları ile Bertini ve Leal'in ölçüme dayalı bulguları, bu gözlemleri yorumlamak için literatür çerçevesi sağlar; ancak video kaydının kendisi bu araştırmalardaki nicel sonuçları üretmez.\n\n\n\n5.4. Çalışmanın Kapsamı ve Sınırlılıkları\nVideo yaklaşık 99,85 saniye uzunluğunda, 1024 × 576 çözünürlükte ve 30 FPS değerindedir. Hareketli motosiklet kamerası, sabit bir ölçüm kesiti ve bilinen bir yol geometrisi sağlamadığından araç hızı, trafik hacmi, yoğunluk, takip aralığı, kapasite düşüşü yüzdesi veya şok dalgası hızı gibi parametreler bu kayıt üzerinden güvenilir biçimde hesaplanamaz. FHWA'nın (2022) Traffic Monitoring Guide dokümanında tanımlanan hacim, araç sınıfı, hız, boşluk, takip aralığı ve şerit doluluğu gibi veriler, uygun algılama sistemleri veya düzenli saha gözlemleriyle toplanır. Bu nedenle mevcut kayıt, sayısal bir kapasite analizi yerine, şerit kontrolü ve trafik davranışlarına ilişkin görsel göstergeleri literatür ve trafik akımı teorisiyle ilişkilendiren nitel bir vaka gözlemi olarak ele alınmıştır."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#sonuç",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#sonuç",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "6. Sonuç",
+    "text": "6. Sonuç\nVideo gözlemleri ve literatür birlikte değerlendirildiğinde, kaza kaynaklı şerit kapanmasının trafik akışını yalnızca kullanılabilir şerit sayısını azaltarak değil, birleşme hareketleri, hız uyarlaması ve kuyruk dinamikleri üzerinden de etkileyebildiği görülmektedir. Temel trafik akımı ilişkisi, şok dalgası yaklaşımı ve kapasite düşüşü kavramı bu mekanizmaları açıklamak için uygun bir teorik çerçeve sunmaktadır.\nİncelenen kayıt, tünel yaklaşımındaki araç kümelenmesi, frenleme göstergeleri ve şerit kontrol sinyalizasyonu üzerinden bu kavramlarla ilişki kurmaya imkân vermektedir. Çalışmanın katkısı, sınırlı bir video örneğini HCM, FHWA rehberleri ve ilgili araştırmalarla birlikte yorumlayarak kaza kaynaklı şerit kapanmalarının trafik işletimi açısından önemini görünür kılmasıdır."
+  },
+  {
+    "objectID": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#kaynakça",
+    "href": "ulastirma/kaza-kaynakli-serit-kapanmasi.html#kaynakça",
+    "title": "Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi",
+    "section": "Kaynakça",
+    "text": "Kaynakça\n\nKnoop, V. L., Hoogendoorn, S. P., & Adams, K. (2009). Capacity Reductions at Incidents Sites on Motorways. European Journal of Transport and Infrastructure Research, 9(4), 363–379.\nBertini, R. L., & Leal, M. T. (2005). Empirical Study of Traffic Features at a Freeway Lane Drop. Journal of Transportation Engineering, 131(6), 397–407.\nKnoop, V. L., Hoogendoorn, S. P., & van Zuylen, H. J. (2008). Capacity Reduction at Incidents: Empirical Data Collected from a Helicopter. Transportation Research Record, 2071, 19–25.\nNational Academies of Sciences, Engineering, and Medicine. (2022). Highway Capacity Manual 7th Edition: A Guide for Multimodal Mobility Analysis. Washington, DC: The National Academies Press.\nFederal Highway Administration. (2018). Recurring Traffic Bottlenecks: A Primer – Focus on Low-Cost Operational Improvements (4th ed.), Appendix A.\nFederal Highway Administration. (2022). Traffic Monitoring Guide, Chapter 2: Traffic Data Collection Technology and Equipment."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.\nİnşaat mühendisliği altyapımı; ulaştırma mühendisliği, saha deneyimi, yapısal analiz ve yazılım tabanlı veri işleme çalışmalarıyla birleştiriyorum. Bu portfolyo, akademik gelişimimi ve mesleki uygulamalarımı aynı çerçevede sunmak için hazırlanmıştır.\n\n\n&lt;span&gt;01 · AKADEMİK&lt;/span&gt;\n&lt;strong&gt;Araştırma ve analiz&lt;/strong&gt;\n&lt;p&gt;Trafik akımı, istatistiksel değerlendirme ve ulaşım planlaması.&lt;/p&gt;\n\n\n&lt;span&gt;02 · MÜHENDİSLİK&lt;/span&gt;\n&lt;strong&gt;Proje ve uygulama&lt;/strong&gt;\n&lt;p&gt;Saha mühendisliği, yapısal modelleme ve teknik dokümantasyon.&lt;/p&gt;\n\n\n&lt;span&gt;03 · TEKNOLOJİ&lt;/span&gt;\n&lt;strong&gt;Yazılım ve veri&lt;/strong&gt;\n&lt;p&gt;Python, bilgisayarlı görü ve mühendislik verilerinin işlenmesi.&lt;/p&gt;\n\n\n\n\nDokuz Eylül Üniversitesi — İnşaat Mühendisliği, Ulaştırma Anabilim Dalı\nYüksek Lisans · Eylül 2026 – Devam ediyor\nEge Üniversitesi — İnşaat Mühendisliği\nLisans · %100 İngilizce · Eylül 2019 – Haziran 2026\n\n\n\nBeyoğlu A.Ş. — Saha Mühendisi\nKasım 2024 – Şubat 2025\nÇiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.\nGülermak — Stajyer Mühendis\nBuca Metro Projesi · Ağustos – Eylül 2024\nTBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.\nBarma Mühendislik — Stajyer Mühendis\nYapısal Tasarım ve Analiz · Ağustos – Eylül 2022\nSAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları.\n\n\n\n\n\nULAŞTIRMA · BİLGİSAYARLI GÖRÜ\n\n\nVideo üzerinde araçların tespiti, takip edilmesi ve şerit bölgeleri üzerinden sayım yaklaşımı. Sayfada örnek uygulama videosu ve yöntemin sınırları açıklanır.\n\nÇalışmayı incele\n\n\nULAŞTIRMA · TRAFİK AKIMI\n\n\nŞerit kontrolü, birleşme davranışı, kuyruk oluşumu ve şok dalgaları üzerine video tabanlı nitel vaka gözlemi.\n\nÇalışmayı incele\n\n\nYAPISAL ANALİZ · SAP2000\n\n\nBetonarme II dersi kapsamında taşıyıcı sistemin SAP2000 ile modellenmesi, yük kombinasyonları ve eleman tasarım süreci.\n\nÇalışmayı incele\n\n\n\n\n\n\nTrafik akım teorisi ve karayolu işletim performansı\nBilgisayarlı görü ile otomatik trafik veri toplama\nToplu taşıma planlaması ve filo optimizasyonu\nİstatistiksel modelleme ve mühendislik verilerinin analizi\nBetonarme taşıyıcı sistemlerin sayısal modellenmesi\n\n\n\n\nUlaştırma ve trafik: PTV Vissim, PTV Visum, trafik akım analizi, toplu taşıma planlaması\nProgramlama ve bilgisayarlı görü: Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++\nİstatistik ve veri analizi: Minitab 17, SPSS, hipotez testleri, olasılık dağılımları\nYapısal analiz ve tasarım: SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825\nSaha ve yapım yönetimi: Metraj, hakediş, imalat takibi, kalite kontrol ve saha koordinasyonu\n\n\n\nMesleki ve akademik konular hakkında iletişim kurmak için e-posta gönderebilirsiniz."
+  },
+  {
+    "objectID": "index.html#eğitim",
+    "href": "index.html#eğitim",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Dokuz Eylül Üniversitesi — İnşaat Mühendisliği, Ulaştırma Anabilim Dalı\nYüksek Lisans · Eylül 2026 – Devam ediyor\nEge Üniversitesi — İnşaat Mühendisliği\nLisans · %100 İngilizce · Eylül 2019 – Haziran 2026"
+  },
+  {
+    "objectID": "index.html#mesleki-deneyim",
+    "href": "index.html#mesleki-deneyim",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Beyoğlu A.Ş. — Saha Mühendisi\nKasım 2024 – Şubat 2025\nÇiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.\nGülermak — Stajyer Mühendis\nBuca Metro Projesi · Ağustos – Eylül 2024\nTBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.\nBarma Mühendislik — Stajyer Mühendis\nYapısal Tasarım ve Analiz · Ağustos – Eylül 2022\nSAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları."
+  },
+  {
+    "objectID": "index.html#seçilmiş-çalışmalar",
+    "href": "index.html#seçilmiş-çalışmalar",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "ULAŞTIRMA · BİLGİSAYARLI GÖRÜ\n\n\nVideo üzerinde araçların tespiti, takip edilmesi ve şerit bölgeleri üzerinden sayım yaklaşımı. Sayfada örnek uygulama videosu ve yöntemin sınırları açıklanır.\n\nÇalışmayı incele\n\n\nULAŞTIRMA · TRAFİK AKIMI\n\n\nŞerit kontrolü, birleşme davranışı, kuyruk oluşumu ve şok dalgaları üzerine video tabanlı nitel vaka gözlemi.\n\nÇalışmayı incele\n\n\nYAPISAL ANALİZ · SAP2000\n\n\nBetonarme II dersi kapsamında taşıyıcı sistemin SAP2000 ile modellenmesi, yük kombinasyonları ve eleman tasarım süreci.\n\nÇalışmayı incele"
+  },
+  {
+    "objectID": "index.html#araştırma-alanları",
+    "href": "index.html#araştırma-alanları",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Trafik akım teorisi ve karayolu işletim performansı\nBilgisayarlı görü ile otomatik trafik veri toplama\nToplu taşıma planlaması ve filo optimizasyonu\nİstatistiksel modelleme ve mühendislik verilerinin analizi\nBetonarme taşıyıcı sistemlerin sayısal modellenmesi"
+  },
+  {
+    "objectID": "index.html#teknik-yetkinlikler",
+    "href": "index.html#teknik-yetkinlikler",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Ulaştırma ve trafik: PTV Vissim, PTV Visum, trafik akım analizi, toplu taşıma planlaması\nProgramlama ve bilgisayarlı görü: Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++\nİstatistik ve veri analizi: Minitab 17, SPSS, hipotez testleri, olasılık dağılımları\nYapısal analiz ve tasarım: SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825\nSaha ve yapım yönetimi: Metraj, hakediş, imalat takibi, kalite kontrol ve saha koordinasyonu"
+  },
+  {
+    "objectID": "index.html#iletişim",
+    "href": "index.html#iletişim",
+    "title": "Berke Ediz",
+    "section": "",
+    "text": "Mesleki ve akademik konular hakkında iletişim kurmak için e-posta gönderebilirsiniz."
+  },
+  {
+    "objectID": "kaza-kaynakli-serit-kapanmasi.html",
+    "href": "kaza-kaynakli-serit-kapanmasi.html",
+    "title": "Kaza Kaynaklı Şerit Kapanması",
+    "section": "",
+    "text": "Bu çalışmanın güncel adresi: Kaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi."
+  },
+  {
+    "objectID": "malzeme-bilimi.html",
+    "href": "malzeme-bilimi.html",
+    "title": "Malzeme Bilimi",
+    "section": "",
+    "text": "Bu bölümde beton ve yapı malzemelerinin bileşenleri, üretim süreçleri, mekanik davranışları ve kalite kontrolüne ilişkin teknik notlar yer alıyor.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\nBeton Teknolojisi\n\n\n\nMalzeme Bilimi\n\nBeton Teknolojisi\n\n\n\nBeton teknolojisinin temel ilkeleri ve standartların doğru kullanımına ilişkin teknik notlar.\n\n\n\n\n\nEşleşen öğe yok"
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "",
+    "text": "Bu çalışma, Betonarme II dersi kapsamında hazırlanan altı katlı betonarme yapı projesidir. Çalışmada taşıyıcı sistemin SAP2000 ortamında sayısal modeli oluşturulmuş; döşeme, kiriş, kolon ve perde elemanlarının tasarım süreçleri ele alınmıştır.\nHesap raporunda beton sınıfı C35, zemin sınıfı ZA ve tipik kat yüksekliği 2,80 m olarak verilmiştir. Altı kat için toplam yapı yüksekliği 16,80 m olarak değerlendirilmiştir."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#çalışmaya-genel-bakış",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#çalışmaya-genel-bakış",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "",
+    "text": "Bu çalışma, Betonarme II dersi kapsamında hazırlanan altı katlı betonarme yapı projesidir. Çalışmada taşıyıcı sistemin SAP2000 ortamında sayısal modeli oluşturulmuş; döşeme, kiriş, kolon ve perde elemanlarının tasarım süreçleri ele alınmıştır.\nHesap raporunda beton sınıfı C35, zemin sınıfı ZA ve tipik kat yüksekliği 2,80 m olarak verilmiştir. Altı kat için toplam yapı yüksekliği 16,80 m olarak değerlendirilmiştir."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-parametreleri",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-parametreleri",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Proje parametreleri",
+    "text": "Proje parametreleri\n\n\n\n\nParametre\nDeğer\n\n\n\n\nÇalışma türü\nÜniversite ders projesi — Betonarme II\n\n\nKat adedi\n6\n\n\nTipik kat yüksekliği\n2,80 m\n\n\nToplam yapı yüksekliği\n16,80 m\n\n\nBeton sınıfı\nC35\n\n\nZemin sınıfı\nZA\n\n\nSayısal modelleme\nSAP2000\n\n\nTeknik çizim\nAutoCAD\n\n\nYük kombinasyonları\nMicrosoft Excel"
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#sayısal-modelleme",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#sayısal-modelleme",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Sayısal modelleme",
+    "text": "Sayısal modelleme\nTaşıyıcı sistem SAP2000 kullanılarak modellenmiştir. Çalışma kapsamında malzeme ve kesit özellikleri tanımlanmış; kolon, kiriş, döşeme ve perdeler oluşturulmuş; rijit diyafram ve mesnet koşulları atanmıştır. Ölü, hareketli, kaplama, duvar ve alçıpan yükleri tanımlanarak ilgili taşıyıcı elemanlara aktarılmıştır.\nRaporda verilen başlangıç kesit tanımları arasında 30 × 50 cm kirişler, 40 × 60 cm ve 60 × 40 cm kolonlar ile 40 × 300 cm ve 300 × 40 cm perde kesitleri bulunmaktadır."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#deprem-etkileri-ve-eleman-tasarımı",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#deprem-etkileri-ve-eleman-tasarımı",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Deprem etkileri ve eleman tasarımı",
+    "text": "Deprem etkileri ve eleman tasarımı\nHesap raporunda TBDY 2018 esas alınarak deprem tasarım parametrelerinin belirlenmesi, eşdeğer deprem yüklerinin oluşturulması ve etkin göreli kat ötelemelerinin kontrol edilmesi ele alınmıştır. Hesap raporunda göreli kat ötelemesi kontrolleri yer almaktadır. Ancak sayısal periyot, taban kesme kuvveti ve kat ötelemesi değerleri, ilgili rapor tablolarıyla satır satır doğrulanmadan bu sayfada sonuç olarak sunulmamaktadır.\nAnaliz sonuçlarından elde edilen iç kuvvetler kullanılarak aşağıdaki eleman gruplarının tasarım süreçleri yürütülmüştür:\n\nDöşemelerde kalınlık, yük ve donatı hesabı\nKirişlerde boyuna ve enine donatı tasarımı\nKolonlarda boyuna ve enine donatı tasarımı\nBetonarme perdelerde uç bölgesi, gövde donatısı ve kesme güvenliği kontrolleri"
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#model-ve-analiz-görselleri",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#model-ve-analiz-görselleri",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Model ve analiz görselleri",
+    "text": "Model ve analiz görselleri\nAşağıdaki görseller, proje raporunda yer alan SAP2000 ekran görüntülerinden seçilmiştir.\n\n\n\n\n\n\nSAP2000 üç boyutlu taşıyıcı sistem modeli.\n\n\n\n\n\n\n\nSAP2000 modelinin düşey çerçeve görünüşü.\n\n\n\n\n\n\n\n\nSAP2000 üzerinde örnek iç kuvvet diyagramı ve sonuç penceresi."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-dosyaları",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#proje-dosyaları",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Proje dosyaları",
+    "text": "Proje dosyaları\n\nHesap raporunu PDF olarak görüntüle / indir\nYük kombinasyonları çalışma kitabını indir (Excel)\n\nYük kombinasyonları çalışma kitabında 29 adet Linear Add kombinasyonu ve bir Envelope tanımı bulunmaktadır."
+  },
+  {
+    "objectID": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#kullanılan-araçlar",
+    "href": "statik-analiz/betonarme-tasiyici-sistem-analizi.html#kullanılan-araçlar",
+    "title": "Altı Katlı Betonarme Yapı Analizi",
+    "section": "Kullanılan araçlar",
+    "text": "Kullanılan araçlar\nSAP2000 — Üç boyutlu taşıyıcı sistem modellemesi, yük tanımları, analiz ve eleman tesirlerinin elde edilmesi.\nAutoCAD — Yapıya ait teknik çizim.\nMicrosoft Excel — Yük kombinasyonlarının düzenlenmesi.\n\nBu içerik bir üniversite ders projesinin kapsamını ve kullanılan modelleme yaklaşımını tanıtır. Uygulama projesi, ruhsat eki veya gerçek bir yapının güvenliğine ilişkin bağımsız onay belgesi değildir."
+  },
+  {
+    "objectID": "statik-analiz.html",
+    "href": "statik-analiz.html",
+    "title": "Statik Analiz ve Betonarme Yapı Modelleme",
+    "section": "",
+    "text": "Bu bölümde betonarme taşıyıcı sistemlerin sayısal modellenmesi, yük tanımları, deprem etkileri ve yapısal analiz üzerine yaptığım çalışmaları paylaşıyorum. Her proje sayfasında kullanılan yöntemleri, model görsellerini ve mevcut proje çıktılarından seçilmiş belgeleri bulabilirsiniz.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nAltı Katlı Betonarme Yapı Analizi\n\n\n\nStatik Analiz\n\nSAP2000\n\nBetonarme\n\n\n\nAltı katlı betonarme yapı projesinin SAP2000 modeli, yük kombinasyonları, deprem etkileri ve taşıyıcı eleman tasarımı.\n\n\n\n\n\nEşleşen öğe yok"
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html",
+    "href": "malzeme-bilimi/beton-teknolojisi.html",
+    "title": "Beton Teknolojisi",
+    "section": "",
+    "text": "Beton; agrega iskeleti, çimento esaslı bağlayıcı hamur, su ve gerektiğinde mineral veya kimyasal katkılardan oluşan çok fazlı bir kompozit malzemedir. Beton teknolojisi; bileşenlerin özelliklerini, karışımın oranlanmasını, taze betonun işlenebilirliğini, hidratasyonu, sertleşmiş betonun mekanik davranışını ve dayanıklılığını birlikte değerlendirir."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#kapsam",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#kapsam",
+    "title": "Beton Teknolojisi",
+    "section": "",
+    "text": "Beton; agrega iskeleti, çimento esaslı bağlayıcı hamur, su ve gerektiğinde mineral veya kimyasal katkılardan oluşan çok fazlı bir kompozit malzemedir. Beton teknolojisi; bileşenlerin özelliklerini, karışımın oranlanmasını, taze betonun işlenebilirliğini, hidratasyonu, sertleşmiş betonun mekanik davranışını ve dayanıklılığını birlikte değerlendirir."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#karışım-tasarımının-temel-yaklaşımı",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#karışım-tasarımının-temel-yaklaşımı",
+    "title": "Beton Teknolojisi",
+    "section": "Karışım tasarımının temel yaklaşımı",
+    "text": "Karışım tasarımının temel yaklaşımı\nKarışım oranları yalnızca hedef basınç dayanımına göre belirlenmez. İşlenebilirlik, yerleştirme ve sıkıştırma yöntemi, agrega granülometrisi, çevresel etki sınıfı, geçirimsizlik ve dayanıklılık gereksinimleri de birlikte dikkate alınır. ACI PRC-211.1-22, normal ve yüksek yoğunluklu betonlar için mutlak hacim esaslı bir oranlama yaklaşımı ve deneme harmanlarıyla doğrulama yöntemini açıklar.\nKarışım tasarımından elde edilen miktarlar ilk tahmindir. Gerçek malzemelerle yapılan laboratuvar ve saha deneme harmanları üzerinden kıvam, hava içeriği, birim hacim kütle ve sertleşmiş beton özellikleri kontrol edilerek oranlar gerektiğinde düzeltilir."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#dayanım-kavramları-fc-fcr-ve-standart-sapma",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#dayanım-kavramları-fc-fcr-ve-standart-sapma",
+    "title": "Beton Teknolojisi",
+    "section": "Dayanım kavramları: f’c, f’cr ve standart sapma",
+    "text": "Dayanım kavramları: f’c, f’cr ve standart sapma\n\nf’c: Proje veya şartnamede belirtilen karakteristik basınç dayanımıdır.\nf’cr: Karışım oranlarının belirlenmesinde hedeflenen gerekli ortalama basınç dayanımıdır. İstatistiksel değişkenlik nedeniyle f’c değerinden daha yüksek seçilir.\ns: Uygun ve karşılaştırılabilir dayanım deneylerinden elde edilen örnek standart sapmadır. Dayanım değişkenliğini MPa cinsinden ifade eder.\n\nGerekli ortalama dayanımın seçilmesi ile sertleşmiş betonun kabul deneyleri aynı işlem değildir. Birincisi karışımın hedef ortalama dayanımını belirler; ikincisi üretilen betonun şartname ve kod kabul ölçütlerini karşılayıp karşılamadığını değerlendirir.\n\nACI formülleri hakkında önemli not\nÖnceki taslakta yer alan tek satırlı ve olasılık ifadeleriyle karışmış bağıntılar kaldırılmıştır. ACI’nin önceki baskılarında, yeterli deney kaydı bulunduğunda f’c değeri 35 MPa ve altında olan betonlar ile 35 MPa üzerindeki betonlar için farklı denklem çiftleri kullanılmış; her çiftte daha büyük f’cr değeri esas alınmıştır. Bu eşitlikler, ilgili baskının deney kayıtlarına ilişkin koşulları ve tanımları dikkate alınmadan güncel koda doğrudan taşınmamalıdır.\nBu nedenle bu sayfada ACI CODE-318-25’in tam metni ve ilgili güncel hükümleri doğrudan karşılaştırılmadan sayısal f’cr denklemi yayımlanmamaktadır. ACI CODE-318-25 güncel yapısal beton kodudur; ACI PRC-211.1-22 ise beton karışım oranlarının belirlenmesi için rehberdir. Standart baskısı ve kullanım amacı her denklemle birlikte belirtilmelidir."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#taze-ve-sertleşmiş-beton",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#taze-ve-sertleşmiş-beton",
+    "title": "Beton Teknolojisi",
+    "section": "Taze ve sertleşmiş beton",
+    "text": "Taze ve sertleşmiş beton\nTaze betonun işlenebilirliği; su/bağlayıcı malzeme oranı, agrega boyutu ve gradasyonu, bağlayıcı miktarı, katkılar ve yerleştirme yöntemiyle ilişkilidir. Ayrışma, iri agreganın harçtan ayrılması; terleme ise katı parçacıklar çökerken suyun yüzeye yükselmesidir.\nHidratasyon, çimento esaslı bağlayıcıların suyla reaksiyona girerek zaman içinde sertleşen bir yapı oluşturmasıdır. Kür, hidratasyonun devamı için sıcaklık ve nem koşullarının yönetilmesini sağlar. Sertleşmiş betonun dayanımı kadar geçirimsizlik, donma-çözülme, sülfat etkisi, alkali-agrega reaksiyonu ve rötre gibi durabilite başlıkları da önemlidir."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#deney-ve-kalite-kontrol",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#deney-ve-kalite-kontrol",
+    "title": "Beton Teknolojisi",
+    "section": "Deney ve kalite kontrol",
+    "text": "Deney ve kalite kontrol\nBeton üretiminde taze beton ve sertleşmiş beton deneyleri birlikte değerlendirilir. Basınç dayanımı deneyinde silindirik numunelerin hazırlanması, kürlenmesi ve yüklenmesi için ASTM C39/C39M gibi ilgili deney standartlarına başvurulur. Deney sonuçlarının istatistiksel yorumu, örnek sayısı ve numunelerin aynı üretim koşullarını temsil edip etmediği dikkate alınarak yapılmalıdır."
+  },
+  {
+    "objectID": "malzeme-bilimi/beton-teknolojisi.html#başvurulan-güncel-kaynaklar",
+    "href": "malzeme-bilimi/beton-teknolojisi.html#başvurulan-güncel-kaynaklar",
+    "title": "Beton Teknolojisi",
+    "section": "Başvurulan güncel kaynaklar",
+    "text": "Başvurulan güncel kaynaklar\n\nACI CODE-318-25 — Building Code for Structural Concrete — yapısal betonun malzeme, tasarım ve detaylandırma gerekleri.\nACI PRC-211.1-22 — Selecting Proportions for Normal-Density and High-Density Concrete — karışım oranlama yöntemi ve deneme harmanları.\nACI — How is the required strength selected, measured, and obtained? — belirtilen dayanım, gerekli ortalama dayanım, üretim değişkenliği ve ASTM C39 ilişkisi.\nASTM C39/C39M — silindirik beton numunelerinde basınç dayanımı deneyi.\n\nBu sayfa eğitim ve teknik bilgilendirme amaçlıdır. Proje tasarımı, üretim şartnamesi veya uygunluk kararı için ilgili standartların geçerli baskıları, proje şartları ve yetkili mühendis değerlendirmesi esas alınmalıdır."
+  },
+  {
+    "objectID": "ulastirma.html",
+    "href": "ulastirma.html",
+    "title": "Ulaştırma Mühendisliği",
+    "section": "",
+    "text": "Bu bölümde ulaştırma mühendisliği alanındaki çalışmalarımı, saha gözlemlerimi ve teknik notlarımı paylaşıyorum. Trafik akımı, karayolu üstyapısı, yol güvenliği ve ulaşım planlaması gibi konulara ilişkin yeni içerikler eklendikçe burada listelenecektir.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\nUlaştırma Trivia\n\n\n\nUlaştırma Mühendisliği\n\nEtkileşimli İçerik\n\n\n\nTrafik akımı, yol tasarımı, toplu taşıma ve bilgisayarlı görü konularında etkileşimli mini test.\n\n\n\n8 Ara 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nYOLOv8 ile Otomatik Araç Tespiti\n\n\n\nBilgisayarlı Görü\n\nTrafik Analizi\n\nPython\n\n\n\nYOLOv8 örnek uygulamasıyla taşıt tespiti, izleme ve şerit bölgelerine göre sayım iş akışı.\n\n\n\n8 Ara 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nUlaştırmadan İlginç Notlar\n\n\n\nUlaştırma Mühendisliği\n\nTeknik Notlar\n\n\n\nUlaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar.\n\n\n\n8 Ara 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nKaza Kaynaklı Şerit Kapanmasının Trafik Akımına Etkisi\n\n\n\nUlaştırma Mühendisliği\n\nTrafik Akımı\n\nDarboğaz Analizi\n\n\n\nKaza kaynaklı şerit kapanmasının trafik akımı, kapasite, kuyruk oluşumu ve şok dalgaları üzerindeki etkisini video ve literatür üzerinden inceliyorum.\n\n\n\n6 Ara 2026\n\n\n\n\n\n\nEşleşen öğe yok"
+  },
+  {
+    "objectID": "ulastirma/ulastirma-trivia.html",
+    "href": "ulastirma/ulastirma-trivia.html",
+    "title": "Ulaştırma Trivia",
+    "section": "",
+    "text": "Bu mini testte her sorudan sonra doğru yanıtı ve kısa açıklamayı görebilirsiniz.\n\n\nSoru 1 / 10Puan: 0\n\n\n\n\n\nYükleniyor…\n\n\n\n\n\n\n\n\nSonraki soru\n\n\nYeniden başla"
+  },
+  {
+    "objectID": "ulastirma/ulasimdan-ilginc-notlar.html",
+    "href": "ulastirma/ulasimdan-ilginc-notlar.html",
+    "title": "Ulaştırmadan İlginç Notlar",
+    "section": "",
+    "text": "Bazen bir otobüs durağındaki asfalt izi, bazen de otoyolda sebepsiz gibi görünen bir yavaşlama… Ulaşım sistemleri, dikkatli bakınca pek çok ipucu veriyor.\nBurada karşıma çıkan ya da merak edip araştırdığım ulaştırma konularını kısa kısa paylaşıyorum. Bazıları sahadan, bazılarıysa trafik teorisinin biraz şaşırtıcı taraflarından.\n\n\n\n\n\n\nPortland, Oregon’da otobüs durağındaki tekerlek izi · Fotoğraf: Atan2 / Wikimedia Commons · Fotoğraf ve lisans · CC BY-SA 4.0\n\n\n\nSaha gözlemi · Yol üstyapısı\n\n\nOtobüs durağında asfaltın izini takip edin\n\n\nBir otobüs durağında asfaltın neden diğer bölümlere göre daha çabuk bozulduğunu hiç fark ettiniz mi? Otobüs aynı noktaya tekrar tekrar yanaşıyor, fren yapıyor ve yolcu aldıktan sonra yeniden hızlanıyor. Bu ağır ve tekrarlı yükler zamanla tekerlek izleri, çökmeler ve yüzeyde dalgalanmalar oluşturabiliyor.\n\n\nDeformasyonun nerede yoğunlaştığına bakarak otobüslerin hangi hattan yanaştığı ve durakta en çok hangi bölgeyi kullandığı hakkında fikir yürütülebilir. Tek başına kesin bir duruş noktası vermez; ama saha gözlemi için oldukça iyi bir ipucudur.\n\n\nKaynak: NACTO – Otobüs duraklarında kaplama düzenlemesi · Fotoğraf: Wikimedia Commons\n\n\n\n\n\n\n          ABCD  Ek bağlantı Şematik gösterim\n\n\nBraess Paradoksu’nu anlatmak için hazırlanmış basitleştirilmiş ağ şeması\n\n\nTrafik teorisi · Ağ analizi\n\n\nYeni bir yol, yolculuğu uzatabilir mi?\n\n\nİlk duyduğumda bana da ters gelmişti: Bir ağa yeni yol ekliyorsunuz ama bazı durumlarda herkesin yolculuğu uzuyor. Braess Paradoksu tam olarak bu olasılığı anlatıyor.\n\n\nSürücüler kendi yolculuk sürelerini kısaltmak için en avantajlı görünen rotayı seçiyor. Fakat herkes aynı tercihe yöneldiğinde, ağın genel dengesi daha kötü bir hâl alabiliyor. Elbette bu her yeni yol yapıldığında olacak diye bir kural değil; yol ağının yapısına ve bağlantıların özelliklerine bağlı.\n\n\nBu paradoksu ileride ayrı bir yazıda, küçük bir yol ağı üzerinde adım adım ve sayısal bir örnekle daha ayrıntılı anlatacağım.\n\n\nKaynak: Braess, Nagurney ve Wakolbinger – A Paradox of Traffic Planning\n\n\n\n\n\n\n\n\nYoğun saatlerde karayolu trafiği · Fotoğraf: Benbeezy / Wikimedia Commons (CC BY-SA 4.0)\n\n\n\nUlaşım planlaması · Yol kapasitesi\n\n\nDaha fazla şerit trafiği kesin olarak çözer mi?\n\n\nTrafik sıkışınca ilk akla gelen çözümlerden biri yolu genişletmek. Kısa vadede ek şeritler rahatlama sağlayabilir; ancak hikâye her zaman burada bitmiyor.\n\n\nYolculuk daha kolay hâle gelince bazı kişiler otomobile geçebiliyor, yolculuk saatini değiştirebiliyor ya da daha önce kullanmadığı bir rotayı seçebiliyor. Zamanla oluşan bu ek kullanıma uyarılmış talep deniyor. Yani kapasite artışı, kendi yeni trafiğini de yaratabiliyor.\n\n\nBu yüzden bir yol projesini değerlendirirken “kaç şerit ekliyoruz?” sorusunun yanında “bu değişiklik yolculuk davranışını nasıl etkiler?” sorusunu da sormak gerekiyor.\n\n\nKaynak: Duranton ve Turner – The Fundamental Law of Road Congestion (2011) · Fotoğraf: Wikimedia Commons\n\n\n\n\n\n\n\n\nOtoyol trafiği · Fotoğraf: Susanne Nilsson / Wikimedia Commons (CC BY-SA 2.0)\n\n\n\nTrafik akımı · Şok dalgaları\n\n\nOrtada kaza yokken trafik neden durur?\n\n\nOtoyolda ilerlerken bir anda herkesin yavaşladığı, birkaç dakika sonra da hiçbir şey olmamış gibi trafiğin açıldığı anları yaşamışsınızdır. Bazen bunun arkasında kaza ya da yol çalışması değil, küçük bir frenleme zinciri vardır.\n\n\nÖndeki sürücü hafifçe yavaşlar; arkadaki biraz daha sert fren yapar. Bu hareket araçtan araca aktarılır ve bir süre sonra trafik dalgası geriye doğru yayılır. Araçlar ileri giderken sıkışıklığın ters yönde ilerlemesi kulağa tuhaf gelse de trafik akımında görülen durumlardan biridir.\n\n\nKaynak: Sugiyama ve arkadaşları – Traffic jams without bottlenecks (2008) · Fotoğraf: Wikimedia Commons\n\n\n\n\n\n\n\n\nTrafik akımının temel diyagramları · Görsel: Tongji Üniversitesi, MAGIC Veri Seti · Kaynak\n\n\n\nTrafik mühendisliği · Temel ilişki\n\n\nTrafik hacmi, yoğunluk ve hız birlikte okunmalı\n\n\nTrafiği sayarken yalnızca bir saatte kaç aracın geçtiğine bakmak çoğu zaman yeterli değil. Araçların ne kadar hızlı ilerlediği ve yolun belirli bir uzunluğunda kaç aracın bulunduğu da önemli.\n\n\nTemel ilişkiyi şöyle yazıyoruz:\n\n\n[q = k u]\n\n\nBurada q trafik hacmi (araç/saat), k yoğunluk (araç/km), u ise uzay ortalama hızıdır (km/saat). Aynı hacim, farklı hız ve yoğunluk değerleriyle oluşabilir. Bu yüzden trafik akımını değerlendirirken üç değişkene birlikte bakmak gerekir.\n\n\nKaynak: IIT Bombay – Fundamental Relationships of Traffic Flow\n\n\n\n\n\n\n\n\nTiflis’te bir dönel kavşak · Fotoğraf: Wim Koolhoven / Wikimedia Commons (CC BY-SA 2.0)\n\n\n\nYol güvenliği · Kavşak tasarımı\n\n\nDönel kavşağın güvenlik açısından farkı ne?\n\n\nDönel kavşaklarda sürücüler genellikle kavşağa daha düşük hızla yaklaşmak zorunda kalır. Ayrıca araçların kesişme biçimi, geleneksel dört kollu kavşaklara göre daha az ve daha düşük şiddetli çatışma noktası oluşturacak şekilde düzenlenir.\n\n\nBu iki özellik, özellikle ciddi yaralanma ve ölümle sonuçlanan kazaları azaltmaya yardımcı olabilir. Yine de her dönel kavşak otomatik olarak güvenlidir demek doğru olmaz; geometri, görüş mesafesi, yaya geçişleri ve bisiklet bağlantıları tasarımın önemli parçalarıdır.\n\n\nKaynak: ABD Federal Karayolu İdaresi – Dönel kavşaklar · Fotoğraf: Wikimedia Commons\n\n\n\n\n\n\n\n\nKaliforniya, CA-92 ile I-880 bağlantısında deverli bağlantı rampası · Fotoğraf: Coolcaesar / Wikimedia Commons · Fotoğraf ve lisans · CC BY-SA 4.0\n\n\n\nKarayolu geometrisi · Yatay kurp\n\n\nVirajda yolun dış kenarı neden daha yüksek?\n\n\nVirajlı yollarda bazen asfalt yüzeyinin bir yana doğru eğimli olduğunu fark etmişsinizdir. Dış kenarın iç kenardan daha yüksek tasarlanmasına dever denir.\n\n\nBu eğim, taşıt virajı dönerken oluşan yanal etkiyi karşılamaya yardımcı olur. Ne kadar dever verileceği; kurp yarıçapı, tasarım hızı ve lastik-yol sürtünmesi gibi etkenlere göre belirlenir. Yani virajdaki bu eğim, yalnızca suyu kenara akıtmak için değildir.\n\n\nKaynak: ABD Federal Karayolu İdaresi – Yatay kurpların tasarımı\n\n\n\n\n\n\n\n\nKurp girişinde yetersiz drenaj eğimi nedeniyle biriken su · Fotoğraf: Easyrider / Wikimedia Commons · Kaynak ve lisans · Kamu malı\n\n\n\nYol üstyapısı · Islak hava\n\n\nKurp girişinde biriken su neden tehlikelidir?\n\n\nViraj girişlerinde veya yolun drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu yüzeyde birikebilir. Fotoğraftaki örnekte, deverli kurbun girişinde suyun yeterince tahliye edilememesi büyük bir su birikintisi oluşturmuş.\n\n\nLastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu nedenle yol yüzeyindeki suyun nasıl tahliye edildiği, özellikle kurplarda, yalnızca konfor değil doğrudan güvenlik meselesidir.\n\n\nKaynak: ABD Federal Karayolu İdaresi – Yağış ve yol güvenliği\n\n\n\n\n\n\n\n\n1920 tarihli üç renkli trafik sinyali · Koleksiyon: The Henry Ford\n\n\n\nUlaşım tarihi · Trafik kontrolü\n\n\nTrafik ışıkları da zaman içinde değişti\n\n\nBugün alıştığımız kırmızı-sarı-yeşil düzeni ilk günden beri böyle değildi. Elektrikli trafik sinyallerinin ilk örneklerinde kırmızı ve yeşil ışık kullanılıyordu.\n\n\n1920’de Detroit’te William Potts’un geliştirdiği üç renkli ve dört yönlü sinyal, sarı ışığın da trafik kontrolüne katıldığı önemli örneklerden biri oldu. Sarı ışık, sürücüye ışığın değişmek üzere olduğunu haber veriyordu.\n\n\nKaynak: The Henry Ford – First Tri-Color, Four-Directional Traffic Signal, 1920\n\n\n\n\n:::\n\nBu sayfa zaman içinde yeni saha gözlemleri ve kısa teknik notlarla güncellenecek. İlginç bir yol detayı gördüğünüzde, belki de arkasında anlatmaya değer bir mühendislik konusu vardır."
+  }
+]

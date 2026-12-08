@@ -6,14 +6,18 @@ website:
   title: "Berke Ediz"
   description: "İnşaat Mühendisi | Ulaştırma Anabilim Dalı Yüksek Lisans Öğrencisi"
   site-url: "https://berkeediz.github.io"
-  
+
   navbar:
     background: primary
     left:
       - text: "Ben Kimim?"
         href: index.qmd
-      - text: "Ulaştırmadan İlginç Notlar"
-        href: ulasim-notlari.qmd
+      - text: "Ulaştırma"
+        menu:
+          - text: "Genel Bakış"
+            href: ulastirma.qmd
+          - text: "Ulaştırmadan İlginç Notlar"
+            href: ulastirma/ulasimdan-ilginc-notlar.qmd
       - text: "Özgeçmiş (CV)"
         href: assets/Berke_Ediz_CV.pdf
     right:

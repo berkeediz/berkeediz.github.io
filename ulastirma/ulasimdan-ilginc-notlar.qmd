@@ -140,11 +140,11 @@ Burada karşıma çıkan ya da merak edip araştırdığım ulaştırma konular�
 </article>
 
 <article class="not-karti">
-<figure class="not-figure"><img class="not-gorsel" src="https://upload.wikimedia.org/wikipedia/commons/9/9e/200907201000_Vattenplaningsrisk.jpg" alt="Yağış sonrası kaplamadaki tekerlek izi boyunca birikmiş su" loading="lazy"><figcaption>Kurp girişinde yetersiz drenaj eğimi nedeniyle biriken su · Fotoğraf: Easyrider / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:200907201000_Vattenplaningsrisk.jpg" target="_blank" rel="noopener">Kaynak ve lisans</a> · Kamu malı</figcaption></figure>
+<figure class="not-figure"><img class="not-gorsel" src="https://highways.dot.gov/sites/fhwa.dot.gov/files/images/Safety/FHWA-SA-09-024_drainage1.jpg" alt="Yol tekerlek izlerinde biriken suya yaklaşan otomobil ve ıslak yol yüzeyi" loading="lazy"><figcaption>Yol tekerlek izlerinde biriken su · Fotoğraf: Federal Highway Administration (FHWA) · <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety" target="_blank" rel="noopener">Fotoğraf ve teknik açıklama</a></figcaption></figure>
 <div class="not-icerik">
 <span class="not-etiket">Yol üstyapısı · Islak hava</span>
-<h2>08. Kurp girişinde biriken su neden tehlikelidir?</h2>
-<p>Viraj girişlerinde veya yolun drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu yüzeyde birikebilir. Fotoğraftaki örnekte, deverli kurbun girişinde suyun yeterince tahliye edilememesi büyük bir su birikintisi oluşturmuş.</p>
+<h2>08. Yol yüzeyinde biriken su neden tehlikelidir?</h2>
+<p>Yol yüzeyindeki tekerlek izlerinde veya drenaj eğiminin yetersiz kaldığı kesimlerde yağmur suyu birikebilir. Fotoğrafta, tekerlek izlerinde biriken suya yaklaşan bir otomobil görülüyor.</p>
 <p>Lastik ile yol arasına giren su, temasın zayıflamasına ve suda kızaklama riskinin artmasına yol açabilir. Bu nedenle yol yüzeyindeki suyun nasıl tahliye edildiği, özellikle kurplarda, yalnızca konfor değil doğrudan güvenlik meselesidir.</p>
 <div class="kaynak">Kaynak: <a href="https://highways.dot.gov/safety/local-rural/maintenance-drainage-features-safety/ii-how-storm-run-affects-roadway-safety">ABD Federal Karayolu İdaresi – Yağış ve yol güvenliği</a></div>
 </div>

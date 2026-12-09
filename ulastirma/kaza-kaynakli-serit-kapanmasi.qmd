@@ -35,26 +35,26 @@ categories:
 <section id="temel-trafik-akımı-parametreleri" class="level2">
 <h2 class="anchored" data-anchor-id="temel-trafik-akımı-parametreleri">4. Temel Trafik Akımı Parametreleri</h2>
 <p>Trafik akımının temel bileşenleri <strong>akım (q)</strong>, <strong>ortalama hız (u)</strong> ve <strong>yoğunluk (k)</strong> parametreleridir. Bu parametreler arasındaki temel ilişki aşağıdaki şekilde ifade edilir:</p>
-<p class="math-display">\[q = u \cdot k\]</p>
+<div style="margin: 1.2rem 0; overflow-x: auto;"><math display="block" aria-label="q eşittir u çarpı k" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>=</mo><mi>u</mi><mo>·</mo><mi>k</mi></mrow></math></div>
 <p>Burada:</p>
 <ul>
-<li>\(q\): Trafik akımı (araç/saat),</li>
-<li>\(u\): Ortalama trafik hızı (km/sa),</li>
-<li>\(k\): Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
+<li><var>q</var>: Trafik akımı (araç/saat),</li>
+<li><var>u</var>: Ortalama trafik hızı (km/sa),</li>
+<li><var>k</var>: Trafik yoğunluğu (araç/km) olarak tanımlanır.</li>
 </ul>
 <p>Şerit kapanması gibi kapasiteyi sınırlayan durumlarda araçların kalan şeritte birleşmesi, belirli bir kesitte yoğunluğun artmasına ve hızın düşmesine neden olabilir. Akım, hız ve yoğunluk arasındaki ilişki bu değişimleri teorik olarak açıklamak için kullanılır.</p>
 <p>Bu parametrelerin kapasite ve işletim performansı açısından birlikte değerlendirilmesi, <a href="https://doi.org/10.17226/26432" target="_blank" rel="noopener"><strong>Highway Capacity Manual (HCM) 7. Baskı</strong></a> yaklaşımının temelini oluşturur. HCM; otoyollar, kentsel yollar ve farklı ulaşım tesislerinde kapasiteyi, operasyonel performansı ve hizmet kalitesini değerlendirmek için yöntemler sunar. Ayrıca otoyol ve arter sistemlerinde kuyruk taşmasının (queue spillback) incelenmesine yönelik yöntemler içerir. Bu çalışmada HCM, şerit kapanmasının talep-kapasite dengesi ve trafik işletimi üzerindeki etkilerini yorumlamak için başvurulan metodolojik çerçevedir.</p>
 <section id="şok-dalgası-hızı" class="level3">
 <h3 class="anchored" data-anchor-id="şok-dalgası-hızı">4.1. Şok Dalgası Hızı</h3>
 <p>Şok dalgası, iki farklı trafik durumu arasındaki değişimin yol boyunca yayılma hızını ifade eder. Bir darboğazın önünde araçların yavaşlamasıyla kuyruk oluştuğunda bu kuyruk, araçların hareket yönünün tersine doğru büyüyebilir. İki trafik durumu arasındaki şok dalgası hızı aşağıdaki eşitlikle hesaplanabilir:</p>
-<p class="math-display">\[w_s = \frac{q_2-q_1}{k_2-k_1}\]</p>
-<p>Burada \(w_s\) şok dalgası hızını (km/sa), \(q_1\) ve \(k_1\) kuyruklu trafik durumunu, \(q_2\) ve \(k_2\) ise kuyruk sınırının önündeki daha serbest trafik durumunu temsil eder. Trafik akış yönü pozitif kabul edildiğinde, bu iki durum arasındaki şok dalgası hızı negatif çıkarsa kuyruk sınırının araçların ilerleme yönünün tersine yayıldığı anlaşılır.</p>
+<div style="margin: 1.2rem 0; overflow-x: auto;"><math display="block" aria-label="w alt s eşittir q iki eksi q bir bölü k iki eksi k bir" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>w</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mn>2</mn></msub><mo>−</mo><msub><mi>q</mi><mn>1</mn></msub></mrow><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>−</mo><msub><mi>k</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div>
+<p>Burada <var>w<sub>s</sub></var> şok dalgası hızını (km/sa), <var>q<sub>1</sub></var> ve <var>k<sub>1</sub></var> kuyruklu trafik durumunu, <var>q<sub>2</sub></var> ve <var>k<sub>2</sub></var> ise kuyruk sınırının önündeki daha serbest trafik durumunu temsil eder. Trafik akış yönü pozitif kabul edildiğinde, bu iki durum arasındaki şok dalgası hızı negatif çıkarsa kuyruk sınırının araçların ilerleme yönünün tersine yayıldığı anlaşılır.</p>
 </section>
 <section id="kapasite-düşüşü" class="level3">
 <h3 class="anchored" data-anchor-id="kapasite-düşüşü">4.2. Kapasite Düşüşü</h3>
 <p>Kapasite düşüşü (capacity drop), kuyruk oluştuktan sonra darboğazdan boşalan trafik akımının, kuyruk oluşumu öncesinde gözlenen akımdan daha düşük olabilmesini ifade eder. İki akım arasındaki göreli fark aşağıdaki şekilde gösterilebilir:</p>
-<p class="math-display">\[D_c = \frac{q_1-q_2}{q_1}\times 100\]</p>
-<p>Burada \(q_1\) kuyruk oluşumu öncesindeki akımı, \(q_2\) ise kuyruk oluştuktan sonra darboğazdan boşalan akımı ifade eder. \(D_c\) pozitif olduğunda, kuyruk sonrası boşalma akımının önceki akıma göre daha düşük olduğu anlaşılır.</p>
+<div style="margin: 1.2rem 0; overflow-x: auto;"><math display="block" aria-label="D alt c eşittir q bir eksi q iki bölü q bir çarpı yüz" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>D</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>q</mi><mn>2</mn></msub></mrow><msub><mi>q</mi><mn>1</mn></msub></mfrac><mo>×</mo><mn>100</mn></mrow></math></div>
+<p>Burada <var>q<sub>1</sub></var> kuyruk oluşumu öncesindeki akımı, <var>q<sub>2</sub></var> ise kuyruk oluştuktan sonra darboğazdan boşalan akımı ifade eder. <var>D<sub>c</sub></var> pozitif olduğunda, kuyruk sonrası boşalma akımının önceki akıma göre daha düşük olduğu anlaşılır.</p>
 </section>
 </section>
 <section id="video-gözlemleri-ve-değerlendirme" class="level2">
@@ -107,7 +107,7 @@ categories:
 
 <section id="trafik-akımı-açısından-yorum" class="level3">
 <h3 class="anchored" data-anchor-id="trafik-akımı-açısından-yorum">5.2. Trafik Akımı Açısından Yorum</h3>
-<p>İki şeritten birinin kullanılamaması, aynı yöndeki trafik talebinin daha az sayıda şerit üzerinden karşılanmasına neden olur. Açık kalan şeridin kapasitesi talebi karşılayamadığında araçlar kapanma bölgesinin gerisinde birikmeye başlar. Bu süreçte yoğunluk artabilir, ortalama hız düşebilir ve araçlar arasındaki hız farklılıkları daha belirgin hâle gelebilir. Bu ilişki, Bölüm 4'te verilen <span class="math inline">\(q=u\cdot k\)</span> bağıntısıyla açıklanabilir.</p>
+<p>İki şeritten birinin kullanılamaması, aynı yöndeki trafik talebinin daha az sayıda şerit üzerinden karşılanmasına neden olur. Açık kalan şeridin kapasitesi talebi karşılayamadığında araçlar kapanma bölgesinin gerisinde birikmeye başlar. Bu süreçte yoğunluk artabilir, ortalama hız düşebilir ve araçlar arasındaki hız farklılıkları daha belirgin hâle gelebilir. Bu ilişki, Bölüm 4'te verilen <span style="white-space: nowrap;"><var>q</var> = <var>u</var> · <var>k</var></span> bağıntısıyla açıklanabilir.</p>
 <p>Birleşme bölgesinde sürücüler uygun boşluk ararken hızlarını ve takip mesafelerini ayarlar. Bu manevralar, özellikle trafik talebinin yüksek olduğu koşullarda, açık şeritten geçen araçların akışını etkileyebilir. Görüntüde yer alan otomobil, otobüs ve ağır taşıtların farklı boyut ve ivmelenme özellikleri de birleşme sırasında kullanılabilir boşlukları ve kuyruktan hızlanma davranışını etkileyen unsurlardır.</p>
 <p>FHWA'nın trafik darboğazları rehberinde, kuyruk oluşurken fren lambalarının art arda yanmasının geriye doğru ilerleyen bir şok dalgasına işaret edebileceği açıklanmaktadır. Videoda fren lambalarının görülmesi bu mekanizmayla ilişkilendirilebilir; ancak şok dalgasını tanımlayan esas unsur, trafik durumları arasındaki sınırın zaman ve mekân boyunca hareketidir.</p>
 </section>

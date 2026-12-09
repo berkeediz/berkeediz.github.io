@@ -27,8 +27,6 @@ website:
             href: ulastirma/kaza-kaynakli-serit-kapanmasi.qmd
           - text: "Ulaştırmadan İlginç Notlar"
             href: ulastirma/ulasimdan-ilginc-notlar.qmd
-          - text: "Ulaştırma Trivia"
-            href: ulastirma/ulastirma-trivia.qmd
       - text: "Statik Analiz"
         menu:
           - text: "Genel Bakış"

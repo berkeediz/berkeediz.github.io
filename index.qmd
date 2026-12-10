@@ -1,13 +1,13 @@
 ---
 title: "Berke Ediz"
 subtitle: "İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
-image: assets/profil.jpg
+image: assets/profil.webp
 description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
 ---
 
 ::: {.home-hero}
 ::: {.home-portrait}
-![Berke Ediz](assets/profil.jpg){.profile-photo}
+![Berke Ediz](assets/profil.webp){.profile-photo}
 :::
 
 ::: {.home-intro}

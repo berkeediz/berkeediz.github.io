@@ -3,6 +3,8 @@ title: "AutoCAD Rehberi: Arayüzden Pafta Çıktısına İnşaat Mühendisliği 
 subtitle: "Temel komutlar, proje çizimi, ölçülendirme, layout ve sık yapılan hatalar"
 author: "Berke Ediz"
 date: 2026-12-08
+image: "https://ketcausoft.com/images/upload/xuat-file-cad.png"
+title-block-banner: true
 description: "İnşaat ve mimari projeler için AutoCAD arayüzü, temel komutlar, layer düzeni, aks-kolon-kiriş çizimi, ölçülendirme, pafta hazırlığı, kısayollar ve sık hatalar."
 categories:
   - "AutoCAD"
@@ -476,6 +478,6 @@ Kendi kısayollarınızı `ALIASEDIT` komutu ile tanımlayabilirsiniz.
 
 ## Kaynak
 
-Genel AutoCAD kullanım bilgisi ve Autodesk'in [AutoCAD yardım belgeleri](https://help.autodesk.com/view/ACD/) esas alınmıştır. Komut seçenekleri ve varsayılan ayarlar sürüme göre değişebilir; ayrıntılı davranış için kullandığınız sürümün yardım belgesine bakın. Betonarme detaylandırmada ilgili yönetmelik (TBDY, TS 500) hükümleri esastır.
+Kapak görseli: [AutoCAD üzerinde yapısal plan çizimi](https://ketcausoft.com/images/upload/xuat-file-cad.png) (Ketcausoft). Genel AutoCAD kullanım bilgisi ve Autodesk'in [AutoCAD yardım belgeleri](https://help.autodesk.com/view/ACD/) esas alınmıştır. Komut seçenekleri ve varsayılan ayarlar sürüme göre değişebilir; ayrıntılı davranış için kullandığınız sürümün yardım belgesine bakın. Betonarme detaylandırmada ilgili yönetmelik (TBDY, TS 500) hükümleri esastır.
 
 <small>Bu sayfa eğitim ve teknik bilgilendirme amaçlıdır.</small>

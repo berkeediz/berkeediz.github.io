@@ -16,7 +16,7 @@ format:
     number-sections: false
 ---
 
-::: {.article-hero}
+::: {.article-hero .article-hero-cad}
 ![AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı](https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png){.article-hero-image loading="eager"}
 
 ::: {.article-hero-overlay}

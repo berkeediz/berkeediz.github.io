@@ -195,6 +195,18 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
   height: 0;
   margin: 0;
 }
+.article-hero .quarto-figure,
+.article-hero figure {
+  position: static;
+  flex: 0 0 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  overflow: visible;
+}
+.article-hero figure figcaption {
+  display: none;
+}
 .article-hero img.article-hero-image {
   position: absolute;
   z-index: -2;

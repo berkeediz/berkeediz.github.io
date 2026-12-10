@@ -3,8 +3,6 @@ title: "AutoCAD Rehberi: Arayüzden Pafta Çıktısına İnşaat Mühendisliği 
 subtitle: "Temel komutlar, proje çizimi, ölçülendirme, layout ve sık yapılan hatalar"
 author: "Berke Ediz"
 date: 2026-12-08
-image: "https://ketcausoft.com/images/upload/xuat-file-cad.png"
-title-block-banner: true
 description: "İnşaat ve mimari projeler için AutoCAD arayüzü, temel komutlar, layer düzeni, aks-kolon-kiriş çizimi, ölçülendirme, pafta hazırlığı, kısayollar ve sık hatalar."
 categories:
   - "AutoCAD"
@@ -16,6 +14,16 @@ format:
     toc-depth: 3
     number-sections: false
 ---
+
+<div class="article-hero">
+  <img src="https://static.wixstatic.com/media/c8fa1e_2890942235fb43ffbbd5a1715549e66e~mv2.png/v1/fill/w_1536%2Ch_1024%2Cal_c/c8fa1e_2890942235fb43ffbbd5a1715549e66e~mv2.png" alt="AutoCAD arayüzünde mimari plan, kesit ve görünüş çizimleri açık bir bilgisayarda çalışan tasarımcı" fetchpriority="high">
+  <div class="article-hero-overlay">
+    <p>TEKNİK ÇİZİM · İNŞAAT MÜHENDİSLİĞİ</p>
+    <h1>AutoCAD Rehberi</h1>
+    <span>Arayüzden pafta çıktısına: temel komutlar, çizim düzeni ve uygulama adımları</span>
+  </div>
+</div>
+<p class="article-hero-credit">Kapak fotoğrafı: AutoCAD üzerinde mimari çizim çalışma alanı.</p>
 
 Bu rehber, AutoCAD'i inşaat mühendisliği ve mimari proje çizimi için kullanacak öğrenciler ve yeni başlayan mühendisler için hazırlanmıştır. Amaç, komutları ezberletmek yerine **düzenli, ölçeğe uygun ve teslim edilebilir bir çizim** üretme alışkanlığı kazandırmaktır. Komut adları ve kısayollar AutoCAD'in genel kullanımına dayanır; arayüzdeki konumlar ve bazı varsayılan ayarlar sürüme göre değişebilir.
 

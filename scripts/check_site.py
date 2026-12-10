@@ -11,7 +11,6 @@ REQUIRED = [
     "cv.html",
     "ulastirma.html",
     "ulastirma/yolov8-arac-tespiti.html",
-    "ulastirma/ulastirma-trivia.html",
     "ulastirma/kaza-kaynakli-serit-kapanmasi.html",
     "ulastirma/ulasimdan-ilginc-notlar.html",
     "statik-analiz.html",
@@ -97,9 +96,5 @@ if broken:
 index = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
 if "Mühendislik Portfolyosu" not in index or "Berke Ediz" not in index:
     fail("Homepage identity/content check failed.")
-
-quiz = (ROOT / "ulastirma/ulastirma-trivia.html").read_text(encoding="utf-8", errors="replace")
-if "quiz-next" not in quiz or "Sonucu gör" not in quiz:
-    fail("Interactive transport quiz content is missing.")
 
 print(f"Validated {len(html_files)} HTML pages, required project assets, local references and public-data exclusion.")

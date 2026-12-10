@@ -176,23 +176,33 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
 }
 
 
-/* Article title covers: explicit inline image so the cover is visible on the page */
+
+/* Article title covers: Quarto-native fenced div markup */
 .article-hero {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(260px, 36vw, 430px);
-  margin: 0 0 .55rem;
+  min-height: clamp(270px, 38vw, 470px);
+  margin: 0 0 .65rem;
   overflow: hidden;
   background: #263238;
 }
-.article-hero > img {
+.article-hero > p {
+  position: static;
+  flex: 0 0 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+.article-hero img.article-hero-image {
   position: absolute;
   z-index: -2;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
   object-position: center 48%;
 }
@@ -201,15 +211,24 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
   position: absolute;
   z-index: -1;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(90deg, rgba(10,20,25,.78) 0%, rgba(10,20,25,.48) 52%, rgba(10,20,25,.08) 100%);
 }
 .article-hero-overlay {
+  position: relative;
+  z-index: 1;
   max-width: 780px;
   padding: clamp(1.5rem, 4vw, 3.2rem);
   color: #fff;
 }
-.article-hero-overlay > p {
+.article-hero-overlay p {
   margin: 0 0 .75rem;
+  color: rgba(255,255,255,.92);
+  font-size: clamp(.95rem, 1.7vw, 1.12rem);
+  line-height: 1.55;
+}
+.article-hero-overlay p:first-child {
+  margin-bottom: .8rem;
   color: rgba(255,255,255,.86);
   font-size: .75rem;
   font-weight: 750;
@@ -223,20 +242,13 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
   line-height: 1.08;
   letter-spacing: -.045em;
 }
-.article-hero-overlay > span {
-  display: block;
-  max-width: 620px;
-  color: rgba(255,255,255,.92);
-  font-size: clamp(.95rem, 1.7vw, 1.12rem);
-  line-height: 1.55;
-}
-.article-hero-credit {
+.article-hero + p {
   margin: 0 0 2.2rem;
   color: var(--muted);
   font-size: .78rem;
 }
 @media(max-width:700px) {
-  .article-hero { min-height: 300px; }
-  .article-hero::after { background: linear-gradient(0deg, rgba(10,20,25,.82) 0%, rgba(10,20,25,.25) 100%); }
+  .article-hero { min-height: 320px; }
+  .article-hero::after { background: linear-gradient(0deg, rgba(10,20,25,.84) 0%, rgba(10,20,25,.22) 100%); }
   .article-hero-overlay { padding: 1.3rem; }
 }

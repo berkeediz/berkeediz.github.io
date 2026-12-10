@@ -2,6 +2,7 @@
 title: "Beton Teknolojisi: Bileşenlerinden Kalite Kontrolüne Kapsamlı Mühendislik Rehberi"
 subtitle: "Çimento kimyasından karışım tasarımı ve kalite kontrolüne"
 author: "Berke Ediz"
+image: "https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg"
 description: "Betonun bileşenleri, hidratasyon kimyası, karışım tasarımı, taze ve sertleşmiş beton, durabilite ve kalite kontrolü."
 categories:
   - "Malzeme Bilimi"
@@ -16,7 +17,7 @@ format:
 ---
 
 <div class="article-hero">
-  <img src="https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg" alt="Şantiyede taze betonun çökme deneyi, teknisyen çökme konisini ve taze beton numunesini ölçüyor" fetchpriority="high">
+  <img src="https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg" alt="Şantiyede taze beton çökme deneyi yapan teknisyen" fetchpriority="high">
   <div class="article-hero-overlay">
     <p>YAPI MALZEMELERİ · MALZEME BİLİMİ</p>
     <h1>Beton Teknolojisi</h1>

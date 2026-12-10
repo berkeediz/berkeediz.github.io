@@ -16,15 +16,19 @@ format:
     number-sections: false
 ---
 
-<div class="article-hero">
-  <img src="https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png" alt="AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı" fetchpriority="high">
-  <div class="article-hero-overlay">
-    <p>TEKNİK ÇİZİM · İNŞAAT MÜHENDİSLİĞİ</p>
-    <h1>AutoCAD Rehberi</h1>
-    <span>Arayüzden pafta çıktısına: temel komutlar, çizim düzeni ve uygulama adımları</span>
-  </div>
-</div>
-<p class="article-hero-credit">Kapak fotoğrafı: AutoCAD üzerinde mimari çizim çalışma alanı.</p>
+::: {.article-hero}
+![AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı](https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png){.article-hero-image loading="eager"}
+
+::: {.article-hero-overlay}
+**TEKNİK ÇİZİM · İNŞAAT MÜHENDİSLİĞİ**
+
+# AutoCAD Rehberi
+
+Arayüzden pafta çıktısına: temel komutlar, çizim düzeni ve uygulama adımları
+:::
+:::
+
+Kapak fotoğrafı: Autodesk AutoCAD arayüz ekran görüntüsü. Kaynak: Autodesk Learn.
 
 Bu rehber, AutoCAD'i inşaat mühendisliği ve mimari proje çizimi için kullanacak öğrenciler ve yeni başlayan mühendisler için hazırlanmıştır. Amaç, komutları ezberletmek yerine **düzenli, ölçeğe uygun ve teslim edilebilir bir çizim** üretme alışkanlığı kazandırmaktır. Komut adları ve kısayollar AutoCAD'in genel kullanımına dayanır; arayüzdeki konumlar ve bazı varsayılan ayarlar sürüme göre değişebilir.
 

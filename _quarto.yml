@@ -68,6 +68,7 @@ format:
     toc: false
     smooth-scroll: true
     code-copy: true
+    html-math-method: mathjax
     lang: tr
     include-in-header: _includes/google-site-verification.html
 

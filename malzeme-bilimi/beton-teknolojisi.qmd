@@ -15,6 +15,16 @@ format:
     code-copy: true
 ---
 
+<div class="article-hero">
+  <img src="https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg" alt="Şantiyede taze betonun çökme deneyi, teknisyen çökme konisini ve taze beton numunesini ölçüyor" fetchpriority="high">
+  <div class="article-hero-overlay">
+    <p>YAPI MALZEMELERİ · MALZEME BİLİMİ</p>
+    <h1>Beton Teknolojisi</h1>
+    <span>Bileşenler, karışım tasarımı, taze beton, dayanım ve kalite kontrol</span>
+  </div>
+</div>
+<p class="article-hero-credit">Kapak fotoğrafı: Şantiyede taze beton çökme deneyi. Kaynak: BETLAB.</p>
+
 Beton, inşaat mühendisliği pratiğinde en yaygın kullanılan yapı malzemesi olmasına karşın, davranış açısından son derece karmaşık bir kompozittir. Makroskopik ölçekte dahi heterojen bir aglomera olan beton; yükleme öncesinde dahi bünyesinde mikroçatlaklar barındırır, özellikleri yaş ve nem hareketleriyle sürekli değişir ve hem elastik hem inelastik, hem sünek hem de gevrek davranışlar sergileyebilir. Bu rehber, çimentonun kimyasal hidratasyonundan karışım tasarımına, taze beton reolojisinden kür yöntemlerine, mekanik ve zamana bağlı şekil değiştirmelerden durabilite mekanizmalarına ve istatistiksel kalite kontrole kadar betonu "beton" yapan tüm mühendislik esaslarını bir araya getirmektedir.
 
 ## 1. Betonun Doğası ve Bileşenleri

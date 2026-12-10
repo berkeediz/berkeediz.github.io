@@ -3,6 +3,7 @@ title: "AutoCAD Rehberi: Arayüzden Pafta Çıktısına İnşaat Mühendisliği 
 subtitle: "Temel komutlar, proje çizimi, ölçülendirme, layout ve sık yapılan hatalar"
 author: "Berke Ediz"
 date: 2026-12-08
+image: "https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png"
 description: "İnşaat ve mimari projeler için AutoCAD arayüzü, temel komutlar, layer düzeni, aks-kolon-kiriş çizimi, ölçülendirme, pafta hazırlığı, kısayollar ve sık hatalar."
 categories:
   - "AutoCAD"
@@ -16,7 +17,7 @@ format:
 ---
 
 <div class="article-hero">
-  <img src="https://static.wixstatic.com/media/c8fa1e_2890942235fb43ffbbd5a1715549e66e~mv2.png/v1/fill/w_1536%2Ch_1024%2Cal_c/c8fa1e_2890942235fb43ffbbd5a1715549e66e~mv2.png" alt="AutoCAD arayüzünde mimari plan, kesit ve görünüş çizimleri açık bir bilgisayarda çalışan tasarımcı" fetchpriority="high">
+  <img src="https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png" alt="AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı" fetchpriority="high">
   <div class="article-hero-overlay">
     <p>TEKNİK ÇİZİM · İNŞAAT MÜHENDİSLİĞİ</p>
     <h1>AutoCAD Rehberi</h1>

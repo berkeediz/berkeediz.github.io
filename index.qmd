@@ -22,7 +22,7 @@ description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
 İnşaat mühendisliği altyapımı; ulaştırma mühendisliği, saha deneyimi, yapısal analiz ve yazılım tabanlı veri işleme çalışmalarıyla birleştiriyorum. Bu portfolyo, akademik gelişimimi ve mesleki uygulamalarımı aynı çerçevede sunmak için hazırlanmıştır.
 
 ::: {.home-links}
-[Özgeçmiş](cv.qmd) · [GitHub](https://github.com/berkeediz) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [E-posta](mailto:berkeediz.ksk@gmail.com)
+[Özgeçmiş](cv.qmd) · [CV’yi PDF indir](assets/Berke_Ediz_CV.pdf) · [GitHub](https://github.com/berkeediz) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [E-posta](mailto:berkeediz.ksk@gmail.com)
 :::
 :::
 :::

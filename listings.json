@@ -1,0 +1,24 @@
+[
+  {
+    "listing": "/malzeme-bilimi.html",
+    "items": [
+      "/malzeme-bilimi/beton-teknolojisi.html"
+    ]
+  },
+  {
+    "listing": "/statik-analiz.html",
+    "items": [
+      "/statik-analiz/betonarme-tasiyici-sistem-analizi.html",
+      "/statik-analiz/autocad-rehberi.html"
+    ]
+  },
+  {
+    "listing": "/ulastirma.html",
+    "items": [
+      "/ulastirma/braess-paradoksu.html",
+      "/ulastirma/yolov8-arac-tespiti.html",
+      "/ulastirma/ulasimdan-ilginc-notlar.html",
+      "/ulastirma/kaza-kaynakli-serit-kapanmasi.html"
+    ]
+  }
+]

@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Berke Ediz">
+<meta name="description" content="Braess Paradoksu’nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı.">
+
+<title>Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir – Berke Ediz | Mühendislik Portfolyosu</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1928e7fed39b8be943355b05079f51cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-48b37ae0ef5dce990ee375deaa915967.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-1928e7fed39b8be943355b05079f51cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="google-site-verification" content="O_dWMtIjt1sFLoWXTJX_8NQAbugl-w5geSu10DjbXMw">
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir – Berke Ediz | Mühendislik Portfolyosu">
+<meta property="og:description" content="Braess Paradoksu’nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı.">
+<meta property="og:image" content="https://berkeediz.github.io/ulastirma/images/braess-200-vehicles.svg">
+<meta property="og:site_name" content="Berke Ediz | Mühendislik Portfolyosu">
+<meta property="og:image:alt" content="Braess Paradoksu: yeni bağlantı eklenmeden önceki ve sonraki yol ağı">
+<meta name="twitter:title" content="Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir – Berke Ediz | Mühendislik Portfolyosu">
+<meta name="twitter:description" content="Braess Paradoksu’nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı.">
+<meta name="twitter:image" content="https://berkeediz.github.io/ulastirma/images/braess-200-vehicles.svg">
+<meta name="twitter:image:alt" content="Braess Paradoksu: yeni bağlantı eklenmeden önceki ve sonraki yol ağı">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Internet sitesi">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Berke Ediz</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Gezinmeyi değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Ana Sayfa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ulaştırma" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ulaştırma</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ulaştırma">    
+        <li>
+    <a class="dropdown-item" href="../ulastirma.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/yolov8-arac-tespiti.html">
+ <span class="dropdown-text">YOLOv8 ile Araç Tespiti</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/kaza-kaynakli-serit-kapanmasi.html">
+ <span class="dropdown-text">Kaza Kaynaklı Şerit Kapanması</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/ulasimdan-ilginc-notlar.html">
+ <span class="dropdown-text">Ulaştırmadan İlginç Notlar</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-statik-analiz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Statik Analiz</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-statik-analiz">    
+        <li>
+    <a class="dropdown-item" href="../statik-analiz.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/betonarme-tasiyici-sistem-analizi.html">
+ <span class="dropdown-text">Altı Katlı Betonarme Yapı</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/autocad-rehberi.html">
+ <span class="dropdown-text">AutoCAD Rehberi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-malzeme-bilimi" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Malzeme Bilimi</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-malzeme-bilimi">    
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi/beton-teknolojisi.html">
+ <span class="dropdown-text">Beton Teknolojisi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">Özgeçmiş</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/berkeediz" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/berke-ediz-463a79191/" target="_blank"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:berkeediz.ksk@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="E-posta">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Karanlık modu değiştir" aria-label="Karanlık modu değiştir"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ara"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir</h1>
+<p class="subtitle lead">Yol kapasitesi, kullanıcı dengesi ve trafik ağlarının beklenmedik davranışı</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Ulaştırma Mühendisliği</div>
+    <div class="quarto-category">Trafik Akımı</div>
+    <div class="quarto-category">Ağ Analizi</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Braess Paradoksu’nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Yazar</div>
+    <div class="quarto-title-meta-contents">
+             <p>Berke Ediz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Yayınlanma Tarihi</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12 Aralık 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda sürücülerin seyahat sürelerini artırabileceğini gösteren önemli bir trafik planlama olgusudur. Bu durum, yol kapasitesini artırmanın her zaman trafik performansını iyileştirmediğini ve sürücü davranışlarının ağın bütünüyle birlikte değerlendirilmesi gerektiğini ortaya koyar. Paradoks ilk olarak Dietrich Braess’ın 1968 tarihli çalışmasında ortaya konmuş, daha sonra trafik ataması ve ağ dengesi literatüründe ayrıntılı biçimde ele alınmıştır [1, 2].</p>
+<div id="fig-braess-200" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-braess-200-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/braess-200-vehicles.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-braess-200-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Şekil&nbsp;1: 200 araçlık örnekte, yeni bağlantıdan önceki ve sonraki yol ağı ile bağlantı akımlarını gösteren özgün şema
+</figcaption>
+</figure>
+</div>
+<p><em>Şekil 1. Makaledeki 200 araçlık sayısal örnek için özel olarak çizilmiş yol ağı. Mavi ve turkuaz çizgiler değişken seyahat süreli bağlantıları, turuncu çizgi sıfır süreli yeni bağlantıyı gösterir.</em></p>
+<section id="braess-paradoksu-nedir" class="level2">
+<h2 class="anchored" data-anchor-id="braess-paradoksu-nedir">1. Braess Paradoksu Nedir?</h2>
+<p>Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin, sürücülerin bireysel güzergâh tercihleri sonucunda ağ genelindeki seyahat sürelerini artırabileceğini ortaya koyan matematiksel bir olgudur.</p>
+<p>Paradoks, Alman matematikçi Dietrich Braess tarafından 1968 yılında yayımlanan <em>Über ein Paradoxon aus der Verkehrsplanung</em> adlı çalışmayla tanınmıştır. Braess, sürücülerin kendi seyahat maliyetlerini en aza indirmeye çalıştıkları bir ulaşım ağında, yeni bir bağlantı eklenmesinin denge koşullarında seyahat maliyetlerini artırabileceğini göstermiştir [1]. Braess, Nagurney ve Wakolbinger’in 2005 tarihli İngilizce çeviri ve değerlendirme makalesi, bu sonucun ulaşım ağı planlaması açısından önemini yeniden vurgulamıştır [2].</p>
+<p>Bu durumun temelinde, sürücülerin güzergâh seçimlerini çoğunlukla kendi çıkarlarına göre yapmaları bulunur. Her sürücü kendisi için en avantajlı yolu tercih etmeye çalışır. Ancak çok sayıda sürücünün aynı anda benzer kararlar vermesi, ulaşım ağının tamamı açısından daha verimsiz bir sonuç ortaya çıkarabilir.</p>
+<p>Başka bir ifadeyle, bireysel olarak mantıklı görünen tercihler, toplu olarak değerlendirildiğinde herkes için daha uzun seyahat sürelerine neden olabilir.</p>
+</section>
+<section id="braess-paradoksu-nasıl-çalışır" class="level2">
+<h2 class="anchored" data-anchor-id="braess-paradoksu-nasıl-çalışır">2. Braess Paradoksu Nasıl Çalışır?</h2>
+<p>Paradoksu anlamanın en kolay yollarından biri, iki nokta arasında seyahat eden araçlardan oluşan basitleştirilmiş bir yol ağı üzerinden ilerlemektir. Aşağıdaki süre fonksiyonları, paradoksun mekanizmasını basit hesaplarla görünür kılmak için seçilmiştir; gerçek bir yolun kapasite-hız ilişkisini temsil eden kalibre edilmiş bir trafik modeli değildir.</p>
+<p>A ve D noktaları arasında iki alternatif güzergâh bulunduğunu ve toplam 200 aracın A noktasından D noktasına ulaşmak istediğini düşünelim.</p>
+<p>İki değişken süreli bağlantının her birinin süresi, o bağlantıdan geçen araç sayısının onda biri kadar dakika olsun. Sabit süreli iki bağlantının her biri 20 dakikadır. Değişken süreli bağlantılardaki araç sayısını T ile gösterirsek, bağlantı seyahat süresi T/10 olur. Bu anlatım, Wardrop kullanıcı dengesi çerçevesindeki sürekli akım yaklaşımını kullanır; her sürücünün toplam akım içindeki payı küçük kabul edilir ve tek bir sürücünün kararıyla bağlantı maliyetinin değiştiği varsayılmaz [4]. İlk durumda bir alternatif rota, değişken süreli bir bağlantı ile 20 dakikalık sabit bağlantıyı; diğer rota da 20 dakikalık sabit bağlantı ile ikinci değişken bağlantıyı içerir.</p>
+<p><strong>İlk durum: Yeni bağlantı henüz yapılmamışken</strong></p>
+<p>Araçların 100’ü birinci güzergâhı, diğer 100’ü ikinci güzergâhı kullansın.</p>
+<p>Birinci güzergâhta seyahat süresi:</p>
+<p>(100 / 10) + 20 = 30 dakika</p>
+<p>İkinci güzergâhta da aynı şekilde:</p>
+<p>20 + (100 / 10) = 30 dakika</p>
+<p>Böylece sürücüler hangi güzergâhı tercih ederse etsin 30 dakikalık seyahat süresiyle karşılaşır. Mevcut trafik dağılımında tek bir sürücünün güzergâh değiştirmesi kendisine avantaj sağlamaz.</p>
+<p><strong>İkinci durum: Yeni bir bağlantı eklendiğinde</strong></p>
+<p>Şimdi üst ve alt güzergâhların ara düğümlerini birbirine bağlayan ve geçiş süresi sıfır kabul edilen yeni bir bağlantı inşa edildiğini düşünelim. Böylece başlangıçtan üst ara düğüme giden değişken bağlantı, sıfır süreli orta bağlantı ve alt ara düğümden varışa giden ikinci değişken bağlantı tek bir kesintisiz rota oluşturur.</p>
+<p>Bu bağlantı sürücülere daha kısa görünen bir güzergâh sunar. Her sürücü, mevcut trafik koşullarında bu yeni bağlantıyı kullanmanın avantajlı olduğunu düşünür.</p>
+<p>200 aracın tamamının yeni orta güzergâha yöneldiğini varsayalım. Bu durumda başlangıçtan üst ara düğüme giden ilk değişken süreli bağlantı 200 araç taşır:</p>
+<p>200 / 10 = 20 dakika</p>
+<p>Alt ara düğümden varışa giden ikinci değişken süreli bağlantı da 200 araç taşır ve onun seyahat süresi de 20 dakikadır.</p>
+<p>Yeni güzergâhtaki toplam seyahat süresi:</p>
+<p><strong>20 + 0 + 20 = 40 dakika</strong></p>
+<p>olur.</p>
+<p>Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir. Orta güzergâhta 200 aracın her biri 40 dakika yolculuk yaptığı için toplam sistem seyahat süresi 8.000 araç-dakikadır. Orta rotadaki bir sürücü tek başına dış rotalardan birine geçse bile, sürekli akım varsayımında değişken süreli bağlantıdaki maliyet 20 dakika olarak kalır; buna 20 dakikalık sabit bağlantı eklendiğinde alternatif rotanın maliyeti de 40 dakika olur. Dolayısıyla bu dağılım Wardrop kullanıcı dengesi koşulunu sağlar [2–4].</p>
+<p><strong>Sistem optimumu ile kullanıcı dengesi arasındaki fark da burada görülür.</strong> Üst dış rotayı kullanan araç sayısını x, alt dış rotayı kullanan araç sayısını y, orta rotayı kullanan araç sayısını z ile gösterelim. x + y + z = 200 koşulunda toplam sistem seyahat süresi:</p>
+<p><strong>S(x, y, z) = ((x + z)² / 10) + ((y + z)² / 10) + 20x + 20y</strong></p>
+<p>ifadesiyle hesaplanır. Bu toplamı en aza indiren dağılım, üst ve alt dış rotalara 100’er araç, orta rotaya sıfır araç verilmesidir (x = y = 100, z = 0). Böylece her yolculuk 30 dakika sürer ve toplam maliyet 6.000 araç-dakika olur. Ancak bu dağılım kullanıcı dengesi değildir: orta rota 10 + 0 + 10 = 20 dakika sunduğundan sürücüler bu rotaya geçmek ister. Sonuç olarak yeni bağlantının açılmasıyla oluşan 40 dakikalık kullanıcı dengesi, sistem optimumundaki 30 dakikadan daha maliyetlidir; toplam seyahat süresi 6.000’den 8.000 araç-dakikaya, yaklaşık %33,3 yükselir [2, 3].</p>
+<p><strong>Bu örnek, Braess Paradoksu’nun temelini oluşturur: Yeni bir yol bağlantısı, belirli ağ yapılarında ve trafik koşullarında herkesin seyahat süresini artırabilir.</strong></p>
+</section>
+<section id="sürücülerin-bireysel-tercihleri-trafiği-nasıl-etkiler" class="level2">
+<h2 class="anchored" data-anchor-id="sürücülerin-bireysel-tercihleri-trafiği-nasıl-etkiler">3. Sürücülerin Bireysel Tercihleri Trafiği Nasıl Etkiler?</h2>
+<p>Braess Paradoksu’nun ortaya çıkmasındaki temel etken, sürücülerin bireysel kararlarının ulaşım ağı üzerindeki ortak etkisidir.</p>
+<p>Sürücüler genellikle kendi seyahat sürelerini, mesafelerini ve trafik koşullarını dikkate alarak güzergâh seçer. Yeni bir bağlantı açıldığında, sunduğu avantajdan yararlanmak isteyen sürücüler aynı güzergâha yönelmeye başlayabilir.</p>
+<p>Başlangıçta avantajlı görünen yol, artan araç yoğunluğu nedeniyle beklenenden daha yavaş hâle gelir. Üstelik bu tercihler diğer güzergâhlardaki trafik dağılımını da değiştirir.</p>
+<p>Bu durum, oyun teorisi ve özellikle <strong>Nash Dengesi</strong> ile ilişkilidir. Nash’in denge kavramı, diğer oyuncuların tercihleri sabitken hiçbir oyuncunun tek başına strateji değiştirerek kazanç sağlayamadığı durumu tanımlar [5]. Ulaşım ağlarında kullanılan Wardrop Kullanıcı Dengesi yaklaşımında ise kullanılan bütün rotaların seyahat maliyetleri eşitlenir; kullanılmayan rotalar daha düşük maliyet sunmaz. Bu ilke, Wardrop’un 1952 tarihli çalışmasına dayanır [4].</p>
+<p>Ancak bu denge, bütün ulaşım ağının en verimli şekilde çalıştığı anlamına gelmez.</p>
+<ul>
+<li><strong>Kullanıcı Dengesi (User Equilibrium):</strong> Her sürücü kendi seyahat süresini en aza indirmeye çalışır. Hiçbir sürücü tek başına güzergâh değiştirerek daha düşük maliyet elde edemez.</li>
+<li><strong>Sistem Optimumu (System Optimum):</strong> Trafik akışı, ağdaki bütün kullanıcıların toplam seyahat maliyetini en aza indirecek şekilde düzenlenir.</li>
+</ul>
+<p>Braess Paradoksu, bu iki yaklaşım arasındaki farkı açıkça ortaya koyar. Bireysel kararların sonucunda oluşan denge, sistem genelinde en iyi sonucu vermeyebilir.</p>
+</section>
+<section id="gerçek-hayattan-bir-örnek-seul-cheonggyecheon-projesi" class="level2">
+<h2 class="anchored" data-anchor-id="gerçek-hayattan-bir-örnek-seul-cheonggyecheon-projesi">4. Gerçek Hayattan Bir Örnek: Seul Cheonggyecheon Projesi</h2>
+<p>Braess Paradoksu ve yol kapasitesi tartışmaları söz konusu olduğunda sıkça anılan örneklerden biri, Güney Kore’nin başkenti Seul’de gerçekleştirilen Cheonggyecheon dönüşümüdür.</p>
+<p>2003 yılında Seul yönetimi, şehir merkezinden geçen ve Cheonggyecheon Deresi’nin üzerini kapatan kentsel otoyolu kaldırarak dereyi yeniden gün yüzüne çıkarmaya yönelik bir proje başlatmıştır.</p>
+<p>Proje kapsamında dere üzerindeki yükseltilmiş yol kaldırılmış ve bölgedeki araç kapasitesi azaltılmıştır. Başlangıçta önemli bir ulaşım koridorunun ortadan kaldırılmasının şehir trafiğinde ciddi sorunlara yol açacağı düşünülmüştür.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheonggye_overpass_1969_1.jpg" class="img-fluid figure-img"></p>
+<figcaption>Seul Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 1969</figcaption>
+</figure>
+</div>
+<p><em>Fotoğraf 1. Seul’de Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 8 Eylül 1969. Kaynak: Kore Ulusal Arşivleri, Wikimedia Commons, Korea Open Government License (KOGL) Type 1.</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg" class="img-fluid figure-img"></p>
+<figcaption>Cheonggyecheon deresinin yeniden açılmasından kısa süre sonraki görünümü, 2005</figcaption>
+</figure>
+</div>
+<p><em>Fotoğraf 2. Cheonggyecheon’un yeniden açılmasından kısa süre sonraki görünümü, 9 Ekim 2005. Fotoğraf: Nesnad, Wikimedia Commons, CC BY-SA 3.0.</em></p>
+<p>Ancak projenin etkileri yalnızca yol kapasitesindeki azalma üzerinden değerlendirilemez.</p>
+<p>Chung, Hwang ve Bae’nin 2012 tarihli araştırması, proje sonrasında trafik hacmi ve hızını, yolculuk davranışlarını ve ulaşım türleri arasındaki değişimi birkaç yıl boyunca izlemiştir. Çalışma, yol kapasitesinin azaltılmasının hemen ardından araç hızının düştüğünü ve trafik hacminin arttığını; aynı dönemde metro yolcu sayısında artış ve karayolu yolculuklarında azalma görüldüğünü raporlamaktadır [6]. Bulgular, yol kapasitesindeki değişikliklere karşı yolcuların ulaşım davranışlarını uyarlayabildiğini göstermektedir.</p>
+<p>Cheonggyecheon projesini doğrudan Braess Paradoksu’nun matematiksel bir uygulaması olarak değerlendirmek doğru değildir. Bununla birlikte proje, şehir içi ulaşımın yalnızca daha fazla yol inşa edilerek yönetilemeyeceğini ve yol kapasitesi değişikliklerinin kullanıcı davranışlarıyla birlikte ele alınması gerektiğini gösteren önemli bir örnektir.</p>
+</section>
+<section id="braess-paradoksu-trafik-simülasyonlarıyla-nasıl-incelenebilir" class="level2">
+<h2 class="anchored" data-anchor-id="braess-paradoksu-trafik-simülasyonlarıyla-nasıl-incelenebilir">5. Braess Paradoksu Trafik Simülasyonlarıyla Nasıl İncelenebilir?</h2>
+<p>Braess Paradoksu yalnızca teorik bir matematik problemi değildir. Ulaştırma mühendisliğinde trafik modelleri ve mikrosimülasyon yazılımları kullanılarak farklı yol ağı senaryoları üzerinde incelenebilir.</p>
+<p>Özellikle PTV Vissim ve Eclipse SUMO gibi araçlar, trafik akışını ve sürücülerin güzergâh seçimlerini modellemek için kullanılabilir. Bu bölümde anlatılanlar bir modelleme önerisidir: Bu makale hazırlanırken Vissim veya SUMO üzerinde özgün bir simülasyon çalıştırılmamış, dolayısıyla herhangi bir yazılımdan elde edilmiş sonuç Berke Ediz’in çalışması olarak sunulmamıştır.</p>
+<section id="ptv-vissim-ile-modelleme" class="level3">
+<h3 class="anchored" data-anchor-id="ptv-vissim-ile-modelleme">5.1. PTV Vissim ile modelleme</h3>
+<p>PTV Vissim, araç hareketlerini ve trafik davranışlarını ayrıntılı olarak modelleyebilen bir mikrosimülasyon yazılımıdır.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.ptvgroup.com/sites/default/files/2026-03/Vissim_Window.png" class="img-fluid figure-img"></p>
+<figcaption>PTV Vissim Professional 2025 SP07 arayüzünde emisyon değerlerinin yol ağı üzerinde renklerle gösterimi</figcaption>
+</figure>
+</div>
+<p><em>Şekil 2. PTV Vissim Professional 2025 SP07 arayüzünde yol ağı ve bağlantı bazında emisyon görselleştirmesi. Görsel, PTV Group’un resmî ürün sayfasından alınmış bir arayüz örneğidir; Berke Ediz tarafından gerçekleştirilmiş bir simülasyon çıktısı değildir. Kaynak: <a href="https://www.ptvgroup.com/en/products/ptv-vissim">PTV Group – PTV Vissim</a>.</em></p>
+<p>Vissim’in dinamik trafik atama (Dynamic Assignment) özelliği, bir veya daha fazla başlangıç-varış (OD) matrisi üzerinden talebi tanımlayarak simülasyon yinelemeleri arasında güzergâh maliyetlerini yeniden hesaplamaya imkân verir. Bu süreçte bağlantı ve yol seyahat süreleri, güzergâh seçiminde kullanılan genel maliyetin bileşenlerindendir [8]. Özelliğin kullanılabilmesi için Vissim’de ilgili Dynamic Assignment ek modülünün lisansı gerekir [8].</p>
+<p>Braess Paradoksu’nu incelemek için aşağıdaki süreç izlenebilir:</p>
+<ol type="1">
+<li>A ve D noktaları arasında iki alternatif güzergâhtan oluşan bir yol ağı oluşturulur.</li>
+<li>Ağın başlangıç ve bitiş noktaları ile bağlantı özellikleri tanımlanır.</li>
+<li>Belirlenen bir başlangıç-bitiş talebi, yani OD matrisi modele girilir.</li>
+<li>Sürücülerin güzergâh seçimleri ve trafik dağılımları dinamik atama yöntemiyle hesaplanır.</li>
+<li>Aynı ağ yapısına yeni bir bağlantı eklenerek simülasyon tekrarlanır.</li>
+<li>İki senaryonun seyahat süreleri, trafik yoğunlukları ve yol bazındaki araç dağılımları karşılaştırılır.</li>
+</ol>
+<p>Vissim’deki denge ataması ve güzergâh seçim modelleri, kullanıcı dengesine dayalı trafik dağılımının incelenmesine imkân verir.</p>
+</section>
+<section id="eclipse-sumo-ile-modelleme" class="level3">
+<h3 class="anchored" data-anchor-id="eclipse-sumo-ile-modelleme">5.2. Eclipse SUMO ile modelleme</h3>
+<p>Eclipse SUMO, açık kaynaklı bir trafik simülasyon platformudur. Araçların hareketlerini, yol ağlarını ve güzergâh seçimlerini modellemek için kullanılabilir. 12 Aralık 2026 itibarıyla resmî indirme sayfasında en güncel kararlı sürüm 1.29.0 olarak listelenmektedir; sürüm 3 Aralık 2026 tarihinde yayımlanmıştır [10]. Bu bilgi yazılımın güncel sürümünü belirtir, yukarıdaki ekran görüntüsünün bu sürümde alındığını göstermez.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://imgproxy.flathub.org/insecure/dpr%3A1/f%3Awebp/rs%3Afit%3A1920%3A1040/aHR0cHM6Ly9kbC5mbGF0aHViLm9yZy9tZWRpYS9vcmcvZWNsaXBzZS9zdW1vLzM0ZDgwOGI4YTkyNDdkYzk4MmU2Nzc1MWI2NzgyMmJjL3NjcmVlbnNob3RzL2ltYWdlLTFfb3JpZy5wbmc.png" class="img-fluid figure-img"></p>
+<figcaption>SUMO-GUI ekranında harita görünümü, kavşak ve araç hareketine ait mikroskobik görünüm</figcaption>
+</figure>
+</div>
+<p><em>Şekil 3. Flathub’daki SUMO paket sayfasında yayımlanan SUMO-GUI ekran görüntüsü. Flathub sayfası paket sürümünü 1.29.0 olarak listelese de ekran görüntüsünün hangi sürümde alındığı ayrıca belirtilmediği için bu görsel 1.29.0 arayüzü olarak tanımlanmamaktadır. Görsel, makalede üretilmiş bir simülasyon çıktısı değildir. Kaynak: <a href="https://flathub.org/en/apps/org.eclipse.sumo">Flathub – SUMO</a>.</em></p>
+<p>SUMO’nun dinamik kullanıcı ataması (Dynamic User Assignment) araçları, trafik simülasyonundan elde edilen seyahat sürelerini kullanarak araç güzergâhlarını yinelemeli biçimde güncelleyebilir. Özellikle <code>duaIterate.py</code>, her yinelemede önce mevcut bağlantı maliyetlerine göre güzergâh üretir, ardından SUMO simülasyonunu çalıştırarak gerçekleşen seyahat sürelerini hesaplar ve bir sonraki atama adımında bu maliyetleri kullanır. Araç, yaklaşık dinamik kullanıcı dengesini hesaplamak üzere tasarlanmıştır; stokastik kullanıcı dengesine her durumda ulaşıldığı garanti edilmez [9].</p>
+<p>Bu özellik kullanılarak Braess Paradoksu için iki ayrı senaryo hazırlanabilir:</p>
+<ul>
+<li><strong>Senaryo 1:</strong> Yeni bağlantı bulunmayan başlangıç yol ağı.</li>
+<li><strong>Senaryo 2:</strong> Başlangıç ağına yeni bağlantının eklendiği durum.</li>
+</ul>
+<p>Her iki senaryoda aynı trafik talebi ve karşılaştırılabilir model parametreleri kullanılarak ortalama seyahat süresi, araçların güzergâhlara dağılımı ve bağlantı bazındaki trafik yoğunluğu incelenebilir.</p>
+<p>Böylece yeni bir yol bağlantısının yalnızca kapasite üzerindeki etkisi değil, kullanıcıların güzergâh tercihleri sonucunda bütün ağın performansında oluşturduğu değişim de gözlemlenebilir.</p>
+</section>
+<section id="simülasyon-karşılaştırmasının-güvenilirliği" class="level3">
+<h3 class="anchored" data-anchor-id="simülasyon-karşılaştırmasının-güvenilirliği">5.3. Simülasyon karşılaştırmasının güvenilirliği</h3>
+<p>Senaryolar arasında yalnızca incelenen yeni bağlantı değiştirilmelidir. Talep matrisi, araç türleri ve oranları, sürücü davranış parametreleri, hız limitleri, sinyal kontrolü, başlangıç saatleri ve toplam simülasyon süresi aynı tutulmalıdır. Yeni bağlantının kendisi dışında başka bir değişkenin değiştirilmesi, gözlenen farkın nedenini belirsizleştirir.</p>
+<p>Karşılaştırmada aşağıdaki kontrol adımları izlenebilir:</p>
+<ol type="1">
+<li><strong>Isınma süresi:</strong> Model başlangıcındaki geçici trafik koşullarının sonuçları çarpıtmaması için önceden belirlenmiş bir ısınma süresi kullanılmalı; performans ölçümleri aynı analiz aralığında alınmalıdır.</li>
+<li><strong>Tekrarlı koşular:</strong> Her iki senaryo birden fazla bağımsız rastgele tohum (random seed) ile çalıştırılmalı; mümkün olduğunda aynı tohumlar iki senaryoda eşleştirilerek karşılaştırma yapılmalıdır.</li>
+<li><strong>Denge ve yakınsama:</strong> Vissim’de atama yinelemeleri boyunca güzergâh payları ile genel maliyetlerin değişimi izlenmelidir. SUMO’da <code>duaIterate.py</code> yineleme sayısı tek başına yeterli kanıt değildir; bağlantı maliyetlerinin ve güzergâh dağılımlarının kararlı hâle gelip gelmediği ayrıca değerlendirilmelidir [8, 9].</li>
+<li><strong>Çıktı ölçütleri:</strong> Ortalama seyahat süresi yanında toplam sistem seyahat süresi, rota bazında araç payı, bağlantı akımları, kuyruk uzunlukları ve gecikmeler raporlanmalıdır.</li>
+<li><strong>Belirsizlik:</strong> Tek bir simülasyon koşusuna dayanmak yerine tekrarların ortalaması ve saçılımı (örneğin standart sapma veya güven aralığı) verilmelidir.</li>
+</ol>
+<p>Simülasyon sonuçları kullanılan güzergâh seçimi modeline, trafik talebine ve ağ özelliklerine bağlıdır. Dolayısıyla her yeni bağlantının Braess Paradoksu’na yol açacağı varsayılmamalıdır. Güvenilir sonuçlar için model uygun şekilde kalibre edilmeli ve düşük, orta ve yüksek talep gibi farklı trafik koşulları test edilmelidir.</p>
+</section>
+</section>
+<section id="akıllı-ulaşım-sistemleri-ve-braess-paradoksunun-geleceği" class="level2">
+<h2 class="anchored" data-anchor-id="akıllı-ulaşım-sistemleri-ve-braess-paradoksunun-geleceği">6. Akıllı Ulaşım Sistemleri ve Braess Paradoksu’nun Geleceği</h2>
+<p>Akıllı ulaşım sistemleri, bağlantılı ve otonom araçlar ile gerçek zamanlı trafik verileri, gelecekte güzergâh seçimlerinin yönetilme biçimini değiştirebilir.</p>
+<p>Geleneksel ulaşım sistemlerinde sürücüler çoğunlukla kendi seyahat sürelerini en aza indirmeye çalışırken, akıllı ulaşım sistemleri trafik ağının genel durumunu da değerlendirebilecek çözümler sunabilir.</p>
+<p>Örneğin araçların yalnızca en kısa güzergâha değil, toplam trafik yoğunluğunu dengeleyen alternatif yollara yönlendirilmesi, belirli bağlantılarda oluşan aşırı yoğunluğun azaltılmasına yardımcı olabilir.</p>
+<p>Bununla birlikte, navigasyon sistemlerinin sunduğu bilgilerin bütün sürücüler tarafından aynı anda kullanılması yeni trafik yoğunlukları oluşturabilir. Acemoglu, Makhdoumi, Malekian ve Ozdaglar tarafından 2018 yılında yayımlanan <em>Informational Braess’ Paradox</em> çalışması, güzergâh bilgisine erişimin bazı ulaşım ağı koşullarında kullanıcıların seyahat maliyetlerini artırabileceğini matematiksel olarak incelemektedir [7].</p>
+<p>Dolayısıyla gelecekteki ulaşım sistemlerinin başarısı yalnızca daha fazla veriye veya daha gelişmiş navigasyon sistemlerine sahip olmalarına bağlı değildir. Bu verilerin bütün ulaşım ağının performansını iyileştirecek şekilde kullanılması da önemlidir.</p>
+</section>
+<section id="sonuç" class="level2">
+<h2 class="anchored" data-anchor-id="sonuç">7. Sonuç</h2>
+<p>Braess Paradoksu, trafik sıkışıklığının yalnızca yol sayısı veya kapasitesiyle açıklanamayacağını ortaya koyan önemli bir ulaştırma mühendisliği yaklaşımıdır.</p>
+<p>Yeni yol bağlantıları bazı koşullarda ulaşımı rahatlatabilirken, belirli ağ yapılarında ve kullanıcı davranışlarında tam tersine daha uzun seyahat sürelerine neden olabilir.</p>
+<p>Bu nedenle ulaşım planlamasında temel hedef yalnızca daha fazla yol inşa etmek değil, mevcut ve planlanan ulaşım ağının bir bütün olarak nasıl çalışacağını anlamak olmalıdır.</p>
+<p>Trafik mühendisliği açısından değerlendirildiğinde, altyapı yatırımlarının etkilerini önceden tahmin etmek, farklı trafik senaryolarını modellemek ve kullanıcı davranışlarını dikkate almak büyük önem taşımaktadır.</p>
+<p><strong>Çünkü ulaşımda daha fazla altyapı, her zaman daha yüksek verimlilik anlamına gelmez.</strong></p>
+</section>
+<section id="kaynakça" class="level2">
+<h2 class="anchored" data-anchor-id="kaynakça">Kaynakça</h2>
+<ol type="1">
+<li>Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. <em>Unternehmensforschung</em>, 12, 258–268. <a href="https://supernet.isenberg.umass.edu/braess/paradox-original.pdf">Orijinal makale (PDF)</a>.</li>
+<li>Braess, D., Nagurney, A., &amp; Wakolbinger, T. (2005). On a Paradox of Traffic Planning. <em>Transportation Science</em>, 39(4), 446–450. https://doi.org/10.1287/trsc.1050.0127</li>
+<li>Frank, M. (1981). The Braess Paradox. <em>Mathematical Programming</em>, 20(1), 283–302. https://doi.org/10.1007/BF01589354</li>
+<li>Wardrop, J. G. (1952). Some theoretical aspects of road traffic research. <em>Proceedings of the Institution of Civil Engineers</em>, 1(3), 325–362. https://doi.org/10.1680/ipeds.1952.11259</li>
+<li>Nash, J. F. (1950). Equilibrium points in n-person games. <em>Proceedings of the National Academy of Sciences</em>, 36(1), 48–49. https://doi.org/10.1073/pnas.36.1.48</li>
+<li>Chung, J.-H., Hwang, K. Y., &amp; Bae, Y. K. (2012). The loss of road capacity and self-compliance: Lessons from the Cheonggyecheon stream restoration. <em>Transport Policy</em>, 21, 165–178. https://doi.org/10.1016/j.tranpol.2012.01.009</li>
+<li>Acemoglu, D., Makhdoumi, A., Malekian, A., &amp; Ozdaglar, A. (2018). Informational Braess’ Paradox: The Effect of Information on Traffic Congestion. <em>Operations Research</em>, 66(4), 893–917. https://doi.org/10.1287/opre.2017.1712</li>
+<li>PTV Group. (2026). <em>Using dynamic assignment</em>. PTV Vissim 2026 Help. https://cgi.ptvgroup.com/vision-help/VISSIM_2026_EN-DE/en-us/Content/6_DynamischeUml/DynamischeUmlegung.htm</li>
+<li>Eclipse SUMO Project. (2026). <em>Dynamic User Assignment</em>. https://eclipse.dev/sumo/docs/Demand/Dynamic_User_Assignment.html</li>
+<li>Eclipse Foundation. (2026, 3 December). <em>Eclipse SUMO 1.29.0 is now available</em>. https://newsroom.eclipse.org/news/community-news/eclipse-sumo-1290-now-available</li>
+</ol>
+</section>
+<section id="görsel-kaynakları-ve-lisanslar" class="level2">
+<h2 class="anchored" data-anchor-id="görsel-kaynakları-ve-lisanslar">Görsel kaynakları ve lisanslar</h2>
+<ul>
+<li>Braess paradoksu şeması: Bu makale için özgün olarak hazırlanmış vektör çizimi (SVG); hazır internet görseli veya yapay zekâ ile üretilmiş görsel değildir.</li>
+<li>Cheonggye Overpass (1969): Kore Ulusal Arşivleri, Wikimedia Commons, <a href="http://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>. <a href="https://commons.wikimedia.org/wiki/File:Cheonggye_overpass_1969_1.jpg">Orijinal dosya</a>.</li>
+<li>Cheonggyecheon (2005): Nesnad, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg">Orijinal dosya</a>.</li>
+<li>SUMO arayüzü: Flathub’daki SUMO paket sayfasında yayımlanan ekran görüntüsü (<a href="https://flathub.org/en/apps/org.eclipse.sumo">kaynak sayfa</a>). Görsel için açık bir Creative Commons yeniden kullanım lisansı belirtilmemiştir; yayımlamaya devam etmeden önce görsel hakları teyit edilmelidir.</li>
+<li>PTV Vissim ekran görüntüsü: PTV Group resmî ürün görseli (<a href="https://www.ptvgroup.com/en/products/ptv-vissim">kaynak sayfa</a>). Kaynak sayfada açık bir Creative Commons yeniden kullanım lisansı belirtilmediğinden, atıf tek başına yeniden kullanım izni anlamına gelmez; yayımlama öncesinde izin veya lisans koşulları teyit edilmelidir.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Karanlık modu değiştir");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Karanlık modu değiştir");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/berkeediz\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Berke Ediz · Mühendislik Portfolyosu</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>İzmir, Türkiye</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,210 @@
+---
+title: "Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir"
+subtitle: "Yol kapasitesi, kullanıcı dengesi ve trafik ağlarının beklenmedik davranışı"
+author: "Berke Ediz"
+date: 2026-12-12
+image: "images/braess-paradox.svg"
+image-alt: "Braess Paradoksu: yeni bağlantı eklenmeden önceki ve sonraki yol ağı"
+description: "Braess Paradoksu'nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı."
+categories:
+  - Ulaştırma Mühendisliği
+  - Trafik Akımı
+  - Ağ Analizi
+---
+
+Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda sürücülerin seyahat sürelerini artırabileceğini gösteren önemli bir trafik planlama olgusudur. Bu durum, yol kapasitesini artırmanın her zaman trafik performansını iyileştirmediğini ve sürücü davranışlarının ağın bütünüyle birlikte değerlendirilmesi gerektiğini ortaya koyar.
+
+## 1. Braess Paradoksu Nedir?
+
+Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin, sürücülerin bireysel güzergâh tercihleri sonucunda ağ genelindeki seyahat sürelerini artırabileceğini ortaya koyan matematiksel bir olgudur.
+
+Paradoks, Alman matematikçi Dietrich Braess tarafından 1968 yılında yayımlanan *Über ein Paradoxon aus der Verkehrsplanung* adlı çalışmayla tanınmıştır. Braess, sürücülerin kendi seyahat maliyetlerini en aza indirmeye çalıştıkları bir ulaşım ağında, yeni bir bağlantı eklenmesinin denge koşullarında seyahat maliyetlerini artırabileceğini göstermiştir.
+
+Bu durumun temelinde, sürücülerin güzergâh seçimlerini çoğunlukla kendi çıkarlarına göre yapmaları bulunur. Her sürücü kendisi için en avantajlı yolu tercih etmeye çalışır. Ancak çok sayıda sürücünün aynı anda benzer kararlar vermesi, ulaşım ağının tamamı açısından daha verimsiz bir sonuç ortaya çıkarabilir.
+
+Başka bir ifadeyle, bireysel olarak mantıklı görünen tercihler, toplu olarak değerlendirildiğinde herkes için daha uzun seyahat sürelerine neden olabilir.
+
+## 2. Braess Paradoksu Nasıl Çalışır?
+
+Paradoksu anlamanın en kolay yollarından biri, iki nokta arasında seyahat eden araçlardan oluşan basitleştirilmiş bir yol ağı üzerinden ilerlemektir.
+
+A ve B noktaları arasında iki alternatif güzergâh bulunduğunu ve toplam 200 aracın A noktasından B noktasına ulaşmak istediğini düşünelim.
+
+Her iki güzergâh iki bölümden oluşsun:
+
+- Birinci bölümde seyahat süresi, trafik yoğunluğundan bağımsız olarak 20 dakikadır.
+- İkinci bölümde ise seyahat süresi, o bölümü kullanan araç sayısına bağlıdır. Bu süreyi T/10 olarak tanımlayalım. Burada T, ilgili yolu kullanan araç sayısını ifade etmektedir.
+
+**İlk durum: Yeni bağlantı henüz yapılmamışken**
+
+Araçların 100'ü birinci güzergâhı, diğer 100'ü ikinci güzergâhı kullansın.
+
+Birinci güzergâhta seyahat süresi:
+
+20 + (100 / 10) = 30 dakika
+
+İkinci güzergâhta da aynı şekilde:
+
+20 + (100 / 10) = 30 dakika
+
+Böylece sürücüler hangi güzergâhı tercih ederse etsin 30 dakikalık seyahat süresiyle karşılaşır. Mevcut trafik dağılımında tek bir sürücünün güzergâh değiştirmesi kendisine avantaj sağlamaz.
+
+**İkinci durum: Yeni bir bağlantı eklendiğinde**
+
+Şimdi iki güzergâhın orta noktalarını birbirine bağlayan ve geçiş süresi sıfır kabul edilen yeni bir bağlantı inşa edildiğini düşünelim.
+
+Bu bağlantı sürücülere daha kısa görünen bir güzergâh sunar. Her sürücü, mevcut trafik koşullarında bu yeni bağlantıyı kullanmanın avantajlı olduğunu düşünür.
+
+200 aracın tamamının yeni güzergâha yöneldiğini varsayalım. İlk değişken süreli bölümdeki seyahat süresi:
+
+200 / 10 = 20 dakika
+
+olacaktır. İkinci değişken süreli bölümde de aynı yoğunluk oluşur ve süre 20 dakikaya yükselir.
+
+Yeni güzergâhtaki toplam seyahat süresi:
+
+**20 + 0 + 20 = 40 dakika**
+
+olur.
+
+Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir.
+
+**Bu örnek, Braess Paradoksu'nun temelini oluşturur: Yeni bir yol bağlantısı, belirli ağ yapılarında ve trafik koşullarında herkesin seyahat süresini artırabilir.**
+
+![Braess Paradoksu için iki alternatif güzergâhı ve yeni bağlantının etkisini gösteren kavramsal yol ağı şeması](images/braess-paradox.svg)
+
+*Şekil 1. Braess Paradoksu'nun yol ağı üzerindeki etkisini gösteren kavramsal şema. Görsel: Cmglee, Wikimedia Commons, CC BY-SA 4.0. Görseldeki sayısal örnek, metindeki 200 araçlık hesapla aynı değildir; şema kavramsal açıklama amacıyla kullanılmıştır.*
+
+## 3. Sürücülerin Bireysel Tercihleri Trafiği Nasıl Etkiler?
+
+Braess Paradoksu'nun ortaya çıkmasındaki temel etken, sürücülerin bireysel kararlarının ulaşım ağı üzerindeki ortak etkisidir.
+
+Sürücüler genellikle kendi seyahat sürelerini, mesafelerini ve trafik koşullarını dikkate alarak güzergâh seçer. Yeni bir bağlantı açıldığında, sunduğu avantajdan yararlanmak isteyen sürücüler aynı güzergâha yönelmeye başlayabilir.
+
+Başlangıçta avantajlı görünen yol, artan araç yoğunluğu nedeniyle beklenenden daha yavaş hâle gelir. Üstelik bu tercihler diğer güzergâhlardaki trafik dağılımını da değiştirir.
+
+Bu durum, oyun teorisi ve özellikle **Nash Dengesi** ile ilişkilidir. Ulaşım ağlarında kullanılan Wardrop Kullanıcı Dengesi yaklaşımında sürücüler, mevcut trafik koşulları altında tek başlarına güzergâh değiştirdiklerinde daha düşük seyahat süresi elde edemeyecekleri bir dengeye ulaşırlar.
+
+Ancak bu denge, bütün ulaşım ağının en verimli şekilde çalıştığı anlamına gelmez.
+
+- **Kullanıcı Dengesi (User Equilibrium):** Her sürücü kendi seyahat süresini en aza indirmeye çalışır. Hiçbir sürücü tek başına güzergâh değiştirerek daha düşük maliyet elde edemez.
+- **Sistem Optimumu (System Optimum):** Trafik akışı, ağdaki bütün kullanıcıların toplam seyahat maliyetini en aza indirecek şekilde düzenlenir.
+
+Braess Paradoksu, bu iki yaklaşım arasındaki farkı açıkça ortaya koyar. Bireysel kararların sonucunda oluşan denge, sistem genelinde en iyi sonucu vermeyebilir.
+
+## 4. Gerçek Hayattan Bir Örnek: Seul Cheonggyecheon Projesi
+
+Braess Paradoksu ve yol kapasitesi tartışmaları söz konusu olduğunda sıkça anılan örneklerden biri, Güney Kore'nin başkenti Seul'de gerçekleştirilen Cheonggyecheon dönüşümüdür.
+
+2003 yılında Seul yönetimi, şehir merkezinden geçen ve Cheonggyecheon Deresi'nin üzerini kapatan kentsel otoyolu kaldırarak dereyi yeniden gün yüzüne çıkarmaya yönelik bir proje başlatmıştır.
+
+Proje kapsamında dere üzerindeki yükseltilmiş yol kaldırılmış ve bölgedeki araç kapasitesi azaltılmıştır. Başlangıçta önemli bir ulaşım koridorunun ortadan kaldırılmasının şehir trafiğinde ciddi sorunlara yol açacağı düşünülmüştür.
+
+![Seul Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 1969](images/cheonggye-overpass-1969.jpg)
+
+*Fotoğraf 1. Seul'de Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 8 Eylül 1969. Kaynak: Kore Ulusal Arşivleri, Wikimedia Commons, Korea Open Government License (KOGL) Type 1.*
+
+![Cheonggyecheon deresinin yeniden açılmasından kısa süre sonraki görünümü, 2005](images/cheonggyecheon-2005.jpg)
+
+*Fotoğraf 2. Cheonggyecheon'un yeniden açılmasından kısa süre sonraki görünümü, 9 Ekim 2005. Fotoğraf: Nesnad, Wikimedia Commons, CC BY-SA 3.0.*
+
+Ancak projenin etkileri yalnızca yol kapasitesindeki azalma üzerinden değerlendirilemez.
+
+Chung, Hwang ve Bae tarafından 2012 yılında yayımlanan akademik araştırmada, proje sonrasında trafik hızı ve araç hareketleri uzun bir dönem boyunca incelenmiştir. Araştırmanın bulgularına göre, yol kapasitesinin azaltılmasının hemen ardından araç hızlarında düşüş yaşanmış; bununla birlikte metro yolcu sayısında artış ve karayolu yolculuklarında azalma görülmüştür.
+
+Bu sonuçlar, yol kapasitesindeki değişikliklere karşı kullanıcıların ulaşım davranışlarını değiştirebildiğini göstermektedir.
+
+Cheonggyecheon projesini doğrudan Braess Paradoksu'nun matematiksel bir uygulaması olarak değerlendirmek doğru değildir. Bununla birlikte proje, şehir içi ulaşımın yalnızca daha fazla yol inşa edilerek yönetilemeyeceğini ve yol kapasitesi değişikliklerinin kullanıcı davranışlarıyla birlikte ele alınması gerektiğini gösteren önemli bir örnektir.
+
+## 5. Braess Paradoksu Trafik Simülasyonlarıyla Nasıl İncelenebilir?
+
+Braess Paradoksu yalnızca teorik bir matematik problemi değildir. Ulaştırma mühendisliğinde trafik modelleri ve mikrosimülasyon yazılımları kullanılarak farklı yol ağı senaryoları üzerinde incelenebilir.
+
+Özellikle PTV Vissim ve Eclipse SUMO gibi araçlar, trafik akışını ve sürücülerin güzergâh seçimlerini modellemek için kullanılabilir.
+
+### 5.1. PTV Vissim ile modelleme
+
+PTV Vissim, araç hareketlerini ve trafik davranışlarını ayrıntılı olarak modelleyebilen bir mikrosimülasyon yazılımıdır.
+
+![PTV Vissim mikrosimülasyon arayüzünden örnek bir trafik ağı görünümü](https://www.ptvgroup.com/fileadmin/user_upload/Images/Products/Traffic/PTV-Vissim/PTV-Vissim-traffic-simulation.jpg)
+
+*Şekil 2. PTV Vissim ile trafik ağı mikrosimülasyonu. Görsel, yazılımın arayüzünü tanıtmak amacıyla kullanılmıştır; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir. Kaynak: PTV Group.*
+
+Vissim'in dinamik trafik atama (Dynamic Assignment) özelliği sayesinde sürücülerin farklı güzergâhlara dağılımı, önceki simülasyon çalışmalarında oluşan seyahat sürelerine göre tekrar hesaplanabilir.
+
+Braess Paradoksu'nu incelemek için aşağıdaki süreç izlenebilir:
+
+1. A ve B noktaları arasında iki alternatif güzergâhtan oluşan bir yol ağı oluşturulur.
+2. Ağın başlangıç ve bitiş noktaları ile bağlantı özellikleri tanımlanır.
+3. Belirlenen bir başlangıç-bitiş talebi, yani OD matrisi modele girilir.
+4. Sürücülerin güzergâh seçimleri ve trafik dağılımları dinamik atama yöntemiyle hesaplanır.
+5. Aynı ağ yapısına yeni bir bağlantı eklenerek simülasyon tekrarlanır.
+6. İki senaryonun seyahat süreleri, trafik yoğunlukları ve yol bazındaki araç dağılımları karşılaştırılır.
+
+Vissim'deki denge ataması ve güzergâh seçim modelleri, kullanıcı dengesine dayalı trafik dağılımının incelenmesine imkân verir.
+
+### 5.2. Eclipse SUMO ile modelleme
+
+Eclipse SUMO, açık kaynaklı bir trafik simülasyon platformudur. Araçların hareketlerini, yol ağlarını ve güzergâh seçimlerini modellemek için kullanılabilir.
+
+![Eclipse SUMO GUI üzerinde iki mikroskobik trafik görünümü](images/sumo-gui-example.png)
+
+*Şekil 3. Eclipse SUMO 1.6.0 arayüzünde iki mikroskobik trafik görünümü. Görsel: Oabanse, Wikimedia Commons, CC BY-SA 4.0. Görsel yazılım arayüzünü örneklemektedir; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir.*
+
+SUMO'nun dinamik kullanıcı ataması (Dynamic User Assignment) araçları, trafik simülasyonundan elde edilen seyahat sürelerini kullanarak araç güzergâhlarını yinelemeli biçimde güncelleyebilir.
+
+Özellikle `duaIterate.py` aracı, her simülasyon adımından sonra güzergâh maliyetlerini yeniden değerlendirerek yaklaşık dinamik kullanıcı dengesine ulaşmayı amaçlar.
+
+Bu özellik kullanılarak Braess Paradoksu için iki ayrı senaryo hazırlanabilir:
+
+- **Senaryo 1:** Yeni bağlantı bulunmayan başlangıç yol ağı.
+- **Senaryo 2:** Başlangıç ağına yeni bağlantının eklendiği durum.
+
+Her iki senaryoda aynı trafik talebi ve karşılaştırılabilir model parametreleri kullanılarak ortalama seyahat süresi, araçların güzergâhlara dağılımı ve bağlantı bazındaki trafik yoğunluğu incelenebilir.
+
+Böylece yeni bir yol bağlantısının yalnızca kapasite üzerindeki etkisi değil, kullanıcıların güzergâh tercihleri sonucunda bütün ağın performansında oluşturduğu değişim de gözlemlenebilir.
+
+Simülasyon sonuçları, kullanılan güzergâh seçimi modeline, trafik talebine ve ağ özelliklerine bağlıdır. Dolayısıyla her yeni bağlantının Braess Paradoksu'na yol açacağı varsayılmamalıdır. Güvenilir sonuçlar için modelin uygun şekilde kalibre edilmesi ve farklı trafik koşullarının test edilmesi gerekir.
+
+## 6. Akıllı Ulaşım Sistemleri ve Braess Paradoksu'nun Geleceği
+
+Akıllı ulaşım sistemleri, bağlantılı ve otonom araçlar ile gerçek zamanlı trafik verileri, gelecekte güzergâh seçimlerinin yönetilme biçimini değiştirebilir.
+
+Geleneksel ulaşım sistemlerinde sürücüler çoğunlukla kendi seyahat sürelerini en aza indirmeye çalışırken, akıllı ulaşım sistemleri trafik ağının genel durumunu da değerlendirebilecek çözümler sunabilir.
+
+Örneğin araçların yalnızca en kısa güzergâha değil, toplam trafik yoğunluğunu dengeleyen alternatif yollara yönlendirilmesi, belirli bağlantılarda oluşan aşırı yoğunluğun azaltılmasına yardımcı olabilir.
+
+Bununla birlikte, navigasyon sistemlerinin sunduğu bilgilerin bütün sürücüler tarafından aynı anda kullanılması yeni trafik yoğunlukları oluşturabilir. Acemoglu, Makhdoumi, Malekian ve Ozdaglar tarafından 2018 yılında yayımlanan *Informational Braess' Paradox* çalışması, güzergâh bilgisine erişimin bazı ulaşım ağı koşullarında kullanıcıların seyahat maliyetlerini artırabileceğini matematiksel olarak incelemektedir.
+
+Dolayısıyla gelecekteki ulaşım sistemlerinin başarısı yalnızca daha fazla veriye veya daha gelişmiş navigasyon sistemlerine sahip olmalarına bağlı değildir. Bu verilerin bütün ulaşım ağının performansını iyileştirecek şekilde kullanılması da önemlidir.
+
+## 7. Sonuç
+
+Braess Paradoksu, trafik sıkışıklığının yalnızca yol sayısı veya kapasitesiyle açıklanamayacağını ortaya koyan önemli bir ulaştırma mühendisliği yaklaşımıdır.
+
+Yeni yol bağlantıları bazı koşullarda ulaşımı rahatlatabilirken, belirli ağ yapılarında ve kullanıcı davranışlarında tam tersine daha uzun seyahat sürelerine neden olabilir.
+
+Bu nedenle ulaşım planlamasında temel hedef yalnızca daha fazla yol inşa etmek değil, mevcut ve planlanan ulaşım ağının bir bütün olarak nasıl çalışacağını anlamak olmalıdır.
+
+Trafik mühendisliği açısından değerlendirildiğinde, altyapı yatırımlarının etkilerini önceden tahmin etmek, farklı trafik senaryolarını modellemek ve kullanıcı davranışlarını dikkate almak büyük önem taşımaktadır.
+
+**Çünkü ulaşımda daha fazla altyapı, her zaman daha yüksek verimlilik anlamına gelmez.**
+
+## Kaynakça
+
+1. Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. *Unternehmensforschung*, 12, 258–268.
+2. Braess, D., Nagurney, A., & Wakolbinger, T. (2005). On a Paradox of Traffic Planning. *Transportation Science*, 39(4), 446–450. https://doi.org/10.1287/trsc.1050.0127
+3. Frank, M. (1981). The Braess Paradox. *Mathematical Programming*, 20, 283–302.
+4. Chung, J.-H., Hwang, K. Y., & Bae, Y. K. (2012). The loss of road capacity and self-compliance: Lessons from the Cheonggyecheon stream restoration. *Transport Policy*, 21, 165–178. https://doi.org/10.1016/j.tranpol.2012.01.009
+5. Acemoglu, D., Makhdoumi, A., Malekian, A., & Ozdaglar, A. (2018). Informational Braess' Paradox: The Effect of Information on Traffic Congestion. *Operations Research*, 66(4), 893–917. https://doi.org/10.1287/opre.2017.1712
+6. PTV Group. PTV Vissim Documentation – Dynamic Assignment. https://cgi.ptvgroup.com/vision-help/VISSIM_2026_EN-DE/en-us/Content/6_DynamischeUml/DynamischeUmlegung.htm
+7. Eclipse SUMO. Dynamic User Assignment Documentation. https://eclipse.dev/sumo/docs/Demand/Dynamic_User_Assignment.html
+8. Karaağaç, A. (2022). Açık Kaynaklı Bir Trafik Simülasyon Ortamının Geliştirilmesi. VIII. Uzaktan Algılama-CBS Sempozyumu, Ankara.
+
+## Görsel kaynakları ve lisanslar
+
+- Braess paradoksu şeması: Cmglee, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Braess_paradox.svg).
+- Cheonggye Overpass (1969): Kore Ulusal Arşivleri, Wikimedia Commons, [KOGL Type 1](http://www.kogl.or.kr/info/licenseType1.do). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggye_overpass_1969_1.jpg).
+- Cheonggyecheon (2005): Nesnad, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg).
+- SUMO arayüzü: Oabanse, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Eclipse_SUMO,_screenshot_showing_two_microscopic_views_in_SUMO_version_1.6.0.png).
+- PTV Vissim ekran görüntüsü: PTV Group. Görsel yeniden kullanım koşulları için hak sahibinin koşulları geçerlidir.

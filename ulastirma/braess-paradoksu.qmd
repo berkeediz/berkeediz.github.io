@@ -3,7 +3,7 @@ title: "Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir"
 subtitle: "Yol kapasitesi, kullanıcı dengesi ve trafik ağlarının beklenmedik davranışı"
 author: "Berke Ediz"
 date: 2026-12-12
-image: "https://commons.wikimedia.org/wiki/Special:FilePath/Braess_paradox.svg"
+image: "images/braess-200-vehicles.svg"
 image-alt: "Braess Paradoksu: yeni bağlantı eklenmeden önceki ve sonraki yol ağı"
 description: "Braess Paradoksu'nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı."
 categories:
@@ -12,13 +12,17 @@ categories:
   - Ağ Analizi
 ---
 
-Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda sürücülerin seyahat sürelerini artırabileceğini gösteren önemli bir trafik planlama olgusudur. Bu durum, yol kapasitesini artırmanın her zaman trafik performansını iyileştirmediğini ve sürücü davranışlarının ağın bütünüyle birlikte değerlendirilmesi gerektiğini ortaya koyar.
+Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin bazı koşullarda sürücülerin seyahat sürelerini artırabileceğini gösteren önemli bir trafik planlama olgusudur. Bu durum, yol kapasitesini artırmanın her zaman trafik performansını iyileştirmediğini ve sürücü davranışlarının ağın bütünüyle birlikte değerlendirilmesi gerektiğini ortaya koyar. Paradoks ilk olarak Dietrich Braess'ın 1968 tarihli çalışmasında ortaya konmuş, daha sonra trafik ataması ve ağ dengesi literatüründe ayrıntılı biçimde ele alınmıştır [1, 2].
+
+![200 araçlık örnekte, yeni bağlantıdan önceki ve sonraki yol ağı ile bağlantı akımlarını gösteren özgün şema](images/braess-200-vehicles.svg){#fig-braess-200 width=100%}
+
+*Şekil 1. Makaledeki 200 araçlık sayısal örnek için özel olarak çizilmiş yol ağı. Mavi ve turkuaz çizgiler değişken seyahat süreli bağlantıları, turuncu çizgi sıfır süreli yeni bağlantıyı gösterir.*
 
 ## 1. Braess Paradoksu Nedir?
 
 Braess Paradoksu, bir ulaşım ağına yeni bir bağlantı eklenmesinin, sürücülerin bireysel güzergâh tercihleri sonucunda ağ genelindeki seyahat sürelerini artırabileceğini ortaya koyan matematiksel bir olgudur.
 
-Paradoks, Alman matematikçi Dietrich Braess tarafından 1968 yılında yayımlanan *Über ein Paradoxon aus der Verkehrsplanung* adlı çalışmayla tanınmıştır. Braess, sürücülerin kendi seyahat maliyetlerini en aza indirmeye çalıştıkları bir ulaşım ağında, yeni bir bağlantı eklenmesinin denge koşullarında seyahat maliyetlerini artırabileceğini göstermiştir.
+Paradoks, Alman matematikçi Dietrich Braess tarafından 1968 yılında yayımlanan *Über ein Paradoxon aus der Verkehrsplanung* adlı çalışmayla tanınmıştır. Braess, sürücülerin kendi seyahat maliyetlerini en aza indirmeye çalıştıkları bir ulaşım ağında, yeni bir bağlantı eklenmesinin denge koşullarında seyahat maliyetlerini artırabileceğini göstermiştir [1]. Braess, Nagurney ve Wakolbinger'in 2005 tarihli İngilizce çeviri ve değerlendirme makalesi, bu sonucun ulaşım ağı planlaması açısından önemini yeniden vurgulamıştır [2].
 
 Bu durumun temelinde, sürücülerin güzergâh seçimlerini çoğunlukla kendi çıkarlarına göre yapmaları bulunur. Her sürücü kendisi için en avantajlı yolu tercih etmeye çalışır. Ancak çok sayıda sürücünün aynı anda benzer kararlar vermesi, ulaşım ağının tamamı açısından daha verimsiz bir sonuç ortaya çıkarabilir.
 
@@ -26,14 +30,11 @@ Başka bir ifadeyle, bireysel olarak mantıklı görünen tercihler, toplu olara
 
 ## 2. Braess Paradoksu Nasıl Çalışır?
 
-Paradoksu anlamanın en kolay yollarından biri, iki nokta arasında seyahat eden araçlardan oluşan basitleştirilmiş bir yol ağı üzerinden ilerlemektir.
+Paradoksu anlamanın en kolay yollarından biri, iki nokta arasında seyahat eden araçlardan oluşan basitleştirilmiş bir yol ağı üzerinden ilerlemektir. Aşağıdaki süre fonksiyonları, paradoksun mekanizmasını basit hesaplarla görünür kılmak için seçilmiştir; gerçek bir yolun kapasite-hız ilişkisini temsil eden kalibre edilmiş bir trafik modeli değildir.
 
 A ve B noktaları arasında iki alternatif güzergâh bulunduğunu ve toplam 200 aracın A noktasından B noktasına ulaşmak istediğini düşünelim.
 
-Her iki güzergâh iki bölümden oluşsun:
-
-- Birinci bölümde seyahat süresi, trafik yoğunluğundan bağımsız olarak 20 dakikadır.
-- İkinci bölümde ise seyahat süresi, o bölümü kullanan araç sayısına bağlıdır. Bu süreyi T/10 olarak tanımlayalım. Burada T, ilgili yolu kullanan araç sayısını ifade etmektedir.
+İki değişken süreli bağlantının her birinin süresi, o bağlantıdan geçen araç sayısının onda biri kadar dakika olsun. Sabit süreli iki bağlantının her biri 20 dakikadır. Değişken süreli bağlantılardaki araç sayısını T ile gösterirsek, bağlantı seyahat süresi T/10 olur. İlk durumda bir alternatif rota, değişken süreli bir bağlantı ile 20 dakikalık sabit bağlantıyı; diğer rota da 20 dakikalık sabit bağlantı ile ikinci değişken bağlantıyı içerir.
 
 **İlk durum: Yeni bağlantı henüz yapılmamışken**
 
@@ -41,7 +42,7 @@ Araçların 100'ü birinci güzergâhı, diğer 100'ü ikinci güzergâhı kulla
 
 Birinci güzergâhta seyahat süresi:
 
-20 + (100 / 10) = 30 dakika
+(100 / 10) + 20 = 30 dakika
 
 İkinci güzergâhta da aynı şekilde:
 
@@ -51,15 +52,15 @@ Böylece sürücüler hangi güzergâhı tercih ederse etsin 30 dakikalık seyah
 
 **İkinci durum: Yeni bir bağlantı eklendiğinde**
 
-Şimdi iki güzergâhın orta noktalarını birbirine bağlayan ve geçiş süresi sıfır kabul edilen yeni bir bağlantı inşa edildiğini düşünelim.
+Şimdi üst ve alt güzergâhların ara düğümlerini birbirine bağlayan ve geçiş süresi sıfır kabul edilen yeni bir bağlantı inşa edildiğini düşünelim. Böylece başlangıçtan üst ara düğüme giden değişken bağlantı, sıfır süreli orta bağlantı ve alt ara düğümden varışa giden ikinci değişken bağlantı tek bir kesintisiz rota oluşturur.
 
 Bu bağlantı sürücülere daha kısa görünen bir güzergâh sunar. Her sürücü, mevcut trafik koşullarında bu yeni bağlantıyı kullanmanın avantajlı olduğunu düşünür.
 
-200 aracın tamamının yeni güzergâha yöneldiğini varsayalım. İlk değişken süreli bölümdeki seyahat süresi:
+200 aracın tamamının yeni orta güzergâha yöneldiğini varsayalım. Bu durumda başlangıçtan üst ara düğüme giden ilk değişken süreli bağlantı 200 araç taşır:
 
 200 / 10 = 20 dakika
 
-olacaktır. İkinci değişken süreli bölümde de aynı yoğunluk oluşur ve süre 20 dakikaya yükselir.
+Alt ara düğümden varışa giden ikinci değişken süreli bağlantı da 200 araç taşır ve onun seyahat süresi de 20 dakikadır.
 
 Yeni güzergâhtaki toplam seyahat süresi:
 
@@ -67,13 +68,9 @@ Yeni güzergâhtaki toplam seyahat süresi:
 
 olur.
 
-Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir.
+Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir. Bu dağılımın kullanıcı dengesi olmasının nedeni de görülebilir: Orta rotadaki bir sürücü tek başına dış rotalardan birine geçse bile, o alternatif rotada da 200 araçlık akımın kullandığı değişken süreli bağlantıyı kullanmaya devam eder. Bu nedenle alternatif rotanın maliyeti de 20 + 20 = 40 dakikadır; tek başına rota değiştirerek daha kısa süre elde edemez. Bu basitleştirilmiş ağda yeni bağlantı sonrasında oluşan 40 dakikalık akım, Wardrop kullanıcı dengesi koşulunu sağlar [2–4].
 
 **Bu örnek, Braess Paradoksu'nun temelini oluşturur: Yeni bir yol bağlantısı, belirli ağ yapılarında ve trafik koşullarında herkesin seyahat süresini artırabilir.**
-
-![Braess Paradoksu için iki alternatif güzergâhı ve yeni bağlantının etkisini gösteren kavramsal yol ağı şeması](https://commons.wikimedia.org/wiki/Special:FilePath/Braess_paradox.svg)
-
-*Şekil 1. Braess Paradoksu'nun yol ağı üzerindeki etkisini gösteren kavramsal şema. Görsel: Cmglee, Wikimedia Commons, CC BY-SA 4.0. Görseldeki sayısal örnek, metindeki 200 araçlık hesapla aynı değildir; şema kavramsal açıklama amacıyla kullanılmıştır.*
 
 ## 3. Sürücülerin Bireysel Tercihleri Trafiği Nasıl Etkiler?
 
@@ -83,7 +80,7 @@ Sürücüler genellikle kendi seyahat sürelerini, mesafelerini ve trafik koşul
 
 Başlangıçta avantajlı görünen yol, artan araç yoğunluğu nedeniyle beklenenden daha yavaş hâle gelir. Üstelik bu tercihler diğer güzergâhlardaki trafik dağılımını da değiştirir.
 
-Bu durum, oyun teorisi ve özellikle **Nash Dengesi** ile ilişkilidir. Ulaşım ağlarında kullanılan Wardrop Kullanıcı Dengesi yaklaşımında sürücüler, mevcut trafik koşulları altında tek başlarına güzergâh değiştirdiklerinde daha düşük seyahat süresi elde edemeyecekleri bir dengeye ulaşırlar.
+Bu durum, oyun teorisi ve özellikle **Nash Dengesi** ile ilişkilidir. Nash'in denge kavramı, diğer oyuncuların tercihleri sabitken hiçbir oyuncunun tek başına strateji değiştirerek kazanç sağlayamadığı durumu tanımlar [5]. Ulaşım ağlarında kullanılan Wardrop Kullanıcı Dengesi yaklaşımında ise kullanılan bütün rotaların seyahat maliyetleri eşitlenir; kullanılmayan rotalar daha düşük maliyet sunmaz. Bu ilke, Wardrop'un 1952 tarihli çalışmasına dayanır [4].
 
 Ancak bu denge, bütün ulaşım ağının en verimli şekilde çalıştığı anlamına gelmez.
 
@@ -112,7 +109,7 @@ Ancak projenin etkileri yalnızca yol kapasitesindeki azalma üzerinden değerle
 
 Chung, Hwang ve Bae tarafından 2012 yılında yayımlanan akademik araştırmada, proje sonrasında trafik hızı ve araç hareketleri uzun bir dönem boyunca incelenmiştir. Araştırmanın bulgularına göre, yol kapasitesinin azaltılmasının hemen ardından araç hızlarında düşüş yaşanmış; bununla birlikte metro yolcu sayısında artış ve karayolu yolculuklarında azalma görülmüştür.
 
-Bu sonuçlar, yol kapasitesindeki değişikliklere karşı kullanıcıların ulaşım davranışlarını değiştirebildiğini göstermektedir.
+Bu sonuçlar, yol kapasitesindeki değişikliklere karşı kullanıcıların ulaşım davranışlarını değiştirebildiğini göstermektedir. Araştırmanın bulguları, kapasite azalmasının hemen ardından hızın düştüğünü ve trafik hacminin arttığını; aynı dönemde metro yolcu sayısında artış ve karayolu yolculuklarında azalma görüldüğünü raporlamaktadır [6].
 
 Cheonggyecheon projesini doğrudan Braess Paradoksu'nun matematiksel bir uygulaması olarak değerlendirmek doğru değildir. Bununla birlikte proje, şehir içi ulaşımın yalnızca daha fazla yol inşa edilerek yönetilemeyeceğini ve yol kapasitesi değişikliklerinin kullanıcı davranışlarıyla birlikte ele alınması gerektiğini gösteren önemli bir örnektir.
 
@@ -120,7 +117,7 @@ Cheonggyecheon projesini doğrudan Braess Paradoksu'nun matematiksel bir uygulam
 
 Braess Paradoksu yalnızca teorik bir matematik problemi değildir. Ulaştırma mühendisliğinde trafik modelleri ve mikrosimülasyon yazılımları kullanılarak farklı yol ağı senaryoları üzerinde incelenebilir.
 
-Özellikle PTV Vissim ve Eclipse SUMO gibi araçlar, trafik akışını ve sürücülerin güzergâh seçimlerini modellemek için kullanılabilir.
+Özellikle PTV Vissim ve Eclipse SUMO gibi araçlar, trafik akışını ve sürücülerin güzergâh seçimlerini modellemek için kullanılabilir. Bu bölümde anlatılanlar bir modelleme önerisidir: Bu makale hazırlanırken Vissim veya SUMO üzerinde özgün bir simülasyon çalıştırılmamış, dolayısıyla herhangi bir yazılımdan elde edilmiş sonuç Berke Ediz'in çalışması olarak sunulmamıştır.
 
 ### 5.1. PTV Vissim ile modelleme
 
@@ -128,11 +125,9 @@ PTV Vissim, araç hareketlerini ve trafik davranışlarını ayrıntılı olarak
 
 ![PTV Vissim Professional 2025 SP07 arayüzünde emisyon değerlerinin yol ağı üzerinde renklerle gösterimi](https://www.ptvgroup.com/sites/default/files/2026-03/Vissim_Window.png)
 
-*Şekil 2. PTV Vissim Professional 2025 SP07 arayüzünde yol ağı ve bağlantı bazında emisyon görselleştirmesi. Görsel, PTV Group’un resmî ürün sayfasından alınmıştır; Berke Ediz tarafından gerçekleştirilmiş bir simülasyon çıktısı değildir. Kaynak: [PTV Group – PTV Vissim](https://www.ptvgroup.com/en/products/ptv-vissim).*
+*Şekil 2. PTV Vissim Professional 2025 SP07 arayüzünde yol ağı ve bağlantı bazında emisyon görselleştirmesi. Görsel, PTV Group'un resmî ürün sayfasından alınmış bir arayüz örneğidir; Berke Ediz tarafından gerçekleştirilmiş bir simülasyon çıktısı değildir. Kaynak: [PTV Group – PTV Vissim](https://www.ptvgroup.com/en/products/ptv-vissim).*
 
-*Şekil 2. PTV Vissim ile trafik ağı mikrosimülasyonu. Görsel, yazılımın arayüzünü tanıtmak amacıyla kullanılmıştır; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir. Kaynak: PTV Group.*
-
-Vissim'in dinamik trafik atama (Dynamic Assignment) özelliği sayesinde sürücülerin farklı güzergâhlara dağılımı, önceki simülasyon çalışmalarında oluşan seyahat sürelerine göre tekrar hesaplanabilir.
+Vissim'in dinamik trafik atama (Dynamic Assignment) özelliği, bir veya daha fazla başlangıç-varış (OD) matrisi üzerinden talebi tanımlayarak simülasyon yinelemeleri arasında güzergâh maliyetlerini yeniden hesaplamaya imkân verir. Bu süreçte bağlantı ve yol seyahat süreleri, güzergâh seçiminde kullanılan genel maliyetin bileşenlerindendir [8]. Özelliğin kullanılabilmesi için Vissim'de ilgili Dynamic Assignment ek modülünün lisansı gerekir [8].
 
 Braess Paradoksu'nu incelemek için aşağıdaki süreç izlenebilir:
 
@@ -147,15 +142,13 @@ Vissim'deki denge ataması ve güzergâh seçim modelleri, kullanıcı dengesine
 
 ### 5.2. Eclipse SUMO ile modelleme
 
-Eclipse SUMO, açık kaynaklı bir trafik simülasyon platformudur. Araçların hareketlerini, yol ağlarını ve güzergâh seçimlerini modellemek için kullanılabilir.
+Eclipse SUMO, açık kaynaklı bir trafik simülasyon platformudur. Araçların hareketlerini, yol ağlarını ve güzergâh seçimlerini modellemek için kullanılabilir. 12 Aralık 2026 itibarıyla resmî indirme sayfasında en güncel kararlı sürüm 1.29.0 olarak listelenmektedir; sürüm 3 Aralık 2026 tarihinde yayımlanmıştır [10]. Bu bilgi yazılımın güncel sürümünü belirtir, yukarıdaki ekran görüntüsünün bu sürümde alındığını göstermez.
 
-![Eclipse SUMO GUI üzerinde iki mikroskobik trafik görünümü](https://commons.wikimedia.org/wiki/Special:FilePath/Eclipse_SUMO,_screenshot_showing_two_microscopic_views_in_SUMO_version_1.6.0.png)
+![Eclipse SUMO arayüzünde eş zamanlı birden fazla trafik görünümü](https://sumo.dlr.de/hugo/images/screenshots/screenshot5.png)
 
-*Şekil 3. Eclipse SUMO 1.6.0 arayüzünde iki mikroskobik trafik görünümü. Görsel: Oabanse, Wikimedia Commons, CC BY-SA 4.0. Görsel yazılım arayüzünü örneklemektedir; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir.*
+*Şekil 3. Eclipse SUMO resmî web sitesinde yayımlanan, aynı ağın farklı görünümlerini gösteren SUMO-GUI ekran görüntüsü. Görselin kaynak sayfasında yazılımın tam sürüm numarası belirtilmediği için 1.29.0 sürümüne ait bir ekran görüntüsü olduğu ileri sürülmemektedir. Arayüz örneği bu makalede üretilmiş bir simülasyon çıktısı değildir. Kaynak: [Eclipse SUMO resmî sitesi](https://sumo.dlr.de/hugo/).*
 
-SUMO'nun dinamik kullanıcı ataması (Dynamic User Assignment) araçları, trafik simülasyonundan elde edilen seyahat sürelerini kullanarak araç güzergâhlarını yinelemeli biçimde güncelleyebilir.
-
-Özellikle `duaIterate.py` aracı, her simülasyon adımından sonra güzergâh maliyetlerini yeniden değerlendirerek yaklaşık dinamik kullanıcı dengesine ulaşmayı amaçlar.
+SUMO'nun dinamik kullanıcı ataması (Dynamic User Assignment) araçları, trafik simülasyonundan elde edilen seyahat sürelerini kullanarak araç güzergâhlarını yinelemeli biçimde güncelleyebilir. Özellikle `duaIterate.py`, her yinelemede önce mevcut bağlantı maliyetlerine göre güzergâh üretir, ardından SUMO simülasyonunu çalıştırarak gerçekleşen seyahat sürelerini hesaplar ve bir sonraki atama adımında bu maliyetleri kullanır. Araç, yaklaşık dinamik kullanıcı dengesini hesaplamak üzere tasarlanmıştır; stokastik kullanıcı dengesine her durumda ulaşıldığı garanti edilmez [9].
 
 Bu özellik kullanılarak Braess Paradoksu için iki ayrı senaryo hazırlanabilir:
 
@@ -166,7 +159,19 @@ Her iki senaryoda aynı trafik talebi ve karşılaştırılabilir model parametr
 
 Böylece yeni bir yol bağlantısının yalnızca kapasite üzerindeki etkisi değil, kullanıcıların güzergâh tercihleri sonucunda bütün ağın performansında oluşturduğu değişim de gözlemlenebilir.
 
-Simülasyon sonuçları, kullanılan güzergâh seçimi modeline, trafik talebine ve ağ özelliklerine bağlıdır. Dolayısıyla her yeni bağlantının Braess Paradoksu'na yol açacağı varsayılmamalıdır. Güvenilir sonuçlar için modelin uygun şekilde kalibre edilmesi ve farklı trafik koşullarının test edilmesi gerekir.
+### 5.3. Simülasyon karşılaştırmasının güvenilirliği
+
+Senaryolar arasında yalnızca incelenen yeni bağlantı değiştirilmelidir. Talep matrisi, araç türleri ve oranları, sürücü davranış parametreleri, hız limitleri, sinyal kontrolü, başlangıç saatleri ve toplam simülasyon süresi aynı tutulmalıdır. Yeni bağlantının kendisi dışında başka bir değişkenin değiştirilmesi, gözlenen farkın nedenini belirsizleştirir.
+
+Karşılaştırmada aşağıdaki kontrol adımları izlenebilir:
+
+1. **Isınma süresi:** Model başlangıcındaki geçici trafik koşullarının sonuçları çarpıtmaması için önceden belirlenmiş bir ısınma süresi kullanılmalı; performans ölçümleri aynı analiz aralığında alınmalıdır.
+2. **Tekrarlı koşular:** Her iki senaryo birden fazla bağımsız rastgele tohum (random seed) ile çalıştırılmalı; mümkün olduğunda aynı tohumlar iki senaryoda eşleştirilerek karşılaştırma yapılmalıdır.
+3. **Denge ve yakınsama:** Vissim'de atama yinelemeleri boyunca güzergâh payları ile genel maliyetlerin değişimi izlenmelidir. SUMO'da `duaIterate.py` yineleme sayısı tek başına yeterli kanıt değildir; bağlantı maliyetlerinin ve güzergâh dağılımlarının kararlı hâle gelip gelmediği ayrıca değerlendirilmelidir [8, 9].
+4. **Çıktı ölçütleri:** Ortalama seyahat süresi yanında toplam sistem seyahat süresi, rota bazında araç payı, bağlantı akımları, kuyruk uzunlukları ve gecikmeler raporlanmalıdır.
+5. **Belirsizlik:** Tek bir simülasyon koşusuna dayanmak yerine tekrarların ortalaması ve saçılımı (örneğin standart sapma veya güven aralığı) verilmelidir.
+
+Simülasyon sonuçları kullanılan güzergâh seçimi modeline, trafik talebine ve ağ özelliklerine bağlıdır. Dolayısıyla her yeni bağlantının Braess Paradoksu'na yol açacağı varsayılmamalıdır. Güvenilir sonuçlar için model uygun şekilde kalibre edilmeli ve düşük, orta ve yüksek talep gibi farklı trafik koşulları test edilmelidir.
 
 ## 6. Akıllı Ulaşım Sistemleri ve Braess Paradoksu'nun Geleceği
 
@@ -194,19 +199,21 @@ Trafik mühendisliği açısından değerlendirildiğinde, altyapı yatırımlar
 
 ## Kaynakça
 
-1. Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. *Unternehmensforschung*, 12, 258–268.
+1. Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. *Unternehmensforschung*, 12, 258–268. [Orijinal makale (PDF)](https://supernet.isenberg.umass.edu/braess/paradox-original.pdf).
 2. Braess, D., Nagurney, A., & Wakolbinger, T. (2005). On a Paradox of Traffic Planning. *Transportation Science*, 39(4), 446–450. https://doi.org/10.1287/trsc.1050.0127
-3. Frank, M. (1981). The Braess Paradox. *Mathematical Programming*, 20, 283–302.
-4. Chung, J.-H., Hwang, K. Y., & Bae, Y. K. (2012). The loss of road capacity and self-compliance: Lessons from the Cheonggyecheon stream restoration. *Transport Policy*, 21, 165–178. https://doi.org/10.1016/j.tranpol.2012.01.009
-5. Acemoglu, D., Makhdoumi, A., Malekian, A., & Ozdaglar, A. (2018). Informational Braess' Paradox: The Effect of Information on Traffic Congestion. *Operations Research*, 66(4), 893–917. https://doi.org/10.1287/opre.2017.1712
-6. PTV Group. PTV Vissim Documentation – Dynamic Assignment. https://cgi.ptvgroup.com/vision-help/VISSIM_2026_EN-DE/en-us/Content/6_DynamischeUml/DynamischeUmlegung.htm
-7. Eclipse SUMO. Dynamic User Assignment Documentation. https://eclipse.dev/sumo/docs/Demand/Dynamic_User_Assignment.html
-8. Karaağaç, A. (2022). Açık Kaynaklı Bir Trafik Simülasyon Ortamının Geliştirilmesi. VIII. Uzaktan Algılama-CBS Sempozyumu, Ankara.
+3. Frank, M. (1981). The Braess Paradox. *Mathematical Programming*, 20(1), 283–302. https://doi.org/10.1007/BF01589354
+4. Wardrop, J. G. (1952). Some theoretical aspects of road traffic research. *Proceedings of the Institution of Civil Engineers*, 1(3), 325–362. https://doi.org/10.1680/ipeds.1952.11259
+5. Nash, J. F. (1950). Equilibrium points in n-person games. *Proceedings of the National Academy of Sciences*, 36(1), 48–49. https://doi.org/10.1073/pnas.36.1.48
+6. Chung, J.-H., Hwang, K. Y., & Bae, Y. K. (2012). The loss of road capacity and self-compliance: Lessons from the Cheonggyecheon stream restoration. *Transport Policy*, 21, 165–178. https://doi.org/10.1016/j.tranpol.2012.01.009
+7. Acemoglu, D., Makhdoumi, A., Malekian, A., & Ozdaglar, A. (2018). Informational Braess' Paradox: The Effect of Information on Traffic Congestion. *Operations Research*, 66(4), 893–917. https://doi.org/10.1287/opre.2017.1712
+8. PTV Group. (2026). *Using dynamic assignment*. PTV Vissim 2026 Help. https://cgi.ptvgroup.com/vision-help/VISSIM_2026_EN-DE/en-us/Content/6_DynamischeUml/DynamischeUmlegung.htm
+9. Eclipse SUMO Project. (2026). *Dynamic User Assignment*. https://eclipse.dev/sumo/docs/Demand/Dynamic_User_Assignment.html
+10. Eclipse Foundation. (2026, 3 December). *Eclipse SUMO 1.29.0 is now available*. https://newsroom.eclipse.org/news/community-news/eclipse-sumo-1290-now-available
 
 ## Görsel kaynakları ve lisanslar
 
 - Braess paradoksu şeması: Cmglee, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Braess_paradox.svg).
 - Cheonggye Overpass (1969): Kore Ulusal Arşivleri, Wikimedia Commons, [KOGL Type 1](http://www.kogl.or.kr/info/licenseType1.do). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggye_overpass_1969_1.jpg).
 - Cheonggyecheon (2005): Nesnad, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg).
-- SUMO arayüzü: Oabanse, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Eclipse_SUMO,_screenshot_showing_two_microscopic_views_in_SUMO_version_1.6.0.png).
-- PTV Vissim ekran görüntüsü: PTV Group. Görsel yeniden kullanım koşulları için hak sahibinin koşulları geçerlidir.
+- SUMO arayüzü: Eclipse SUMO resmî web sitesinde yayımlanan ekran görüntüsü ([kaynak sayfa](https://sumo.dlr.de/hugo/)). Ekran görüntüsü sayfasında ayrıca bir Creative Commons lisansı belirtilmemiştir; yeniden kullanım koşulları proje/hak sahibi tarafından teyit edilmelidir.
+- PTV Vissim ekran görüntüsü: PTV Group resmî ürün görseli ([kaynak sayfa](https://www.ptvgroup.com/en/products/ptv-vissim)). Kaynak sayfada açık bir Creative Commons yeniden kullanım lisansı belirtilmediğinden, atıf tek başına yeniden kullanım izni anlamına gelmez; yayımlama öncesinde izin veya lisans koşulları teyit edilmelidir.

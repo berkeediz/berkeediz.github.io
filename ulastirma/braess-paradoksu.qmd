@@ -32,7 +32,7 @@ Başka bir ifadeyle, bireysel olarak mantıklı görünen tercihler, toplu olara
 
 Paradoksu anlamanın en kolay yollarından biri, iki nokta arasında seyahat eden araçlardan oluşan basitleştirilmiş bir yol ağı üzerinden ilerlemektir. Aşağıdaki süre fonksiyonları, paradoksun mekanizmasını basit hesaplarla görünür kılmak için seçilmiştir; gerçek bir yolun kapasite-hız ilişkisini temsil eden kalibre edilmiş bir trafik modeli değildir.
 
-A ve B noktaları arasında iki alternatif güzergâh bulunduğunu ve toplam 200 aracın A noktasından B noktasına ulaşmak istediğini düşünelim.
+A ve D noktaları arasında iki alternatif güzergâh bulunduğunu ve toplam 200 aracın A noktasından D noktasına ulaşmak istediğini düşünelim.
 
 İki değişken süreli bağlantının her birinin süresi, o bağlantıdan geçen araç sayısının onda biri kadar dakika olsun. Sabit süreli iki bağlantının her biri 20 dakikadır. Değişken süreli bağlantılardaki araç sayısını T ile gösterirsek, bağlantı seyahat süresi T/10 olur. İlk durumda bir alternatif rota, değişken süreli bir bağlantı ile 20 dakikalık sabit bağlantıyı; diğer rota da 20 dakikalık sabit bağlantı ile ikinci değişken bağlantıyı içerir.
 
@@ -68,7 +68,7 @@ Yeni güzergâhtaki toplam seyahat süresi:
 
 olur.
 
-Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir. Bu dağılımın kullanıcı dengesi olmasının nedeni de görülebilir: Orta rotadaki bir sürücü tek başına dış rotalardan birine geçse bile, o alternatif rotada da 200 araçlık akımın kullandığı değişken süreli bağlantıyı kullanmaya devam eder. Bu nedenle alternatif rotanın maliyeti de 20 + 20 = 40 dakikadır; tek başına rota değiştirerek daha kısa süre elde edemez. Bu basitleştirilmiş ağda yeni bağlantı sonrasında oluşan 40 dakikalık akım, Wardrop kullanıcı dengesi koşulunu sağlar [2–4].
+Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine rağmen 40 dakikaya yükselmiştir. Bu varsayımsal ağda toplam sistem seyahat süresi de 200 × 30 = 6.000 araç-dakikadan 200 × 40 = 8.000 araç-dakikaya çıkar; yani toplam seyahat süresi 2.000 araç-dakika veya yaklaşık %33,3 artar. Bu dağılımın kullanıcı dengesi olmasının nedeni de görülebilir: Orta rotadaki bir sürücü tek başına dış rotalardan birine geçse bile, o alternatif rotada da 200 araçlık akımın kullandığı değişken süreli bağlantıyı kullanmaya devam eder. Bu nedenle alternatif rotanın maliyeti de 20 + 20 = 40 dakikadır; tek başına rota değiştirerek daha kısa süre elde edemez. Bu basitleştirilmiş ağda yeni bağlantı sonrasında oluşan 40 dakikalık akım, Wardrop kullanıcı dengesi koşulunu sağlar [2–4].
 
 **Bu örnek, Braess Paradoksu'nun temelini oluşturur: Yeni bir yol bağlantısı, belirli ağ yapılarında ve trafik koşullarında herkesin seyahat süresini artırabilir.**
 
@@ -107,9 +107,7 @@ Proje kapsamında dere üzerindeki yükseltilmiş yol kaldırılmış ve bölged
 
 Ancak projenin etkileri yalnızca yol kapasitesindeki azalma üzerinden değerlendirilemez.
 
-Chung, Hwang ve Bae tarafından 2012 yılında yayımlanan akademik araştırmada, proje sonrasında trafik hızı ve araç hareketleri uzun bir dönem boyunca incelenmiştir. Araştırmanın bulgularına göre, yol kapasitesinin azaltılmasının hemen ardından araç hızlarında düşüş yaşanmış; bununla birlikte metro yolcu sayısında artış ve karayolu yolculuklarında azalma görülmüştür.
-
-Bu sonuçlar, yol kapasitesindeki değişikliklere karşı kullanıcıların ulaşım davranışlarını değiştirebildiğini göstermektedir. Araştırmanın bulguları, kapasite azalmasının hemen ardından hızın düştüğünü ve trafik hacminin arttığını; aynı dönemde metro yolcu sayısında artış ve karayolu yolculuklarında azalma görüldüğünü raporlamaktadır [6].
+Chung, Hwang ve Bae'nin 2012 tarihli araştırması, proje sonrasında trafik hacmi ve hızını, yolculuk davranışlarını ve ulaşım türleri arasındaki değişimi birkaç yıl boyunca izlemiştir. Çalışma, yol kapasitesinin azaltılmasının hemen ardından araç hızının düştüğünü ve trafik hacminin arttığını; aynı dönemde metro yolcu sayısında artış ve karayolu yolculuklarında azalma görüldüğünü raporlamaktadır [6]. Bulgular, yol kapasitesindeki değişikliklere karşı yolcuların ulaşım davranışlarını uyarlayabildiğini göstermektedir.
 
 Cheonggyecheon projesini doğrudan Braess Paradoksu'nun matematiksel bir uygulaması olarak değerlendirmek doğru değildir. Bununla birlikte proje, şehir içi ulaşımın yalnızca daha fazla yol inşa edilerek yönetilemeyeceğini ve yol kapasitesi değişikliklerinin kullanıcı davranışlarıyla birlikte ele alınması gerektiğini gösteren önemli bir örnektir.
 
@@ -131,7 +129,7 @@ Vissim'in dinamik trafik atama (Dynamic Assignment) özelliği, bir veya daha fa
 
 Braess Paradoksu'nu incelemek için aşağıdaki süreç izlenebilir:
 
-1. A ve B noktaları arasında iki alternatif güzergâhtan oluşan bir yol ağı oluşturulur.
+1. A ve D noktaları arasında iki alternatif güzergâhtan oluşan bir yol ağı oluşturulur.
 2. Ağın başlangıç ve bitiş noktaları ile bağlantı özellikleri tanımlanır.
 3. Belirlenen bir başlangıç-bitiş talebi, yani OD matrisi modele girilir.
 4. Sürücülerin güzergâh seçimleri ve trafik dağılımları dinamik atama yöntemiyle hesaplanır.
@@ -181,7 +179,7 @@ Geleneksel ulaşım sistemlerinde sürücüler çoğunlukla kendi seyahat sürel
 
 Örneğin araçların yalnızca en kısa güzergâha değil, toplam trafik yoğunluğunu dengeleyen alternatif yollara yönlendirilmesi, belirli bağlantılarda oluşan aşırı yoğunluğun azaltılmasına yardımcı olabilir.
 
-Bununla birlikte, navigasyon sistemlerinin sunduğu bilgilerin bütün sürücüler tarafından aynı anda kullanılması yeni trafik yoğunlukları oluşturabilir. Acemoglu, Makhdoumi, Malekian ve Ozdaglar tarafından 2018 yılında yayımlanan *Informational Braess' Paradox* çalışması, güzergâh bilgisine erişimin bazı ulaşım ağı koşullarında kullanıcıların seyahat maliyetlerini artırabileceğini matematiksel olarak incelemektedir.
+Bununla birlikte, navigasyon sistemlerinin sunduğu bilgilerin bütün sürücüler tarafından aynı anda kullanılması yeni trafik yoğunlukları oluşturabilir. Acemoglu, Makhdoumi, Malekian ve Ozdaglar tarafından 2018 yılında yayımlanan *Informational Braess' Paradox* çalışması, güzergâh bilgisine erişimin bazı ulaşım ağı koşullarında kullanıcıların seyahat maliyetlerini artırabileceğini matematiksel olarak incelemektedir [7].
 
 Dolayısıyla gelecekteki ulaşım sistemlerinin başarısı yalnızca daha fazla veriye veya daha gelişmiş navigasyon sistemlerine sahip olmalarına bağlı değildir. Bu verilerin bütün ulaşım ağının performansını iyileştirecek şekilde kullanılması da önemlidir.
 
@@ -212,7 +210,7 @@ Trafik mühendisliği açısından değerlendirildiğinde, altyapı yatırımlar
 
 ## Görsel kaynakları ve lisanslar
 
-- Braess paradoksu şeması: Cmglee, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Braess_paradox.svg).
+- Braess paradoksu şeması: Bu makale için özgün olarak hazırlanmış vektör çizimi (SVG); hazır internet görseli veya yapay zekâ ile üretilmiş görsel değildir.
 - Cheonggye Overpass (1969): Kore Ulusal Arşivleri, Wikimedia Commons, [KOGL Type 1](http://www.kogl.or.kr/info/licenseType1.do). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggye_overpass_1969_1.jpg).
 - Cheonggyecheon (2005): Nesnad, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Orijinal dosya](https://commons.wikimedia.org/wiki/File:Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg).
 - SUMO arayüzü: Eclipse SUMO resmî web sitesinde yayımlanan ekran görüntüsü ([kaynak sayfa](https://sumo.dlr.de/hugo/)). Ekran görüntüsü sayfasında ayrıca bir Creative Commons lisansı belirtilmemiştir; yeniden kullanım koşulları proje/hak sahibi tarafından teyit edilmelidir.

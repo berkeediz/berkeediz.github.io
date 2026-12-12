@@ -126,7 +126,9 @@ Braess Paradoksu yalnızca teorik bir matematik problemi değildir. Ulaştırma 
 
 PTV Vissim, araç hareketlerini ve trafik davranışlarını ayrıntılı olarak modelleyebilen bir mikrosimülasyon yazılımıdır.
 
-PTV Group’un resmî *PTV Vissim 2025 – Step-by-Step Tutorial for Simulating Signalized Urban Intersections* kılavuzunda gerçek yazılım arayüzü ve örnek bir sinyalize kavşak ağı gösterilmektedir. [Kılavuzu aç (PDF)](https://lp.ptvgroup.com/sites/default/files/2025-08/PTV%20Vissim%20-%20Step-by-Step%20Tutorial%20for%20Simulating%20Signalized%20Urban%20Intersections%201.pdf).
+![PTV Vissim arayüzü ve üç boyutlu kentsel trafik simülasyonu](https://www.ptvgroup.com/sites/default/files/styles/og_thumbnail/public/2023-08/ptv-vissim-product-teaser.png?h=ca410fca&itok=I0FyNixv)
+
+*Şekil 2. PTV Vissim arayüzü ve örnek çok modlu trafik simülasyonu. Görsel, PTV Group’un resmî ürün sayfasından alınmıştır; Berke Ediz tarafından gerçekleştirilmiş bir simülasyon çıktısı değildir. Kaynak: [PTV Group – PTV Vissim](https://www.ptvgroup.com/en/products/ptv-vissim).*
 
 *Şekil 2. PTV Vissim ile trafik ağı mikrosimülasyonu. Görsel, yazılımın arayüzünü tanıtmak amacıyla kullanılmıştır; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir. Kaynak: PTV Group.*
 

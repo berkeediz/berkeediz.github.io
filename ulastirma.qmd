@@ -8,6 +8,7 @@ listing:
   categories: true
   filter-ui: true
   fields: [image, title, description, date, categories]
+  sort-ui: false
 ---
 
 Bu bölümde ulaştırma mühendisliği alanındaki çalışmalarımı, saha gözlemlerimi ve teknik notlarımı paylaşıyorum. Trafik akımı, karayolu üstyapısı, yol güvenliği ve ulaşım planlaması gibi konulara ilişkin yeni içerikler eklendikçe burada listelenecektir.

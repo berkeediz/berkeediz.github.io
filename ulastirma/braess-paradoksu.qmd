@@ -3,7 +3,7 @@ title: "Braess Paradoksu: Daha Fazla Yol, Daha Az Trafik Anlamına Gelmeyebilir"
 subtitle: "Yol kapasitesi, kullanıcı dengesi ve trafik ağlarının beklenmedik davranışı"
 author: "Berke Ediz"
 date: 2026-12-12
-image: "images/braess-paradox.svg"
+image: "https://commons.wikimedia.org/wiki/Special:FilePath/Braess_paradox.svg"
 image-alt: "Braess Paradoksu: yeni bağlantı eklenmeden önceki ve sonraki yol ağı"
 description: "Braess Paradoksu'nun matematiksel temeli, Seul Cheonggyecheon dönüşümü ve PTV Vissim ile Eclipse SUMO üzerinden trafik simülasyonu yaklaşımı."
 categories:
@@ -71,7 +71,7 @@ Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine ra�
 
 **Bu örnek, Braess Paradoksu'nun temelini oluşturur: Yeni bir yol bağlantısı, belirli ağ yapılarında ve trafik koşullarında herkesin seyahat süresini artırabilir.**
 
-![Braess Paradoksu için iki alternatif güzergâhı ve yeni bağlantının etkisini gösteren kavramsal yol ağı şeması](images/braess-paradox.svg)
+![Braess Paradoksu için iki alternatif güzergâhı ve yeni bağlantının etkisini gösteren kavramsal yol ağı şeması](https://commons.wikimedia.org/wiki/Special:FilePath/Braess_paradox.svg)
 
 *Şekil 1. Braess Paradoksu'nun yol ağı üzerindeki etkisini gösteren kavramsal şema. Görsel: Cmglee, Wikimedia Commons, CC BY-SA 4.0. Görseldeki sayısal örnek, metindeki 200 araçlık hesapla aynı değildir; şema kavramsal açıklama amacıyla kullanılmıştır.*
 
@@ -100,11 +100,11 @@ Braess Paradoksu ve yol kapasitesi tartışmaları söz konusu olduğunda sıkç
 
 Proje kapsamında dere üzerindeki yükseltilmiş yol kaldırılmış ve bölgedeki araç kapasitesi azaltılmıştır. Başlangıçta önemli bir ulaşım koridorunun ortadan kaldırılmasının şehir trafiğinde ciddi sorunlara yol açacağı düşünülmüştür.
 
-![Seul Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 1969](images/cheonggye-overpass-1969.jpg)
+![Seul Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 1969](https://commons.wikimedia.org/wiki/Special:FilePath/Cheonggye_overpass_1969_1.jpg)
 
 *Fotoğraf 1. Seul'de Cheonggyecheon bölgesindeki yükseltilmiş otoyol, 8 Eylül 1969. Kaynak: Kore Ulusal Arşivleri, Wikimedia Commons, Korea Open Government License (KOGL) Type 1.*
 
-![Cheonggyecheon deresinin yeniden açılmasından kısa süre sonraki görünümü, 2005](images/cheonggyecheon-2005.jpg)
+![Cheonggyecheon deresinin yeniden açılmasından kısa süre sonraki görünümü, 2005](https://commons.wikimedia.org/wiki/Special:FilePath/Cheonggyecheon_shortly_after_reopening_-_oct_9_-_2005.jpg)
 
 *Fotoğraf 2. Cheonggyecheon'un yeniden açılmasından kısa süre sonraki görünümü, 9 Ekim 2005. Fotoğraf: Nesnad, Wikimedia Commons, CC BY-SA 3.0.*
 
@@ -126,7 +126,7 @@ Braess Paradoksu yalnızca teorik bir matematik problemi değildir. Ulaştırma 
 
 PTV Vissim, araç hareketlerini ve trafik davranışlarını ayrıntılı olarak modelleyebilen bir mikrosimülasyon yazılımıdır.
 
-![PTV Vissim mikrosimülasyon arayüzünden örnek bir trafik ağı görünümü](https://www.ptvgroup.com/fileadmin/user_upload/Images/Products/Traffic/PTV-Vissim/PTV-Vissim-traffic-simulation.jpg)
+![PTV Vissim mikrosimülasyon arayüzünden örnek bir trafik ağı görünümü](https://lp.ptvgroup.com/sites/default/files/2025-08/PTV%20Vissim%20-%20Step-by-Step%20Tutorial%20for%20Simulating%20Signalized%20Urban%20Intersections%201.pdf)
 
 *Şekil 2. PTV Vissim ile trafik ağı mikrosimülasyonu. Görsel, yazılımın arayüzünü tanıtmak amacıyla kullanılmıştır; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir. Kaynak: PTV Group.*
 
@@ -147,7 +147,7 @@ Vissim'deki denge ataması ve güzergâh seçim modelleri, kullanıcı dengesine
 
 Eclipse SUMO, açık kaynaklı bir trafik simülasyon platformudur. Araçların hareketlerini, yol ağlarını ve güzergâh seçimlerini modellemek için kullanılabilir.
 
-![Eclipse SUMO GUI üzerinde iki mikroskobik trafik görünümü](images/sumo-gui-example.png)
+![Eclipse SUMO GUI üzerinde iki mikroskobik trafik görünümü](https://commons.wikimedia.org/wiki/Special:FilePath/Eclipse_SUMO,_screenshot_showing_two_microscopic_views_in_SUMO_version_1.6.0.png)
 
 *Şekil 3. Eclipse SUMO 1.6.0 arayüzünde iki mikroskobik trafik görünümü. Görsel: Oabanse, Wikimedia Commons, CC BY-SA 4.0. Görsel yazılım arayüzünü örneklemektedir; bu makalede gerçekleştirilen bir simülasyonun çıktısı değildir.*
 

@@ -72,9 +72,9 @@ Başlangıçta 30 dakika olan yolculuk, ağa yeni bir bağlantı eklenmesine ra�
 
 **Sistem optimumu ile kullanıcı dengesi arasındaki fark da burada görülür.** Üst dış rotayı kullanan araç sayısını x, alt dış rotayı kullanan araç sayısını y, orta rotayı kullanan araç sayısını z ile gösterelim. x + y + z = 200 koşulunda toplam sistem seyahat süresi:
 
-\[
+$
 S(x,y,z)=\frac{(x+z)^2}{10}+\frac{(y+z)^2}{10}+20x+20y
-\]
+$
 
 ifadesiyle hesaplanır. Bu toplamı en aza indiren dağılım, üst ve alt dış rotalara 100'er araç, orta rotaya sıfır araç verilmesidir (x = y = 100, z = 0). Böylece her yolculuk 30 dakika sürer ve toplam maliyet 6.000 araç-dakika olur. Ancak bu dağılım kullanıcı dengesi değildir: orta rota 10 + 0 + 10 = 20 dakika sunduğundan sürücüler bu rotaya geçmek ister. Sonuç olarak yeni bağlantının açılmasıyla oluşan 40 dakikalık kullanıcı dengesi, sistem optimumundaki 30 dakikadan daha maliyetlidir; toplam seyahat süresi 6.000'den 8.000 araç-dakikaya, yaklaşık %33,3 yükselir [2, 3].
 

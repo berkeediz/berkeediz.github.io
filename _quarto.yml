@@ -21,6 +21,8 @@ website:
         menu:
           - text: "Genel Bakış"
             href: ulastirma.qmd
+          - text: "Braess Paradoksu"
+            href: ulastirma/braess-paradoksu.qmd
           - text: "YOLOv8 ile Araç Tespiti"
             href: ulastirma/yolov8-arac-tespiti.qmd
           - text: "Kaza Kaynaklı Şerit Kapanması"

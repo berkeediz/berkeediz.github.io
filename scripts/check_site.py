@@ -10,6 +10,7 @@ REQUIRED = [
     "index.html",
     "cv.html",
     "ulastirma.html",
+    "ulastirma/braess-paradoksu.html",
     "ulastirma/yolov8-arac-tespiti.html",
     "ulastirma/kaza-kaynakli-serit-kapanmasi.html",
     "ulastirma/ulasimdan-ilginc-notlar.html",

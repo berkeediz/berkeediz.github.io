@@ -3,6 +3,20 @@ title: "Berke Ediz"
 subtitle: "İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
 image: assets/profil-20261210.webp
 description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
+listing:
+  id: son-yazilar
+  contents:
+    - "ulastirma/*.qmd"
+    - "statik-analiz/*.qmd"
+    - "malzeme-bilimi/*.qmd"
+  sort: "date desc"
+  type: grid
+  max-items: 3
+  grid-columns: 3
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields: [image, title, description, date, categories]
 ---
 
 ::: {.home-hero}
@@ -25,6 +39,11 @@ description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
 [Özgeçmişi görüntüle](cv.qmd) · [GitHub](https://github.com/berkeediz) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [E-posta](mailto:berkeediz.ksk@gmail.com)
 :::
 :::
+:::
+
+## Son Yayınlanan Yazılar
+
+::: {#son-yazilar}
 :::
 
 ## Portfolyonun Üç Ana Ekseni

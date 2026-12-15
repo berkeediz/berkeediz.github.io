@@ -24,6 +24,7 @@ REQUIRED = [
     "malzeme-bilimi/beton-teknolojisi.html",
     "assets/yolo-arac-tespiti.mp4",
     "assets/yolo-arac-tespiti-poster.jpg",
+    "assets/berke-ediz-cv-2026-public.pdf",
     "assets/lane-closure-observation.mp4",
     "statik-analiz/assets/Berke_Ediz_Betonarme_Proje_Raporu.pdf",
     "statik-analiz/assets/Yuk_Kombinasyonlari.xlsx",

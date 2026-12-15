@@ -1,54 +1,114 @@
 ---
 title: "Özgeçmiş"
-subtitle: "Berke Ediz · İnşaat Mühendisi"
-description: "Berke Ediz'in eğitim geçmişi, mesleki deneyimleri, mühendislik projeleri ve teknik yetkinlikleri."
+subtitle: "Berke Ediz · İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
+author: "Berke Ediz"
+description: "Berke Ediz'in eğitim geçmişi, saha ve teknik iş deneyimi, ulaştırma mühendisliği çalışmaları ve teknik yetkinlikleri."
+image: assets/profil-20261210.webp
 ---
 
-## Profil
+[PDF özgeçmişi indir](assets/berke-ediz-cv-2026.pdf){.btn .btn-primary}
 
-İnşaat mühendisliği lisans eğitimini Ege Üniversitesi'nde tamamlamış, Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı'nda yüksek lisans eğitimine devam eden mühendis. Ulaştırma mühendisliği, trafik analizi, bilgisayarlı görü, saha mühendisliği ve yapısal analiz konularına odaklanır.
+**İzmir, Türkiye** · +90 554 688 31 25 · [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [GitHub](https://github.com/berkeediz)
+
+## Profesyonel Özet
+
+Ege Üniversitesi İnşaat Mühendisliği mezunu ve Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı yüksek lisans öğrencisiyim. Saha mühendisliği, altyapı ve tünel imalatları, yapısal analiz ve trafik verisi analizi alanlarında deneyim ve akademik proje birikimine sahibim. Beyoğlu A.Ş. ve Gülermak bünyesindeki saha çalışmalarımı; metraj-hakediş kontrolü, iş programı, malzeme onayı, kalite kontrol ve teknik raporlama deneyimiyle destekliyorum. SAP2000, AutoCAD, Sta4Cad ve PTV Vissim yanında Python, Minitab ve SPSS kullanarak mühendislik verilerini analiz etmeye; YOLOv8 tabanlı video işleme ile araç tespiti, sayımı ve hız analizi iş akışları geliştirmeye odaklanıyorum.
+
+## Temel Yetkinlik Alanları
+
+**Saha ve altyapı:** İş programı, imalat takibi, metraj ve hakediş kontrolü, malzeme onayı, kalite kontrol, mekanik/elektrik tesisatı dahil ince işler koordinasyonu, hafriyat, precast beton ve TBM tünel imalatları.
+
+**Yapısal ve teknik ofis:** SAP2000 ile sayısal modelleme, betonarme eleman tasarımı, deprem hesabı, proje okuma, teknik çizim kontrolü, mühendislik hesapları ve dokümantasyon.
+
+**Ulaştırma ve veri analizi:** Trafik akım karakteristikleri, şerit bazlı hız/takip aralığı analizi, istatistiksel testler, video tabanlı araç tespiti-sayımı ve simülasyon odaklı ulaşım araştırmaları.
 
 ## Eğitim
 
-**Dokuz Eylül Üniversitesi**  
-İnşaat Mühendisliği · Ulaştırma Anabilim Dalı · Yüksek Lisans
+### Dokuz Eylül Üniversitesi
 
-**Ege Üniversitesi**  
-İnşaat Mühendisliği · %100 İngilizce · Lisans
+**İnşaat Mühendisliği · Ulaştırma Anabilim Dalı · Yüksek Lisans**  
+Eylül 2026 – Devam ediyor · Beklenen mezuniyet: Haziran 2028
 
-## Mesleki Deneyim
+### Ege Üniversitesi
 
-**Beyoğlu A.Ş. — Saha Mühendisi**  
-*Kasım 2024 – Şubat 2025*  
-Çiğli 80. Yıl İlkokulu projesinde saha takibi, metraj ve hakediş kontrolü, iş programı, mekanik-elektrik imalat takibi ve şantiye koordinasyonu.
+**İnşaat Mühendisliği · Lisans**  
+Eylül 2019 – Haziran 2026
 
-**Gülermak — Stajyer Mühendis**  
-*Buca Metro Projesi · Ağustos – Eylül 2024*  
-TBM ve tünel imalatları, prekast beton, kalite kontrol ve günlük ilerleme raporları.
+Bitirme tezi: *Hidrolik kireç esaslı enjeksiyon malzemesinin tasarımı ve enjekte edilebilirliğinin araştırılması.*
 
-**Barma Mühendislik — Stajyer Mühendis**  
-*Yapısal Tasarım ve Analiz · Ağustos – Eylül 2022*  
-SAP2000, Sta4Cad ve AutoCAD ile yapısal modelleme, teknik çizim ve mühendislik hesapları.
+## Mühendislik ve Teknik İş Deneyimi
 
-## Projeler
+### Saha Mühendisi · Beyoğlu A.Ş. · Çiğli 80. Yıl İlkokulu Projesi
 
-- **YOLOv8 ile araç tespiti ve şerit bazlı sayım:** Video tabanlı nesne tespiti, takip, bölge tanımlama ve sanal çizgi üzerinden araç sayımı.
-- **Kaza kaynaklı şerit kapanması:** Trafik akım teorisi, kuyruk oluşumu ve şok dalgası davranışının video gözlemleri ve literatür üzerinden değerlendirilmesi.
-- **Altı katlı betonarme yapı analizi:** SAP2000 ile taşıyıcı sistem modellemesi, yük kombinasyonları, deprem etkileri ve betonarme eleman tasarımı.
-- **Toplu taşıma araştırma önerisi:** Sınırlı duraklı otobüs hizmetleri ve filo büyüklüğünün veri destekli değerlendirilmesi.
+*Kasım 2024 – Şubat 2025*
 
-## Teknik Yetkinlikler
+24 derslikli okul projesinde ince işler imalatlarının iş programını ve saha ilerlemesini takip ettim; mekanik ve elektrik tesisatı, sıva, yüzey kaplama ve mobilya montajı süreçlerinde koordinasyona katkı sağladım. Şantiye şefine metraj kontrolü, hakediş takibi, imalat miktarlarının doğrulanması ve ilerleme kayıtlarının kontrolünde destek verdim; imalat öncesi malzeme onayları ile malzeme giriş-çıkış takibini koordine ettim.
+
+### Stajyer Mühendis · Gülermak Ağır Sanayi İnşaat ve Taahhüt A.Ş. · Buca Metro Projesi
+
+*Ağustos 2024 – Eylül 2024*
+
+Hafriyat, precast beton üretimi ve TBM ile tünel segment montajı süreçlerini saha gözlemleri ve teknik doküman incelemeleriyle takip ederek günlük ilerleme raporları hazırladım. Yedi farklı şantiyede kalite kontrol ekibiyle imalat uygunluğu denetimlerine, malzeme/ekipman tedarik takibine, saha organizasyonu ve iş güvenliği süreçlerine destek verdim.
+
+### Stajyer Mühendis · Yapısal Tasarım ve Analiz · Barma Mühendislik
+
+*Ağustos 2022 – Eylül 2022*
+
+SAP2000, AutoCAD ve Sta4Cad kullanarak statik analiz, mühendislik hesapları, teknik çizim kontrolü ve tasarım raporlama süreçlerine katkıda bulundum.
+
+## Seçili Teknik ve Akademik Çalışmalar
+
+### Şerit Bazlı Hız ve Takip Aralığı Analizi · Trafik Akım Verisi
+
+Üç şeritli kentsel yol kesiminden video kayıtlarıyla elde edilen 3.896 taşıtlık veri setini (sol: 1.535, orta: 1.449, sağ: 912) düzenleyerek şerit bazlı hız ve takip aralığı analizleri gerçekleştirdim. Tanımlayıcı istatistik, çarpıklık/basıklık ve Levene testi ile veri dağılımını ve varyans homojenliğini inceledim; şerit hızlarını Welch tek yönlü ANOVA ve ikili iki örneklem t-testleriyle karşılaştırdım. Zaman ortalama hız-mesafe (harmonik) ortalama hız ilişkisi, akım homojenliği, giriş/çıkış takip aralıkları ve hız-takip aralığı ilişkilerini değerlendirdim; Minitab 17 ile olasılık dağılımı, parametre tahmini ve Anderson-Darling uyum analizleri üzerinde çalıştım.
+
+### YOLOv8 ile Video Tabanlı Araç Sayımı ve Hız Analizi · Görüntü İşleme Projesi
+
+YOLOv8 tabanlı nesne tespitiyle video üzerinden otomatik araç tespiti ve sayımı; şerit bazlı nesne takibi, referans çizgileriyle mesafe kalibrasyonu ve araç hızlarının hesaplanmasına yönelik Python tabanlı analiz iş akışları üzerinde çalıştım.
+
+### Altı Katlı Betonarme Yapının Modellenmesi ve Tasarımı · Betonarme II, Ege Üniversitesi
+
+C35 beton ve ZA zemin sınıfına sahip altı katlı betonarme taşıyıcı sistemin SAP2000 modelini oluşturdum; kolon, kiriş, perde ve döşeme kesitleri ile malzeme özellikleri, yük desenleri, rijit diyafram ve mesnet koşullarını tanımladım. Ölü, hareketli, duvar ve kaplama yüklerini modele aktardım; TBDY 2018 kapsamında deprem tasarım parametreleri, yatay tasarım spektrumu, eşdeğer deprem yükleri ve göreli kat ötelemesi kontrollerini yürüttüm. Analizden elde edilen moment ve kesme etkilerine göre döşeme, kiriş, kolon ve perde elemanlarında boyuna/enine donatı tasarım adımlarını gerçekleştirdim.
+
+## Yüksek Lisans Araştırma Önerisi ve Akademik İlgi Alanları
+
+**Araştırma konusu:** *Kent İçi Toplu Taşıma Koridorlarında Sınırlı Duraklı Otobüs Hizmetlerinin ve Filo Büyüklüğünün Optimizasyonu: Büyük Veri ve Saha Gözlemleri Destekli Stokastik Simülasyon Yaklaşımı*
+
+Literatür taramasında limited-stop/ekspres otobüs tasarımı, durak seçimi, sefer sıklığı, yolcu talebi, durak bekleme süresi (dwell time), kapasite kısıtları ve stokastik seyahat sürelerine ilişkin uluslararası çalışmaları karşılaştırmalı olarak inceliyorum.
+
+Önerilen yöntemde AFC akıllı kart, AVL/GPS ve APC verilerinin manuel saha sayımlarıyla bütünleştirilmesi; yolculuk zinciri (trip chaining) ile iniş durağı kestirimi ve O-D talep matrislerinin oluşturulması planlanmaktadır. Sınırlı duraklı hat, sefer sıklığı ve filo büyüklüğü senaryolarının; rastlantısal yolcu gelişleri, seyahat süreleri, araç kapasitesi ve durak bekleme sürelerini içeren stokastik simülasyonla karşılaştırılması hedeflenmektedir.
+
+## Diğer İş ve Liderlik Deneyimi
+
+### Basketbol Antrenörü · ATA1925 S.K. ve Ege Final S.K.D.
+
+*Temmuz 2017 – Devam ediyor*
+
+Antrenman programlarını ve yaz spor okullarını planlayıp yönettim; sporcu gelişimi, takım koordinasyonu, liderlik, hitabet ve veli iletişimi süreçlerinde görev aldım.
+
+### Özel Ders Öğretmeni · Bireysel Eğitim Danışmanlığı
+
+*Eylül 2019 – Şubat 2024*
+
+Yaklaşık 30 öğrenciye ilkokuldan lisans seviyesine kadar matematik, fizik, kimya ve İngilizce dersleri ile LGS, YKS ve Erasmus sınavlarına hazırlık desteği verdim; bireysel ders planları ve ilerleme takibi yürüttüm.
+
+### Hizmet Sektörü Deneyimi · Sir Winston, Özsüt ve Burger No7
+
+*Şubat 2024 – Eylül 2025*
+
+Barista, garson ve kasa görevlerinde yoğun servis operasyonlarında müşteri ilişkileri, kasa, stok ve ekip koordinasyonu sorumlulukları üstlendim. Özsüt'ün 70 masalı şubesinde 9 masalık bölümün servis operasyonunu yönettim.
+
+## Teknik Yetkinlikler ve Yazılımlar
 
 | Alan | Araçlar ve yöntemler |
 |---|---|
-| Ulaştırma ve trafik | PTV Vissim, PTV Visum, trafik akım analizi |
-| Programlama ve bilgisayarlı görü | Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++ |
-| İstatistik ve veri analizi | Minitab 17, SPSS, hipotez testleri, olasılık dağılımları |
-| Yapısal analiz | SAP2000, Sta4Cad, AutoCAD, Revit |
-| Saha ve yapım yönetimi | Metraj, hakediş, imalat takibi, kalite kontrol |
+| Yapısal analiz ve çizim | SAP2000, Sta4Cad, AutoCAD, Revit, İZODER TS 825; betonarme modelleme, statik analiz, donatı tasarımı ve teknik çizim kontrolü |
+| Ulaştırma ve veri analizi | PTV Vissim, Python, Minitab 17, SPSS, YOLOv8; trafik verisi temizleme, tanımlayıcı istatistik, hipotez testleri, varyans analizi, regresyon/korelasyon ve dağılım uyum analizi |
+| Programlama ve ofis | Python, C, C++, MS Office |
+| Mühendislik uygulamaları | Metraj ve hakediş kontrolü, iş programı, malzeme onayı, kalite kontrol, mekanik/elektrik tesisatı imalat takibi, teknik raporlama ve dokümantasyon |
 
-## İletişim
+## Dil, Sertifika ve Ek Bilgiler
 
-- E-posta: [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/)
-- [GitHub](https://github.com/berkeediz)
+- **Yabancı diller:** İngilizce (İleri), Fransızca (Başlangıç).
+- **Sertifikalar:** Python 2026 Kodlama Eğitimi; Türkiye Basketbol Federasyonu 2. Kademe Basketbol Antrenörlüğü.
+- **Diğer:** B sınıfı sürücü belgesi · Askerlik: Tecilli (2029) · İzmir.

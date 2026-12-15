@@ -36,9 +36,17 @@ class References(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.urls: list[str] = []
+        self.h1_count = 0
+        self.unlabeled_videos = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = dict(attrs)
+        if tag.lower() == "h1":
+            self.h1_count += 1
+        if tag.lower() == "video" and not any(
+            data.get(key) for key in ("aria-label", "aria-labelledby", "title")
+        ):
+            self.unlabeled_videos += 1
         for key in ("href", "src", "poster"):
             value = data.get(key)
             if value:
@@ -61,6 +69,7 @@ if not html_files:
 
 broken: list[str] = []
 public_shared_data_hits: list[str] = []
+unlabeled_videos: list[str] = []
 
 for page in html_files:
     raw = page.read_text(encoding="utf-8", errors="replace")
@@ -70,6 +79,10 @@ for page in html_files:
 
     parser = References()
     parser.feed(raw)
+    if page == ROOT / "index.html" and parser.h1_count != 1:
+        fail(f"Homepage must contain exactly one H1 heading; found {parser.h1_count}.")
+    if parser.unlabeled_videos:
+        unlabeled_videos.append(str(page.relative_to(ROOT)))
     for value in parser.urls:
         value = value.strip()
         if not value or value.startswith("#"):
@@ -95,6 +108,8 @@ for page in html_files:
 
 if public_shared_data_hits:
     fail("Joint dataset indicators were found in public pages: " + ", ".join(public_shared_data_hits))
+if unlabeled_videos:
+    fail("Videos without an accessible label were found on: " + ", ".join(unlabeled_videos))
 if broken:
     fail("Broken local HTML references:\n" + "\n".join(broken[:100]))
 

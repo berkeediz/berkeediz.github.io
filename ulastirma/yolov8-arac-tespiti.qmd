@@ -3,6 +3,7 @@ title: "YOLOv8 ile Otomatik Araç Tespiti"
 subtitle: "Python, OpenCV ve video tabanlı trafik gözlemi"
 author: "Berke Ediz"
 date: 2026-12-08
+date: 2026-12-08
 image: ../assets/yolo-arac-tespiti-poster.jpg
 description: "YOLOv8 örnek uygulamasıyla taşıt tespiti, izleme ve şerit bölgelerine göre sayım iş akışı."
 categories:

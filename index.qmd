@@ -28,8 +28,6 @@ listing:
 ::: {.home-intro}
 <p class="eyebrow">BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU</p>
 
-# Berke Ediz
-
 ### İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi
 
 **Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.**
@@ -169,7 +167,7 @@ Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++
 ::: {.skill-item}
 **İstatistik ve veri analizi**
 
-Minitab 17, SPSS, hipotez testleri, olasılık dağılımları
+Minitab, SPSS, hipotez testleri, olasılık dağılımları
 :::
 ::: {.skill-item}
 **Yapısal analiz ve tasarım**

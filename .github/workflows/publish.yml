@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - release/portfolio-2026-12-08
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -28,6 +31,15 @@ jobs:
 
       - name: Render website
         run: quarto render
+
+      - name: Install public CV PDF dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 libgdk-pixbuf-2.0-0 fonts-noto-core
+          python -m pip install --disable-pip-version-check weasyprint==68.0 mistune==3.2.1
+
+      - name: Build public CV PDF
+        run: python scripts/build_public_cv_pdf.py --source cv.qmd --image assets/profil-20261210.webp --output _site/assets/berke-ediz-cv-2026-public.pdf
 
       - name: Validate generated site
         run: python scripts/check_site.py

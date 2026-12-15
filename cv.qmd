@@ -8,6 +8,8 @@ image: assets/profil-20261210.webp
 
 **İzmir, Türkiye** · +90 554 688 31 25 · [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [GitHub](https://github.com/berkeediz)
 
+[PDF özgeçmişi indir](assets/berke-ediz-cv-2026-public.pdf){.btn .btn-primary}
+
 ## Profesyonel Özet
 
 Ege Üniversitesi İnşaat Mühendisliği mezunu ve Dokuz Eylül Üniversitesi Ulaştırma Anabilim Dalı yüksek lisans öğrencisiyim. Saha mühendisliği, altyapı ve tünel imalatları, yapısal analiz ve trafik verisi analizi alanlarında deneyim ve akademik proje birikimine sahibim. Beyoğlu A.Ş. ve Gülermak bünyesindeki saha çalışmalarımı; metraj-hakediş kontrolü, iş programı, malzeme onayı, kalite kontrol ve teknik raporlama deneyimiyle destekliyorum. SAP2000, AutoCAD, Sta4Cad ve PTV Vissim yanında Python, Minitab ve SPSS kullanarak mühendislik verilerini analiz etmeye; YOLOv8 tabanlı video işleme ile araç tespiti, sayımı ve hız analizi iş akışları geliştirmeye odaklanıyorum.

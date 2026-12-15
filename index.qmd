@@ -167,7 +167,7 @@ Python, pandas, OpenCV, Ultralytics YOLOv8, C/C++
 ::: {.skill-item}
 **İstatistik ve veri analizi**
 
-Minitab 17, SPSS, hipotez testleri, olasılık dağılımları
+Minitab, SPSS, hipotez testleri, olasılık dağılımları
 :::
 ::: {.skill-item}
 **Yapısal analiz ve tasarım**

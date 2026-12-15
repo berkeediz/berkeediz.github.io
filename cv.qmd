@@ -6,8 +6,6 @@ description: "Berke Ediz'in eğitim geçmişi, saha ve teknik iş deneyimi, ula�
 image: assets/profil-20261210.webp
 ---
 
-[PDF özgeçmişi indir](assets/berke-ediz-cv-2026.pdf){.btn .btn-primary}
-
 **İzmir, Türkiye** · +90 554 688 31 25 · [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [GitHub](https://github.com/berkeediz)
 
 ## Profesyonel Özet
@@ -60,7 +58,7 @@ SAP2000, AutoCAD ve Sta4Cad kullanarak statik analiz, mühendislik hesapları, t
 
 ### Şerit Bazlı Hız ve Takip Aralığı Analizi · Trafik Akım Verisi
 
-Üç şeritli kentsel yol kesiminden video kayıtlarıyla elde edilen 3.896 taşıtlık veri setini (sol: 1.535, orta: 1.449, sağ: 912) düzenleyerek şerit bazlı hız ve takip aralığı analizleri gerçekleştirdim. Tanımlayıcı istatistik, çarpıklık/basıklık ve Levene testi ile veri dağılımını ve varyans homojenliğini inceledim; şerit hızlarını Welch tek yönlü ANOVA ve ikili iki örneklem t-testleriyle karşılaştırdım. Zaman ortalama hız-mesafe (harmonik) ortalama hız ilişkisi, akım homojenliği, giriş/çıkış takip aralıkları ve hız-takip aralığı ilişkilerini değerlendirdim; Minitab 17 ile olasılık dağılımı, parametre tahmini ve Anderson-Darling uyum analizleri üzerinde çalıştım.
+Üç şeritli kentsel yol kesiminden video kayıtlarıyla elde edilen taşıt gözlemlerini düzenleyerek şerit bazlı hız ve takip aralığı analizleri gerçekleştirdim. Tanımlayıcı istatistik, çarpıklık/basıklık ve Levene testi ile veri dağılımını ve varyans homojenliğini inceledim; şerit hızlarını Welch tek yönlü ANOVA ve ikili iki örneklem t-testleriyle karşılaştırdım. Zaman ortalama hız-mesafe (harmonik) ortalama hız ilişkisi, akım homojenliği, giriş/çıkış takip aralıkları ve hız-takip aralığı ilişkilerini değerlendirdim; Minitab 17 ile olasılık dağılımı, parametre tahmini ve Anderson-Darling uyum analizleri üzerinde çalıştım.
 
 ### YOLOv8 ile Video Tabanlı Araç Sayımı ve Hız Analizi · Görüntü İşleme Projesi
 

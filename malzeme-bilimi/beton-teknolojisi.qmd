@@ -2,6 +2,7 @@
 title: "Beton Teknolojisi: Bileşenlerinden Kalite Kontrolüne Kapsamlı Mühendislik Rehberi"
 subtitle: "Çimento kimyasından karışım tasarımı ve kalite kontrolüne"
 author: "Berke Ediz"
+date: 2026-12-08
 image: "https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg"
 description: "Betonun bileşenleri, hidratasyon kimyası, karışım tasarımı, taze ve sertleşmiş beton, durabilite ve kalite kontrolü."
 categories:

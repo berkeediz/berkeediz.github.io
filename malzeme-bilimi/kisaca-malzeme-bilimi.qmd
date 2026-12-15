@@ -3,6 +3,8 @@ title: "Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara"
 subtitle: "Yapı malzemelerinin sınıflandırılması, mekanik davranışı ve temel özellikleri"
 author: "Berke Ediz"
 date: 2026-12-15
+image: "https://commons.wikimedia.org/wiki/Special:FilePath/A_bunch_of_rebar_up_close.jpg"
+image-alt: "Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu"
 description: "İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar."
 categories:
   - "Malzeme Bilimi"
@@ -19,6 +21,8 @@ format:
 İnşaat mühendisliği, İngiltere İnşaat Mühendisleri Enstitüsü'nün (ICE) klasik tanımıyla *"doğadaki büyük güç kaynaklarını insanlığın kullanımı ve rahatı için yönlendirme sanatıdır"*. Bu sanatın sahadaki karşılığı olan mühendislik yapılarının temel gereksinimleri üç ana eksende toplanır: **güvenli (safe)**, **hizmet verebilir (serviceable)** ve **ekonomik (economical)** olmak. Bir köprünün, barajın veya yüksek katlı bir yapının bu üç koşulu eşzamanlı olarak karşılayabilmesi, doğrudan doğruya malzeme bilimine hâkimiyetle mümkündür.
 
 Bu yazı, malzeme seçiminin temelini oluşturan mekanik davranıştan başlayıp metallere, polimerlere ve ahşaba, doğal taşlara ve kil esaslı kagir birimlere, ardından alçı, kireç ve puzolan gibi bağlayıcılara kadar yapı malzemelerinin temel esaslarını kısaca özetler. Çimento ve beton konuları kapsam dışında bırakılmıştır; onlar için [Beton Teknolojisi](beton-teknolojisi.qmd) yazısına bakabilirsiniz.
+
+![Nervürlü donatı çubukları: betonarmede çekme gerilmelerini karşılayan çelik. <span class="img-credit">Görsel: [W.carter, CC BY-SA 4.0 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/A_bunch_of_rebar_up_close.jpg){fig-alt="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu" loading="lazy" width=100%}
 
 ## 1. Malzeme Mühendisliğinin Temelleri ve Sınıflandırma Çerçevesi
 
@@ -95,6 +99,8 @@ Mühendislik malzemelerinin mukavemet ve şekil değiştirme kapasiteleri en net
 - **Üst ve Alt Akma Noktası (C ve D):** Gerilmede artış olmaksızın büyük inelastik şekil değiştirmelerin başladığı minimum gerilme (**akma dayanımı**, $\sigma_y$). Kayma düzlemlerinin kilitlenmeye başlamasıyla birlikte deformasyonu sürdürmek zorlaşır; D ile U arasındaki bölgede malzeme **pekleşme (strain hardening)** göstererek dayanımını artırır.
 - **Çekme Dayanımı / Maksimum Gerilme (U):** Malzemenin taşıyabileceği en yüksek gerilme ($\sigma_u$).
 - **Kopma Noktası (F):** Numunenin kırıldığı nokta.
+
+![Yapı çeliği (A36) için tipik gerilme-şekil değiştirme diyagramı: elastik bölge, akma, pekleşme, maksimum gerilme ve kopma. <span class="img-credit">Görsel: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stress_v_strain_A36_2.svg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_v_strain_A36_2.svg){fig-alt="Yapı çeliği A36 için gerilme-birim şekil değiştirme diyagramı; akma, pekleşme, çekme dayanımı ve kopma noktaları işaretli" loading="lazy" width=100%}
 
 Doğrusal bir elastik bölge veya belirgin bir akma noktasına sahip olmayan malzemelerde elastisite modülü **%0.2 ofset yöntemiyle** veya betonda olduğu gibi belirli bir gerilmedeki teğet, sekant modülü ve kiriş (chord) modülü yaklaşımlarıyla belirlenir. Çelik plastik bölgede yüklenip boşaltıldığında, boşaltma doğrusu başlangıç elastik eğrisine paralel ilerler; böylece toplam birim şekil değiştirme ($\varepsilon_t$), elastik geri kazanılan ($\varepsilon_e$) ve kalıcı plastik ($\varepsilon_p$) bileşenlerin toplamına eşit olur:
 
@@ -209,6 +215,8 @@ Düşük yoğunluk, kolay şekillendirilebilme, yüksek kimyasal direnç, iyi ı
 
 Ahşap, doğal yapısı gereği yöne bağlı özellikler gösteren anizotropik bir malzemedir. Ağaçlar özsuyunun en az olduğu sonbahar veya kış aylarında kesilir. Tomrukların yıllık halkalara paralel kesilmesiyle elde edilen keresteler, genişlik yönünde daha düzgün aşınır ve boyayı daha iyi tutar.
 
+![Tomruğun uç kesiti: yıllık halkalar ahşabın yöne bağlı (anizotropik) yapısının kaynağıdır. <span class="img-credit">Görsel: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spruce_Log_on_end_(10867)-Relic38.JPG)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/Spruce_Log_on_end_%2810867%29-Relic38.JPG){fig-alt="Uç kesitinden görülen ladin tomruğu ve yıllık halkalar" loading="lazy" width=100%}
+
 Biçilmiş taze kerestenin nem oranı %35'e kadar çıkabilir. Kullanım sırasında büyük boyutsal büzülmeleri önlemek için ahşap kurutulmalıdır: doğal hava kurusu kereste iklime bağlı olarak %6–24 nem içerirken, fırın kurutma veya kimyasal işlemle bu oran %6–8'e indirilebilir.
 
 #### Nem, Büzülme ve Lif Doygunluk Noktası (FSP)
@@ -259,6 +267,8 @@ $$
 \%\text{Emme} = \frac{\text{Emilen Su Ağırlığı}}{\text{Kuru Ağırlık}} \times 100
 $$
 
+![Bir granit taş ocağı: bloklar ocakta kama ve vinçlerle çıkarılıp şekillendirilir. <span class="img-credit">Görsel: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rix%C3%B6_granitbrott_23.jpg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/Rix%C3%B6_granitbrott_23.jpg){fig-alt="Bir granit taş ocağından görünüm" loading="lazy" width=100%}
+
 Su emme, suyun gözeneklerde donup genleşmesiyle oluşan **donma-çözülme direncini** doğrudan belirler. Taşlar ısıtılıp soğutulduğunda eski hacimlerine tam dönemezler ve %0.02–0.04 oranında kalıcı bir şişme gösterirler. Yangın durumunda düzensiz ısınmadan kaynaklanan iç gerilmeler parçalanmaya yol açar: yoğun kumtaşı yangına en dirençli taş iken, granit ve mermer büyük hasar görür; kireçtaşı ise 700 °C'nin üzerinde CO~2~ salarak CaO ve MgO'ya ayrışır.
 
 | Kuru Yapı Taşı | Basınç Dayanımı (MPa) | Birim Hacim Ağırlık (g/cm^3^) | Gözeneklilik (%) | Isıl Genleşme Katsayısı ($10^{-6}$/°C) |
@@ -274,6 +284,8 @@ Su emme, suyun gözeneklerde donup genleşmesiyle oluşan **donma-çözülme dir
 Zeminler tane boyutuna göre kum (0.05–2.00 mm), silt (0.005–0.05 mm) ve kil (< 0.005 mm) olarak sınıflanır. Kum ve siltlerin aksine killer ıslandığında **plastik** hale gelir, kuruduğunda şeklini korur ve pişirildiğinde sertleşir. Tarih boyunca M.Ö. 4500'lerde Mezopotamya'da güneşte kurutulmuş **kerpiç (adobe)** bloklara saman, kum veya kül eklenerek çatlama azaltılmış; M.Ö. 2000'lerden itibaren ise pişmiş kil tuğlalar yaygınlaşmıştır.
 
 Tuğla üretiminde üç kil türü kullanılır: yeryüzüne yakın bulunan ve en yaygın kullanılan **yüzey killeri** (yerinde oluşan rezidüel ve suyla taşınan sedimanter killer), basınç altında sertleşmiş **şeyller** (başkalaşmış hali olan arduvaz tuğla için uygun değildir) ve yüksek sıcaklığa dayanıklı, < %8 safsızlık içeren kaolinit yapılı **ateş killeri**. Ham maddedeki safsızlıklar ürün kalitesini belirler: saf **kaolin** yüksek plastisiteye sahip olsa da kuruma/pişmede aşırı büzülür (bunu azaltmak için kum eklenir, ancak fazla kum kohezyonu düşürür). **Demir oksit** %2–3 oranında sarımsı, daha yüksek oranlarda kırmızı renk verirken dayanım ve sertliği artırır. **Kalsiyum karbonat (CaCO~3~)** ise pişme sırasında CaO ve CO~2~'ye ayrışır; tuğla içinde CaO topakları kalırsa zamanla havadaki nemle sönüp genleşerek yüzeyde **patlamalara (pop-out)** neden olur.
+
+![Claybank Tuğla Fabrikası (Saskatchewan): kil esaslı kagir birimlerin üretildiği tarihî bir tesis. <span class="img-credit">Görsel: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Claybank_Brick_Plant_Saskatchewan.jpg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/Claybank_Brick_Plant_Saskatchewan.jpg){fig-alt="Kanada'nın Saskatchewan eyaletindeki Claybank tuğla fabrikası" loading="lazy" width=100%}
 
 Fabrikasyon tuğla üretimi şu aşamaları izler:
 
@@ -294,6 +306,8 @@ Saf alçıtaşı (CaSO~4~ · 2H~2~O) kırılarak ($\approx 25$ mm) ve öğütül
 
 - **Eksik Kalsinasyon (100–190 °C, fırında tipik $\approx 160$ °C):** Kristal suyunun 3/4'ünü kaybederek **Paris Alçısı / Hemihidrat (CaSO~4~ · ½H~2~O)** oluşur. Otoklavda basınç altında üretilene $\alpha$-alçı, atmosfer basıncında üretilene $\beta$-alçı denir.
 - **Tam Kalsinasyon (> 190 °C, fırında tipik 200–205 °C):** Tüm kristal suyu uzaklaşır ve **anhidrit (CaSO~4~)** elde edilir.
+
+![Doğal kaya alçıtaşı (CaSO~4~ · 2H~2~O): alçının ham maddesi. <span class="img-credit">Görsel: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rock_gypsum_(gyprock)_(Salina_Group,_Upper_Silurian;_Ottawa_County,_Ohio,_USA).jpg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/Rock_gypsum_%28gyprock%29_%28Salina_Group%2C_Upper_Silurian%3B_Ottawa_County%2C_Ohio%2C_USA%29.jpg){fig-alt="Doğal kaya alçıtaşı (jips) örneği" loading="lazy" width=100%}
 
 Saf alçı hamurunun **priz süresi** yaklaşık 30 dakika iken, anhidrit ve safsızlık içeren alçılarda bu süre 30 dakikanın üzerindedir. Yapışkanlığı azaltmak ve büzülme çatlaklarını önlemek için alçı harçlarına ağırlıkça yaklaşık 2/3 oranında kum katılır. Alçının basınç dayanımı çekme dayanımının $\approx 3$ katı veya daha fazlasıdır ve $\sigma$-$\varepsilon$ diyagramı kırılmaya kadar doğrusaldır. Şekillendirme için minimum su/alçı oranı yaklaşık **0.6**'dır; su/alçı oranı arttıkça buharlaşan fazla su geride boşluk bırakarak dayanımı düşürür. Kum oranının aşırı artması da bağlayıcı hamur hacmini azalttığından dayanımı düşürür (2 kısım kum / 1 kısım hamur içeren harç, kumsuz karışımın yaklaşık %60'ı kadar dayanım verir).
 

@@ -17,6 +17,8 @@ REQUIRED = [
     "statik-analiz.html",
     "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
     "statik-analiz/autocad-rehberi.html",
+    "planlama.html",
+    "planlama/insaat-proje-yonetimi-ve-maliyet-tahmini.html",
     "malzeme-bilimi.html",
     "malzeme-bilimi/kisaca-malzeme-bilimi.html",
     "malzeme-bilimi/beton-teknolojisi.html",

@@ -9,6 +9,7 @@ listing:
     - "ulastirma/*.qmd"
     - "statik-analiz/*.qmd"
     - "malzeme-bilimi/*.qmd"
+    - "planlama/*.qmd"
   sort: "date desc"
   type: grid
   max-items: 3

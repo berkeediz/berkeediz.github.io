@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica,Arial,sans-serif" role="img" aria-label="Maliyet riski simülasyonu: bütçe seviyesine göre başarı olasılığı">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="380.0" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">Maliyet Riski Simülasyonu: Bütçe Seviyesine Göre Başarı Olasılığı</text>
+<line x1="90" y1="320.0" x2="730" y2="320.0" stroke="#e5e7eb"/>
+<text x="80" y="324.0" text-anchor="end" font-size="13" fill="#374151">0</text>
+<line x1="90" y1="270.0" x2="730" y2="270.0" stroke="#e5e7eb"/>
+<text x="80" y="274.0" text-anchor="end" font-size="13" fill="#374151">20</text>
+<line x1="90" y1="220.0" x2="730" y2="220.0" stroke="#e5e7eb"/>
+<text x="80" y="224.0" text-anchor="end" font-size="13" fill="#374151">40</text>
+<line x1="90" y1="170.0" x2="730" y2="170.0" stroke="#e5e7eb"/>
+<text x="80" y="174.0" text-anchor="end" font-size="13" fill="#374151">60</text>
+<line x1="90" y1="120.0" x2="730" y2="120.0" stroke="#e5e7eb"/>
+<text x="80" y="124.0" text-anchor="end" font-size="13" fill="#374151">80</text>
+<line x1="90" y1="70.0" x2="730" y2="70.0" stroke="#e5e7eb"/>
+<text x="80" y="74.0" text-anchor="end" font-size="13" fill="#374151">100</text>
+<text transform="translate(28,195.0) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Bütçe İçinde Kalma Olasılığı (%)</text>
+<rect x="131.66666666666669" y="290.0" width="130" height="30.0" fill="#64748b"/>
+<text x="196.66666666666669" y="282.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">%12</text>
+<text x="196.66666666666669" y="344" text-anchor="middle" font-size="14" fill="#111827">Temel Tahmin</text>
+<text x="196.66666666666669" y="364" text-anchor="middle" font-size="14" fill="#111827">($41)</text>
+<rect x="345.0" y="195.0" width="130" height="125.0" fill="#3b82f6"/>
+<text x="410.0" y="187.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">%50</text>
+<text x="410.0" y="344" text-anchor="middle" font-size="14" fill="#111827">Simülasyon Ortalaması</text>
+<text x="410.0" y="364" text-anchor="middle" font-size="14" fill="#111827">($46,67)</text>
+<rect x="558.3333333333334" y="132.5" width="130" height="187.5" fill="#d97706"/>
+<text x="623.3333333333334" y="124.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">%75</text>
+<text x="623.3333333333334" y="344" text-anchor="middle" font-size="14" fill="#111827">Hedef Bütçe (%22 İhtiyat)</text>
+<text x="623.3333333333334" y="364" text-anchor="middle" font-size="14" fill="#111827">($50)</text>
+</svg>

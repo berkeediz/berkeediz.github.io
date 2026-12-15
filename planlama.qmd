@@ -1,0 +1,13 @@
+---
+title: "Planlama"
+description: "İnşaat proje yönetimi, zaman çizelgeleme, maliyet tahmini, metraj, kalite ve risk yönetimi üzerine teknik içerikler."
+listing:
+  contents: planlama/
+  sort: "date desc"
+  type: grid
+  categories: true
+  filter-ui: true
+  fields: [image, title, description, date, categories]
+---
+
+Bu bölümde inşaat projelerinin planlanması ve yönetimine ilişkin teknik notlar yer alıyor: zaman çizelgeleme, sözleşme türleri, metraj ve maliyet tahmini, kalite ve risk yönetimi.

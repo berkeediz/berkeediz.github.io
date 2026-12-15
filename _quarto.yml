@@ -45,6 +45,12 @@ website:
             href: malzeme-bilimi/kisaca-malzeme-bilimi.qmd
           - text: "Beton Teknolojisi"
             href: malzeme-bilimi/beton-teknolojisi.qmd
+      - text: "Planlama"
+        menu:
+          - text: "Genel Bakış"
+            href: planlama.qmd
+          - text: "İnşaat Proje Yönetimi ve Maliyet Tahmini"
+            href: planlama/insaat-proje-yonetimi-ve-maliyet-tahmini.qmd
       - text: "Özgeçmiş"
         href: cv.qmd
     right:

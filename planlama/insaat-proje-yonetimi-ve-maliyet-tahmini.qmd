@@ -1,0 +1,105 @@
+---
+title: "İnşaat Proje Yönetimi ve Maliyet Tahmini: Uçtan Uca Kapsamlı Rehber"
+subtitle: "Proje temellerinden zaman çizelgelemeye, metraj ve ihale sözleşmelerinden kalite ve risk yönetimine"
+author: "Berke Ediz"
+date: 2026-12-15
+image: "images/metraj-dagilimi.svg"
+image-alt: "Örnek bir konut katı için metraj dağılımını gösteren çubuk grafik"
+description: "PMI süreç alanları, sözleşme türleri, CPM ile zaman çizelgeleme, maliyet tahmini, metraj, toplam kalite yönetimi ve nicel risk analizi."
+categories:
+  - "Planlama"
+  - "Proje Yönetimi"
+  - "Maliyet Tahmini"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+---
+
+İnşaat sektörü; malzemelerin, yapı elemanlarının ve karmaşık mühendislik sistemlerinin bir araya getirilerek farklı türde yapı ve tesislerin inşa edildiği küresel ölçekte büyük bir üretim alanıdır. Bu karmaşık yapıyı başarıyla yönetebilmek için **İnşaat Proje Yönetimi**; zamanı, parayı ve kaliteyi kontrol altında tutarken işi güvenli bir şekilde üretmeye odaklanır. Bu rehberde, Ege Üniversitesi İnşaat Mühendisliği Bölümü ders kaynakları temel alınarak bir inşaat projesinin başlangıcından kapanışına kadar geçen tüm kritik yönetim aşamaları bütünleşik bir bakış açısıyla ele alınmaktadır.
+
+## 1. Proje Temelleri, Süreç Alanları ve Proje Paydaşları
+
+Bir **proje**, önceden tanımlanmış hedeflere ulaşmak amacıyla zaman, bütçe, insan gücü, malzeme, enerji, alan, iletişim, kalite ve risk gibi kaynakları kullanmak üzere özenle seçilmiş faaliyetler bütünüdür. Proje yönetimi ise genel yönetim becerilerini, özel bilgi alanlarını ve destekleyici disiplinleri birleştirerek bu girdilerin hedefler doğrultusunda en verimli şekilde tahsis edilmesini ve entegre edilmesini sağlar.
+
+Kapsamlı bir inşaat projesinde yönetilmesi gereken **9 temel süreç alanı** bulunur: Proje Entegrasyon Yönetimi, Kapsam Yönetimi, Zaman Yönetimi, İnsan Kaynakları Yönetimi, İletişim Yönetimi, Maliyet Yönetimi, Kalite Yönetimi, Risk Yönetimi ve Tedarik (Satın Alma) Yönetimi.
+
+Projenin temel paydaşları ise şunlardır:
+
+| Paydaş | Rolü |
+|:---|:---|
+| **İşveren (Owner)** | Projeyi başlatan, nihai alıcısı ve sahibi olan kişi veya kurumdur. Temel rolü, inşa edilen sürecin kalitesini ve başarısını güvence altına almaktır. |
+| **Tasarım Profesyonelleri (Mimar ve Mühendisler)** | Projenin mühendislik ve mimari tasarımını geliştirerek yüklenicinin sahada uygulayacağı plan, teknik şartname ve sözleşme belgelerini hazırlar. |
+| **Genel Yüklenici (General Contractor)** | İnşaat işlerini fiilen yürüten taraftır. Tüm saha faaliyetlerini planlar, yönetir, uygular ve uzman alt yüklenicileri (taşeronları) koordine eder. |
+| **Proje / İnşaat Yöneticisi (CM)** | İşveren adına veya proje ekibi içinde zaman, maliyet, kalite ve iş güvenliği dengesini gözeterek tasarım ve yapım arasındaki uyumu sağlar. |
+
+## 2. Tedarik Yönetimi ve İnşaat Sözleşme Türleri
+
+**Tedarik Yönetim Planı**, ihale hazırlık sürecinden (solicitation planning) sözleşmenin kapanışına kadar tüm satın alma adımlarının nasıl yönetileceğini tanımlar. Hangi sözleşme türünün seçileceği ve tekliflerin değerlendirilmesinde bağımsız maliyet tahminlerine ihtiyaç duyulup duyulmayacağı bu aşamada belirlenir. Özellikle tasarla-yap (design-build) projelerinde, teknik yeterlilik ile fiyat teklifinin ayrı zarflarda değerlendirildiği **İki Zarflı Seçim (Two-Envelope Selection)** yöntemi öne çıkar; önce teknik açıdan en uygun firma seçilir, ardından fiyat zarfı açılarak müzakere yürütülür.
+
+| Sözleşme Türü | Temel İşleyiş | Avantaj / Kritik Risk |
+|:---|:---|:---|
+| **Sabit Fiyat / Götürü Bedel (Lump Sum)** | Yüklenici malzeme ve işçilik miktarlarını hesaplayarak tamamlanmış proje için tek bir sabit toplam fiyat sunar. | İşveren nihai maliyeti başlangıçta bilir; ancak sözleşme belgelerinin doğruluğu kritiktir. Kapsam değişikliği veya hata durumunda maliyet artışı ve yeniden müzakere doğar. |
+| **Birim Fiyat (Unit-Price)** | İş kalemleri önceden belirlenmiş birim fiyatlar üzerinden fiyatlandırılır ve gerçekleşen metraj üzerinden ödeme yapılır. | Miktarların kesinleşmediği işlerde esneklik sağlar; ancak düzenli saha ölçümü ve metraj kontrolü gerektirir. |
+| **Maliyet + Kâr / T&M (Time & Material)** | Satıcıya (yükleniciye) gerçekleşen fiili maliyetler ödenir ve buna ek olarak kârı temsil eden bir ücret/oran eklenir. Birim oranlar önceden belirlenebilir. | Kapsamı ucu açık işlerde hızlı başlangıç sağlar; işveren açısından maliyet belirsizliği daha yüksektir. |
+
+## 3. İnşaat Zaman Çizelgeleme (Scheduling) ve Zaman Yönetimi
+
+Bir **zaman çizelgesi (schedule)**, projeyi adım adım planlamak için en yaygın kullanılan araçtır. Proje yöneticisi, sahaya fiili kaynakları sevk etmeden önce her bir aktiviteyi ve kendisinden önce/sonra gelen aktivitelerle olan ilişkilerini analiz ederek **projeyi kağıt üzerinde inşa eder**.
+
+- **Çubuk Diyagramlar (Bar / Gantt Charts):** Basit bir zaman tablosu olarak aktivitelerin başlangıç ve bitiş sürelerini görselleştirir; ekip içi iletişimde pratiktir.
+- **Kritik Yol Yöntemi (CPM - Critical Path Method):** Aktiviteler arası mantıksal bağımlılıkları modelleyerek projenin toplam süresini belirleyen kritik aktivite zincirini ortaya çıkarır.
+- **Öncelik Diyagramlama (Precedence Diagramming):** Aktiviteleri düğümler ve oklar üzerinden karmaşık ağ diyagramları şeklinde kurgulayarak zaman yönetimini sistematik hale getirir.
+
+## 4. Maliyet Yönetimi ve İnşaat Maliyet Tahmini
+
+**Proje Maliyet Yönetimi**, projenin onaylanan bütçe içinde tamamlanmasını güvence altına alan dört temel süreçten oluşur: **Kaynak Planlama** (insan, ekipman ve malzeme miktarlarının belirlenmesi), **Maliyet Tahmini** (kaynak maliyetlerinin yaklaşık hesabının geliştirilmesi), **Maliyet Bütçeleme** (toplam tahminin iş kalemlerine dağıtılması) ve **Maliyet Kontrolü** (bütçe değişikliklerinin yönetilmesi).
+
+Tahmin geliştirilirken **Parametrik Modelleme** (örneğin metrekare başına konut maliyeti gibi matematiksel modeller), **Aşağıdan Yukarıya Tahmin (Bottom-up Estimating)** (iş paketlerinin tek tek hesaplanıp toplanması) ve **Bilgisayarlı Araçlar** (elektronik tablolar, simülasyon ve proje yönetim yazılımları) kullanılır. Maliyet fonksiyonları oluşturulurken ise üretim fonksiyonları, ampirik maliyet çıkarımı, metraj cetveli (bill of quantities) için birim fiyatlar ve ortak maliyetlerin (işçilik, malzeme, ekipman, saha gözetimi, genel merkez giderleri) alt görevlere oransal dağıtımı yaklaşımlarından yararlanılır.
+
+| Tahmin Kategorisi | Alt Türler / Kapsam | Kullanım Amacı ve Temel Girdiler |
+|:---|:---|:---|
+| **Tasarım Tahminleri (Design Estimates)** | Tarama (Order of Magnitude), Ön/Kavramsal (Preliminary), Detaylı (Definitive) ve Mühendis Tahmini. | Tasarım bilgisi arttıkça hassasiyeti yükselir; proje planlama ve tasarım aşamalarına paralel ilerler. |
+| **Teklif Tahminleri (Bid Estimates)** | Doğrudan inşaat maliyeti (saha gözetimi dahil) + genel gider ve kâr marjı (markup). | Rekabetçi ihale veya müzakere için yüklenici tarafından taşeron teklifleri, metraj (QTO) ve yapım yöntemleriyle hazırlanır. |
+| **Kontrol Tahminleri (Control Estimates)** | İşveren için detaylı tahmin; yükleniciler için teklif tahmini temel alınarak oluşturulan bütçe baz çizgisi. | İnşaat süresince maliyet kontrolü ve nakit akışının (cash flow) güvenceye alınması için periyodik olarak güncellenir. |
+
+::: {.callout-note title="Doğrudan ve Dolaylı Maliyet Ayrımı"}
+Tek bir yapım görevine doğrudan atanabilen işçilik, malzeme, iş makinesi, sarf malzemesi ve taşeron giderleri **doğrudan maliyetleri**; tek bir göreve atanamayan genel giderler (overhead), kâr ve teminatlar (bond) ise **dolaylı maliyetleri** oluşturur. Bir iş kaleminin birim fiyatı, fiili doğrudan maliyetine dolaylı maliyetlerden düşen payın eklenmesiyle hesaplanır.
+:::
+
+## 5. Metraj (Quantity Take-off) ve İhale Belgelerinin İncelenmesi
+
+Maliyet tahmininin en kritik adımlarından biri olan **metraj (quantity survey / take-off)**, fiyatlandırma öncesinde proje paftaları ve teknik şartnameler (genel ve özel şartlar) incelenerek her bir iş kalemi için gereken malzeme miktarlarının standart birimlerle (uzunluk: m/ft, alan: m^2^/ft^2^, hacim: m^3^/yd^3^, ağırlık: kg/ton ve adet) hesaplanmasıdır. Ders kaynaklarında yer alan örnek bir konut katı metraj tablosu (toplam **138,77 m^2^**), ölçümlerin aks ve mahal bazında ne kadar sistematik yapıldığını göstermektedir.
+
+![Kaynaklardaki örnek konut metraj çalışmasına göre alan dağılımı](images/metraj-dagilimi.svg){#fig-metraj fig-alt="İç mekan döşemeleri 87,74 m², saçak altı ve kenarlar 37,19 m², döşeme hatıl yanları 13,28 m², kiriş altları 0,56 m²; toplam 138,77 m²." width=100%}
+
+## 6. Toplam Kalite Yönetimi (TQM) ve Kalite İlkeleri
+
+İnşaatta **Kalite Yönetimi**; Kalite Planlama, Kalite Güvencesi (QA), Yapım Sırasında Kalite Kontrolü (QC), Toplam Kalite Kontrolü ve İstatistiksel Kalite Kontrolü süreçlerini kapsar. **Kalite Kontrol (QC)**; proje hizmetlerinin, yapım işlerinin, yönetimin ve dokümantasyonun sözleşme yükümlülüklerine, mevzuata ve kabul görmüş sektör standartlarına uygunluğunun gözden geçirilmesidir.
+
+- **Müşteri Memnuniyeti:** Gereksinimlere uygunluk (projenin vaat edilen üretmesi) ve kullanıma elverişlilik (gerçek ihtiyacı karşılaması) bileşimidir.
+- **Denetim Yerine Önleme:** Hataları baştan önlemenin maliyeti, denetim sırasında tespit edip düzeltmenin maliyetinden her zaman çok daha düşüktür.
+- **Yönetim Sorumluluğu:** Başarı tüm ekibin katılımını gerektirir; ancak gerekli kaynakları sağlamak yönetimin sorumluluğundadır.
+- **Aşamalar İçinde Süreçler:** Deming ve diğer araştırmacıların tanımladığı tekrarlayan **Planla-Uygula-Kontrol Et-Önlem Al (PUKÖ / PDCA)** döngüsü uygulanır.
+
+## 7. İnşaat Projelerinde Risk Yönetimi ve Nicel Analiz
+
+İnşaat projeleri doğası gereği yüksek belirsizlik barındırır: **iş güvenliği** (şantiye kazaları), **uygulama zorluğu** (kontrolsüz saha koşulları), **öngörülemeyen durumlar**, **kontrol dışı faktörler** (hava, yangın, deprem, iş gücü ve piyasa değişimleri), **itibar riski**, **hukuki sorumluluklar**, **finansman yetersizliği** ve **toplumsal muhalefet** başlıca risk kaynaklarıdır. Risk yönetimi; Planlama, Tanımlama, Nitel ve Nicel Analiz, Yanıt Planlama ile İzleme ve Kontrol adımlarından oluşur.
+
+**Nitel risk analizi**, risklerin gerçekleşme olasılığını ve proje hedefleri üzerindeki etkisini (çok düşükten çok yükseğe) değerlendirir. **Nicel risk analizi** ise **Karar Ağacı Analizi** (örneğin yeni tesis kurma ile mevcut tesisi yenileme kararlarının beklenen net değer üzerinden kıyaslanması) ve **Maliyet Riski Simülasyonu** gibi yöntemlerle bütçe güvencesini sayısal olarak ölçer. Kaynaklardaki simülasyon örneğinde, \$41'lık temel maliyet tahmininin tutma olasılığı yalnızca **%12** iken (ortalama maliyet \$46,67), muhafazakâr bir kurumun **%75** başarı olasılığı elde edebilmesi için yaklaşık **%22 ihtiyat payı (contingency)** ekleyerek bütçeyi **\$50** seviyesine çıkarması gerektiği görülmektedir.
+
+![Maliyet riski simülasyonunda bütçe seviyesi ile başarı olasılığı ilişkisi](images/maliyet-riski-simulasyonu.svg){#fig-risk fig-alt="Temel tahmin (\$41) için bütçe içinde kalma olasılığı %12, simülasyon ortalaması (\$46,67) için %50, hedef bütçe (\$50, %22 ihtiyat payı) için %75." width=100%}
+
+### Risk Yanıt Stratejileri
+
+| Strateji | Açıklama |
+|:---|:---|
+| **Riskten Kaçınma (Avoidance)** | Riski veya koşulunu ortadan kaldırmak için proje planını değiştirmektir. Kapsam daraltma, kaynak/süre ekleme veya tanınmayan alt yükleniciden kaçınma bu kapsamdadır. |
+| **Riski Aktarma / Azaltma** | Riskin finansal etkisini sözleşme veya sigorta yoluyla üçüncü tarafa devretmek ya da olasılık/etkisini düşürecek önleyici tedbirler almaktır. |
+| **Riski Kabul Etme (Acceptance)** | Proje planını değiştirmeme kararıdır. *Pasif kabul* eylem gerektirmezken; *aktif kabul* risk tetikleyicileri (ör. ara kilometre taşlarının kaçırılması) için önceden acil durum planı hazırlar. |
+| **Yedek Plan (Fallback Plan)** | Yüksek etkili risklerde veya seçilen stratejinin yetersiz kalması durumunda devreye alınmak üzere ihtiyat bütçesi ayırma, alternatif seçenekler geliştirme veya kapsam değiştirme adımlarını içerir. |
+
+::: {.callout-tip title="Özet Çıkarım"}
+Başarılı bir inşaat projesi; kağıt üzerinde kurgulanan gerçekçi bir zaman çizelgesi, doğru sözleşme ve metraj temelli maliyet tahmini, hatayı önlemeye odaklı kalite yönetimi ve olasılıksal ihtiyat payı içeren proaktif bir risk stratejisinin bütünleşik biçimde uygulanmasıyla mümkün olur.
+:::

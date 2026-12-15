@@ -284,3 +284,15 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
   .article-hero-overlay { padding: 1.2rem 0 .1rem; }
   .article-hero-overlay h1 { font-size: 2rem; }
 }
+
+
+/* Publication dates on article pages and listing cards */
+.quarto-title-meta { color: var(--muted); font-size: .86rem; }
+.quarto-title-meta .quarto-title-meta-heading { color: var(--muted); font-weight: 650; }
+.quarto-grid-item .card-attribution,
+.quarto-listing .listing-date,
+.quarto-grid-item .listing-date {
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .015em;
+}

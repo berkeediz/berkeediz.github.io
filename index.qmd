@@ -28,8 +28,6 @@ listing:
 ::: {.home-intro}
 <p class="eyebrow">BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU</p>
 
-# Berke Ediz
-
 ### İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi
 
 **Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.**

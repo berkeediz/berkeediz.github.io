@@ -1,0 +1,343 @@
+---
+title: "Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara"
+subtitle: "Yapı malzemelerinin sınıflandırılması, mekanik davranışı ve temel özellikleri"
+author: "Berke Ediz"
+date: 2026-12-15
+description: "İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar."
+categories:
+  - "Malzeme Bilimi"
+  - "Yapı Malzemeleri"
+format:
+  html:
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+---
+
+İnşaat mühendisliği, İngiltere İnşaat Mühendisleri Enstitüsü'nün (ICE) klasik tanımıyla *"doğadaki büyük güç kaynaklarını insanlığın kullanımı ve rahatı için yönlendirme sanatıdır"*. Bu sanatın sahadaki karşılığı olan mühendislik yapılarının temel gereksinimleri üç ana eksende toplanır: **güvenli (safe)**, **hizmet verebilir (serviceable)** ve **ekonomik (economical)** olmak. Bir köprünün, barajın veya yüksek katlı bir yapının bu üç koşulu eşzamanlı olarak karşılayabilmesi, doğrudan doğruya malzeme bilimine hâkimiyetle mümkündür.
+
+Bu yazı, malzeme seçiminin temelini oluşturan mekanik davranıştan başlayıp metallere, polimerlere ve ahşaba, doğal taşlara ve kil esaslı kagir birimlere, ardından alçı, kireç ve puzolan gibi bağlayıcılara kadar yapı malzemelerinin temel esaslarını kısaca özetler. Çimento ve beton konuları kapsam dışında bırakılmıştır; onlar için [Beton Teknolojisi](beton-teknolojisi.qmd) yazısına bakabilirsiniz.
+
+## 1. Malzeme Mühendisliğinin Temelleri ve Sınıflandırma Çerçevesi
+
+Bir inşaat mühendisinin en kritik görevlerinden biri, belirli bir yapı için en uygun malzemeyi seçmektir. Doğru seçim dört bilgi alanına dayanır: uygun malzemelerin seçimi, malzemelerin mekanik ve çevresel koşullar altındaki özelliklerinin bilinmesi, ilgili standart şartnamelere hâkimiyet ve malzeme kalitesini ölçecek en uygun deney yöntemlerinin uygulanması. Bu süreçte yalnızca malzemenin ilk yatırım maliyeti değil; bakım maliyetleri, üretim veya hazırlama yöntemleri ile standartlara uygun test ve muayene prosedürleri de belirleyicidir.
+
+Mühendislik kararlarında ilk maliyet ile uzun vadeli performans arasındaki dengeyi görmenin en somut örneklerinden biri beton yol kaplaması ile asfalt kaplamanın karşılaştırılmasıdır. Aşağıdaki tablo, bu iki temel kaplama türünün mühendislik ve ekonomi eksenindeki zıtlıklarını özetlemektedir.
+
+| Değerlendirme Kriteri | Beton Kaplama | Asfalt Kaplama |
+|:---|:---|:---|
+| **İlk Yatırım Maliyeti** | Daha yüksek (dezavantajlı) | Daha düşük (avantajlı) |
+| **Faydalı Hizmet Ömrü** | Daha uzun (avantajlı) | Daha kısa (dezavantajlı) |
+| **Onarım Sıklığı** | Daha seyrek (avantajlı) | Daha sık (dezavantajlı) |
+| **Onarım Maliyeti** | Daha yüksek (dezavantajlı) | Daha düşük (avantajlı) |
+| **Sürüş Konforu** | Daha düşük (dezavantajlı) | Daha yüksek (avantajlı) |
+
+Malzemelerin makroskobik davranışlarını anlayabilmek için onları iç yapılarına ve kimyasal bileşimlerine göre beş ana sınıfa ayırmak gerekir. Bu sınıflandırma, atomlar arası bağların doğasından doğrudan etkilenir:
+
+- **Metaller:** Metalik bağlarla bir arada tutulan atomlardan oluşur; demir içeren **demirli metaller** (dövme demir, dökme demir, çelik) ve demir içermeyen veya çok az içeren **demir dışı metaller** (alüminyum, bakır, çinko, kurşun) olarak ikiye ayrılır.
+- **Polimerler:** Karbon (C), hidrojen (H), oksijen (O) ve azot (N) atomlarının kovalent bağlarla oluşturduğu uzun zincirlerden meydana gelir; zincirler birbirine kovalent bağlarla veya Van der Waals kuvvetleriyle bağlanır. Kauçuk, asfalt, reçine ve ahşap **doğal polimerlere**; plastikler ise **yapay polimerlere** örnektir.
+- **Seramikler:** Esas olarak kovalent ve iyonik bağların karışımıyla oluşan alüminosilikatlardır. Tuğla, kiremit ve boru gibi yapısal kil ürünleri ile porselenler bu gruba girer.
+- **Kompozit Malzemeler:** Doğal (aglomeralar) veya yapay (Portland çimentosu betonu) olarak birden fazla fazın bir araya gelmesiyle oluşur.
+- **Donatılı Kompozit Malzemeler:** Betonarme ve elyaf takviyeli plastikler gibi, çekme veya eğilme performansını artırmak amacıyla takviye edilmiş sistemlerdir.
+
+Bu beş sınıftaki malzemelerin mühendislik performansı sekiz kategori altında değerlendirilir:
+
+- **mekanik:** basınç, çekme, kesme, eğilme ve yorulma dayanımı; elastisite modülleri $E$, $G$, $K$; gerilme-şekil değiştirme ilişkisi; plastisite ve akma; süneklik ve gevreklik; sertlik ve aşınma direnci
+- **fiziksel:** boyut, şekil, yüzey dokusu, yoğunluk/özgül ağırlık, gözeneklilik, nem içeriği ve su emme, makro ve mikro yapı
+- **kimyasal:** oksit/bileşik bileşimi, asitlik/alkalilik, korozyon, sülfat ve asit direnci
+- **fiziko-kimyasal:** su emme veya su iticilik, büzülme ve şişme
+- **termal:** özgül ısı, genleşme, iletkenlik
+- **elektriksel:** iletkenlik, galvanik etki
+- **akustik:** ses iletimi ve yansıması
+- **optik:** renk, ışık geçirgenliği ve yansıması
+
+Tüm bu özelliklerin zaman içindeki korunumu ise **dayanıklılık (durability)** kavramıyla ifade edilir: bir malzemenin yapının faydalı ömrü boyunca hava koşullarına, kimyasal saldırılara, korozyona, aşınmaya ve diğer yıkıcı kuvvetlere karşı direnç gösterme yeteneğidir.
+
+## 2. Malzemelerin Yükler Altındaki Mekanik Davranışı
+
+Yapı elemanları servis yükleri, imalat süreçleri ve ısıl değişimler nedeniyle farklı kuvvetlere maruz kalır. Doğrultularına göre **basınç kuvvetleri** malzemeyi birbirine yaklaştırmaya çalışırken, **çekme kuvvetleri** malzemeyi ayırmaya eğilimlidir; **kesme kuvvetleri** ise bir makasın yaptığına benzer bir kesme etkisi uygular. Uygulama biçimine göre yükler, zamanla sabit kalan veya çok yavaş değişen **statik kuvvetler** ile darbe, titreşim (alternatif) veya iki sınır arasında tersinir değişen **dinamik kuvvetler** olarak ikiye ayrılır.
+
+Bir malzemenin yük altındaki tepkisi atomik bağ türüne, atomların yapısal dizilişine ve bünyesindeki kusurların türü ile sayısına bağlıdır. Özellikleri her yönde aynı olan malzemelere **izotrop**, yöne göre değişenlere ise **anizotrop** denir. Bir cisim üzerine etkiyen herhangi bir statik kuvvet; tek eksenli çekme/basınç, iki veya üç eksenli çekme/basınç ve kesme olmak üzere üç birbirine dik asal gerilme ile ifade edilebilir.
+
+### Gerilme, Birim Şekil Değiştirme ve Elastik Sabitler
+
+**Gerilme** ($\sigma$), malzeme içindeki herhangi bir noktadaki iç kuvvet yoğunluğudur ve kuvvetin kesit alanına bölünmesiyle bulunur:
+
+$$
+\sigma = \frac{P}{A}
+$$
+
+Birim olarak genellikle MPa veya kgf/cm^2^ kullanılır. Gerilmenin yol açtığı boyut değişiminin ilk boya ($L_0$) oranı ise boyutsuz bir büyüklük olan **birim şekil değiştirme** ($\varepsilon$) olarak tanımlanır (cm/cm, mm/mm veya %):
+
+$$
+\varepsilon = \frac{\Delta L}{L_0}
+$$
+
+Uygulanan kuvvet kaldırıldığında oluşan şekil değiştirme tamamen kayboluyorsa malzeme **elastik**tir; belirli bir gerilme seviyesinin üzerinde kalıcı şekil değiştirme başlıyorsa bu sınırın ötesinde malzeme **inelastik** davranış sergiler. **Hooke Yasası**'na göre elastik bir cisimde gerilme, birim şekil değiştirme ile orantılıdır ve zamandan bağımsızdır. Malzemenin elastik davranışını tanımlayan dört temel sabit vardır:
+
+1. **Elastisite Modülü veya Young Modülü ($E$):** Normal gerilmenin eksenel birim şekil değiştirmeye oranıdır ($E = \sigma / \varepsilon$).
+2. **Sıkışabilirlik (Hacim) Modülü ($K$):** Hacimsel gerilme altında sıkışma direncini ifade eder.
+3. **Kayma (Rijitlik) Modülü ($G$):** Kesme gerilmesi altındaki rijitliği tanımlar.
+4. **Poisson Oranı ($\mu$):** Eksenel yükleme altındaki enine birim şekil değiştirmenin eksenel birim şekil değiştirmeye oranının negatifidir ($\mu = -\varepsilon_{\text{enine}} / \varepsilon_{\text{eksenel}}$).
+
+İzotrop cisimlerde sistemi tamamen tanımlamak için bu sabitlerden yalnızca **iki bağımsız elastik sabit** yeterlidir. Ancak gerçek mühendislik malzemelerinin çok azı yapısal kusurlar nedeniyle kusursuz elastik davranır. Hooke Yasası genellikle çok küçük şekil değiştirmelerde geçerlidir; büyük deformasyonlarda doğrusal ilişki bozulur. Ayrıca yavaş yükleme ve boşaltma sırasında yükleme ve boşaltma eğrileri çakışmayarak bir **histerezis ilmeği** oluşturabilir. Bu ilmeğin alanı çevrim sırasında açığa çıkan ısıyı temsil eder; yüklemeden kaynaklanan bu ısınma ve soğuma **termoelastik etki**, gecikmeli geri dönüş ise **gecikmeli elastisite (anelastik etki)** olarak adlandırılır.
+
+### Plastisite, Akma ve Gerilme-Şekil Değiştirme Diyagramı
+
+Belirli bir gerilme sınırını aştığında yük kaldırılsa bile geri dönmeyen kalıcı şekil değiştirmelere **plastik şekil değiştirme** denir. Sabit ve yeterli büyüklükte bir gerilme altında deformasyonların sürekli artması **akma (flow)** olarak adlandırılır ve bu süreci inceleyen bilim dalına **reoloji** adı verilir. Kristal yapılı malzemelerde (metaller) plastik deformasyon belirli kristalografik düzlemler boyunca **kayma (slip)** ile gerçekleşirken, amorf malzemelerde moleküllerin veya molekül gruplarının birbiri üzerinden kaymasıyla oluşur. Akma gerilmesine kadar elastik, bu gerilmenin ötesinde plastik davranış gösteren malzemelere **elastoplastik malzeme** denir.
+
+Mühendislik malzemelerinin mukavemet ve şekil değiştirme kapasiteleri en net biçimde çekme altındaki $\sigma$-$\varepsilon$ diyagramından okunur. Yumuşak çeliğin tipik diyagramında altı kritik nokta ayırt edilir:
+
+- **Orantı Sınırı (A):** Hooke yasasının geçerli olduğu, gerilmenin birim şekil değiştirmeyle doğrusal orantılı kaldığı en yüksek gerilme.
+- **Elastik Sınır (B):** Kaldırıldığında kalıcı şekil değiştirme bırakmayan en yüksek gerilme seviyesi (A noktasına çok yakındır).
+- **Üst ve Alt Akma Noktası (C ve D):** Gerilmede artış olmaksızın büyük inelastik şekil değiştirmelerin başladığı minimum gerilme (**akma dayanımı**, $\sigma_y$). Kayma düzlemlerinin kilitlenmeye başlamasıyla birlikte deformasyonu sürdürmek zorlaşır; D ile U arasındaki bölgede malzeme **pekleşme (strain hardening)** göstererek dayanımını artırır.
+- **Çekme Dayanımı / Maksimum Gerilme (U):** Malzemenin taşıyabileceği en yüksek gerilme ($\sigma_u$).
+- **Kopma Noktası (F):** Numunenin kırıldığı nokta.
+
+Doğrusal bir elastik bölge veya belirgin bir akma noktasına sahip olmayan malzemelerde elastisite modülü **%0.2 ofset yöntemiyle** veya betonda olduğu gibi belirli bir gerilmedeki teğet, sekant modülü ve kiriş (chord) modülü yaklaşımlarıyla belirlenir. Çelik plastik bölgede yüklenip boşaltıldığında, boşaltma doğrusu başlangıç elastik eğrisine paralel ilerler; böylece toplam birim şekil değiştirme ($\varepsilon_t$), elastik geri kazanılan ($\varepsilon_e$) ve kalıcı plastik ($\varepsilon_p$) bileşenlerin toplamına eşit olur:
+
+$$
+\varepsilon_t = \varepsilon_e + \varepsilon_p
+$$
+
+### Süneklik, Gevreklik, Tokluk ve Rezilyans
+
+**Süneklik (ductility)**, malzemenin yük taşırken büyük kalıcı şekil değiştirmeler yapabilme kapasitesidir (örneğin yumuşak çelik). **Gevreklik (brittleness)** ise elastik sınırı aşan bir gerilmeye maruz kalındığında uyarı vermeden kırılma veya parçalanma eğilimidir (örneğin sert yüksek karbonlu çelik, dökme demir, taş).
+
+Enerji yutma kapasitesi açısından iki temel kavram öne çıkar. **Rezilyans ($R$)**, malzemenin yalnızca elastik bölgede enerji soğurma kapasitesidir ve $\sigma$-$\varepsilon$ eğrisinin elastik kısmının altındaki alanla ölçülür:
+
+$$
+R = \frac{\sigma_y \cdot \varepsilon_y}{2} = \frac{\sigma_y^2}{2E}
+$$
+
+**Tokluk (toughness, $T$)** ise malzemenin kırılmaya kadar plastik deformasyon sırasında birim hacim başına soğurabileceği maksimum toplam enerjidir (N·mm/mm^3^ veya kgf·cm/cm^3^) ve darbe gibi dinamik yüklerde hayati önem taşır. $V$ hacmindeki bir elemanın darbe enerjisini soğurma kapasitesi $T \cdot V$ ile ifade edilir. Sünek malzemelerde ve parabolik $\sigma$-$\varepsilon$ eğrisi gösteren malzemelerde tokluk modülü sırasıyla şu ifadelerle yaklaşık olarak hesaplanır ($\varepsilon_f$: kopmadaki birim şekil değiştirme):
+
+$$
+T_{\text{sünek}} = \frac{\sigma_y + \sigma_u}{2}\,\varepsilon_f \qquad , \qquad T_{\text{parabolik}} = \frac{2}{3}\,\sigma_u\,\varepsilon_f
+$$
+
+### Zamanla Değişen Etkiler: Sünme, Yorulma ve Sertlik
+
+Statik mukavemetin altındaki yüklerde bile malzemeler zaman ve çevrim sayısıyla hasara uğrayabilir:
+
+- **Sünme (Creep):** Sabit bir gerilme ve sabit sıcaklık altında zamanla oluşan yavaş ve ilerleyici şekil değiştirmedir. Metaller görece yüksek sıcaklıklarda sünme gösterirken, beton ve amorf malzemeler çok daha düşük (oda) sıcaklıklarda sünmeye uğrar. ASTM E139 standardına göre metallerde sünme deneyleri 1000–3000 saat sürer. Tipik bir sünme eğrisi anı elastik şekil değiştirme (OA) ile başlar; ardından hızı azalan **birincil (geçici) sünme (AB)**, sabit hızlı **ikincil (kararlı durum) sünme (BC)** ve kırılmaya giden **üçüncül (hızlanan) sünme (CD)** aşamaları gelir. İkincil sünme bölgesinin eğimi **minimum sünme hızı** ($V_0 = \Delta\varepsilon / \Delta t$) olarak tanımlanır.
+- **Yorulma (Fatigue):** Statik dayanımın çok altındaki tekrarlı gerilmelerin mikro çatlaklar başlatıp ilerleterek ani kırılmaya yol açmasıdır. Deney sonuçları **S-N diyagramlarında** (gerilme genliğine karşı logaritmik çevrim sayısı $N$) çizilir. Demirli metallerde eğri yataylaşarak sonsuz sayıda çevrimde kırılma yaratmayan bir **yorulma limiti (endurance limit)** sergilerken; beton ve demir dışı metallerde böyle bir yatay sınır yoktur, bu nedenle belirli bir ömür (örneğin beton için $N = 10 \times 10^6$ çevrim) için **yorulma dayanımı** tanımlanır.
+- **Sertlik (Hardness):** Malzemenin çizilmeye veya batmaya karşı gösterdiği dirençtir. Metallerin sertliğinin belirlenmesinde standart sert bir ucun belirli bir yük altında yüzeye bastırıldığı **Brinell deneyi** en yaygın kullanılan yöntemdir.
+
+## 3. Metaller: Demirli Alaşımlardan Demir Dışı Mühendislik Çözümlerine
+
+Metaller inşaat mühendisliğinde yüksek çekme dayanımı, süneklik ve rijitlik gerektiren taşıyıcı sistemlerin belkemiğini oluşturur. Demir içeriğine göre iki ana grupta incelenirler.
+
+### 3.1. Demirli Metaller: Pik Demir, Dökme Demir ve Çelik
+
+Latince *ferrum* sözcüğünden türeyen **demirli metaller**, ana bileşeni demir olan alaşımlardır ve yerkabuğunun yaklaşık %4–5'ini oluşturan demir cevherlerinden elde edilir. Başlıca ticari demir cevherleri (%25–70 metalik demir içerir) **Hematit (Fe~2~O~3~)**, **Manyetit (Fe~3~O~4~)**, **Siderit (FeCO~3~)** ve **Limonit (Fe~2~O~3~ · *n*H~2~O)** olup başlıca safsızlıkları kükürt, fosfor, silis ve kildir.
+
+Yüksek fırında demir cevheri, kok kömürü ve kireçtaşı yüksek sıcaklıklara ısıtılır. Kireçtaşı yaklaşık 900 °C'de CaO ve CO~2~'ye ayrışır; CaO silis, alümina, kükürt ve fosfor gibi safsızlıklarla birleşerek erimiş demirin üzerinde yüzen **cüruf (slag)** tabakasını oluşturur. Bu cüruf hızla soğutulursa camsı/amorf granüle bir yapı kazanır ve öğütülerek Portland çimentosu klinkeriyle karıştırıldığında **yüksek fırın cüruflu çimento** üretiminde mükemmel bir mineral katkı maddesine dönüşür. Fırından çıkan ham metal olan **pik demir**, %3.5–4 oranında çözünmüş karbon ve safsızlık içerdiğinden kırılgandır ve hiçbir sıcaklıkta dövülerek şekillendirilemez.
+
+#### Dökme Demirler (%1.5 – %4 Karbon)
+
+Pik demirin safsızlıklarını azaltmak ve homojenlik sağlamak için özel fırınlarda yeniden eritilip kalıplara dökülmesiyle elde edilir. Karbon oranı %1.5–4 arasındadır. Soğuma hızı iç yapıyı ve mekanik davranışı doğrudan belirler:
+
+- **Gri Dökme Demir:** Yavaş soğutulduğunda karbonun büyük kısmı serbest grafit kristalleri halinde katılaşır. Bu grafit pulları malzemeyi zayıf ve gevrek yapar; çekme ve darbe direnci düşüktür, kaynağı zordur ancak basınç dayanımı bazı yumuşak çeliklere yaklaşabilir. Makine parçalarında ve drenaj borularında kullanılır.
+- **Beyaz Dökme Demir:** Hızlı soğutulduğunda karbon demirle reaksiyona girerek sert ve gevrek olan **sementit (Fe~3~C)** oluşturur. Hızlı soğuma iç gerilmeler doğurur. Çok kırılgan olmasına rağmen yüksek sertliği ve aşınma direnci sayesinde değirmen bilyeleri ve aşınma yüzeylerinde tercih edilir.
+- **Dövülebilir (Temper) Dökme Demir:** Beyaz dökme demirin yeniden kristalleşme sıcaklığının üzerine ısıtılıp yavaşça soğutulması (**tavlama / annealing**) ile elde edilir; iç gerilmeler giderilir, yapı homojenleşir ve süneklik kazanır. Boru bağlantı parçalarında ve tarım makinelerinde kullanılır.
+
+Genel olarak dökme demirler sert ve gevrek malzemelerdir ($\sigma_u \approx 1100\text{–}2500$ kgf/cm^2^) ve $\sigma$-$\varepsilon$ eğrilerinde doğrusal bir bölge bulunmaz. Soğuma sırasında saf demirde %2.5'e varan **büzülme (shrinkage)**, küçük çatlak oluşumu (**checking** — kükürt artırır, fosfor büzülmeyi azaltarak düşürür) ve safsızlıkların yer yer toplanması (**segregation**) gibi kusurlar görülebilir.
+
+#### Çelik (< %1.5 Karbon)
+
+Çelik, pik demirin açık ocak, Bessemer konvertörü, elektrik ark veya bazik oksijen fırınlarında yeniden ısıtılıp fazla karbonun CO~2~ gazı olarak uçurulması ve cüruf yoluyla safsızlıkların uzaklaştırılmasıyla üretilen, karbon oranı genellikle %0.05–2 (pratikte < %1.5) olan bir demir-karbon alaşımıdır. Erimiş çelik 3–60 tonluk **ingotlara** dökülür, ardından haddelenerek veya dövülerek kütüklere (**billet**), I/H/U/T/L profillere veya kalıptan çekme (**drawing**) yöntemiyle tel ve ince çubuklara dönüştürülür.
+
+Çeliğin mikro yapısında üç temel faz bulunur: düşük karbonlu çeliklere yumuşaklık ve soğuk işlenebilirlik veren **ferrit**, yüksek karbonlu çeliklerde bulunan çok sert ve gevrek **sementit (Fe~3~C)** ve bu ikisinin karışımı olan **perlit**. Karbon atomları demir kafesi içine yerleşerek kayma düzlemlerini sınırlar. Karbon oranı arttıkça dayanım artar ancak süneklik azalır; buna karşın elastisite modülü tüm çelik sınıfları için sabit kalır ($E = 2.1 \times 10^6$ kgf/cm^2^). Karbon oranına göre üç ticari sınıf tanımlanır:
+
+- **Düşük Karbonlu Çelik ($C$ < %0.2):** Yumuşak, çok sünek, kaynaklanabilirliği yüksek ve düşük maliyetli.
+- **Orta Karbonlu Çelik (%0.2 < $C$ < %0.5):** Yapısal elemanlar, raylar, makine parçaları ve betonarme donatı çubukları.
+- **Yüksek Karbonlu Çelik ($C$ > %0.5):** Aşırı sertlik gerektiren matkap uçları, testere bıçakları ve kalıplar.
+
+Çelikteki safsızlıklar kritik sınırların altında tutulmalıdır: **kükürt** (maks. %0.05) yüksek sıcaklıklarda, **fosfor** (maks. %0.05) ise düşük sıcaklıklarda gevrekliğe yol açar; oksijen, hidrojen ve azot da gevrekleştirici etki yapar. Buna karşılık nikel, krom, alüminyum, silisyum, vanadyum, manganez ve tungsten gibi alaşım elementleri süneklikten ödün vermeden dayanımı, ısı ve korozyon direncini artırır. Örneğin **paslanmaz çelik** yaklaşık %20 krom ve %8 nikel içerir.
+
+İnşaatta yapısal çelik ($C$ < %0.27) kolon, kiriş ve makaslarda I, H, \[, T, L profilleri olarak; donatı çeliği ise betonda çekme gerilmelerini karşılamak üzere **düz (plain)**, aderansı artırmak için **nervürlü (deformed)** çubuklar ve döşemelerde **hasır çelik (wire mesh)** olarak kullanılır. Nervürlü çubukların nominal çapı ağırlık ($G$) ve boy ($L$) üzerinden şu formülle hesaplanır:
+
+$$
+D = 12.74\sqrt{\frac{G}{L}}
+$$
+
+Sıcak haddeleme yerine **soğuk haddeleme veya soğuk çekme** uygulandığında çeliğin dayanımı artar ancak sünekliği azalır. Demir ve çeliği korozyondan korumak için **galvanizleme** (çinko kaplama), **kalaylama** (ergimiş kalay banyosu), **emayeleme** (fırında camsı sır kaplama), **elektrokaplama** ve **boyama** yöntemleri uygulanır.
+
+### 3.2. Demir Dışı Metaller ve Alaşımlar
+
+Demir içermeyen veya çok az içeren metaller; düşük yoğunluk, yüksek elektrik/ısı iletkenliği, korozyon direnci veya estetik görünüm gerektiğinde demirli metallere göre daha ekonomik veya işlevsel hale gelir. Isıl işlemden demirli metallere kıyasla daha az etkilenirler, ancak soğuk şekil verme (cold working) tüm metallerde olduğu gibi dayanımı artırırken sünekliği düşürür.
+
+| Metal / Alaşım | Özgül Ağırlık | %0.2 Ofset Akma Dayanımı $\sigma_y$ (kgf/cm^2^) | Çekme Dayanımı $\sigma_u$ (kgf/cm^2^) | Öne Çıkan Mühendislik Özelliği |
+|:---|:---|:---|:---|:---|
+| **Magnezyum ve Alaşımları** | 1.74 – 1.90 | 200 – 3500 | 1000 – 4600 | Çok düşük yoğunluk |
+| **Alüminyum ve Alaşımları** | 2.60 – 2.90 (Saf Al: 2.70) | 350 – 4400 | 900 – 4900 | Hafiflik, koruyucu oksit filmi |
+| **Çinko ve Alaşımları** | 6.60 – 7.10 (Saf Zn: 7.14) | 700 – 1750 | 1100 – 3000 | Galvanizleme, yüksek ısıl genleşme |
+| **Kalay Alaşımları** | 7.30 – 7.80 (Saf Sn: 7.28) | 90 – 690 | 140 – 1000 | Kaplama ve lehim alaşımları |
+| **Nikel ve Alaşımları** | 8.30 – 8.90 (Saf Ni: 8.90) | 2100 – 5600 | 4200 – 8000 | Gümüşsü görünüm, korozyon direnci |
+| **Bakır** | 8.94 | 1000 – 3500 | 1600 – 3700 | Elektrik iletkenliği, deniz suyu direnci |
+| **Pirinç (Bakır + Çinko)** | 8.40 – 8.80 | 1000 – 3500 | 2100 – 2800 | Mimari ve hırdavat uygulamaları |
+| **Bronz (Bakır + Kalay)** | 7.00 – 9.00 | 1400 – 12000 | 2800 – 14000 | Yüksek dayanım, denizcilik |
+| **Kurşun ve Alaşımları** | 10.50 – 11.50 (Saf Pb: 11.34) | 100 – 700 | 140 – 850 | Çok yumuşak, ince levha üretimi |
+
+Başlıca demir dışı metaller ve alaşımlar yapı sektöründe şu özellikleriyle yer alır:
+
+- **Bakır (Cu):** Başlıca CuFeS~2~ cevherinden elde edilir. Atmosferik ve deniz suyu korozyonuna karşı direnci çok yüksektir; nemli havada yüzeyinde koruyucu yeşil bazik karbonat tabakası (patina) oluşturur. Çatı kaplamalarında, boru ve pompalarda kullanılır; ancak içme suyu tesisatlarında kullanımından kaçınılmalıdır.
+- **Alüminyum (Al):** 655 °C'de erir, Poisson oranı $\mu = 0.33$'tür. Yüzeyinde oluşan görünmez ve kalıcı oksit filmi korozyonu önler. Hafifliği ve yüksek iletkenliği sayesinde doğrama, profil, levha ve tel üretiminde yaygın kullanılır.
+- **Çinko (Zn):** Ani soğutulduğunda dövülebilir, yavaş soğutulduğunda sert ve gevrektir; 120 °C civarında ısıtıldığında sünek hale gelerek levha ve tele çekilebilir. Isıl genleşme katsayısı yüksek olduğundan çatı kaplamalarında genleşme payı bırakılmalıdır. En yaygın kullanımı çeliğin galvanizlenmesidir.
+- **Kurşun (Pb) ve Nikel (Ni):** Galenden (PbS) elde edilen kurşun çok yumuşak ve korozyona dayanıklıdır, ince levha haline getirilebilir ancak tel çekmeye elverişli değildir. Nikel ise yüksek mukavemeti ($\approx 4200$ kgf/cm^2^, soğuk işlenmişte $\approx 8000$ kgf/cm^2^) ve parlaklığıyla kaplama ve alaşım (nikel gümüşü) üretiminde kullanılır (krom kaplama kadar dayanıklı değildir).
+- **Mühendislik Alaşımları:** **Bronzlar** bakır-kalay alaşımıdır; %90 Cu, %9.5 Sn ve %0.5 P içeren *fosfor bronzu* yay üretiminde, %56 Cu, %41.5 Zn ve %2.5 Pb içeren (kalaysız) *mimari bronz* dekoratif işlerde, %10'a kadar Al içeren *alüminyum bronzu* ise yüksek dayanım gereken denizcilik yapılarında kullanılır. **Pirinçler** bakır-çinko alaşımı olup *sarı pirinç* (%65–75 Cu, %25–35 Zn) ve *kırmızı pirinç* (%85 Cu, %15 Zn) olarak vida ve donanım üretiminde yer alır. **Duralumin** ise %4 Cu, %0.5 Mg ve %0.5 Mn içeren bir alüminyum alaşımıdır; saf alüminyumun çekme dayanımı $\approx 90$ MPa iken duralumin 350–400 MPa dayanıma ve %20 uzamaya ulaşır, yani çeliğin yalnızca üçte biri ağırlıkta olmasına rağmen çelikle kıyaslanabilir mekanik performans sunar.
+
+## 4. Organik Yapı Malzemeleri: Polimerler ve Ahşap
+
+İnorganik metaller ve seramiklerin aksine karbon omurgalı organik malzemeler, düşük yoğunlukları ve kolay işlenebilirlikleriyle yapı teknolojisinde benzersiz roller üstlenir; ancak sıcaklık ve nem değişimlerine karşı çok daha duyarlıdırlar.
+
+### 4.1. Plastikler (Sentetik Polimerler)
+
+Plastikler, kolloidal boyutlarda makromoleküllerden oluşan sentetik malzemelerdir. Odun, petrol, doğalgaz, tuz gibi kaynaklardan elde edilen küçük tekrarlı molekül birimlerinin (**monomer** — örneğin etilen, propilen, vinil klorür, fenol, formaldehit) kimyasal olarak birleşmesi (**polimerizasyon**) ile uzun zincirler (**polimer**) oluşturulur. Isıl davranışlarına ve zincir yapılarına göre iki temel gruba ayrılırlar:
+
+- **Termoplastikler:** Doğrusal moleküler zincirlere sahiptirler. Aşırı ısıtılmadıkları sürece ısıtıldıklarında yumuşar, soğutulduklarında sertleşir ve bu işlem zincir kırılması olmadan tekrarlanabilir. PVC, polistiren (PS), polikarbonat (PC), polipropilen (PP), ABS, naylon (poliamid), polietilen (PE) ve akrilikler bu gruptandır.
+- **Termosetler:** Isıtıldıklarında yumuşamazlar; aksine ısı komşu zincirler arasında çapraz bağlar (**cross-links**) oluşturarak polimerizasyonu ilerletir ve zincirlerin hareket edemediği sert, karmaşık bir ağ yapısı kurar. Tüm termosetler **gevrektir**. Bakelit (fenol-formaldehit), epoksiler, polyesterler ve silikonlar bu sınıftadır; yapılarda esas olarak yapıştırıcı, cam elyaf takviyeli plastik bağlayıcısı ve boya bağlayıcısı olarak kullanılırlar.
+
+Plastiklerin düşük dayanım, düşük elastisite modülü ve yüksek ısıl genleşme katsayısı gibi dezavantajları; **dolgu maddeleri** (odun unu, silis unu, cam/tekstil elyafları — özellikle termosetlerde dayanım ve aşınma direncini artırır), stabilizatörler, plastikleştiriciler, renklendiriciler ve köpük yapıcı katkı maddeleriyle iyileştirilir. Üretimde basınçlı kalıplama, enjeksiyon kalıplama ve ekstrüzyon yöntemleri kullanılır.
+
+Düşük yoğunluk, kolay şekillendirilebilme, yüksek kimyasal direnç, iyi ısı/elektrik yalıtımı ve düşük maliyet avantajlarıyla plastikler inşaatta geniş yer bulur. **Düşük Yoğunluklu Polietilen (LDPE)** (özgül ağırlık 0.91–0.93, yumuşama 70–105 °C) nem bariyeri olarak, **Yüksek Yoğunluklu Polietilen (HDPE)** (özgül ağırlık 0.94–0.97) ise yeraltı borularında kullanılır; ancak PE UV ışınlarından korunmalı ve yüksek ısıl genleşmesi nedeniyle sıcak su tesisatında kullanılmamalıdır. Yapısal uygulamalarda ise stadyum/galeri örtüleri için şeffaf kubbeler ve dış yüzeyleri (skin) ahşap/alüminyum/plastik, çekirdeği (core) ise köpük veya petek yapıda olan **sandviç paneller** (giydirme cephelerde) öne çıkar. Ayrıca prekast beton kalıpları, lamine ahşap (glulam) ve kontrplak yapıştırıcıları ile derz dolgu malzemelerinde de plastiklerden yararlanılır.
+
+### 4.2. Ahşap: Anizotropik Bir Doğal Kompozit
+
+Ahşap, doğal yapısı gereği yöne bağlı özellikler gösteren anizotropik bir malzemedir. Ağaçlar özsuyunun en az olduğu sonbahar veya kış aylarında kesilir. Tomrukların yıllık halkalara paralel kesilmesiyle elde edilen keresteler, genişlik yönünde daha düzgün aşınır ve boyayı daha iyi tutar.
+
+Biçilmiş taze kerestenin nem oranı %35'e kadar çıkabilir. Kullanım sırasında büyük boyutsal büzülmeleri önlemek için ahşap kurutulmalıdır: doğal hava kurusu kereste iklime bağlı olarak %6–24 nem içerirken, fırın kurutma veya kimyasal işlemle bu oran %6–8'e indirilebilir.
+
+#### Nem, Büzülme ve Lif Doygunluk Noktası (FSP)
+
+Ahşaptaki su, hücre duvarlarında emilmiş su (**imbibed water**) ve hücre boşluklarında serbest su (**free water**) olarak iki şekilde bulunur. Hücre duvarları suya tamamen doyduğu, ancak hücre boşluklarında henüz serbest suyun bulunmadığı kritik nem sınırına **Lif Doygunluk Noktası (Fiber Saturation Point - FSP)** denir ve çoğu ağaç türünde **%25–30** aralığındadır.
+
+FSP, ahşabın hem mekanik dayanımını hem de boyutsal kararlılığını yöneten eşiktir:
+
+- Nem içeriği arttıkça ahşabın dayanımı azalır; ancak bu azalma **FSP'ye kadar** devam eder. FSP'nin üzerindeki nem artışları dayanımı artık değiştirmez.
+- Büzülme yalnızca hücre duvarlarının kurumasıyla gerçekleşir; bu nedenle FSP'nin üzerinde büzülme olmaz, maksimum büzülme ise fırın kuru durumda görülür. Ahşapta üç asal yöndeki büzülme eşit değildir: **teğetsel büzülme, radyal büzülmenin yaklaşık iki katıdır**, **boyuna (liflere paralel) büzülme ise pratik olarak sıfırdır**.
+
+#### Kusurlar ve Mekanik Özellikler
+
+**Budaklar (knots)** — kesilen dal kesitleri — lif sürekliliğini bozarak özellikle çekme dayanımını basınç dayanımından daha fazla düşürür; bu yüzden basit bir kirişin alt (çekme) yüzüne yakın bir budak, üst yüzüne yakın budaktan çok daha sakıncalıdır. **Çürüme** (bakteriyel bozulma) ve **çarpılma (warping)** (düzensiz nem değişimiyle oluşan hacimsel bozulma) diğer önemli kusurlardır.
+
+Ahşabın liflere paralel basınç dayanımı, liflere dik basınç dayanımından çok daha yüksektir (liflere dik yüklemede ince duvarlı hücreler hızla ezilir). Eğilme dayanımı ise ortalama basınç dayanımının yaklaşık üç katıdır. Belirgin bir akma noktası bulunmadığından elastik dayanım ölçüsü olarak orantı sınırı kullanılır. Çam ve Meşe için mekanik özellikler (parantez içi değerler daha düşük nemli/kuru durumu yansıtır) aşağıdaki gibidir:
+
+| Özellik | Çam (Pine) | Meşe (Oak) |
+|:---|:---|:---|
+| **Liflere Paralel Basınç Dayanımı (MPa)** | 26 (52.5) | 25 (50) |
+| **Liflere Dik Basınç Dayanımı (MPa)** | 3.5 (7.5) | 6 (9) |
+| **Eğilme Dayanımı (MPa)** | 55 (95) | 58 (99) |
+| **Elastisite Modülü (MPa)** | 10500 (13000) | 9000 (12000) |
+
+Masif ahşabın anizotropisini ve büzülme sorununu aşmak için geliştirilen **kontrplak (plywood)**, tomruktan soyulan ince kaplamaların lif yönleri birbirine dik olacak şekilde yapıştırılıp preslenmesiyle üretilir. Dış mekan (su geçirmez) kontrplaklar fenol-formaldehit reçinesiyle, iç mekan (neme dayanıklı) kontrplaklar ise protein tutkalıyla bağlanır; böylece masif ahşaba kıyasla çok daha izotrop ve boyutsal olarak kararlı bir malzeme elde edilir.
+
+## 5. Doğal Taşlar ve Kil Esaslı Kagir Birimler
+
+Doğal taşlar ve pişmiş kil tuğlalar, insanlık tarihinin en eski kagir yapı elemanları olmalarının yanında yüksek basınç dayanımları ve mimari estetikleriyle günümüz yapılarında da temel yerini korumaktadır.
+
+### 5.1. Doğal Yapı Taşları
+
+Kayaçlar bir veya daha fazla mineralin birleşiminden oluşurken, "taş" terimi yapı bloğu veya kaplama gibi belirli bir işlev için ocaktan çıkarılmış işlenmiş kayaç parçalarını tanımlar. Jeolojik kökenlerine göre kayaçlar üç ana sınıfa ayrılır:
+
+1. **Magmatik Kayaçlar:** Erimiş magmanın soğuyup katılaşmasıyla oluşur. Yerin derinliklerinde yavaş soğuyarak iri kristaller oluşturan **derinlik (intrusive) kayaçları** (örneğin granit), yeryüzünde hızla soğuyarak ince kristalli yapı kazanan **yüzey (extrusive) kayaçları** (örneğin bazalt) ve ani patlamalarla ince amorf parçacıklar içeren **piroklastik kayaçlar** (örneğin volkanik kül) olarak alt gruplara ayrılır.
+2. **Tortul (Sedimanter) Kayaçlar:** Taşınan çökeltilerin üstteki katmanların basıncı veya doğal bağlayıcılarla sertleşmesiyle oluşur (kireçtaşı, traverten, kumtaşı).
+3. **Metamorfik (Başkalaşım) Kayaçlar:** Magmatik veya tortul kayaçların yüksek ısı, basınç ve su etkisiyle yapısal değişime uğramasıyla oluşur (kireçtaşının başkalaşımıyla **mermer**, kilin başkalaşımıyla **arduvaz/slate**).
+
+Taş ocaklarından (quarrying) $1 \times 1.5 \times 3$ m boyutlarında büyük bloklar kama ve vinçlerle çıkarılıp şekillendirilir. Taş **gevrek ve heterojen** bir malzemedir; aynı ocaktan alınan numuneler bile farklı özellikler gösterebileceğinden test edilmesi şarttır. Ayrıca taş duvarların (kagir) dayanımı tekil taşın kendi dayanımından çok daha düşüktür ve derz genişliği ile kullanılan harcın türüne bağlıdır. İnce taneli taşlar (granit, mermer) kaba tanelilere göre daha yoğun, daha az gözenekli, dolayısıyla daha dayanıklı ve güçlüdür. Taşın toplam gözenekliliği açık (geçirgen) ve kapalı (geçirimsiz) gözeneklerin toplamına eşittir:
+
+$$
+\text{Toplam Gözeneklilik} = \text{Geçirgen Gözeneklilik} + \text{Geçirimsiz Gözeneklilik}
+$$
+
+Açık gözenekler su emme kapasitesini belirler:
+
+$$
+\%\text{Emme} = \frac{\text{Emilen Su Ağırlığı}}{\text{Kuru Ağırlık}} \times 100
+$$
+
+Su emme, suyun gözeneklerde donup genleşmesiyle oluşan **donma-çözülme direncini** doğrudan belirler. Taşlar ısıtılıp soğutulduğunda eski hacimlerine tam dönemezler ve %0.02–0.04 oranında kalıcı bir şişme gösterirler. Yangın durumunda düzensiz ısınmadan kaynaklanan iç gerilmeler parçalanmaya yol açar: yoğun kumtaşı yangına en dirençli taş iken, granit ve mermer büyük hasar görür; kireçtaşı ise 700 °C'nin üzerinde CO~2~ salarak CaO ve MgO'ya ayrışır.
+
+| Kuru Yapı Taşı | Basınç Dayanımı (MPa) | Birim Hacim Ağırlık (g/cm^3^) | Gözeneklilik (%) | Isıl Genleşme Katsayısı ($10^{-6}$/°C) |
+|:---|:---|:---|:---|:---|
+| **Granit** | 100 – 210 | 2.50 – 2.83 | 0 – 1 | 5.58 – 7.56 |
+| **Mermer** | 70 – 180 | 2.56 – 2.72 | 0.2 – 0.6 | 3.6 – 10.08 |
+| **Kireçtaşı** | 30 – 140 | 2.23 – 2.69 | 0.3 – 2.0 | 1.8 – 8.46 |
+| **Kumtaşı** | 50 – 140 | 2.13 – 2.56 | 5 – 28 | 0.4 – 4.5 |
+| **Arduvaz (Slate)** | 50 – 210 | 2.75 – 2.83 | 0.1 – 0.7 | 12.6 – 18 |
+
+### 5.2. Kil Tuğlalar ve Kagir Birimler
+
+Zeminler tane boyutuna göre kum (0.05–2.00 mm), silt (0.005–0.05 mm) ve kil (< 0.005 mm) olarak sınıflanır. Kum ve siltlerin aksine killer ıslandığında **plastik** hale gelir, kuruduğunda şeklini korur ve pişirildiğinde sertleşir. Tarih boyunca M.Ö. 4500'lerde Mezopotamya'da güneşte kurutulmuş **kerpiç (adobe)** bloklara saman, kum veya kül eklenerek çatlama azaltılmış; M.Ö. 2000'lerden itibaren ise pişmiş kil tuğlalar yaygınlaşmıştır.
+
+Tuğla üretiminde üç kil türü kullanılır: yeryüzüne yakın bulunan ve en yaygın kullanılan **yüzey killeri** (yerinde oluşan rezidüel ve suyla taşınan sedimanter killer), basınç altında sertleşmiş **şeyller** (başkalaşmış hali olan arduvaz tuğla için uygun değildir) ve yüksek sıcaklığa dayanıklı, < %8 safsızlık içeren kaolinit yapılı **ateş killeri**. Ham maddedeki safsızlıklar ürün kalitesini belirler: saf **kaolin** yüksek plastisiteye sahip olsa da kuruma/pişmede aşırı büzülür (bunu azaltmak için kum eklenir, ancak fazla kum kohezyonu düşürür). **Demir oksit** %2–3 oranında sarımsı, daha yüksek oranlarda kırmızı renk verirken dayanım ve sertliği artırır. **Kalsiyum karbonat (CaCO~3~)** ise pişme sırasında CaO ve CO~2~'ye ayrışır; tuğla içinde CaO topakları kalırsa zamanla havadaki nemle sönüp genleşerek yüzeyde **patlamalara (pop-out)** neden olur.
+
+Fabrikasyon tuğla üretimi şu aşamaları izler:
+
+1. **Ham Madde Hazırlama ve Yoğurma (Tempering):** Kırma, öğütme, eleme ve kilin bir karıştırıcıda (**pug mill**) suyla homojenleştirilmesi.
+2. **Şekillendirme:** Su oranına göre üç yöntem uygulanır: **yumuşak çamur yöntemi** (%20–30 su), **kuru pres yöntemi** (< %10 su, yüksek basınç gerektirir) ve en yaygın olan **sert çamur / ekstrüzyon yöntemi** (%12–15 su; kil vakumla havası alınarak kalıptan sürekli çıkarılır ve telle kesilir, böylece yoğunluk ve homojenlik artar).
+3. **Kurutma:** Yaş tuğlalar doğrudan pişirilirse içindeki su buhara dönüşüp tuğlayı patlatabileceği için kurutma fırınlarında 40–200 °C arasında 24–48 saat kurutulur.
+4. **Sırlama, Pişirme ve Soğutma:** İsteğe bağlı sırlamanın ardından fırında pişirilir ve kontrollü soğutulur.
+
+Hatalı kil bileşimi, yetersiz kurutma veya aşırı hızlı soğutma **çatlaklara**, aşırı pişirme **çarpılmaya (warping)**; yetersiz pişirme ise düşük dayanımlı ve yumuşak tuğlalara yol açar. Tuğladaki çözünür tuzların suyla yüzeye taşıp atmosferik CO~2~ ile karbonatlaşması sonucu oluşan beyaz/gri lekelere **çiçeklenme (efflorescence)** denir; uygun kil seçimi, su yalıtımlı harpuşta ve harçta su itici katkılarla önlenir. Kil tuğlalara alternatif olarak **kireç-uçucu kül tuğlaları** (%45–55 uçucu kül, %15–25 kireç, %30–40 kum; 1–2 MPa basınçta kalıplanıp otoklav veya nemli kürle sertleştirilir; kuru birim ağırlık $\approx 1800$ kg/m^3^, basınç dayanımı 20–40 MPa) ile **beton kagir birimler** (birim ağırlık 400–2300 kg/m^3^, basınç dayanımı 3–40 MPa) de yaygın olarak üretilmektedir.
+
+## 6. Bağlayıcı Malzemeler: Alçı, Kireç ve Puzolanlar
+
+Yapılarda malzemeleri bir arada tutan bağlayıcılar tutkal/polimerler, bitümlü malzemeler ve kalsiyum esaslı bileşikler olarak üçe ayrılır. Kalsiyum esaslı bağlayıcılar su ile karıştırıldığında sertleşir ve iki gruba ayrılır: yalnızca havada priz alıp sertleşebilen ve suya dayanıksız **hidrolik olmayan bağlayıcılar** (alçı ve hava kireci) ile hem havada hem su altında priz alıp sertleşebilen **hidrolik bağlayıcılar** (hidrolik kireç ve Portland çimentosu).
+
+### 6.1. Alçı (Gypsum)
+
+Saf alçıtaşı (CaSO~4~ · 2H~2~O) kırılarak ($\approx 25$ mm) ve öğütülerek kazan veya döner fırınlarda ısıtılır (**kalsinasyon**). Isıtma sıcaklığına göre iki ürün elde edilir:
+
+- **Eksik Kalsinasyon (100–190 °C, fırında tipik $\approx 160$ °C):** Kristal suyunun 3/4'ünü kaybederek **Paris Alçısı / Hemihidrat (CaSO~4~ · ½H~2~O)** oluşur. Otoklavda basınç altında üretilene $\alpha$-alçı, atmosfer basıncında üretilene $\beta$-alçı denir.
+- **Tam Kalsinasyon (> 190 °C, fırında tipik 200–205 °C):** Tüm kristal suyu uzaklaşır ve **anhidrit (CaSO~4~)** elde edilir.
+
+Saf alçı hamurunun **priz süresi** yaklaşık 30 dakika iken, anhidrit ve safsızlık içeren alçılarda bu süre 30 dakikanın üzerindedir. Yapışkanlığı azaltmak ve büzülme çatlaklarını önlemek için alçı harçlarına ağırlıkça yaklaşık 2/3 oranında kum katılır. Alçının basınç dayanımı çekme dayanımının $\approx 3$ katı veya daha fazlasıdır ve $\sigma$-$\varepsilon$ diyagramı kırılmaya kadar doğrusaldır. Şekillendirme için minimum su/alçı oranı yaklaşık **0.6**'dır; su/alçı oranı arttıkça buharlaşan fazla su geride boşluk bırakarak dayanımı düşürür. Kum oranının aşırı artması da bağlayıcı hamur hacmini azalttığından dayanımı düşürür (2 kısım kum / 1 kısım hamur içeren harç, kumsuz karışımın yaklaşık %60'ı kadar dayanım verir).
+
+### 6.2. Kireç (Lime)
+
+Kireçtaşı (CaCO~3~) yaklaşık 900 °C'de pişirilerek CO~2~ uzaklaştırılır ve **sönmemiş kireç** (CaO) elde edilir:
+
+$$
+\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2
+$$
+
+Bileşimine göre yüksek kalsiyumlu (≥ %90 CaO), kalsiyumlu (> %75 CaO), magnezyumlu (> %20 MgO) ve dolomitik (> %25 MgO) olarak sınıflandırılır.
+
+İnşaatta kullanılmadan önce sönmemiş kirecin suyla **söndürülmesi (slaking)** gerekir:
+
+$$
+\text{CaO} + \text{H}_2\text{O} \rightarrow \text{Ca(OH)}_2 + \text{Isı}
+$$
+
+Saf CaO'nun tamamen sönmesi için ağırlıkça **%32.1** su gerekir ve bu sırada hacmi **2.5–3 kat** artar. Söndürülen kireç hamuru havayla temasını kesmek için üzeri kumla örtülerek 2–3 hafta dinlendirilir; iyi sönmemiş CaO parçacıkları kalırsa sonradan havadaki nemi çekip genleşerek **patlamalara** yol açar. Sönmüş kirecin özgül ağırlığı 2.1–2.4, gevşek birim ağırlığı $\approx 560$ kg/m^3^'tür.
+
+Kireç harcı yavaş priz alır; sertleşmesi havadaki CO~2~ ile gerçekleşen **karbonatlaşma** tepkimesine dayanır:
+
+$$
+\text{Ca(OH)}_2 + \text{CO}_2 \rightarrow \text{CaCO}_3 + \text{H}_2\text{O}
+$$
+
+Havadaki nem yüksek ve CO~2~ düşükse priz süresi uzar; yüksek kalsiyumlu kireçler magnezyumlu olanlara göre daha hızlı priz alır. Suda kısmen çözünür ve gözenekli olduğundan nemli dış cephelerde dayanıklılığı artırmak için genellikle bir miktar Portland çimentosu ile karıştırılır. **Hidrolik kireç** ise killi kireçtaşının $\approx 1000$ °C'de pişirilmesiyle elde edilir; bünyesindeki serbest CaO'nun yanı sıra kalsiyum silikatlar suyla tepkimeye girerek **kalsiyum-silikat-hidrat (C-S-H)** oluşturur ve su altında sertleşme özelliği kazandırır.
+
+### 6.3. Puzolanlar (Mineral Katkılar)
+
+**Puzolan**, kendi başına bağlayıcı özelliği hiç olmayan veya çok az olan, ancak ince öğütülmüş halde ve nem varlığında kalsiyum hidroksit (Ca(OH)~2~) ile tepkimeye girerek hidrolik bağlayıcı bileşikler oluşturan silisli veya silisli-alüminli malzemedir:
+
+$$
+\text{Ca(OH)}_2 + \text{SiO}_2 + \text{H}_2\text{O} \rightarrow \text{C-S-H}
+$$
+
+Puzolanlar **doğal** (volkanik kül \[< 2 mm\], volkanik tüf, pomza, %94'e kadar SiO~2~ içerebilen diyatomit) ve **yapay** (termik santral atığı **uçucu kül**, **silis dumanı** \[%85–98 SiO~2~\], **granüle yüksek fırın cürufu - GBFS**, pirinç kabuğu külü, kalsine kil/şeyl) olarak ikiye ayrılır. ASTM C618 ve TS 25'e göre doğal puzolanlar ile **F sınıfı uçucu külde** (bitümlü kömürden) $\text{SiO}_2 + \text{Al}_2\text{O}_3 + \text{Fe}_2\text{O}_3$ > %70 olmalıdır; linyitten elde edilen **C sınıfı uçucu külde** ise bu toplam > %50 ve CaO > %10'dur (yüksek CaO içeriği nedeniyle C sınıfı uçucu kül ve GBFS kendi kendine bağlayıcılık gösterir).
+
+| Bileşen (%) | F Sınıfı Uçucu Kül | C Sınıfı Uçucu Kül | GBFS (Cüruf) | Silis Dumanı | Kalsine Kil | Volkanik Tüf |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **SiO~2~** | 52 | 35 | 35 | 90 | 58 | 53 |
+| **Al~2~O~3~** | 23 | 18 | 12 | 0.4 | 29 | 43 |
+| **Fe~2~O~3~** | 11 | 6 | 1 | 0.4 | 4 | 0.5 |
+| **CaO** | 5 | 21 | 40 | 1.6 | 1 | 0.1 |
+
+Puzolanik aktivite üç faktöre bağlıdır: $\text{SiO}_2 + \text{Al}_2\text{O}_3 + \text{Fe}_2\text{O}_3$ miktarı, yapının **amorf (camsı) olma derecesi** ve tane **inceliği**. Performans, **Dayanım Aktivite İndeksi (SAI)** ile ölçülür ve 7 veya 28 günlük dayanımın kontrol numunesinin en az **%75**'ine ulaşması beklenir. Günümüzde puzolanlar ya klinkerle birlikte öğütülerek **katkılı çimento**da ya da betonda çimentonun hidratasyonundan açığa çıkan serbest Ca(OH)~2~'yi ek C-S-H jellerine dönüştürmek için kullanılır.

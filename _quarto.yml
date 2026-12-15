@@ -41,6 +41,8 @@ website:
         menu:
           - text: "Genel Bakış"
             href: malzeme-bilimi.qmd
+          - text: "Kısaca Malzeme Bilimi"
+            href: malzeme-bilimi/kisaca-malzeme-bilimi.qmd
           - text: "Beton Teknolojisi"
             href: malzeme-bilimi/beton-teknolojisi.qmd
       - text: "Özgeçmiş"

@@ -18,6 +18,7 @@ REQUIRED = [
     "statik-analiz/betonarme-tasiyici-sistem-analizi.html",
     "statik-analiz/autocad-rehberi.html",
     "malzeme-bilimi.html",
+    "malzeme-bilimi/kisaca-malzeme-bilimi.html",
     "malzeme-bilimi/beton-teknolojisi.html",
     "assets/yolo-arac-tespiti.mp4",
     "assets/yolo-arac-tespiti-poster.jpg",

@@ -2,6 +2,7 @@
 title: "Altı Katlı Betonarme Yapı Analizi"
 subtitle: "SAP2000 ile sayısal modelleme ve betonarme eleman tasarımı"
 author: "Berke Ediz"
+date: 2026-12-08
 description: "Altı katlı betonarme yapı projesinin SAP2000 modeli, yük kombinasyonları, deprem etkileri ve taşıyıcı eleman tasarımı."
 image: "assets/sap2000-model-3d.png"
 categories:

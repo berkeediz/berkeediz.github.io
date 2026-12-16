@@ -11,4 +11,20 @@ listing:
   sort-ui: false
 ---
 
+::: {.eshot-spotlight}
+<p class="eyebrow">CANLI PROJE · ULAŞTIRMA MÜHENDİSLİĞİ</p>
+
+### Trafik destekli otobüs varış süresi tahmini
+
+**Problem:** Sabit GTFS tarife süreleri anlık trafiği yansıtmaz; canlı GPS akışı ise hatalı ve tekrar eden kayıtlar içerir.
+
+**Yöntem:** Araç konumlarının güzergâha doğrusal referanslanması, güzergâha kilitli canlı trafik rotalaması ve zirve saat ile aktarma ağırlıklı duraklama süresi (*dwell time*) modeli.
+
+**Özellikler:** Canlı dikey durak şeması, otobüs kümelenmesi (*bus bunching*) uyarısı ve duraktan geçen diğer hatlar.
+
+::: {.eshot-actions}
+[Canlı Haritayı Aç →](eshot/){.eshot-primary}
+:::
+:::
+
 Bu bölümde ulaştırma mühendisliği alanındaki çalışmalarımı, saha gözlemlerimi ve teknik notlarımı paylaşıyorum. Trafik akımı, karayolu üstyapısı, yol güvenliği ve ulaşım planlaması gibi konulara ilişkin yeni içerikler eklendikçe burada listelenecektir.

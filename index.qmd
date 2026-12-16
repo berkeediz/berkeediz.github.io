@@ -40,6 +40,22 @@ listing:
 :::
 :::
 
+::: {.eshot-spotlight}
+<p class="eyebrow">CANLI UYGULAMA · İZMİR TOPLU TAŞIMA</p>
+
+### İzmir Canlı ESHOT Takip
+
+Otobüsleri harita üzerinde canlı izleyin, trafik destekli tahmini varış sürelerini görün.
+
+<p class="eshot-metrics">439 ESHOT Hattı · 11.894 Durak · Canlı Trafik + Duraklama ETA · PWA</p>
+
+::: {.eshot-actions}
+[Canlı Haritayı Aç →](eshot/){.eshot-primary}
+[Örnek: 330 Hattı](eshot/?hat=330)
+[Örnek: 800 Hattı](eshot/?hat=800)
+:::
+:::
+
 ## Son Yayınlanan Yazılar
 
 ::: {#son-yazilar}

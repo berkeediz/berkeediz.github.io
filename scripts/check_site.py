@@ -28,6 +28,11 @@ REQUIRED = [
     "assets/lane-closure-observation.mp4",
     "statik-analiz/assets/Berke_Ediz_Betonarme_Proje_Raporu.pdf",
     "statik-analiz/assets/Yuk_Kombinasyonlari.xlsx",
+    "eshot/index.html",
+    "eshot/manifest.json",
+    "eshot/icon.svg",
+    "eshot/data/routes_index.json",
+    "eshot/data/stop_routes.json",
     "robots.txt",
     "sitemap.xml",
 ]

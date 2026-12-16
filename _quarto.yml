@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - "eshot/**"
 
 website:
   title: "Berke Ediz | Mühendislik Portfolyosu"
@@ -14,6 +16,7 @@ website:
     foreground: dark
     pinned: true
     collapse: true
+    collapse-below: xl
     left:
       - text: "Ana Sayfa"
         href: index.qmd
@@ -54,6 +57,8 @@ website:
       - text: "Özgeçmiş"
         href: cv.qmd
     right:
+      - text: "Canlı ESHOT"
+        href: eshot/index.html
       - icon: github
         href: https://github.com/berkeediz
         target: _blank

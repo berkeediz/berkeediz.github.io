@@ -253,6 +253,7 @@
     .eta-item:last-child { margin-bottom: 0; }
     .eta-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .eta-bus-id { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink-primary); }
+    .eta-stale { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--amber); }
     .eta-bus-dist { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
     .eta-time-box { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .eta-val { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -0.02em; }
@@ -561,11 +562,24 @@
     const TRAFFIC_CACHE_MS = 45000;
     const FAV_STORAGE_KEY = "eshot_fav_routes_v1";
 
-    const HUB_KEYWORDS = [
-      "metro", "izban", "iskele", "aktarma", "garaj", "hastane", "üniversite",
-      "kampüs", "meydan", "otogar", "konak", "bornova", "bostanlı", "halkapınar",
-      "şirinyer", "fahrettin altay", "üçyol", "üçkuyular", "alsancak"
-    ];
+    // Model katsayıları (henüz sahada kalibre edilmedi)
+    const MODEL = {
+      dwellSec: { hub: { peak: 28, off: 18 }, stop: { peak: 16, off: 10 } },
+      fallbackKmh: { peak: 18, off: 26 },
+      tomtomFactor: { bus: 1.04, car: 1.12 },
+      hubMinRoutes: 6,           // duraktan en az bu kadar hat geçiyorsa aktarma durağı
+      staleSec: 180,             // bu süre kımıldamayan araç "sabit" işaretlenir
+      ghostSec: 900,             // bu süre kımıldamayan araç tahminden çıkar
+      terminalM: 150,            // uç duraklarda sabit bekleyen araç henüz seferde sayılmaz
+      bunchRatio: 0.25,          // varış aralığı / planlı sefer aralığı
+      bunchMaxMin: 5
+    };
+
+    // Tam gün resmi tatiller (her yıl güncellenmeli; arife günleri dahil değil)
+    const HOLIDAYS = new Set([
+      "2027-01-01", "2027-03-09", "2027-03-10", "2027-03-11", "2027-04-23", "2027-05-01",
+      "2027-05-16", "2027-05-17", "2027-05-18", "2027-05-19", "2027-07-15", "2027-08-30", "2027-10-29"
+    ]);
 
     // ====== HARİTA ======
     const map = L.map("map", { zoomControl: false }).setView([38.435, 27.145], 12);
@@ -923,16 +937,43 @@
       return pts;
     }
 
+    function isHoliday(date) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return HOLIDAYS.has(`${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`);
+    }
+
+    // Resmi tatilde Pazar tarifesi varsayılır
+    function scheduleFor(sched, date) {
+      const d = date.getDay();
+      const key = isHoliday(date) || d === 0 ? "sun" : d === 6 ? "sat" : "wd";
+      return sched[key] || sched.wd || [];
+    }
+
+    // Şu anki saat dilimindeki planlı sefer aralığı (dk)
+    function getPlannedHeadwayMin(sched, now = new Date()) {
+      if (!sched) return null;
+      const mins = [...new Set(scheduleFor(sched, now))]
+        .map((t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)))
+        .sort((a, b) => a - b);
+      if (mins.length < 2) return null;
+      const cur = now.getHours() * 60 + now.getMinutes();
+      let i = mins.findIndex((m) => m > cur);
+      if (i === -1) i = mins.length - 1;
+      i = Math.max(1, i);
+      return mins[i] - mins[i - 1];
+    }
+
     function getNextPlannedDeparture(sched) {
       if (!sched) return null;
       const now = new Date();
-      const dayKey = (d) => (d === 0 ? "sun" : d === 6 ? "sat" : "wd");
-      const todayList = sched[dayKey(now.getDay())] || sched.wd || [];
+      const todayList = scheduleFor(sched, now);
       const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const nextToday = todayList.find((t) => t > hhmm);
       if (nextToday) return { time: nextToday, tomorrow: false };
 
-      const tomorrowList = sched[dayKey((now.getDay() + 1) % 7)] || sched.wd || [];
+      const tomorrow = new Date(now);
+      tomorrow.setDate(now.getDate() + 1);
+      const tomorrowList = scheduleFor(sched, tomorrow);
       if (tomorrowList.length) return { time: tomorrowList[0], tomorrow: true };
       return null;
     }
@@ -951,12 +992,20 @@
       const now = new Date();
       const day = now.getDay();
       const h = now.getHours() + now.getMinutes() / 60;
-      return day >= 1 && day <= 5 && ((h >= 7.25 && h <= 9.75) || (h >= 16.75 && h <= 19.75));
+      return !isHoliday(now) && day >= 1 && day <= 5 && ((h >= 7.25 && h <= 9.75) || (h >= 16.75 && h <= 19.75));
     }
 
-    function isHubStop(name) {
-      const lower = String(name).toLocaleLowerCase("tr-TR");
-      return HUB_KEYWORDS.some((kw) => lower.includes(kw));
+    function isHubStop(stopId) {
+      const list = stopRoutesMap[String(stopId)] || [];
+      return new Set(list.map((e) => e.split(":")[0])).size >= MODEL.hubMinRoutes;
+    }
+
+    // Uzun süredir sabit ya da uç durakta bekleyen araçlar tahmine girmez
+    function isOutOfService(bus) {
+      if (bus.staleSec >= MODEL.ghostSec) return true;
+      if (!bus.isStale) return false;
+      const total = shapeCumDist[shapeCumDist.length - 1] || 0;
+      return bus.distM < MODEL.terminalM || bus.distM > total - MODEL.terminalM;
     }
 
     function formatDist(m) {
@@ -1180,7 +1229,7 @@
 
       const busesBeforeStop = new Map();
       for (const b of latestActiveBuses) {
-        if (b.isStale) continue;
+        if (isOutOfService(b)) continue;
         let targetIdx = stops.length - 1;
         for (let i = 0; i < stopDistList.length; i++) {
           if (stopDistList[i] >= b.distM - 30) { targetIdx = i; break; }
@@ -1199,7 +1248,7 @@
 
       stops.forEach((s, idx) => {
         for (const b of busesBeforeStop.get(idx) || []) {
-          const sp = b.speedKmh ? `${Math.round(b.speedKmh)} km/sa` : "Canlı";
+          const sp = b.isStale ? "Sabit" : b.speedKmh ? `${Math.round(b.speedKmh)} km/sa` : "Canlı";
           html += `
             <div class="tl-bus-gap" data-bus-lat="${b.lat}" data-bus-lon="${b.lon}">
               <div class="tl-bus-dot">
@@ -1405,7 +1454,7 @@
 
           busMemory.set(bus.id, { lat: bus.lat, lon: bus.lon, lastMoved, history: hist, speedKmh });
           const staleSec = Math.round((now - lastMoved) / 1000);
-          const isStale = staleSec >= 180;
+          const isStale = staleSec >= MODEL.staleSec;
           const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
 
           latestActiveBuses.push({ ...bus, speedKmh, staleSec, isStale, bearing });
@@ -1488,7 +1537,8 @@
       for (let i = 0; i < stopIdx; i++) {
         if (stopDistList[i] > busDistM + 40 && stopDistList[i] < stopDistList[stopIdx] - 40) {
           count++;
-          totalDwellSec += isHubStop(stops[i][1]) ? (peak ? 28 : 18) : (peak ? 16 : 10);
+          const dwellCfg = isHubStop(stops[i][0]) ? MODEL.dwellSec.hub : MODEL.dwellSec.stop;
+          totalDwellSec += peak ? dwellCfg.peak : dwellCfg.off;
         }
       }
       return { totalDwellSec, count };
@@ -1525,7 +1575,7 @@
       const otherRoutesHtml = renderOtherRoutesHtml(stopId);
 
       const approaching = latestActiveBuses
-        .filter((b) => !b.isStale && b.distM <= stopDistM + 60)
+        .filter((b) => !isOutOfService(b) && b.distM <= stopDistM + 60)
         .map((b) => ({ ...b, remM: Math.max(0, stopDistM - b.distM) }))
         .sort((a, b) => a.remM - b.remM);
 
@@ -1563,10 +1613,10 @@
         `;
       }
 
-      const movingSpeeds = latestActiveBuses.map((b) => b.speedKmh).filter((v) => v && v >= 5);
+      const movingSpeeds = latestActiveBuses.filter((b) => !b.isStale).map((b) => b.speedKmh).filter((v) => v && v >= 5);
       const corridorSpeedKmh = movingSpeeds.length ? movingSpeeds.reduce((a, b) => a + b, 0) / movingSpeeds.length : null;
       const peak = isPeakHour();
-      const fallbackBaseKmh = peak ? 18 : 26;
+      const fallbackBaseKmh = peak ? MODEL.fallbackKmh.peak : MODEL.fallbackKmh.off;
 
       const results = await Promise.all(
         approaching.slice(0, 3).map(async (b, idx) => {
@@ -1578,14 +1628,14 @@
 
           let totalSec, baseDriveSec, delaySec, mode;
           if (tt.enabled && tt.travelTimeSec !== null) {
-            const factor = tt.vehicleMode === "bus" ? 1.04 : 1.12;
+            const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
             const liveDriveSec = tt.travelTimeSec * factor;
             delaySec = Math.max(0, (tt.trafficDelaySec || 0) * factor);
             baseDriveSec = tt.noTrafficSec ? tt.noTrafficSec * factor : Math.max(0, liveDriveSec - delaySec);
             totalSec = liveDriveSec + dwell.totalDwellSec;
             mode = "live";
           } else {
-            const effSpeedKmh = b.speedKmh
+            const effSpeedKmh = b.speedKmh && !b.isStale
               ? b.speedKmh * 0.65 + (corridorSpeedKmh || fallbackBaseKmh) * 0.35
               : (corridorSpeedKmh || fallbackBaseKmh);
             baseDriveSec = b.remM / (effSpeedKmh / 3.6);
@@ -1629,11 +1679,17 @@
       }
 
       let warnHtml = "";
-      if (results.length >= 2 && results[1].etaMin - results[0].etaMin <= 2) {
+      const headwayMin = getPlannedHeadwayMin(dirData.sched);
+      const bunchLimitMin = headwayMin
+        ? Math.min(MODEL.bunchMaxMin, Math.max(1, headwayMin * MODEL.bunchRatio))
+        : 2;
+      if (results.length >= 2 && !results[0].isStale && !results[1].isStale &&
+          (results[1].etaSec - results[0].etaSec) / 60 <= bunchLimitMin) {
+        const planned = headwayMin ? `, planlı aralık ~${headwayMin} dk` : "";
         warnHtml = `
           <div class="bunch-banner">
             <svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>Otobüs yığılması: İlk iki araç peş peşe (${results[0].etaMin} ve ${results[1].etaMin} dk)</span>
+            <span>Otobüs yığılması: İlk iki araç peş peşe (${results[0].etaMin} ve ${results[1].etaMin} dk${planned})</span>
           </div>
         `;
       }
@@ -1671,6 +1727,7 @@
                     <div class="eta-arr">${clockStr}</div>
                   </div>
                 </div>
+                ${r.isStale ? `<div class="eta-stale">${Math.round(r.staleSec / 60)} dk'dır aynı konumda · tahmin belirsiz</div>` : ""}
                 <div class="time-bar">
                   <div class="tb-base" style="width:${pBase}%"></div>
                   <div class="tb-delay" style="width:${pDelay}%"></div>

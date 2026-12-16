@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İzmir Canlı ESHOT Takip</title>
+  <meta name="theme-color" content="#13294b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ESHOT Canlı" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg-surface: #ffffff;
+      --bg-subtle: #f6f6f4;
+      --bg-hover: #efede8;
+      --ink-primary: #111315;
+      --ink-secondary: #525866;
+      --ink-muted: #868c98;
+      --border: #e2e4e9;
+      --border-strong: #cdd0d5;
+      --crimson: #d92d20;
+      --crimson-soft: #fef3f2;
+      --navy: #13294b;
+      --navy-soft: #eef2f6;
+      --green: #0e9f6e;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      font-family: var(--font-sans); color: var(--ink-primary);
+      background: #e9ecef; -webkit-font-smoothing: antialiased;
+    }
+    #map { height: 100dvh; width: 100vw; }
+
+    .esri-tile { filter: saturate(0.75) brightness(1.03) contrast(0.95); }
+    .osm-tile  { filter: saturate(0.60) brightness(1.04) contrast(0.93); }
+
+    svg.ico {
+      width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.75;
+      stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0;
+    }
+
+    /* ====== SAĞ ÜST HARİTA ARAÇLARI ====== */
+    .map-toolbar {
+      position: fixed; top: 14px; right: 14px; z-index: 950;
+      display: flex; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .tool-group {
+      pointer-events: auto;
+      display: inline-flex; align-items: center;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 9px; box-shadow: 0 2px 10px rgba(17, 19, 21, 0.08);
+      overflow: hidden;
+    }
+    .tool-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 11px; border: none; border-right: 1px solid var(--border);
+      background: var(--bg-surface); color: var(--ink-primary);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: background 0.14s, color 0.14s;
+    }
+    .tool-btn:last-child { border-right: none; }
+    a.tool-btn { text-decoration: none; }
+    .tool-btn:hover { background: var(--bg-subtle); }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tool-btn.is-warn   { background: var(--amber-soft); color: #b45309; }
+    .tool-btn.is-ok     { background: var(--green-soft); color: #047857; }
+
+    .live-pill {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 12px; border-radius: 9px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(17, 19, 21, 0.08);
+      font-size: 12px; font-weight: 600; color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .live-pill.err { border-color: #fecaca; background: var(--crimson-soft); color: var(--crimson); }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--green);
+      box-shadow: 0 0 0 3px rgba(14, 159, 110, 0.18);
+    }
+    .pulse-dot.idle { background: var(--ink-muted); box-shadow: none; }
+
+    /* ====== SOL TRANSİT PANELİ ====== */
+    .transit-sidebar {
+      position: fixed; top: 14px; left: 14px; bottom: 14px; width: 376px;
+      z-index: 1000; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(17, 19, 21, 0.10);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .sheet-handle { display: none; }
+
+    .sidebar-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      background: var(--bg-surface); flex-shrink: 0;
+    }
+    .search-row { display: flex; align-items: center; gap: 8px; }
+
+    .route-plaque {
+      min-width: 54px; height: 38px; padding: 0 9px;
+      border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border-strong);
+      color: var(--ink-muted); font-family: var(--font-mono);
+      font-size: 14px; font-weight: 700; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: 0.15s;
+    }
+    .route-plaque.has-route { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    .search-box { position: relative; flex: 1; min-width: 0; }
+    .search-box .search-ico {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--ink-muted); pointer-events: none;
+    }
+    #routeSearch {
+      width: 100%; height: 38px; padding: 0 30px 0 32px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--ink-primary);
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
+      outline: none; transition: 0.15s;
+    }
+    #routeSearch::placeholder { color: var(--ink-muted); font-weight: 400; }
+    #routeSearch:focus { background: #fff; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.08); }
+
+    .clear-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border: none; border-radius: 6px;
+      background: transparent; color: var(--ink-muted); cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+    }
+    .clear-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+
+    .fav-toggle {
+      width: 38px; height: 38px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      color: var(--ink-secondary); cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; transition: 0.15s;
+    }
+    .fav-toggle:hover:not(:disabled) { background: var(--bg-subtle); }
+    .fav-toggle:disabled { opacity: 0.35; cursor: not-allowed; }
+    .fav-toggle.is-fav { background: var(--amber-soft); border-color: #fcd34d; color: var(--amber); }
+    .fav-toggle.is-fav svg { fill: currentColor; }
+
+    #suggestions {
+      position: absolute; top: calc(100% + 6px); left: -62px; right: -46px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 10px; max-height: 300px; overflow-y: auto;
+      display: none; box-shadow: 0 14px 32px rgba(17, 19, 21, 0.16); z-index: 1200;
+    }
+    .sug-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--bg-subtle);
+      font-size: 13px; color: var(--ink-primary);
+    }
+    .sug-item:last-child { border-bottom: none; }
+    .sug-item:hover { background: var(--bg-subtle); }
+    .sug-no {
+      min-width: 44px; padding: 2px 6px; border-radius: 5px;
+      background: var(--navy-soft); color: var(--navy);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      text-align: center; flex-shrink: 0;
+    }
+    .sug-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+
+    .fav-strip {
+      display: none; align-items: center; gap: 6px; margin-top: 9px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .fav-strip::-webkit-scrollbar { display: none; }
+    .fav-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--ink-primary);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: 0.14s;
+    }
+    .fav-tag:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+    .fav-tag.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .fav-tag .x-del { opacity: 0.55; font-family: var(--font-sans); font-size: 13px; line-height: 1; }
+    .fav-tag .x-del:hover { opacity: 1; }
+
+    /* Yön Seçici */
+    .dir-section {
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+      background: var(--bg-surface); flex-shrink: 0; display: none;
+    }
+    .dir-segment {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 3px; border-radius: 9px; background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .dir-segment.single { grid-template-columns: 1fr; }
+    .dir-tab {
+      padding: 7px 9px; border: 1px solid transparent; border-radius: 6px;
+      background: transparent; color: var(--ink-secondary);
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      text-align: left; cursor: pointer; transition: 0.14s;
+      display: flex; flex-direction: column; gap: 1px; min-width: 0;
+    }
+    .dir-tab span.dir-sub { font-size: 10px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .dir-tab span.dir-dest { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dir-tab.active {
+      background: var(--bg-surface); color: var(--ink-primary);
+      border-color: var(--border); box-shadow: 0 1px 3px rgba(17, 19, 21, 0.06);
+    }
+    .dir-tab.active span.dir-sub { color: var(--crimson); }
+
+    /* Seçili Durak ETA Çekmecesi */
+    .eta-drawer {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle); flex-shrink: 0; display: none;
+      max-height: 48%; overflow-y: auto;
+    }
+    .eta-drawer-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      margin-bottom: 9px;
+    }
+    .eta-stop-title { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.3; }
+    .eta-stop-sub { font-size: 11.5px; color: var(--navy); font-weight: 600; margin-top: 2px; }
+    .eta-close {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-surface); color: var(--ink-secondary);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .eta-close:hover { background: var(--bg-hover); color: var(--ink-primary); }
+
+    .bunch-banner {
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 9px; margin-bottom: 8px; border-radius: 7px;
+      background: var(--amber-soft); border: 1px solid #fde68a;
+      color: #92400e; font-size: 11.5px; font-weight: 600; line-height: 1.35;
+    }
+
+    .eta-item {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 11px; margin-bottom: 7px;
+    }
+    .eta-item:last-child { margin-bottom: 0; }
+    .eta-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .eta-bus-id { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink-primary); }
+    .eta-bus-dist { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+    .eta-time-box { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .eta-val { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -0.02em; }
+    .eta-val small { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-left: 2px; }
+    .eta-arr { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 3px; }
+
+    .time-bar {
+      height: 5px; width: 100%; border-radius: 3px; background: var(--bg-subtle);
+      overflow: hidden; display: flex; margin: 8px 0 6px;
+    }
+    .tb-base  { background: var(--navy); height: 100%; }
+    .tb-delay { background: var(--crimson); height: 100%; }
+    .tb-dwell { background: #94a3b8; height: 100%; }
+
+    .eta-legend {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .leg-dot { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; }
+    .leg-delay-hi { color: var(--crimson); font-weight: 700; }
+
+    /* Yükleniyor İskeleti (Skeleton) */
+    .eta-skeleton {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 11px; margin-bottom: 7px;
+    }
+    .sk-line {
+      height: 11px; border-radius: 5px; margin-bottom: 8px;
+      background: linear-gradient(90deg, #edeff2 25%, #f7f8fa 50%, #edeff2 75%);
+      background-size: 200% 100%; animation: skShimmer 1.2s infinite;
+    }
+    .sk-line:last-child { margin-bottom: 0; }
+    @keyframes skShimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Planlı Kalkış Kartı (Aktif Araç Yoksa) */
+    .sched-empty {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 11px; font-size: 12.5px; color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .sched-next {
+      margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--ink-primary); font-weight: 600;
+    }
+    .sched-time {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+      color: var(--navy); background: var(--navy-soft); padding: 2px 7px; border-radius: 5px;
+    }
+
+    /* Bu Duraktan Geçen Diğer Hatlar */
+    .other-routes {
+      margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border);
+    }
+    .other-routes-lbl {
+      font-size: 10.5px; font-weight: 700; color: var(--ink-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
+    }
+    .other-routes-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .other-chip {
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-surface); color: var(--navy);
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: 0.14s;
+    }
+    .other-chip:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    /* ====== DİKEY DURAK ŞEMASI ====== */
+    .panel-body { flex: 1; overflow-y: auto; background: var(--bg-surface); }
+
+    .welcome-state { padding: 20px 16px; }
+    .welcome-title { font-size: 14px; font-weight: 700; color: var(--ink-primary); margin-bottom: 4px; }
+    .welcome-desc { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; margin-bottom: 14px; }
+    .quick-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .quick-card {
+      padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-subtle); text-align: left; cursor: pointer; transition: 0.14s;
+    }
+    .quick-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .quick-no { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--crimson); }
+    .quick-name { font-size: 11.5px; color: var(--ink-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .timeline-header {
+      padding: 9px 14px; border-bottom: 1px solid var(--bg-subtle);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; color: var(--ink-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); z-index: 5;
+    }
+    .timeline-list { padding: 6px 0 18px; }
+
+    .tl-stop {
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 9px 14px 9px 18px; cursor: pointer; transition: background 0.12s;
+    }
+    .tl-stop:hover { background: var(--bg-subtle); }
+    .tl-stop.is-selected { background: var(--navy-soft); }
+
+    .tl-axis {
+      position: relative; width: 18px; align-self: stretch;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tl-axis::before {
+      content: ""; position: absolute; top: -9px; bottom: -9px; left: 50%;
+      width: 2px; transform: translateX(-50%); background: #cbd5e1;
+    }
+    .tl-stop:first-child .tl-axis::before { top: 50%; }
+    .tl-stop:last-child .tl-axis::before  { bottom: 50%; }
+
+    .tl-node {
+      position: relative; z-index: 2; width: 10px; height: 10px;
+      border-radius: 999px; background: #fff; border: 2.5px solid var(--navy);
+    }
+    .tl-stop.is-origin .tl-node { width: 12px; height: 12px; border-color: var(--green); background: var(--green); }
+    .tl-stop.is-dest .tl-node   { width: 11px; height: 11px; border-radius: 3px; border-color: var(--crimson); background: var(--crimson); }
+    .tl-stop.is-selected .tl-node {
+      width: 14px; height: 14px; border-width: 3px; border-color: var(--crimson);
+      background: #fff; box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.16);
+    }
+
+    .tl-info { flex: 1; min-width: 0; }
+    .tl-name {
+      font-size: 13px; font-weight: 500; color: var(--ink-primary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tl-stop.is-origin .tl-name,
+    .tl-stop.is-dest .tl-name,
+    .tl-stop.is-selected .tl-name { font-weight: 700; }
+    .tl-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+
+    .tl-bus-gap {
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 4px 14px 4px 18px; background: var(--crimson-soft);
+      border-top: 1px dashed #fecaca; border-bottom: 1px dashed #fecaca;
+      cursor: pointer;
+    }
+    .tl-bus-gap:hover { background: #fee2e2; }
+    .tl-bus-dot {
+      position: relative; z-index: 2; width: 16px; height: 16px; border-radius: 999px;
+      background: var(--crimson); color: #fff; border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(217, 45, 32, 0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tl-bus-text { font-size: 11.5px; font-weight: 700; color: var(--crimson); display: flex; align-items: center; gap: 6px; }
+    .tl-bus-speed { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: #991b1b; }
+
+    /* Yön Oklu Otobüs İkonu (Numara dik kalır, ok gidiş açısına döner) */
+    .bus-wrap {
+      position: relative; width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bus-arrow-ring {
+      position: absolute; inset: 0; pointer-events: none;
+      transition: transform 0.6s ease;
+    }
+    .bus-arrow {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 9px solid var(--crimson);
+      filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.95));
+    }
+    .bus-wrap.stale .bus-arrow { border-bottom-color: #64748b; }
+    .bus-marker {
+      position: relative; z-index: 2;
+      min-width: 32px; height: 24px; padding: 0 6px;
+      background: var(--crimson); color: #fff;
+      font-family: var(--font-mono); font-weight: 700; font-size: 11px;
+      border: 2px solid #fff; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(17, 19, 21, 0.30);
+    }
+    .bus-wrap.stale .bus-marker { background: #64748b; }
+
+    .user-dot {
+      width: 15px; height: 15px; border-radius: 999px;
+      background: var(--navy); border: 3px solid #fff;
+      box-shadow: 0 0 0 5px rgba(19, 41, 75, 0.22);
+    }
+
+    .leaflet-bottom.leaflet-right { margin-bottom: 12px; margin-right: 8px; }
+
+    /* ====== MOBİL ALT ÇEKMECE ====== */
+    @media (max-width: 768px) {
+      .map-toolbar { top: 10px; left: 10px; right: 10px; justify-content: space-between; flex-wrap: wrap; }
+      .tool-btn span.lbl { display: none; }
+      .tool-btn { padding: 8px 10px; }
+      .live-pill { font-size: 11.5px; padding: 7px 10px; }
+
+      .transit-sidebar {
+        top: auto; left: 0; right: 0; bottom: 0; width: 100%;
+        height: 48dvh; border-radius: 16px 16px 0 0;
+        border-left: none; border-right: none; border-bottom: none;
+        box-shadow: 0 -8px 28px rgba(17, 19, 21, 0.14);
+        transition: height 0.22s ease;
+      }
+      .transit-sidebar.sheet-min { height: 118px; }
+      .transit-sidebar.sheet-max { height: 78dvh; }
+
+      .sheet-handle {
+        display: flex; align-items: center; justify-content: center;
+        padding: 7px 0 2px; cursor: pointer; flex-shrink: 0;
+      }
+      .sheet-handle::before {
+        content: ""; width: 36px; height: 4px; border-radius: 999px; background: var(--border-strong);
+      }
+      #suggestions { left: 0; right: 0; max-height: 220px; }
+      .leaflet-bottom.leaflet-right { bottom: 49dvh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="map-toolbar">
+    <div id="statusPill" class="live-pill">
+      <span id="pulseDot" class="pulse-dot idle"></span>
+      <span id="statusText">Hat seçin</span>
+    </div>
+    <div class="tool-group">
+      <button id="locateBtn" class="tool-btn" title="Konumuma en yakın durağı seç">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+        <span class="lbl">En Yakın Durak</span>
+      </button>
+      <button id="trafficToggle" class="tool-btn is-warn" title="Trafik görünümü: Yoğunluk / Tümü / Kapalı">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+        <span id="trafficLbl" class="lbl">Yoğunluk</span>
+      </button>
+      <button id="baseToggle" class="tool-btn" title="Harita altlığını değiştir">
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span id="baseLbl" class="lbl">Sade Harita</span>
+      </button>
+      <a class="tool-btn" href="../" title="Siteye Dön" aria-label="Siteye Dön">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span class="lbl">Siteye Dön</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <aside id="sidebar" class="transit-sidebar">
+    <div id="sheetHandle" class="sheet-handle" title="Panel boyutunu değiştir"></div>
+
+    <div class="sidebar-head">
+      <div class="search-row">
+        <div id="routePlaque" class="route-plaque">—</div>
+        <div class="search-box">
+          <svg class="ico search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="routeSearch" type="text" placeholder="Hat no veya güzergâh ara..." autocomplete="off" />
+          <button id="clearSearch" class="clear-btn" title="Temizle">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <div id="suggestions"></div>
+        </div>
+        <button id="favBtn" class="fav-toggle" title="Favorilere ekle" disabled>
+          <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+      </div>
+      <div id="favStrip" class="fav-strip"></div>
+    </div>
+
+    <div id="dirSection" class="dir-section">
+      <div id="dirSegment" class="dir-segment"></div>
+    </div>
+
+    <div id="etaDrawer" class="eta-drawer">
+      <div class="eta-drawer-head">
+        <div>
+          <div id="etaTitle" class="eta-stop-title">Durak</div>
+          <div id="etaSub" class="eta-stop-sub"></div>
+        </div>
+        <button id="etaClose" class="eta-close" title="Kapat">
+          <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="etaBody"></div>
+    </div>
+
+    <div id="panelBody" class="panel-body">
+      <div class="welcome-state">
+        <div class="welcome-title">Canlı Hat ve Varış Takibi</div>
+        <div class="welcome-desc">Hat numarası veya semt adı arayın; haritadan ya da durak çizelgesinden durak seçerek canlı trafik destekli varış süresini görün.</div>
+        <div class="quick-label">Hızlı Başlangıç Hatları</div>
+        <div class="quick-grid">
+          <button class="quick-card" data-quick="330"><div class="quick-no">330</div><div class="quick-name">Bostanlı İskele - Evka 3</div></button>
+          <button class="quick-card" data-quick="800"><div class="quick-no">800</div><div class="quick-name">Menemen - Bornova Metro</div></button>
+          <button class="quick-card" data-quick="680"><div class="quick-no">680</div><div class="quick-name">Bozyaka - Lozan Meydanı</div></button>
+          <button class="quick-card" data-quick="838"><div class="quick-no">838</div><div class="quick-name">Şirinyer Aktarma - Konak</div></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // ====== AYARLAR ======
+    const WORKER_BASE = "https://eshot-proxy.berkeediz-ksk.workers.dev";
+    const REFRESH_MS = 10000;
+    const MAX_OFF_ROUTE_M = 400;
+    const INVERT_API_YON = true;
+    const TRAFFIC_CACHE_MS = 45000;
+    const FAV_STORAGE_KEY = "eshot_fav_routes_v1";
+
+    const HUB_KEYWORDS = [
+      "metro", "izban", "iskele", "aktarma", "garaj", "hastane", "üniversite",
+      "kampüs", "meydan", "otogar", "konak", "bornova", "bostanlı", "halkapınar",
+      "şirinyer", "fahrettin altay", "üçyol", "üçkuyular", "alsancak"
+    ];
+
+    // ====== HARİTA ======
+    const map = L.map("map", { zoomControl: false }).setView([38.435, 27.145], 12);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    const esriBase = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, className: "esri-tile", attribution: "Tiles &copy; Esri | Veri: İzmir BB & TomTom" }
+    ).addTo(map);
+
+    const osmBase = L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      { maxZoom: 19, className: "osm-tile", attribution: "&copy; OpenStreetMap | Veri: İzmir BB & TomTom" }
+    );
+
+    let usingEsri = true;
+    const baseBtn = document.getElementById("baseToggle");
+    const baseLbl = document.getElementById("baseLbl");
+    baseBtn.addEventListener("click", () => {
+      usingEsri = !usingEsri;
+      if (usingEsri) {
+        map.removeLayer(osmBase); esriBase.addTo(map); baseLbl.textContent = "Sade Harita";
+      } else {
+        map.removeLayer(esriBase); osmBase.addTo(map); baseLbl.textContent = "OSM Harita";
+      }
+    });
+
+    // ====== CANLI TRAFİK KATMANI (3 MOD: delay -> all -> off) ======
+    const trafficBucket = () => Math.floor(Date.now() / 120000);
+    let trafficMode = "delay";
+    let lastTrafficRefresh = Date.now();
+
+    function trafficUrl(mode) {
+      return `${WORKER_BASE}/traffic/{z}/{x}/{y}.png?mode=${mode}&b=${trafficBucket()}`;
+    }
+
+    const trafficLayer = L.tileLayer(trafficUrl("delay"), {
+      minZoom: 10, maxZoom: 19, opacity: 0.85, zIndex: 250
+    }).addTo(map);
+
+    const trafficBtn = document.getElementById("trafficToggle");
+    const trafficLbl = document.getElementById("trafficLbl");
+    trafficBtn.addEventListener("click", () => {
+      if (trafficMode === "delay") {
+        trafficMode = "all";
+        trafficLbl.textContent = "Tüm Trafik";
+        trafficBtn.className = "tool-btn is-ok";
+        trafficLayer.setUrl(trafficUrl("all"));
+        if (!map.hasLayer(trafficLayer)) trafficLayer.addTo(map);
+      } else if (trafficMode === "all") {
+        trafficMode = "off";
+        trafficLbl.textContent = "Trafik Kapalı";
+        trafficBtn.className = "tool-btn";
+        map.removeLayer(trafficLayer);
+      } else {
+        trafficMode = "delay";
+        trafficLbl.textContent = "Yoğunluk";
+        trafficBtn.className = "tool-btn is-warn";
+        trafficLayer.setUrl(trafficUrl("delay"));
+        trafficLayer.addTo(map);
+      }
+      lastTrafficRefresh = Date.now();
+    });
+
+    setInterval(() => {
+      if (!document.hidden && trafficMode !== "off") {
+        trafficLayer.setUrl(trafficUrl(trafficMode));
+        lastTrafficRefresh = Date.now();
+      }
+    }, 120000);
+
+    const routeLayer = L.layerGroup().addTo(map);
+    const approachLayer = L.layerGroup().addTo(map);
+    const stopLayer = L.layerGroup().addTo(map);
+    const selectedStopLayer = L.layerGroup().addTo(map);
+    const userLocLayer = L.layerGroup().addTo(map);
+    const busLayer = L.layerGroup().addTo(map);
+
+    // ====== DURUM ======
+    let routesIndex = [];
+    let stopRoutesMap = {};
+    let currentRoute = null;
+    let currentDir = "0";
+    let shapeCumDist = [];
+    let stopDistList = [];
+    let selectedStopIdx = null;
+    let latestActiveBuses = [];
+    let userCoords = null;
+    let pollTimer = null;
+    let abortCtrl = null;
+    let etaReqSeq = 0;
+
+    const busMemory = new Map();
+    const busMarkers = new Map(); // busId -> { marker, lat, lon, animId }
+    const trafficCache = new Map();
+
+    const sidebar = document.getElementById("sidebar");
+    const sheetHandle = document.getElementById("sheetHandle");
+    const routePlaque = document.getElementById("routePlaque");
+    const searchInput = document.getElementById("routeSearch");
+    const clearSearch = document.getElementById("clearSearch");
+    const sugBox = document.getElementById("suggestions");
+    const favBtn = document.getElementById("favBtn");
+    const favStrip = document.getElementById("favStrip");
+    const locateBtn = document.getElementById("locateBtn");
+    const dirSection = document.getElementById("dirSection");
+    const dirSegment = document.getElementById("dirSegment");
+    const etaDrawer = document.getElementById("etaDrawer");
+    const etaClose = document.getElementById("etaClose");
+    const etaTitle = document.getElementById("etaTitle");
+    const etaSub = document.getElementById("etaSub");
+    const etaBody = document.getElementById("etaBody");
+    const panelBody = document.getElementById("panelBody");
+    const statusPill = document.getElementById("statusPill");
+    const statusText = document.getElementById("statusText");
+    const pulseDot = document.getElementById("pulseDot");
+
+    // ====== PAGE VISIBILITY API (Arka Planda Durdur, Dönünce Tazele) ======
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopPolling();
+        if (currentRoute) setStatus("Duraklatıldı", "idle");
+      } else {
+        if (trafficMode !== "off" && Date.now() - lastTrafficRefresh > 120000) {
+          trafficLayer.setUrl(trafficUrl(trafficMode));
+          lastTrafficRefresh = Date.now();
+        }
+        if (currentRoute) startPolling();
+      }
+    });
+
+    function stopPolling() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (abortCtrl) { abortCtrl.abort(); abortCtrl = null; }
+    }
+
+    function clearBusMarkers() {
+      for (const entry of busMarkers.values()) {
+        if (entry.animId) cancelAnimationFrame(entry.animId);
+      }
+      busMarkers.clear();
+      busLayer.clearLayers();
+    }
+
+    // Mobil alt çekmece boyutu
+    let sheetState = 0;
+    sheetHandle.addEventListener("click", () => {
+      sheetState = (sheetState + 1) % 3;
+      sidebar.classList.toggle("sheet-max", sheetState === 1);
+      sidebar.classList.toggle("sheet-min", sheetState === 2);
+    });
+
+    function setStatus(msg, mode = "idle") {
+      statusText.textContent = msg;
+      statusPill.className = mode === "err" ? "live-pill err" : "live-pill";
+      pulseDot.className = mode === "live" ? "pulse-dot" : "pulse-dot idle";
+    }
+
+    // ====== FAVORİLER ======
+    function loadFavs() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function saveFavs(list) { try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list)); } catch {} }
+    function isFav(no) { return loadFavs().some((f) => f.no === String(no)); }
+
+    function updateFavBtn() {
+      if (!currentRoute) {
+        favBtn.disabled = true; favBtn.classList.remove("is-fav"); return;
+      }
+      favBtn.disabled = false;
+      const on = isFav(currentRoute.no);
+      favBtn.classList.toggle("is-fav", on);
+      favBtn.title = on ? "Favorilerden çıkar" : "Favorilere ekle";
+    }
+
+    function renderFavStrip() {
+      const favs = loadFavs();
+      if (!favs.length) { favStrip.style.display = "none"; return; }
+      favStrip.style.display = "flex";
+      const curNo = currentRoute ? String(currentRoute.no) : "";
+      favStrip.innerHTML = favs
+        .map((f) => `
+          <span class="fav-tag ${f.no === curNo ? "active" : ""}" data-no="${f.no}" title="${f.name || ""}">
+            <span>${f.no}</span>
+            <span class="x-del" data-del="${f.no}">&times;</span>
+          </span>
+        `).join("");
+    }
+
+    favBtn.addEventListener("click", () => {
+      if (!currentRoute) return;
+      let favs = loadFavs();
+      const no = String(currentRoute.no);
+      if (favs.some((f) => f.no === no)) favs = favs.filter((f) => f.no !== no);
+      else favs = [{ no, name: currentRoute.name }, ...favs].slice(0, 12);
+      saveFavs(favs); updateFavBtn(); renderFavStrip();
+    });
+
+    favStrip.addEventListener("click", (e) => {
+      const del = e.target.closest(".x-del");
+      if (del) {
+        e.stopPropagation();
+        saveFavs(loadFavs().filter((f) => f.no !== del.dataset.del));
+        updateFavBtn(); renderFavStrip(); return;
+      }
+      const tag = e.target.closest(".fav-tag");
+      if (tag) selectRoute(tag.dataset.no);
+    });
+    renderFavStrip();
+
+    // ====== KONUMUM & EN YAKIN DURAK ======
+    function drawUserLocation(lat, lon, accuracyM) {
+      userLocLayer.clearLayers();
+      if (accuracyM && accuracyM < 1500) {
+        L.circle([lat, lon], {
+          radius: accuracyM, color: "#13294b", weight: 1, fillColor: "#13294b", fillOpacity: 0.08
+        }).addTo(userLocLayer);
+      }
+      const dot = L.divIcon({ className: "", html: `<div class="user-dot"></div>`, iconSize: [15, 15], iconAnchor: [7.5, 7.5] });
+      L.marker([lat, lon], { icon: dot, zIndexOffset: 400 }).bindTooltip("Konumunuz").addTo(userLocLayer);
+    }
+
+    function selectNearestStopOnCurrentDir(lat, lon) {
+      const dirData = currentRoute?.dirs?.[currentDir];
+      if (!dirData || !dirData.stops.length) return;
+      let bestIdx = 0, minDist = Infinity;
+      dirData.stops.forEach((s, idx) => {
+        const d = haversineM(lat, lon, s[2], s[3]);
+        if (d < minDist) { minDist = d; bestIdx = idx; }
+      });
+      const nearest = dirData.stops[bestIdx];
+      selectStop(bestIdx, true);
+      if (minDist < 5000) {
+        map.fitBounds(L.latLngBounds([[lat, lon], [nearest[2], nearest[3]]]), { padding: [80, 80], maxZoom: 16 });
+      } else {
+        map.setView([nearest[2], nearest[3]], 15);
+      }
+    }
+
+    locateBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) return setStatus("Konum desteklenmiyor", "err");
+      if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        return setStatus("GPS için HTTPS gerekir", "err");
+      }
+      locateBtn.disabled = true;
+      setStatus("Konum alınıyor...", "idle");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          locateBtn.disabled = false;
+          const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+          userCoords = { lat, lon };
+          drawUserLocation(lat, lon, accuracy);
+          if (currentRoute) selectNearestStopOnCurrentDir(lat, lon);
+          else { map.setView([lat, lon], 15); setStatus("Konum bulundu", "idle"); }
+        },
+        (err) => {
+          locateBtn.disabled = false;
+          setStatus(err.code === 1 ? "Konum izni verilmedi" : "Konum alınamadı", "err");
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 20000 }
+      );
+    });
+
+    // ====== GEOMETRİ, AÇI VE PLANLI KALKIŞ ======
+    function haversineM(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function buildCumDist(shape) {
+      const cum = [0];
+      for (let i = 1; i < shape.length; i++) {
+        cum.push(cum[i - 1] + haversineM(shape[i - 1][0], shape[i - 1][1], shape[i][0], shape[i][1]));
+      }
+      return cum;
+    }
+
+    function projectOntoShape(lat, lon, shape, cum, minSegIdx = 0) {
+      if (!shape || shape.length < 2) return { errM: 0, distM: 0, segIdx: 0 };
+      const latScale = 111320;
+      const lonScale = 111320 * Math.cos((lat * Math.PI) / 180);
+      const px = lon * lonScale, py = lat * latScale;
+      let bestErr = Infinity, bestDist = 0, bestSeg = minSegIdx;
+
+      for (let i = minSegIdx; i < shape.length - 1; i++) {
+        const x1 = shape[i][1] * lonScale, y1 = shape[i][0] * latScale;
+        const x2 = shape[i + 1][1] * lonScale, y2 = shape[i + 1][0] * latScale;
+        const dx = x2 - x1, dy = y2 - y1;
+        const len2 = dx * dx + dy * dy;
+        let t = len2 > 0 ? ((px - x1) * dx + (py - y1) * dy) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const err = Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        if (err < bestErr) {
+          bestErr = err; bestSeg = i;
+          bestDist = cum[i] + t * (cum[i + 1] - cum[i]);
+        }
+      }
+      return { errM: bestErr, distM: bestDist, segIdx: bestSeg };
+    }
+
+    function computeStopDistances(stops, shape, cum) {
+      const res = [];
+      let prevSeg = 0, prevDist = 0;
+      for (const s of stops) {
+        let p = projectOntoShape(s[2], s[3], shape, cum, Math.max(0, prevSeg - 2));
+        if (p.errM > 150) {
+          const full = projectOntoShape(s[2], s[3], shape, cum, 0);
+          if (full.distM >= prevDist - 50) p = full;
+        }
+        const distM = Math.max(prevDist, p.distM);
+        res.push(distM);
+        prevSeg = p.segIdx; prevDist = distM;
+      }
+      return res;
+    }
+
+    function sampleShapePointAt(targetDistM, shape, cum) {
+      if (targetDistM <= 0) return shape[0];
+      for (let i = 0; i < cum.length - 1; i++) {
+        if (cum[i + 1] >= targetDistM) {
+          const segLen = cum[i + 1] - cum[i];
+          const t = segLen > 0 ? (targetDistM - cum[i]) / segLen : 0;
+          return [shape[i][0] + t * (shape[i + 1][0] - shape[i][0]), shape[i][1] + t * (shape[i + 1][1] - shape[i][1])];
+        }
+      }
+      return shape[shape.length - 1];
+    }
+
+    function computeShapeBearing(distM, shape, cum) {
+      if (!shape || shape.length < 2) return 0;
+      const total = cum[cum.length - 1] || 0;
+      const d1 = Math.max(0, Math.min(total - 20, distM));
+      const d2 = Math.min(total, d1 + 45);
+      const p1 = sampleShapePointAt(d1, shape, cum);
+      const p2 = sampleShapePointAt(d2, shape, cum);
+      const dx = (p2[1] - p1[1]) * Math.cos((p1[0] * Math.PI) / 180);
+      const dy = p2[0] - p1[0];
+      if (Math.abs(dx) < 1e-8 && Math.abs(dy) < 1e-8) return 0;
+      return ((Math.atan2(dx, dy) * 180) / Math.PI + 360) % 360;
+    }
+
+    function sliceShape(startDistM, endDistM, shape, cum) {
+      if (endDistM <= startDistM) return [];
+      const pts = [sampleShapePointAt(startDistM, shape, cum)];
+      for (let i = 0; i < cum.length; i++) {
+        if (cum[i] > startDistM && cum[i] < endDistM) pts.push(shape[i]);
+      }
+      pts.push(sampleShapePointAt(endDistM, shape, cum));
+      return pts;
+    }
+
+    function getNextPlannedDeparture(sched) {
+      if (!sched) return null;
+      const now = new Date();
+      const dayKey = (d) => (d === 0 ? "sun" : d === 6 ? "sat" : "wd");
+      const todayList = sched[dayKey(now.getDay())] || sched.wd || [];
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const nextToday = todayList.find((t) => t > hhmm);
+      if (nextToday) return { time: nextToday, tomorrow: false };
+
+      const tomorrowList = sched[dayKey((now.getDay() + 1) % 7)] || sched.wd || [];
+      if (tomorrowList.length) return { time: tomorrowList[0], tomorrow: true };
+      return null;
+    }
+
+    function parseCoord(val) {
+      if (val === null || val === undefined) return NaN;
+      return parseFloat(String(val).replace(",", "."));
+    }
+
+    function apiYonToGtfsDir(apiYon) {
+      const y = Number(apiYon);
+      return INVERT_API_YON ? (y === 1 ? "0" : "1") : String(y);
+    }
+
+    function isPeakHour() {
+      const now = new Date();
+      const day = now.getDay();
+      const h = now.getHours() + now.getMinutes() / 60;
+      return day >= 1 && day <= 5 && ((h >= 7.25 && h <= 9.75) || (h >= 16.75 && h <= 19.75));
+    }
+
+    function isHubStop(name) {
+      const lower = String(name).toLocaleLowerCase("tr-TR");
+      return HUB_KEYWORDS.some((kw) => lower.includes(kw));
+    }
+
+    function formatDist(m) {
+      return m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 10) * 10} m`;
+    }
+
+    function formatClockAfter(sec) {
+      return new Date(Date.now() + sec * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    // 1. Veri İndekslerini Yükle (routes_index + arka planda stop_routes)
+    fetch("data/stop_routes.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => { stopRoutesMap = d || {}; })
+      .catch(() => {});
+
+    fetch("data/routes_index.json")
+      .then((r) => r.json())
+      .then((data) => {
+        routesIndex = data;
+        setStatus(`${data.length} hat hazır`, "idle");
+        const params = new URLSearchParams(location.search);
+        const initialHat = params.get("hat");
+        if (initialHat) {
+          const match = data.find((r) => r.no.toLowerCase() === initialHat.trim().toLowerCase());
+          if (match) selectRoute(match.no, params.get("yon"));
+        }
+      })
+      .catch(() => setStatus("Veri indeksi yüklenemedi", "err"));
+
+    // 2. Arama Kutusu
+    function renderSuggestions(query) {
+      const q = query.trim().toLocaleLowerCase("tr-TR");
+      clearSearch.style.display = q ? "inline-flex" : "none";
+      const list = q
+        ? routesIndex.filter((r) => r.no.toLowerCase().startsWith(q) || r.name.toLocaleLowerCase("tr-TR").includes(q)).slice(0, 25)
+        : routesIndex.slice(0, 25);
+
+      sugBox.innerHTML = list
+        .map((r) => `<div class="sug-item" data-no="${r.no}"><span class="sug-no">${r.no}</span><span class="sug-name">${r.name}</span></div>`)
+        .join("");
+      sugBox.style.display = list.length ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", (e) => renderSuggestions(e.target.value));
+    searchInput.addEventListener("focus", (e) => {
+      searchInput.select();
+      renderSuggestions(currentRoute && e.target.value === currentRoute.name ? "" : e.target.value);
+    });
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = ""; clearSearch.style.display = "none"; searchInput.focus(); renderSuggestions("");
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) sugBox.style.display = "none";
+    });
+    sugBox.addEventListener("click", (e) => {
+      const item = e.target.closest(".sug-item");
+      if (!item) return;
+      sugBox.style.display = "none";
+      selectRoute(item.dataset.no);
+    });
+
+    // 3. Hat Seçimi (isteğe bağlı hedef yön ve aynı durağı koruma desteğiyle)
+    async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
+      stopPolling();
+      clearBusMarkers();
+      busMemory.clear();
+      trafficCache.clear();
+      latestActiveBuses = [];
+      selectedStopIdx = null;
+      etaDrawer.style.display = "none";
+      routeLayer.clearLayers();
+      approachLayer.clearLayers();
+      stopLayer.clearLayers();
+      selectedStopLayer.clearLayers();
+
+      setStatus(`Hat ${hatNo} yükleniyor...`, "idle");
+      try {
+        const res = await fetch(`data/routes/${encodeURIComponent(hatNo)}.json`);
+        if (!res.ok) throw new Error();
+        currentRoute = await res.json();
+      } catch {
+        setStatus(`Hat ${hatNo} bulunamadı`, "err");
+        return;
+      }
+
+      routePlaque.textContent = currentRoute.no;
+      routePlaque.classList.add("has-route");
+      searchInput.value = currentRoute.name;
+      clearSearch.style.display = "inline-flex";
+
+      const dirKeys = Object.keys(currentRoute.dirs).sort();
+      currentDir = preferredDir !== null && dirKeys.includes(String(preferredDir)) ? String(preferredDir) : (dirKeys[0] || "0");
+
+      try {
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.set("hat", currentRoute.no);
+        nextUrl.searchParams.set("yon", currentDir);
+        history.replaceState(null, "", nextUrl);
+      } catch {}
+
+      updateFavBtn();
+      renderFavStrip();
+      renderDirSegment(dirKeys);
+      drawDirection(!userCoords && !preserveStopId);
+      renderTimeline();
+
+      // Başka bir hattan bu durağa geçildiyse aynı durağı otomatik seçili tut
+      if (preserveStopId !== null) {
+        const stops = currentRoute.dirs[currentDir]?.stops || [];
+        const matchIdx = stops.findIndex((s) => Number(s[0]) === Number(preserveStopId));
+        if (matchIdx >= 0) selectStop(matchIdx, true);
+      } else if (userCoords) {
+        selectNearestStopOnCurrentDir(userCoords.lat, userCoords.lon);
+      }
+
+      startPolling();
+    }
+
+    function renderDirSegment(dirKeys) {
+      dirSection.style.display = "block";
+      dirSegment.className = dirKeys.length <= 1 ? "dir-segment single" : "dir-segment";
+      dirSegment.innerHTML = dirKeys
+        .map((d) => {
+          const info = currentRoute.dirs[d];
+          return `
+            <button class="dir-tab ${d === currentDir ? "active" : ""}" data-dir="${d}" title="${info.from} → ${info.to}">
+              <span class="dir-sub">Yön ${Number(d) + 1} · Hedef</span>
+              <span class="dir-dest">${info.to}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    dirSegment.addEventListener("click", (e) => {
+      const btn = e.target.closest(".dir-tab");
+      if (!btn || !currentRoute || btn.dataset.dir === currentDir) return;
+      currentDir = btn.dataset.dir;
+      selectedStopIdx = null;
+      etaDrawer.style.display = "none";
+      selectedStopLayer.clearLayers();
+      approachLayer.clearLayers();
+      clearBusMarkers();
+      trafficCache.clear();
+
+      try {
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.set("yon", currentDir);
+        history.replaceState(null, "", nextUrl);
+      } catch {}
+
+      renderDirSegment(Object.keys(currentRoute.dirs).sort());
+      drawDirection(false);
+      renderTimeline();
+      if (userCoords) selectNearestStopOnCurrentDir(userCoords.lat, userCoords.lon);
+      fetchLiveBuses();
+    });
+
+    etaClose.addEventListener("click", () => {
+      selectedStopIdx = null;
+      selectedStopLayer.clearLayers();
+      approachLayer.clearLayers();
+      etaDrawer.style.display = "none";
+      renderTimeline();
+    });
+
+    // Bu duraktan geçen diğer hat çipine tıklama
+    etaBody.addEventListener("click", (e) => {
+      const chip = e.target.closest(".other-chip");
+      if (!chip) return;
+      selectRoute(chip.dataset.rno, chip.dataset.dir, Number(chip.dataset.stopId));
+    });
+
+    // 4. Harita Güzergâh & Durak Çizimi
+    function drawDirection(fitBounds) {
+      routeLayer.clearLayers();
+      approachLayer.clearLayers();
+      stopLayer.clearLayers();
+      selectedStopLayer.clearLayers();
+      const dirData = currentRoute.dirs[currentDir];
+      if (!dirData) return;
+
+      shapeCumDist = buildCumDist(dirData.shape);
+      stopDistList = computeStopDistances(dirData.stops, dirData.shape, shapeCumDist);
+
+      L.polyline(dirData.shape, { color: "#13294b", weight: 6, opacity: 0.18 }).addTo(routeLayer);
+      const poly = L.polyline(dirData.shape, { color: "#13294b", weight: 3.5, opacity: 0.72 }).addTo(routeLayer);
+
+      dirData.stops.forEach((s, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === dirData.stops.length - 1;
+        L.circleMarker([s[2], s[3]], {
+          radius: isFirst || isLast ? 6 : 4,
+          color: isFirst ? "#047857" : isLast ? "#b91c1c" : "#13294b",
+          weight: 2,
+          fillColor: isFirst ? "#0e9f6e" : isLast ? "#d92d20" : "#ffffff",
+          fillOpacity: 1
+        })
+          .on("click", () => selectStop(idx, true))
+          .bindTooltip(`${idx + 1}. ${s[1]}`, { direction: "top" })
+          .addTo(stopLayer);
+      });
+
+      if (fitBounds && dirData.shape.length) {
+        const isMobile = window.innerWidth <= 768;
+        map.fitBounds(poly.getBounds(), {
+          paddingTopLeft: isMobile ? [30, 70] : [415, 60],
+          paddingBottomRight: isMobile ? [30, Math.round(window.innerHeight * 0.5)] : [40, 40]
+        });
+      }
+    }
+
+    // 5. Dikey Durak Şeması
+    function renderTimeline() {
+      const dirData = currentRoute?.dirs?.[currentDir];
+      if (!dirData) return;
+
+      const stops = dirData.stops;
+      const totalKm = (shapeCumDist[shapeCumDist.length - 1] || 0) / 1000;
+
+      const busesBeforeStop = new Map();
+      for (const b of latestActiveBuses) {
+        if (b.isStale) continue;
+        let targetIdx = stops.length - 1;
+        for (let i = 0; i < stopDistList.length; i++) {
+          if (stopDistList[i] >= b.distM - 30) { targetIdx = i; break; }
+        }
+        if (!busesBeforeStop.has(targetIdx)) busesBeforeStop.set(targetIdx, []);
+        busesBeforeStop.get(targetIdx).push(b);
+      }
+
+      let html = `
+        <div class="timeline-header">
+          <span>${stops.length} Durak · ${totalKm.toFixed(1)} km</span>
+          <span>${dirData.from}</span>
+        </div>
+        <div class="timeline-list">
+      `;
+
+      stops.forEach((s, idx) => {
+        for (const b of busesBeforeStop.get(idx) || []) {
+          const sp = b.speedKmh ? `${Math.round(b.speedKmh)} km/sa` : "Canlı";
+          html += `
+            <div class="tl-bus-gap" data-bus-lat="${b.lat}" data-bus-lon="${b.lon}">
+              <div class="tl-bus-dot">
+                <svg class="ico" style="width:10px;height:10px;stroke-width:2.2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v2m8-2v2"/></svg>
+              </div>
+              <div class="tl-bus-text">
+                <span>Araç #${b.id}</span>
+                <span class="tl-bus-speed">${sp}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const cls = [
+          "tl-stop",
+          idx === 0 ? "is-origin" : "",
+          idx === stops.length - 1 ? "is-dest" : "",
+          idx === selectedStopIdx ? "is-selected" : ""
+        ].filter(Boolean).join(" ");
+
+        const kmPos = ((stopDistList[idx] || 0) / 1000).toFixed(1);
+        html += `
+          <div class="${cls}" data-stop-idx="${idx}">
+            <div class="tl-axis"><div class="tl-node"></div></div>
+            <div class="tl-info">
+              <div class="tl-name">${s[1]}</div>
+              <div class="tl-meta">${idx + 1}. durak · ${kmPos} km</div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      panelBody.innerHTML = html;
+    }
+
+    panelBody.addEventListener("click", (e) => {
+      const qCard = e.target.closest(".quick-card");
+      if (qCard) { selectRoute(qCard.dataset.quick); return; }
+
+      const busRow = e.target.closest(".tl-bus-gap");
+      if (busRow) {
+        map.setView([Number(busRow.dataset.busLat), Number(busRow.dataset.busLon)], Math.max(map.getZoom(), 15));
+        return;
+      }
+      const stopRow = e.target.closest(".tl-stop");
+      if (stopRow) {
+        const idx = Number(stopRow.dataset.stopIdx);
+        selectStop(idx, false);
+        const s = currentRoute.dirs[currentDir].stops[idx];
+        if (s && !map.getBounds().contains([s[2], s[3]])) map.panTo([s[2], s[3]]);
+      }
+    });
+
+    function selectStop(idx, scrollIntoTimeline = false) {
+      const dirData = currentRoute?.dirs?.[currentDir];
+      if (!dirData || !dirData.stops[idx]) return;
+      selectedStopIdx = idx;
+
+      const s = dirData.stops[idx];
+      selectedStopLayer.clearLayers();
+      L.circleMarker([s[2], s[3]], {
+        radius: 12, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16
+      }).addTo(selectedStopLayer);
+      L.circleMarker([s[2], s[3]], {
+        radius: 5, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1
+      }).addTo(selectedStopLayer);
+
+      etaTitle.textContent = `${s[1]} (${idx + 1}. durak)`;
+      if (userCoords) {
+        const dWalk = haversineM(userCoords.lat, userCoords.lon, s[2], s[3]);
+        const walkMin = Math.max(1, Math.round((dWalk * 1.25) / 75));
+        etaSub.textContent = `Konumunuza ${formatDist(dWalk)} (~${walkMin} dk yürüme)`;
+      } else {
+        etaSub.textContent = "";
+      }
+
+      etaDrawer.style.display = "block";
+      renderTimeline();
+
+      if (scrollIntoTimeline) {
+        const row = panelBody.querySelector(`.tl-stop[data-stop-idx="${idx}"]`);
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      updateEtaPanel(true);
+    }
+
+    // 6. Akıcı Otobüs İkonu Güncelleme (1,1 sn Animasyon + Yön Oku)
+    function makeBusIcon(routeNo, bearingDeg, isStale) {
+      return L.divIcon({
+        className: "",
+        html: `
+          <div class="bus-wrap ${isStale ? "stale" : ""}">
+            <div class="bus-arrow-ring" style="transform: rotate(${Math.round(bearingDeg)}deg)">
+              <div class="bus-arrow"></div>
+            </div>
+            <div class="bus-marker">${routeNo}</div>
+          </div>
+        `,
+        iconSize: [48, 48],
+        iconAnchor: [24, 24]
+      });
+    }
+
+    function animateMarker(entry, toLat, toLon, durationMs = 1100) {
+      if (entry.animId) cancelAnimationFrame(entry.animId);
+      const fromLat = entry.lat;
+      const fromLon = entry.lon;
+      const jumpM = haversineM(fromLat, fromLon, toLat, toLon);
+
+      if (jumpM < 2 || jumpM > 2000) {
+        entry.lat = toLat; entry.lon = toLon;
+        entry.marker.setLatLng([toLat, toLon]);
+        return;
+      }
+
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / durationMs);
+        const ease = 1 - Math.pow(1 - p, 3); // Ease-out cubic
+        const lat = fromLat + (toLat - fromLat) * ease;
+        const lon = fromLon + (toLon - fromLon) * ease;
+        entry.lat = lat; entry.lon = lon;
+        entry.marker.setLatLng([lat, lon]);
+        if (p < 1) entry.animId = requestAnimationFrame(step);
+        else entry.animId = null;
+      }
+      entry.animId = requestAnimationFrame(step);
+    }
+
+    // 7. Canlı Otobüsleri Çek
+    function startPolling() {
+      stopPolling();
+      if (document.hidden || !currentRoute) return;
+      fetchLiveBuses();
+      pollTimer = setInterval(fetchLiveBuses, REFRESH_MS);
+    }
+
+    async function fetchLiveBuses() {
+      if (!currentRoute || document.hidden) return;
+      if (abortCtrl) abortCtrl.abort();
+      abortCtrl = new AbortController();
+
+      const dirData = currentRoute.dirs[currentDir];
+      const hasMultipleDirs = Object.keys(currentRoute.dirs).length > 1;
+
+      try {
+        const res = await fetch(`${WORKER_BASE}/?hat=${encodeURIComponent(currentRoute.no)}`, {
+          signal: abortCtrl.signal
+        });
+        const json = await res.json();
+        if (json.HataVarMi) throw new Error(json.HataMesaj || "API hatası");
+
+        const raw = json.HatOtobusKonumlari || [];
+        const bestByBusId = new Map();
+
+        for (const item of raw) {
+          const lat = parseCoord(item.KoorX);
+          const lon = parseCoord(item.KoorY);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 37.8 || lat > 39.5 || lon < 26.2 || lon > 28.5) continue;
+          if (hasMultipleDirs && apiYonToGtfsDir(item.Yon) !== currentDir) continue;
+
+          const proj = projectOntoShape(lat, lon, dirData.shape, shapeCumDist, 0);
+          if (proj.errM > MAX_OFF_ROUTE_M) continue;
+
+          const prev = bestByBusId.get(item.OtobusId);
+          if (!prev || proj.errM < prev.errM) {
+            bestByBusId.set(item.OtobusId, {
+              id: item.OtobusId, lat, lon, errM: proj.errM, distM: proj.distM, yon: item.Yon
+            });
+          }
+        }
+
+        // Artık aktif olmayan eski marker'ları kaldır
+        for (const [id, entry] of busMarkers.entries()) {
+          if (!bestByBusId.has(id)) {
+            if (entry.animId) cancelAnimationFrame(entry.animId);
+            busLayer.removeLayer(entry.marker);
+            busMarkers.delete(id);
+          }
+        }
+
+        const now = Date.now();
+        latestActiveBuses = [];
+
+        for (const bus of bestByBusId.values()) {
+          const mem = busMemory.get(bus.id) || { lat: bus.lat, lon: bus.lon, lastMoved: now, history: [], speedKmh: null };
+          const moved = Math.abs(mem.lat - bus.lat) >= 0.00005 || Math.abs(mem.lon - bus.lon) >= 0.00005;
+          const lastMoved = moved ? now : mem.lastMoved;
+
+          const hist = mem.history.filter((h) => now - h.t <= 120000);
+          hist.push({ t: now, distM: bus.distM });
+
+          let speedKmh = mem.speedKmh;
+          if (hist.length >= 2) {
+            const dtSec = (now - hist[0].t) / 1000;
+            const dDist = bus.distM - hist[0].distM;
+            if (dtSec >= 18 && dDist >= 20) {
+              const v = (dDist / dtSec) * 3.6;
+              if (v >= 4 && v <= 75) speedKmh = speedKmh ? speedKmh * 0.4 + v * 0.6 : v;
+            }
+          }
+
+          busMemory.set(bus.id, { lat: bus.lat, lon: bus.lon, lastMoved, history: hist, speedKmh });
+          const staleSec = Math.round((now - lastMoved) / 1000);
+          const isStale = staleSec >= 180;
+          const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
+
+          latestActiveBuses.push({ ...bus, speedKmh, staleSec, isStale, bearing });
+
+          const speedText = speedKmh ? `${Math.round(speedKmh)} km/sa` : "Ölçülüyor";
+          const popupHtml =
+            `<b>Hat ${currentRoute.no}</b> · Araç #${bus.id}<br>` +
+            `Hız: <b>${speedText}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
+            (isStale ? `<br>${Math.round(staleSec / 60)} dk'dır sabit` : "");
+
+          const icon = makeBusIcon(currentRoute.no, bearing, isStale);
+
+          if (busMarkers.has(bus.id)) {
+            const entry = busMarkers.get(bus.id);
+            entry.marker.setIcon(icon);
+            entry.marker.setPopupContent(popupHtml);
+            animateMarker(entry, bus.lat, bus.lon, 1100);
+          } else {
+            const marker = L.marker([bus.lat, bus.lon], { icon, zIndexOffset: 500 })
+              .bindPopup(popupHtml)
+              .addTo(busLayer);
+            busMarkers.set(bus.id, { marker, lat: bus.lat, lon: bus.lon, animId: null });
+          }
+        }
+
+        const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        setStatus(`${bestByBusId.size} araç · ${timeStr}`, "live");
+
+        renderTimeline();
+        if (selectedStopIdx !== null) updateEtaPanel(false);
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        setStatus("Bağlantı hatası", "err");
+      }
+    }
+
+    // 8. Şerit Kilitli TomTom Canlı Trafik & Dwell Time ETA
+    function hasFreshTrafficCache(busId, stopIdx, busDistM) {
+      const cached = trafficCache.get(`${currentRoute.no}_${currentDir}_${busId}_${stopIdx}`);
+      return Boolean(cached && Date.now() - cached.ts < TRAFFIC_CACHE_MS && Math.abs(cached.distM - busDistM) < 250);
+    }
+
+    async function getRouteLockedTraffic(bus, stopIdx, stopDistM) {
+      const dirData = currentRoute.dirs[currentDir];
+      const cacheKey = `${currentRoute.no}_${currentDir}_${bus.id}_${stopIdx}`;
+      const cached = trafficCache.get(cacheKey);
+      const now = Date.now();
+      if (cached && now - cached.ts < TRAFFIC_CACHE_MS && Math.abs(cached.distM - bus.distM) < 250) {
+        return cached.data;
+      }
+
+      const remM = stopDistM - bus.distM;
+      const startPt = sampleShapePointAt(bus.distM, dirData.shape, shapeCumDist);
+      const endPt = sampleShapePointAt(stopDistM, dirData.shape, shapeCumDist);
+
+      const wpCount = Math.min(10, Math.max(0, Math.floor(remM / 700) - 1));
+      const pts = [startPt];
+      for (let k = 1; k <= wpCount; k++) {
+        pts.push(sampleShapePointAt(bus.distM + (remM * k) / (wpCount + 1), dirData.shape, shapeCumDist));
+      }
+      pts.push(endPt);
+
+      const routeParam = pts.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(":");
+      try {
+        const res = await fetch(`${WORKER_BASE}/?route=${encodeURIComponent(routeParam)}`);
+        const data = await res.json();
+        if (data.enabled && data.lengthM && remM > 300) {
+          const ratio = data.lengthM / remM;
+          if (ratio > 1.35 || ratio < 0.7) data.enabled = false;
+        }
+        trafficCache.set(cacheKey, { ts: now, distM: bus.distM, data });
+        return data;
+      } catch {
+        return { enabled: false };
+      }
+    }
+
+    function computeWeightedDwell(busDistM, stopIdx, stops, peak) {
+      let totalDwellSec = 0, count = 0;
+      for (let i = 0; i < stopIdx; i++) {
+        if (stopDistList[i] > busDistM + 40 && stopDistList[i] < stopDistList[stopIdx] - 40) {
+          count++;
+          totalDwellSec += isHubStop(stops[i][1]) ? (peak ? 28 : 18) : (peak ? 16 : 10);
+        }
+      }
+      return { totalDwellSec, count };
+    }
+
+    function renderOtherRoutesHtml(stopId) {
+      const list = stopRoutesMap[String(stopId)] || [];
+      const others = list
+        .map((entry) => {
+          const [rno, dir] = entry.split(":");
+          return { rno, dir };
+        })
+        .filter((x) => x.rno !== String(currentRoute.no));
+
+      if (!others.length) return "";
+      return `
+        <div class="other-routes">
+          <div class="other-routes-lbl">Bu duraktan geçen diğer hatlar (${others.length})</div>
+          <div class="other-routes-list">
+            ${others.map((o) => `<button class="other-chip" data-rno="${o.rno}" data-dir="${o.dir}" data-stop-id="${stopId}">${o.rno}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    async function updateEtaPanel(showSkeleton = false) {
+      const dirData = currentRoute?.dirs?.[currentDir];
+      if (!dirData || selectedStopIdx === null) return;
+
+      const reqSeq = ++etaReqSeq;
+      const stopInfo = dirData.stops[selectedStopIdx];
+      const stopId = stopInfo[0];
+      const stopDistM = stopDistList[selectedStopIdx];
+      const otherRoutesHtml = renderOtherRoutesHtml(stopId);
+
+      const approaching = latestActiveBuses
+        .filter((b) => !b.isStale && b.distM <= stopDistM + 60)
+        .map((b) => ({ ...b, remM: Math.max(0, stopDistM - b.distM) }))
+        .sort((a, b) => a.remM - b.remM);
+
+      approachLayer.clearLayers();
+      if (!approaching.length) {
+        const nextDep = getNextPlannedDeparture(dirData.sched);
+        const schedHtml = nextDep
+          ? `
+            <div class="sched-next">
+              <span>Sonraki planlı kalkış (${dirData.from})</span>
+              <span class="sched-time">${nextDep.tomorrow ? "Yarın " : ""}${nextDep.time}</span>
+            </div>
+          `
+          : "";
+        etaBody.innerHTML = `
+          <div class="sched-empty">
+            <div>Bu durağa yaklaşan aktif araç görünmüyor.</div>
+            ${schedHtml}
+          </div>
+          ${otherRoutesHtml}
+        `;
+        return;
+      }
+
+      // Durak yeni seçildiyse ve trafik önbellekte yoksa yükleniyor iskeleti göster
+      const needsFetch = approaching.slice(0, 2).some((b) => b.remM > 150 && !hasFreshTrafficCache(b.id, selectedStopIdx, b.distM));
+      if (showSkeleton && needsFetch) {
+        etaBody.innerHTML = `
+          <div class="eta-skeleton">
+            <div class="sk-line" style="width:45%"></div>
+            <div class="sk-line" style="width:72%"></div>
+            <div class="sk-line" style="width:92%;height:6px"></div>
+          </div>
+          ${otherRoutesHtml}
+        `;
+      }
+
+      const movingSpeeds = latestActiveBuses.map((b) => b.speedKmh).filter((v) => v && v >= 5);
+      const corridorSpeedKmh = movingSpeeds.length ? movingSpeeds.reduce((a, b) => a + b, 0) / movingSpeeds.length : null;
+      const peak = isPeakHour();
+      const fallbackBaseKmh = peak ? 18 : 26;
+
+      const results = await Promise.all(
+        approaching.slice(0, 3).map(async (b, idx) => {
+          const dwell = computeWeightedDwell(b.distM, selectedStopIdx, dirData.stops, peak);
+          let tt = { enabled: false };
+          if (idx < 2 && b.remM > 150) {
+            tt = await getRouteLockedTraffic(b, selectedStopIdx, stopDistM);
+          }
+
+          let totalSec, baseDriveSec, delaySec, mode;
+          if (tt.enabled && tt.travelTimeSec !== null) {
+            const factor = tt.vehicleMode === "bus" ? 1.04 : 1.12;
+            const liveDriveSec = tt.travelTimeSec * factor;
+            delaySec = Math.max(0, (tt.trafficDelaySec || 0) * factor);
+            baseDriveSec = tt.noTrafficSec ? tt.noTrafficSec * factor : Math.max(0, liveDriveSec - delaySec);
+            totalSec = liveDriveSec + dwell.totalDwellSec;
+            mode = "live";
+          } else {
+            const effSpeedKmh = b.speedKmh
+              ? b.speedKmh * 0.65 + (corridorSpeedKmh || fallbackBaseKmh) * 0.35
+              : (corridorSpeedKmh || fallbackBaseKmh);
+            baseDriveSec = b.remM / (effSpeedKmh / 3.6);
+            delaySec = 0;
+            totalSec = baseDriveSec + dwell.totalDwellSec;
+            mode = "probe";
+          }
+
+          return {
+            ...b,
+            dwell,
+            baseDriveSec,
+            delaySec,
+            baseDriveMin: Math.max(1, Math.round(baseDriveSec / 60)),
+            delayMin: Math.round(delaySec / 60),
+            dwellMin: Math.round(dwell.totalDwellSec / 60),
+            etaSec: totalSec,
+            etaMin: Math.max(1, Math.round(totalSec / 60)),
+            mode,
+            trafficSegments: tt.trafficSegments || []
+          };
+        })
+      );
+
+      // Kullanıcı o arada başka durak/hat seçtiyse eski sonucu ekrana basma
+      if (reqSeq !== etaReqSeq) return;
+
+      results.sort((a, b) => a.etaSec - b.etaSec);
+
+      const firstBus = results[0];
+      const closestPts = sliceShape(firstBus.distM, stopDistM, dirData.shape, shapeCumDist);
+      if (closestPts.length >= 2) {
+        L.polyline(closestPts, { color: "#0c1d36", weight: 7, opacity: 0.85 }).addTo(approachLayer);
+        L.polyline(closestPts, { color: "#2563eb", weight: 4.5, opacity: 1 }).addTo(approachLayer);
+        for (const seg of firstBus.trafficSegments) {
+          if (seg.coords && seg.coords.length >= 2) {
+            const segColor = seg.level >= 3 ? "#d92d20" : seg.level === 2 ? "#f97316" : "#f59e0b";
+            L.polyline(seg.coords, { color: segColor, weight: 4.5, opacity: 1 }).addTo(approachLayer);
+          }
+        }
+      }
+
+      let warnHtml = "";
+      if (results.length >= 2 && results[1].etaMin - results[0].etaMin <= 2) {
+        warnHtml = `
+          <div class="bunch-banner">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Otobüs yığılması: İlk iki araç peş peşe (${results[0].etaMin} ve ${results[1].etaMin} dk)</span>
+          </div>
+        `;
+      }
+
+      etaBody.innerHTML =
+        warnHtml +
+        results
+          .map((r) => {
+            const sum = Math.max(1, r.baseDriveSec + r.delaySec + r.dwell.totalDwellSec);
+            const pBase = Math.round((r.baseDriveSec / sum) * 100);
+            const pDelay = Math.round((r.delaySec / sum) * 100);
+            const pDwell = Math.max(0, 100 - pBase - pDelay);
+
+            const arrivalVal = r.remM < 120 ? "Durakta" : `${r.etaMin}<small>dk</small>`;
+            const clockStr = r.remM < 120 ? "Şimdi" : formatClockAfter(r.etaSec);
+            const stopsText = r.dwell.count === 0 ? "Sonraki durak" : `${r.dwell.count} ara durak`;
+
+            const delayText = r.mode === "live"
+              ? (r.delayMin >= 1 ? `<span class="leg-item leg-delay-hi"><span class="leg-dot" style="background:var(--crimson)"></span>Trafik +${r.delayMin} dk</span>` : `<span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span>Trafik akıcı</span>`)
+              : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Canlı araç hızı</span>`;
+
+            const dwellText = r.dwell.count === 0
+              ? ""
+              : `<span class="leg-item"><span class="leg-dot" style="background:#94a3b8"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
+
+            return `
+              <div class="eta-item">
+                <div class="eta-item-top">
+                  <div>
+                    <div class="eta-bus-id">ARAÇ #${r.id}</div>
+                    <div class="eta-bus-dist">${formatDist(r.remM)} · ${stopsText}</div>
+                  </div>
+                  <div class="eta-time-box">
+                    <div class="eta-val">${arrivalVal}</div>
+                    <div class="eta-arr">${clockStr}</div>
+                  </div>
+                </div>
+                <div class="time-bar">
+                  <div class="tb-base" style="width:${pBase}%"></div>
+                  <div class="tb-delay" style="width:${pDelay}%"></div>
+                  <div class="tb-dwell" style="width:${pDwell}%"></div>
+                </div>
+                <div class="eta-legend">
+                  <span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Yol ${r.baseDriveMin} dk</span>
+                  ${delayText}
+                  ${dwellText}
+                </div>
+              </div>
+            `;
+          })
+          .join("") +
+        otherRoutesHtml;
+    }
+  </script>
+</body>
+</html>

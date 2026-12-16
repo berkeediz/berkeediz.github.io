@@ -355,3 +355,5 @@ h1,h2,h3,h4,h5{color:var(--ink);font-weight:680;letter-spacing:-.035em;scroll-ma
   .navbar .navbar-nav .nav-link { padding-left: .5rem !important; padding-right: .5rem !important; }
   .navbar .navbar-nav a.nav-link[href*="eshot"] { margin: 0 .35rem; padding: .4rem .85rem !important; }
 }
+
+.eshot-spotlight .eshot-note p { font-size: .76rem; line-height: 1.55; color: var(--muted); margin-bottom: .8rem; }

@@ -16,6 +16,10 @@ listing:
 
 ### Trafik destekli otobüs varış süresi tahmini
 
+::: {.eshot-note}
+Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.
+:::
+
 **Problem:** Sabit GTFS tarife süreleri anlık trafiği yansıtmaz; canlı GPS akışı ise hatalı ve tekrar eden kayıtlar içerir.
 
 **Yöntem:** Araç konumlarının güzergâha doğrusal referanslanması, güzergâha kilitli canlı trafik rotalaması ve zirve saat ile aktarma ağırlıklı duraklama süresi (*dwell time*) modeli.

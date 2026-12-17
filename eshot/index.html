@@ -45,7 +45,6 @@
     }
     #map { height: 100dvh; width: 100vw; }
 
-    .esri-tile { filter: saturate(0.75) brightness(1.03) contrast(0.95); }
     .osm-tile  { filter: saturate(0.60) brightness(1.04) contrast(0.93); }
 
     svg.ico {
@@ -508,7 +507,7 @@
       </button>
       <button id="baseToggle" class="tool-btn" title="Harita altlığını değiştir">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span id="baseLbl" class="lbl">Sade Harita</span>
+        <span id="baseLbl" class="lbl">CARTO Harita</span>
       </button>
       <a class="tool-btn" href="../" title="Siteye Dön" aria-label="Siteye Dön">
         <svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -610,25 +609,35 @@
     const map = L.map("map", { zoomControl: false }).setView([38.435, 27.145], 12);
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
-    const esriBase = L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-      { maxZoom: 19, className: "esri-tile", attribution: "Tiles &copy; Esri | Veri: İzmir BB & TomTom" }
-    ).addTo(map);
+    // CARTO anahtarı tarayıcıda görünür; CARTO panelinde site (Referer) kısıtlaması açık tutulmalı
+    const CARTO_KEY = "cb1_5ro8_1_836860022ade45c4dfaa5c10";
+    const cartoUrl = (style) => `https://{s}.basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`;
+    const cartoAttr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attributions">CARTO</a> | Veri: İzmir BB & TomTom';
+
+    // Yazılar ayrı katmanda, trafik çizgilerinin üstünde durur
+    const labelPane = map.createPane("labels");
+    labelPane.style.zIndex = 300;
+    labelPane.style.pointerEvents = "none";
+
+    const cartoBase = L.layerGroup([
+      L.tileLayer(cartoUrl("voyager_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr }),
+      L.tileLayer(cartoUrl("voyager_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" })
+    ]).addTo(map);
 
     const osmBase = L.tileLayer(
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       { maxZoom: 19, className: "osm-tile", attribution: "&copy; OpenStreetMap | Veri: İzmir BB & TomTom" }
     );
 
-    let usingEsri = true;
+    let usingCarto = true;
     const baseBtn = document.getElementById("baseToggle");
     const baseLbl = document.getElementById("baseLbl");
     baseBtn.addEventListener("click", () => {
-      usingEsri = !usingEsri;
-      if (usingEsri) {
-        map.removeLayer(osmBase); esriBase.addTo(map); baseLbl.textContent = "Sade Harita";
+      usingCarto = !usingCarto;
+      if (usingCarto) {
+        map.removeLayer(osmBase); cartoBase.addTo(map); baseLbl.textContent = "CARTO Harita";
       } else {
-        map.removeLayer(esriBase); osmBase.addTo(map); baseLbl.textContent = "OSM Harita";
+        map.removeLayer(cartoBase); osmBase.addTo(map); baseLbl.textContent = "OSM Harita";
       }
     });
 

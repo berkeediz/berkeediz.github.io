@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Helvetica,Arial,sans-serif" role="img" aria-label="Örnek metraj dağılımı, toplam 138,77 m²">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="380.0" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3a5f">Örnek Metraj Dağılımı (Toplam: 138,77 m²)</text>
+<line x1="240.0" y1="60" x2="240.0" y2="300" stroke="#e5e7eb"/>
+<text x="240.0" y="320" text-anchor="middle" font-size="13" fill="#374151">0</text>
+<line x1="314.0" y1="60" x2="314.0" y2="300" stroke="#e5e7eb"/>
+<text x="314.0" y="320" text-anchor="middle" font-size="13" fill="#374151">20</text>
+<line x1="388.0" y1="60" x2="388.0" y2="300" stroke="#e5e7eb"/>
+<text x="388.0" y="320" text-anchor="middle" font-size="13" fill="#374151">40</text>
+<line x1="462.0" y1="60" x2="462.0" y2="300" stroke="#e5e7eb"/>
+<text x="462.0" y="320" text-anchor="middle" font-size="13" fill="#374151">60</text>
+<line x1="536.0" y1="60" x2="536.0" y2="300" stroke="#e5e7eb"/>
+<text x="536.0" y="320" text-anchor="middle" font-size="13" fill="#374151">80</text>
+<line x1="610.0" y1="60" x2="610.0" y2="300" stroke="#e5e7eb"/>
+<text x="610.0" y="320" text-anchor="middle" font-size="13" fill="#374151">100</text>
+<text x="425.0" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#1f3a5f">Alan (m²)</text>
+<rect x="240" y="70" width="324.6" height="38" fill="#1f3a5f"/>
+<text x="228" y="87" text-anchor="end" font-size="14" fill="#111827">İç Mekan Döşemeleri</text>
+<text x="228" y="104" text-anchor="end" font-size="13" fill="#4b5563">(6 Mahal)</text>
+<text x="574.6" y="94" font-size="13" font-weight="700" fill="#1f3a5f">87,74 m² (%63,2)</text>
+<rect x="240" y="128" width="137.6" height="38" fill="#d97706"/>
+<text x="228" y="145" text-anchor="end" font-size="14" fill="#111827">Saçak Altı ve Kenarlar</text>
+<text x="228" y="162" text-anchor="end" font-size="13" fill="#4b5563">(A-D ve 1-3 Aksları)</text>
+<text x="387.6" y="152" font-size="13" font-weight="700" fill="#1f3a5f">37,19 m² (%26,8)</text>
+<rect x="240" y="186" width="49.1" height="38" fill="#3b82f6"/>
+<text x="228" y="203" text-anchor="end" font-size="14" fill="#111827">Döşeme Hatıl Yanları</text>
+<text x="228" y="220" text-anchor="end" font-size="13" fill="#4b5563">(Dış ve İç Aksları)</text>
+<text x="299.1" y="210" font-size="13" font-weight="700" fill="#1f3a5f">13,28 m² (%9,6)</text>
+<rect x="240" y="244" width="2.1" height="38" fill="#64748b"/>
+<text x="228" y="261" text-anchor="end" font-size="14" fill="#111827">Kiriş Altları</text>
+<text x="228" y="278" text-anchor="end" font-size="13" fill="#4b5563">(B-B ve 2-2 Aksları)</text>
+<text x="252.1" y="268" font-size="13" font-weight="700" fill="#1f3a5f">0,56 m² (%0,4)</text>
+</svg>

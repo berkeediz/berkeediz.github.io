@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">200 araçlı Braess Paradoksu örneğinin iki aşamalı yol ağı şeması</title>
+  <desc id="desc">Solda yeni bağlantı yokken iki rotaya 100'er araç dağılıp seyahat süresi 30 dakika olur. Sağda sıfır süreli orta bağlantı eklendiğinde 200 aracın tamamı orta rotayı kullanır ve iki değişken bağlantının her birinde 200 araç bulunur; toplam seyahat süresi 40 dakikaya çıkar.</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2463a6"/></marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#078a85"/></marker>
+    <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a7b2c0"/></marker>
+    <style>
+      .panel{fill:#ffffff;stroke:#d7e0ea;stroke-width:2}
+      .heading{font:700 29px Arial,sans-serif;fill:#172b4d}
+      .sub{font:400 18px Arial,sans-serif;fill:#566579}
+      .node{fill:#ffffff;stroke:#263b59;stroke-width:4}
+      .nodeText{font:700 22px Arial,sans-serif;fill:#172b4d;text-anchor:middle;dominant-baseline:middle}
+      .edgeBlue{fill:none;stroke:#2463a6;stroke-width:9;stroke-linecap:round;marker-end:url(#arrowBlue)}
+      .edgeTeal{fill:none;stroke:#078a85;stroke-width:9;stroke-linecap:round;marker-end:url(#arrowTeal)}
+      .edgeGray{fill:none;stroke:#a7b2c0;stroke-width:8;stroke-linecap:round;marker-end:url(#arrowGray)}
+      .edgeNew{fill:none;stroke:#d97706;stroke-width:10;stroke-linecap:round}
+      .edgeLabel{font:700 19px Arial,sans-serif;fill:#263b59;text-anchor:middle}
+      .edgeLabelLight{font:700 18px Arial,sans-serif;fill:#6b7788;text-anchor:middle}
+      .edgeLabelNew{font:700 19px Arial,sans-serif;fill:#a45305;text-anchor:middle}
+      .resultA{fill:#eaf2fb;stroke:#c5d8ed;stroke-width:1.5}
+      .resultB{fill:#fff4e5;stroke:#f2d3a6;stroke-width:1.5}
+      .resultTextA{font:700 23px Arial,sans-serif;fill:#1f568f;text-anchor:middle}
+      .resultTextB{font:700 24px Arial,sans-serif;fill:#9b4a08;text-anchor:middle}
+      .small{font:400 16px Arial,sans-serif;fill:#66758a}
+    </style>
+  </defs>
+  <rect width="1600" height="850" fill="#f4f7fb"/>
+  <text x="800" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#172b4d">200 Araçlık Basitleştirilmiş Braess Paradoksu Örneği</text>
+  <rect class="panel" x="30" y="105" width="740" height="700" rx="22"/>
+  <rect class="panel" x="830" y="105" width="740" height="700" rx="22"/>
+  <text class="heading" x="70" y="160">1. Yeni bağlantı yok</text>
+  <text class="sub" x="70" y="194">Trafik iki alternatif rotaya eşit dağılır.</text>
+  <text class="heading" x="870" y="160">2. Sıfır süreli bağlantı eklendi</text>
+  <text class="sub" x="870" y="194">Bireysel rota tercihi tüm akımı orta rotaya yöneltir.</text>
+
+  <!-- LEFT NETWORK -->
+  <path class="edgeBlue" d="M145 405 L365 270"/>
+  <path class="edgeBlue" d="M405 270 L625 405"/>
+  <path class="edgeTeal" d="M145 405 L365 540"/>
+  <path class="edgeTeal" d="M405 540 L625 405"/>
+  <circle class="node" cx="125" cy="405" r="24"/><text class="nodeText" x="125" y="405">A</text>
+  <circle class="node" cx="385" cy="255" r="24"/><text class="nodeText" x="385" y="255">B</text>
+  <circle class="node" cx="385" cy="555" r="24"/><text class="nodeText" x="385" y="555">C</text>
+  <circle class="node" cx="645" cy="405" r="24"/><text class="nodeText" x="645" y="405">D</text>
+  <text class="edgeLabel" x="255" y="286">100 araç · 10 dk</text>
+  <text class="edgeLabel" x="515" y="286">20 dk</text>
+  <text class="edgeLabel" x="255" y="536">20 dk</text>
+  <text class="edgeLabel" x="515" y="536">100 araç · 10 dk</text>
+  <text class="small" x="125" y="455" text-anchor="middle">Başlangıç</text>
+  <text class="small" x="645" y="455" text-anchor="middle">Varış</text>
+  <rect class="resultA" x="105" y="655" width="590" height="95" rx="16"/>
+  <text class="resultTextA" x="400" y="694">100 + 100 araç</text>
+  <text class="resultTextA" x="400" y="728">20 + 10 = 30 dakika</text>
+
+  <!-- RIGHT NETWORK: side routes are faded; middle route is highlighted -->
+  <path class="edgeGray" d="M945 405 L1165 270"/>
+  <path class="edgeGray" d="M1205 270 L1425 405"/>
+  <path class="edgeGray" d="M945 405 L1165 540"/>
+  <path class="edgeGray" d="M1205 540 L1425 405"/>
+  <path class="edgeBlue" d="M945 405 L1165 270"/>
+  <path class="edgeNew" d="M1185 285 L1185 525"/>
+  <path class="edgeTeal" d="M1205 540 L1425 405"/>
+  <circle class="node" cx="925" cy="405" r="24"/><text class="nodeText" x="925" y="405">A</text>
+  <circle class="node" cx="1185" cy="255" r="24"/><text class="nodeText" x="1185" y="255">B</text>
+  <circle class="node" cx="1185" cy="555" r="24"/><text class="nodeText" x="1185" y="555">C</text>
+  <circle class="node" cx="1445" cy="405" r="24"/><text class="nodeText" x="1445" y="405">D</text>
+  <text class="edgeLabel" x="1055" y="286">200 araç · 20 dk</text>
+  <text class="edgeLabelLight" x="1315" y="286">20 dk</text>
+  <text class="edgeLabelLight" x="1055" y="536">20 dk</text>
+  <text class="edgeLabel" x="1315" y="536">200 araç · 20 dk</text>
+  <rect x="1200" y="370" width="118" height="48" rx="12" fill="#fff4e5" stroke="#f2d3a6"/>
+  <text class="edgeLabelNew" x="1259" y="401">0 dakika</text>
+  <text class="small" x="925" y="455" text-anchor="middle">Başlangıç</text>
+  <text class="small" x="1445" y="455" text-anchor="middle">Varış</text>
+  <rect class="resultB" x="905" y="655" width="590" height="95" rx="16"/>
+  <text class="resultTextB" x="1200" y="694">200 araç orta rotada</text>
+  <text class="resultTextB" x="1200" y="728">20 + 0 + 20 = 40 dakika</text>
+  <text x="800" y="833" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#66758a">Şematik gösterimdir; bağlantı süreleri metindeki örnek varsayımlarına dayanmaktadır.</text>
+</svg>

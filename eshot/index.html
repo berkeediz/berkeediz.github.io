@@ -175,6 +175,7 @@
       font-family: var(--font-mono); font-size: 12px; font-weight: 700;
       text-align: center; flex-shrink: 0;
     }
+    .sug-no.is-stop { background: var(--green-soft); color: var(--green); }
     .sug-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 
     .fav-strip {
@@ -508,7 +509,7 @@
         <div id="routePlaque" class="route-plaque">—</div>
         <div class="search-box">
           <svg class="ico search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="routeSearch" type="text" placeholder="Hat no veya güzergâh ara..." autocomplete="off" />
+          <input id="routeSearch" type="text" placeholder="Hat, güzergâh veya durak kodu..." autocomplete="off" />
           <button id="clearSearch" class="clear-btn" title="Temizle">
             <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -542,7 +543,7 @@
       <div class="welcome-state">
         <div class="welcome-title">Canlı Hat ve Varış Takibi</div>
         <div class="welcome-note">Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.</div>
-        <div class="welcome-desc">Hat numarası veya semt adı arayın; haritadan ya da durak çizelgesinden durak seçerek canlı trafik destekli varış süresini görün.</div>
+        <div class="welcome-desc">Hat numarası, semt adı veya 5 haneli durak kodu arayın; haritadan ya da durak çizelgesinden durak seçerek canlı trafik destekli varış süresini görün.</div>
         <div class="quick-label">Hızlı Başlangıç Hatları</div>
         <div class="quick-grid">
           <button class="quick-card" data-quick="330"><div class="quick-no">330</div><div class="quick-name">Bostanlı İskele - Evka 3</div></button>
@@ -663,6 +664,7 @@
     // ====== DURUM ======
     let routesIndex = [];
     let stopRoutesMap = {};
+    let stopNames = {};
     let currentRoute = null;
     let currentDir = "0";
     let shapeCumDist = [];
@@ -1024,6 +1026,15 @@
       .then((d) => { stopRoutesMap = d || {}; })
       .catch(() => {});
 
+    fetch("data/stops.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => {
+        stopNames = d || {};
+        // Veri, kullanıcı yazarken geldiyse önerileri tazele
+        if (document.activeElement === searchInput) renderSuggestions(searchInput.value);
+      })
+      .catch(() => {});
+
     fetch("data/routes_index.json")
       .then((r) => r.json())
       .then((data) => {
@@ -1046,11 +1057,89 @@
         ? routesIndex.filter((r) => r.no.toLowerCase().startsWith(q) || r.name.toLocaleLowerCase("tr-TR").includes(q)).slice(0, 25)
         : routesIndex.slice(0, 25);
 
+      // 3+ rakam yazıldığında durak kodlarını da öner (hat numaraları en fazla 3 haneli)
+      const stopIds = /^\d{3,5}$/.test(q)
+        ? Object.keys(stopNames).filter((id) => id.startsWith(q)).slice(0, 25)
+        : [];
+
       sugBox.innerHTML = list
         .map((r) => `<div class="sug-item" data-no="${r.no}"><span class="sug-no">${r.no}</span><span class="sug-name">${r.name}</span></div>`)
+        .concat(stopIds.map((id) => `<div class="sug-item" data-stop="${id}"><span class="sug-no is-stop">${id}</span><span class="sug-name">${stopNames[id]} · Durak</span></div>`))
         .join("");
-      sugBox.style.display = list.length ? "block" : "none";
+      sugBox.style.display = sugBox.innerHTML ? "block" : "none";
     }
+
+    // Durak kodu seçimi: tek hat geçiyorsa doğrudan aç, birden fazlaysa listele
+    function selectStopCode(stopId) {
+      const entries = stopRoutesMap[stopId] || [];
+      searchInput.value = stopId;
+      clearSearch.style.display = "inline-flex";
+      searchInput.blur();
+      if (entries.length === 1) {
+        const [rno, dir] = entries[0].split(":");
+        openRouteAtStop(rno, dir, stopId);
+        return;
+      }
+      resetRouteView();
+      const cards = entries.map((entry) => {
+        const [rno, dir] = entry.split(":");
+        const info = routesIndex.find((r) => r.no === rno);
+        const dest = info?.dirs?.[dir]?.split("→").pop().trim();
+        return `<button class="quick-card" data-rno="${rno}" data-dir="${dir}" data-stop-id="${stopId}"><div class="quick-no">${rno}</div><div class="quick-name">${dest ? `Hedef: ${dest}` : info?.name || ""}</div></button>`;
+      }).join("");
+      panelBody.innerHTML = `
+        <div class="welcome-state">
+          <div class="welcome-title">${stopNames[stopId] || "Durak"}</div>
+          <div class="welcome-desc">Durak kodu ${stopId} · ${entries.length ? "Varış süresi için hat seçin." : "Bu durağa ait hat bilgisi bulunamadı."}</div>
+          <div class="quick-grid">${cards}</div>
+        </div>`;
+    }
+
+    async function openRouteAtStop(rno, dir, stopId) {
+      await selectRoute(rno, dir, Number(stopId));
+      const s = currentRoute?.dirs?.[currentDir]?.stops[selectedStopIdx];
+      if (s) map.setView([s[2], s[3]], 16);
+    }
+
+    function resetRouteView() {
+      stopPolling();
+      clearBusMarkers();
+      busMemory.clear();
+      trafficCache.clear();
+      latestActiveBuses = [];
+      currentRoute = null;
+      selectedStopIdx = null;
+      etaDrawer.style.display = "none";
+      dirSection.style.display = "none";
+      routeLayer.clearLayers();
+      approachLayer.clearLayers();
+      stopLayer.clearLayers();
+      selectedStopLayer.clearLayers();
+      routePlaque.textContent = "—";
+      routePlaque.classList.remove("has-route");
+      updateFavBtn();
+      renderFavStrip();
+      setStatus("Durak seçildi", "idle");
+      try {
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.delete("hat");
+        nextUrl.searchParams.delete("yon");
+        history.replaceState(null, "", nextUrl);
+      } catch {}
+    }
+
+    function pickSuggestion(item) {
+      sugBox.style.display = "none";
+      if (item.dataset.stop) selectStopCode(item.dataset.stop);
+      else selectRoute(item.dataset.no);
+    }
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const q = searchInput.value.trim();
+      const item = sugBox.querySelector(`[data-stop="${CSS.escape(q)}"]`) || sugBox.querySelector(".sug-item");
+      if (item && q) { searchInput.blur(); pickSuggestion(item); }
+    });
 
     searchInput.addEventListener("input", (e) => renderSuggestions(e.target.value));
     searchInput.addEventListener("focus", (e) => {
@@ -1065,9 +1154,7 @@
     });
     sugBox.addEventListener("click", (e) => {
       const item = e.target.closest(".sug-item");
-      if (!item) return;
-      sugBox.style.display = "none";
-      selectRoute(item.dataset.no);
+      if (item) pickSuggestion(item);
     });
 
     // 3. Hat Seçimi (isteğe bağlı hedef yön ve aynı durağı koruma desteğiyle)
@@ -1289,7 +1376,11 @@
 
     panelBody.addEventListener("click", (e) => {
       const qCard = e.target.closest(".quick-card");
-      if (qCard) { selectRoute(qCard.dataset.quick); return; }
+      if (qCard) {
+        const { quick, rno, dir, stopId } = qCard.dataset;
+        if (quick) selectRoute(quick); else openRouteAtStop(rno, dir, stopId);
+        return;
+      }
 
       const busRow = e.target.closest(".tl-bus-gap");
       if (busRow) {

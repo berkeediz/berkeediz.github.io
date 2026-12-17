@@ -33,6 +33,7 @@ REQUIRED = [
     "eshot/icon.svg",
     "eshot/data/routes_index.json",
     "eshot/data/stop_routes.json",
+    "eshot/data/stops.json",
     "robots.txt",
     "sitemap.xml",
 ]

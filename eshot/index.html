@@ -583,6 +583,8 @@
     const MAX_OFF_ROUTE_M = 400;
     const INVERT_API_YON = true;
     const TRAFFIC_CACHE_MS = 45000;
+    const PACE_TTL_MS = 3 * 60 * 1000;
+    const ARRIVAL_TTL_MS = 60 * 1000;
     const FAV_STORAGE_KEY = "eshot_fav_routes_v1";
 
     // Model katsayıları (henüz sahada kalibre edilmedi)
@@ -1292,7 +1294,15 @@
           const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
           r.etaSec = tt.travelTimeSec * factor + r.dwell.totalDwellSec;
           r.live = true;
+          rememberPace(`${r.line.rno}_${r.line.dir}_${r.id}`, tt.travelTimeSec * factor, r.remM);
         }));
+        for (const r of rows) {
+          if (!r.line) continue;
+          const key = `${r.line.rno}_${r.line.dir}_${r.id}`;
+          const pace = recentPace(key);
+          if (!r.live && pace !== null) r.etaSec = r.remM * pace + r.dwell.totalDwellSec;
+          r.etaSec = consistentEta(key, r.line.dists[r.stopIdx], r.etaSec, r.live);
+        }
         if (stopView !== view || ctrl.signal.aborted) return;
         rows.sort((a, b) => a.etaSec - b.etaSec);
         view.rows = rows;
@@ -1945,6 +1955,33 @@
       }
     }
 
+    // ====== DURAKLAR ARASI TUTARLILIK ======
+    const busPace = new Map();     // araç -> { ts, secPerM } (son TomTom sonucundan)
+    const busArrivals = new Map(); // araç -> [{ ts, dist, at, live }]
+
+    function rememberPace(key, driveSec, remM) {
+      if (remM > 300) busPace.set(key, { ts: Date.now(), secPerM: driveSec / remM });
+    }
+    function recentPace(key) {
+      const p = busPace.get(key);
+      return p && Date.now() - p.ts < PACE_TTL_MS ? p.secPerM : null;
+    }
+    // Aynı araç için ilerideki durağa, gerideki duraktan daha erken varış gösterilmez
+    function consistentEta(key, stopDistM, etaSec, live) {
+      const now = Date.now();
+      const list = (busArrivals.get(key) || []).filter((e) => now - e.ts < ARRIVAL_TTL_MS && Math.abs(e.dist - stopDistM) > 1);
+      let at = now + etaSec * 1000;
+      // Canlı trafik sonucu, yedek hesaba göre düzeltilmez
+      for (const e of list) {
+        if (live && !e.live) continue;
+        if (e.dist < stopDistM) at = Math.max(at, e.at);
+        else at = Math.min(at, e.at);
+      }
+      list.push({ ts: now, dist: stopDistM, at, live });
+      busArrivals.set(key, list);
+      return Math.max(0, (at - now) / 1000);
+    }
+
     function computeWeightedDwell(busDistM, stopIdx, stops, peak, dists = stopDistList) {
       let totalDwellSec = 0, count = 0;
       for (let i = 0; i < stopIdx; i++) {
@@ -2034,6 +2071,7 @@
       const results = await Promise.all(
         approaching.slice(0, 3).map(async (b, idx) => {
           const dwell = computeWeightedDwell(b.distM, selectedStopIdx, dirData.stops, peak);
+          const paceKey = `${currentRoute.no}_${currentDir}_${b.id}`;
           let tt = { enabled: false };
           if (idx < 2 && b.remM > 150) {
             tt = await getRouteLockedTraffic(b, selectedStopIdx, stopDistM);
@@ -2047,6 +2085,12 @@
             baseDriveSec = tt.noTrafficSec ? tt.noTrafficSec * factor : Math.max(0, liveDriveSec - delaySec);
             totalSec = liveDriveSec + dwell.totalDwellSec;
             mode = "live";
+            rememberPace(paceKey, liveDriveSec, b.remM);
+          } else if (recentPace(paceKey) !== null) {
+            baseDriveSec = b.remM * recentPace(paceKey);
+            delaySec = 0;
+            totalSec = baseDriveSec + dwell.totalDwellSec;
+            mode = "pace";
           } else {
             const effSpeedKmh = b.speedKmh && !b.isStale
               ? b.speedKmh * 0.65 + (corridorSpeedKmh || fallbackBaseKmh) * 0.35
@@ -2056,6 +2100,7 @@
             totalSec = baseDriveSec + dwell.totalDwellSec;
             mode = "probe";
           }
+          totalSec = consistentEta(paceKey, stopDistM, totalSec, mode === "live");
 
           return {
             ...b,
@@ -2122,6 +2167,7 @@
 
             const delayText = r.mode === "live"
               ? (r.delayMin >= 1 ? `<span class="leg-item leg-delay-hi"><span class="leg-dot" style="background:var(--crimson)"></span>Trafik +${r.delayMin} dk</span>` : `<span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span>Trafik akıcı</span>`)
+              : r.mode === "pace" ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son trafik hızı</span>`
               : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Canlı araç hızı</span>`;
 
             const dwellText = r.dwell.count === 0

@@ -176,6 +176,16 @@
       text-align: center; flex-shrink: 0;
     }
     .sug-no.is-stop { background: var(--green-soft); color: var(--green); }
+    .stop-bus, .wait-line { cursor: pointer; }
+    .wait-line .eta-item-top > div:first-child, .stop-bus .eta-item-top > div:first-child { min-width: 0; }
+    .wait-time { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink-secondary); }
+    #panelBody { overflow-x: hidden; }
+    #idleResume {
+      display: none; position: fixed; top: 64px; right: 14px; z-index: 1300;
+      padding: 10px 14px; border: none; border-radius: 9px; cursor: pointer;
+      background: var(--navy); color: #fff; font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 22px rgba(17, 19, 21, 0.22);
+    }
     .sug-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 
     .fav-strip {
@@ -500,6 +510,7 @@
   </div>
 
   <div id="map"></div>
+  <button id="idleResume" type="button">Yenileme duraklatıldı · Devam et</button>
 
   <aside id="sidebar" class="transit-sidebar">
     <div id="sheetHandle" class="sheet-handle" title="Panel boyutunu değiştir"></div>
@@ -560,6 +571,8 @@
     // ====== AYARLAR ======
     const WORKER_BASE = "https://eshot-proxy.berkeediz-ksk.workers.dev";
     const REFRESH_MS = 10000;
+    const STOP_REFRESH_MS = 15000;
+    const IDLE_LIMIT_MS = 10 * 60 * 1000;
     const MAX_OFF_ROUTE_M = 400;
     const INVERT_API_YON = true;
     const TRAFFIC_CACHE_MS = 45000;
@@ -570,6 +583,7 @@
       dwellSec: { hub: { peak: 28, off: 18 }, stop: { peak: 16, off: 10 } },
       fallbackKmh: { peak: 18, off: 26 },
       tomtomFactor: { bus: 1.04, car: 1.12 },
+      avgStopGapM: 400,          // güzergâh verisi olmayan hatlar için varsayılan durak aralığı
       hubMinRoutes: 6,           // duraktan en az bu kadar hat geçiyorsa aktarma durağı
       staleSec: 180,             // bu süre kımıldamayan araç "sabit" işaretlenir
       ghostSec: 900,             // bu süre kımıldamayan araç tahminden çıkar
@@ -648,7 +662,7 @@
     });
 
     setInterval(() => {
-      if (!document.hidden && trafficMode !== "off") {
+      if (!document.hidden && !idle && trafficMode !== "off") {
         trafficLayer.setUrl(trafficUrl(trafficMode));
         lastTrafficRefresh = Date.now();
       }
@@ -666,6 +680,7 @@
     let stopRoutesMap = {};
     let stopNames = {};
     let currentRoute = null;
+    let stopView = null;
     let currentDir = "0";
     let shapeCumDist = [];
     let stopDistList = [];
@@ -705,14 +720,43 @@
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         stopPolling();
-        if (currentRoute) setStatus("Duraklatıldı", "idle");
+        if (currentRoute || stopView) setStatus("Duraklatıldı", "idle");
       } else {
         if (trafficMode !== "off" && Date.now() - lastTrafficRefresh > 120000) {
           trafficLayer.setUrl(trafficUrl(trafficMode));
           lastTrafficRefresh = Date.now();
         }
         if (currentRoute) startPolling();
+        else if (stopView) startStopPolling();
       }
+    });
+
+    // ====== HAREKETSİZLİKTE DURAKLAT ======
+    const idleBtn = document.getElementById("idleResume");
+    let idle = false;
+    let lastActivity = Date.now();
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) =>
+      window.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true, capture: true }));
+
+    function clearIdle() {
+      idle = false;
+      lastActivity = Date.now();
+      idleBtn.style.display = "none";
+    }
+
+    setInterval(() => {
+      if (idle || !pollTimer || Date.now() - lastActivity < IDLE_LIMIT_MS) return;
+      idle = true;
+      stopPolling();
+      setStatus("Duraklatıldı", "idle");
+      idleBtn.style.display = "block";
+    }, 15000);
+
+    idleBtn.addEventListener("click", () => {
+      clearIdle();
+      if (trafficMode !== "off") trafficLayer.setUrl(trafficUrl(trafficMode));
+      if (currentRoute) startPolling();
+      else if (stopView) startStopPolling();
     });
 
     function stopPolling() {
@@ -1012,6 +1056,11 @@
       return bus.distM < MODEL.terminalM || bus.distM > total - MODEL.terminalM;
     }
 
+    function computeBearing(lat1, lon1, lat2, lon2) {
+      const dLon = (lon2 - lon1) * Math.cos((lat1 * Math.PI) / 180);
+      return (Math.atan2(dLon, lat2 - lat1) * 180) / Math.PI;
+    }
+
     function formatDist(m) {
       return m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 10) * 10} m`;
     }
@@ -1069,30 +1118,259 @@
       sugBox.style.display = sugBox.innerHTML ? "block" : "none";
     }
 
-    // Durak kodu seçimi: tek hat geçiyorsa doğrudan aç, birden fazlaysa listele
-    function selectStopCode(stopId) {
-      const entries = stopRoutesMap[stopId] || [];
+    // ====== DURAK GÖRÜNÜMÜ: durağa yakınlaş, tüm hatların yaklaşan araçlarını göster ======
+    async function selectStopCode(stopId) {
       searchInput.value = stopId;
       clearSearch.style.display = "inline-flex";
       searchInput.blur();
-      if (entries.length === 1) {
-        const [rno, dir] = entries[0].split(":");
-        openRouteAtStop(rno, dir, stopId);
+      resetRouteView();
+      clearIdle();
+      const view = stopView = { stopId, lines: [], lat: null, lon: null, rows: [], focusBus: null, busy: false };
+      const title = stopNames[stopId] || "Durak";
+      panelBody.innerHTML = `<div class="welcome-state"><div class="welcome-title">${title}</div><div class="welcome-desc">Yaklaşan araçlar aranıyor...</div></div>`;
+
+      const loaded = await Promise.all((stopRoutesMap[stopId] || []).map(async (entry) => {
+        const [rno, dir] = entry.split(":");
+        try {
+          const res = await fetch(`data/routes/${encodeURIComponent(rno)}.json`);
+          const dirData = (await res.json()).dirs[dir];
+          const cum = buildCumDist(dirData.shape);
+          const dists = computeStopDistances(dirData.stops, dirData.shape, cum);
+          // Ring hatlarda durak iki kez geçebilir
+          const idxs = dirData.stops.map((s, i) => (String(s[0]) === stopId ? i : -1)).filter((i) => i >= 0);
+          return idxs.length ? { rno, dir, dirData, cum, dists, idxs } : null;
+        } catch { return null; }
+      }));
+      if (stopView !== view) return;
+
+      view.lines = loaded.filter(Boolean);
+      if (!view.lines.length) {
+        panelBody.innerHTML = `<div class="welcome-state"><div class="welcome-title">${title}</div><div class="welcome-desc">Durak kodu ${stopId} · Bu durağa ait hat bilgisi bulunamadı.</div></div>`;
         return;
       }
-      resetRouteView();
-      const cards = entries.map((entry) => {
-        const [rno, dir] = entry.split(":");
-        const info = routesIndex.find((r) => r.no === rno);
-        const dest = info?.dirs?.[dir]?.split("→").pop().trim();
-        return `<button class="quick-card" data-rno="${rno}" data-dir="${dir}" data-stop-id="${stopId}"><div class="quick-no">${rno}</div><div class="quick-name">${dest ? `Hedef: ${dest}` : info?.name || ""}</div></button>`;
+      const first = view.lines[0];
+      const s = first.dirData.stops[first.idxs[0]];
+      view.lat = s[2]; view.lon = s[3];
+      L.circleMarker([view.lat, view.lon], { radius: 13, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
+      L.circleMarker([view.lat, view.lon], { radius: 6, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 })
+        .bindTooltip(`${title} (${stopId})`, { permanent: true, direction: "top", offset: [0, -10] })
+        .addTo(selectedStopLayer);
+      focusStop(view.lat, view.lon);
+      startStopPolling();
+    }
+
+    // Durağı panelin örtmediği harita alanının ortasına getir
+    function focusStop(lat, lon, zoom = 16) {
+      const panel = sidebar.getBoundingClientRect();
+      const mobile = panel.width > window.innerWidth * 0.8;
+      const offset = mobile ? L.point(0, (window.innerHeight - panel.top) / 2) : L.point(-panel.right / 2, 0);
+      map.setView(map.unproject(map.project([lat, lon], zoom).add(offset), zoom), zoom);
+    }
+
+    function startStopPolling() {
+      stopPolling();
+      clearIdle();
+      if (document.hidden || !stopView || !stopView.lines.length) return;
+      updateStopView();
+      pollTimer = setInterval(updateStopView, STOP_REFRESH_MS);
+    }
+
+    // Tek istekle durağa yaklaşan tüm araçlar (hat sayısından bağımsız)
+    async function fetchStopBuses(stopId, signal) {
+      const res = await fetch(`${WORKER_BASE}/?durak=${encodeURIComponent(stopId)}`, { signal });
+      const json = await res.json();
+      if (!res.ok || !Array.isArray(json)) throw new Error(json?.HataMesaj || "API hatası");
+      return json;
+    }
+
+    function buildStopRow(view, item, peak) {
+      const lat = parseCoord(item.KoorX);
+      const lon = parseCoord(item.KoorY);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+      const rno = String(item.HatNumarasi);
+      const id = item.OtobusId;
+      const key = `${rno}_${id}`;
+      const now = Date.now();
+
+      // Araç, durağın verisi olan yönlerden hangisine oturuyorsa o güzergâh kullanılır
+      let match = null;
+      for (const line of view.lines.filter((l) => l.rno === rno)) {
+        const proj = projectOntoShape(lat, lon, line.dirData.shape, line.cum, 0);
+        const stopIdx = line.idxs.find((i) => proj.distM <= line.dists[i] + 60);
+        if (stopIdx === undefined || proj.errM > MAX_OFF_ROUTE_M) continue;
+        if (!match || proj.errM < match.errM) match = { line, stopIdx, errM: proj.errM, distM: proj.distM };
+      }
+
+      const mem = busMemory.get(key);
+      const moved = !mem || Math.abs(mem.lat - lat) >= 0.00005 || Math.abs(mem.lon - lon) >= 0.00005;
+      const lastMoved = moved ? now : mem.lastMoved;
+      let speedKmh = mem?.speedKmh || null;
+      let anchor = mem?.anchor || null;
+      if (match) {
+        anchor = anchor || { t: now, distM: match.distM };
+        const dtSec = (now - anchor.t) / 1000;
+        if (dtSec >= 25) {
+          const v = ((match.distM - anchor.distM) / dtSec) * 3.6;
+          if (v >= 4 && v <= 75) speedKmh = speedKmh ? speedKmh * 0.4 + v * 0.6 : v;
+          anchor = { t: now, distM: match.distM };
+        }
+      }
+      busMemory.set(key, { lat, lon, lastMoved, speedKmh, anchor });
+      if (match && match.distM < MODEL.terminalM) return null; // henüz kalkmadı
+      const staleSec = Math.round((now - lastMoved) / 1000);
+      const isStale = staleSec >= MODEL.staleSec;
+
+      const stopsLeft = Number(item.KalanDurakSayisi) || 0;
+      const base = { key, id, rno, lat, lon, speedKmh, staleSec, isStale, stopsLeft, name: item.HatAdi || "", live: false };
+      const baseKmh = peak ? MODEL.fallbackKmh.peak : MODEL.fallbackKmh.off;
+
+      if (match) {
+        const { line, stopIdx, distM } = match;
+        const remM = Math.max(0, line.dists[stopIdx] - distM);
+        const dwell = computeWeightedDwell(distM, stopIdx, line.dirData.stops, peak, line.dists);
+        const kmh = speedKmh && !isStale ? speedKmh * 0.65 + baseKmh * 0.35 : baseKmh;
+        return { ...base, line, stopIdx, distM, remM, dwell, name: line.dirData.to,
+          bearing: computeShapeBearing(distM, line.dirData.shape, line.cum),
+          etaSec: remM / (kmh / 3.6) + dwell.totalDwellSec };
+      }
+
+      // Güzergâh verisi olmayan hat: süre kalan durak sayısından kabaca tahmin edilir
+      const perStopSec = MODEL.avgStopGapM / (baseKmh / 3.6) + (peak ? MODEL.dwellSec.stop.peak : MODEL.dwellSec.stop.off);
+      return { ...base, line: null, remM: haversineM(lat, lon, view.lat, view.lon),
+        bearing: computeBearing(lat, lon, view.lat, view.lon),
+        etaSec: Math.max(1, stopsLeft) * perStopSec };
+    }
+
+    async function updateStopView() {
+      const view = stopView;
+      if (!view || document.hidden || view.busy) return;
+      view.busy = true;
+      const ctrl = abortCtrl = new AbortController();
+      try {
+        let items;
+        try {
+          items = await fetchStopBuses(view.stopId, ctrl.signal);
+        } catch (err) {
+          if (err.name === "AbortError" || stopView !== view) return;
+          setStatus("Bağlantı hatası", "err");
+          if (!view.rows.length) renderStopPanel(view, true);
+          return;
+        }
+        if (stopView !== view || ctrl.signal.aborted) return;
+
+        const peak = isPeakHour();
+        const rows = items.map((item) => buildStopRow(view, item, peak)).filter(Boolean);
+        rows.sort((a, b) => a.etaSec - b.etaSec);
+
+        // Trafik sorgusu maliyetli olduğundan yalnızca en yakın 3 araç için yapılır
+        await Promise.all(rows.filter((r) => r.line && r.remM > 150).slice(0, 3).map(async (r) => {
+          const tt = await getRouteLockedTraffic(r, r.stopIdx, r.line.dists[r.stopIdx], r.line);
+          if (!tt.enabled || tt.travelTimeSec === null) return;
+          const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
+          r.etaSec = tt.travelTimeSec * factor + r.dwell.totalDwellSec;
+          r.live = true;
+        }));
+        if (stopView !== view || ctrl.signal.aborted) return;
+        rows.sort((a, b) => a.etaSec - b.etaSec);
+        view.rows = rows;
+
+        renderStopBuses(view);
+        renderStopPanel(view, false);
+        setStatus(`${rows.length} araç · ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`, "live");
+      } finally {
+        view.busy = false;
+      }
+    }
+
+    function renderStopBuses(view) {
+      const seen = new Set();
+      for (const r of view.rows) {
+        seen.add(r.key);
+        const icon = makeBusIcon(r.rno, r.bearing, r.isStale);
+        const popup = `<b>Hat ${r.rno}</b> · Araç #${r.id}<br>${r.stopsLeft} durak kaldı`;
+        const entry = busMarkers.get(r.key);
+        if (entry) {
+          entry.marker.setIcon(icon);
+          entry.marker.setPopupContent(popup);
+          animateMarker(entry, r.lat, r.lon, 1100);
+        } else {
+          const marker = L.marker([r.lat, r.lon], { icon, zIndexOffset: 500 }).bindPopup(popup).addTo(busLayer);
+          busMarkers.set(r.key, { marker, lat: r.lat, lon: r.lon, animId: null });
+        }
+      }
+      for (const [key, entry] of busMarkers.entries()) {
+        if (seen.has(key)) continue;
+        if (entry.animId) cancelAnimationFrame(entry.animId);
+        busLayer.removeLayer(entry.marker);
+        busMarkers.delete(key);
+      }
+      drawStopApproach(view);
+    }
+
+    // Seçilen (yoksa en yakın) aracın durağa kalan yolunu çiz
+    function drawStopApproach(view) {
+      approachLayer.clearLayers();
+      const r = view.rows.find((x) => x.key === view.focusBus) || view.rows[0];
+      if (!r || !r.line) return;
+      const pts = sliceShape(r.distM, r.line.dists[r.stopIdx], r.line.dirData.shape, r.line.cum);
+      if (pts.length < 2) return;
+      L.polyline(pts, { color: "#0c1d36", weight: 7, opacity: 0.85 }).addTo(approachLayer);
+      L.polyline(pts, { color: "#2563eb", weight: 4.5, opacity: 1 }).addTo(approachLayer);
+    }
+
+    function renderStopPanel(view, failed) {
+      const items = view.rows.map((r) => {
+        const near = r.line ? r.remM < 120 : r.stopsLeft === 0;
+        const source = !r.line ? "durak sayısından tahmin" : r.live ? "canlı trafik" : "yaklaşık";
+        const dist = r.line ? `${formatDist(r.remM)} · ` : "";
+        return `
+          <div class="eta-item stop-bus" data-key="${r.key}">
+            <div class="eta-item-top">
+              <div>
+                <div class="eta-bus-id">HAT ${r.rno} · ${r.name}</div>
+                <div class="eta-bus-dist">${dist}${r.stopsLeft} durak kaldı · ${source}</div>
+              </div>
+              <div class="eta-time-box">
+                <div class="eta-val">${near ? "Durakta" : `${Math.max(1, Math.round(r.etaSec / 60))}<small>dk</small>`}</div>
+                <div class="eta-arr">${near ? "Şimdi" : formatClockAfter(r.etaSec)}</div>
+              </div>
+            </div>
+            ${r.isStale ? `<div class="eta-stale">${Math.round(r.staleSec / 60)} dk'dır aynı konumda · tahmin belirsiz</div>` : ""}
+          </div>`;
       }).join("");
+      // Yolda aracı olmayan hatlar, sonraki planlı kalkışa göre sıralanır
+      const onTheWay = new Set(view.rows.map((r) => r.rno));
+      const order = (d) => (d ? `${d.tomorrow ? 1 : 0}${d.time}` : "9");
+      const waiting = view.lines
+        .filter((l) => !onTheWay.has(l.rno))
+        .map((l) => ({ ...l, dep: getNextPlannedDeparture(l.dirData.sched) }))
+        .sort((a, b) => order(a.dep).localeCompare(order(b.dep)));
+      const waitingHtml = waiting.map((l) => `
+          <div class="eta-item wait-line" data-rno="${l.rno}" data-dir="${l.dir}" data-stop-id="${view.stopId}">
+            <div class="eta-item-top">
+              <div>
+                <div class="eta-bus-id">HAT ${l.rno} · ${l.dirData.to}</div>
+                <div class="eta-bus-dist">Kalkış yeri: ${l.dirData.from}</div>
+              </div>
+              <div class="eta-time-box">
+                <div class="wait-time">${l.dep ? l.dep.time : "—"}</div>
+                <div class="eta-arr">${!l.dep ? "sefer yok" : l.dep.tomorrow ? "yarın" : "planlı kalkış"}</div>
+              </div>
+            </div>
+          </div>`).join("");
+      const empty = failed
+        ? `<div class="sched-empty">Canlı veri alınamadı, yeniden denenecek.</div>`
+        : `<div class="sched-empty">Bu durağa yaklaşan aktif araç görünmüyor.</div>`;
+      const scroll = panelBody.scrollTop;
       panelBody.innerHTML = `
         <div class="welcome-state">
-          <div class="welcome-title">${stopNames[stopId] || "Durak"}</div>
-          <div class="welcome-desc">Durak kodu ${stopId} · ${entries.length ? "Varış süresi için hat seçin." : "Bu durağa ait hat bilgisi bulunamadı."}</div>
-          <div class="quick-grid">${cards}</div>
+          <div class="welcome-title">${stopNames[view.stopId] || "Durak"}</div>
+          <div class="welcome-desc">Durak kodu ${view.stopId}</div>
+          <div class="quick-label">Yaklaşan otobüsler</div>
+          ${items || empty}
+          ${waiting.length ? `<div class="quick-label">${failed ? "Planlı kalkışlar" : "Yaklaşan aracı olmayan hatlar"} (${waiting.length})</div>${waitingHtml}` : ""}
         </div>`;
+      panelBody.scrollTop = scroll;
     }
 
     async function openRouteAtStop(rno, dir, stopId) {
@@ -1159,6 +1437,7 @@
 
     // 3. Hat Seçimi (isteğe bağlı hedef yön ve aynı durağı koruma desteğiyle)
     async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
+      stopView = null;
       stopPolling();
       clearBusMarkers();
       busMemory.clear();
@@ -1375,10 +1654,26 @@
     }
 
     panelBody.addEventListener("click", (e) => {
+      const chip = e.target.closest(".wait-line");
+      if (chip) { openRouteAtStop(chip.dataset.rno, chip.dataset.dir, chip.dataset.stopId); return; }
+      const stopBus = e.target.closest(".stop-bus");
+      if (stopBus && stopView) {
+        const r = stopView.rows.find((x) => x.key === stopBus.dataset.key);
+        if (r) {
+          stopView.focusBus = r.key;
+          drawStopApproach(stopView);
+          const mobile = sidebar.getBoundingClientRect().width > window.innerWidth * 0.8;
+          map.fitBounds([[r.lat, r.lon], [stopView.lat, stopView.lon]], {
+            paddingTopLeft: mobile ? [40, 90] : [sidebar.getBoundingClientRect().right + 40, 90],
+            paddingBottomRight: mobile ? [40, window.innerHeight - sidebar.getBoundingClientRect().top + 30] : [60, 60],
+            maxZoom: 16
+          });
+        }
+        return;
+      }
       const qCard = e.target.closest(".quick-card");
       if (qCard) {
-        const { quick, rno, dir, stopId } = qCard.dataset;
-        if (quick) selectRoute(quick); else openRouteAtStop(rno, dir, stopId);
+        selectRoute(qCard.dataset.quick);
         return;
       }
 
@@ -1475,6 +1770,7 @@
     // 7. Canlı Otobüsleri Çek
     function startPolling() {
       stopPolling();
+      clearIdle();
       if (document.hidden || !currentRoute) return;
       fetchLiveBuses();
       pollTimer = setInterval(fetchLiveBuses, REFRESH_MS);
@@ -1590,9 +1886,10 @@
       return Boolean(cached && Date.now() - cached.ts < TRAFFIC_CACHE_MS && Math.abs(cached.distM - busDistM) < 250);
     }
 
-    async function getRouteLockedTraffic(bus, stopIdx, stopDistM) {
-      const dirData = currentRoute.dirs[currentDir];
-      const cacheKey = `${currentRoute.no}_${currentDir}_${bus.id}_${stopIdx}`;
+    async function getRouteLockedTraffic(bus, stopIdx, stopDistM, line = null) {
+      const dirData = line ? line.dirData : currentRoute.dirs[currentDir];
+      const cum = line ? line.cum : shapeCumDist;
+      const cacheKey = `${line ? line.rno : currentRoute.no}_${line ? line.dir : currentDir}_${bus.id}_${stopIdx}`;
       const cached = trafficCache.get(cacheKey);
       const now = Date.now();
       if (cached && now - cached.ts < TRAFFIC_CACHE_MS && Math.abs(cached.distM - bus.distM) < 250) {
@@ -1600,13 +1897,13 @@
       }
 
       const remM = stopDistM - bus.distM;
-      const startPt = sampleShapePointAt(bus.distM, dirData.shape, shapeCumDist);
-      const endPt = sampleShapePointAt(stopDistM, dirData.shape, shapeCumDist);
+      const startPt = sampleShapePointAt(bus.distM, dirData.shape, cum);
+      const endPt = sampleShapePointAt(stopDistM, dirData.shape, cum);
 
       const wpCount = Math.min(10, Math.max(0, Math.floor(remM / 700) - 1));
       const pts = [startPt];
       for (let k = 1; k <= wpCount; k++) {
-        pts.push(sampleShapePointAt(bus.distM + (remM * k) / (wpCount + 1), dirData.shape, shapeCumDist));
+        pts.push(sampleShapePointAt(bus.distM + (remM * k) / (wpCount + 1), dirData.shape, cum));
       }
       pts.push(endPt);
 
@@ -1625,10 +1922,10 @@
       }
     }
 
-    function computeWeightedDwell(busDistM, stopIdx, stops, peak) {
+    function computeWeightedDwell(busDistM, stopIdx, stops, peak, dists = stopDistList) {
       let totalDwellSec = 0, count = 0;
       for (let i = 0; i < stopIdx; i++) {
-        if (stopDistList[i] > busDistM + 40 && stopDistList[i] < stopDistList[stopIdx] - 40) {
+        if (dists[i] > busDistM + 40 && dists[i] < dists[stopIdx] - 40) {
           count++;
           const dwellCfg = isHubStop(stops[i][0]) ? MODEL.dwellSec.hub : MODEL.dwellSec.stop;
           totalDwellSec += peak ? dwellCfg.peak : dwellCfg.off;

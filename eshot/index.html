@@ -180,6 +180,14 @@
     .wait-line .eta-item-top > div:first-child, .stop-bus .eta-item-top > div:first-child { min-width: 0; }
     .wait-time { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink-secondary); }
     #panelBody { overflow-x: hidden; }
+    .line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .line-badge {
+      flex-shrink: 0; min-width: 40px; padding: 3px 7px; border-radius: 6px; text-align: center;
+      background: var(--crimson); border: 1.5px solid var(--crimson); color: #fff;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    }
+    .line-badge.is-waiting { background: transparent; color: var(--crimson); }
+    .line-name { min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; }
     #idleResume {
       display: none; position: fixed; top: 64px; right: 14px; z-index: 1300;
       padding: 10px 14px; border: none; border-radius: 9px; cursor: pointer;
@@ -633,8 +641,14 @@
       return `${WORKER_BASE}/traffic/{z}/{x}/{y}.png?mode=${mode}&b=${trafficBucket()}`;
     }
 
+    // "multiply" karışımı sayesinde alttaki sokak adları çizgilerin içinden okunur
+    const trafficPane = map.createPane("traffic");
+    trafficPane.style.zIndex = 250;
+    trafficPane.style.mixBlendMode = "multiply";
+    trafficPane.style.pointerEvents = "none";
+
     const trafficLayer = L.tileLayer(trafficUrl("delay"), {
-      minZoom: 10, maxZoom: 19, opacity: 0.85, zIndex: 250
+      minZoom: 10, maxZoom: 19, opacity: 0.9, pane: "traffic"
     }).addTo(map);
 
     const trafficBtn = document.getElementById("trafficToggle");
@@ -1327,7 +1341,7 @@
           <div class="eta-item stop-bus" data-key="${r.key}">
             <div class="eta-item-top">
               <div>
-                <div class="eta-bus-id">HAT ${r.rno} · ${r.name}</div>
+                <div class="line-head"><span class="line-badge">${r.rno}</span><span class="line-name">${r.name}</span></div>
                 <div class="eta-bus-dist">${dist}${r.stopsLeft} durak kaldı · ${source}</div>
               </div>
               <div class="eta-time-box">
@@ -1349,7 +1363,7 @@
           <div class="eta-item wait-line" data-rno="${l.rno}" data-dir="${l.dir}" data-stop-id="${view.stopId}">
             <div class="eta-item-top">
               <div>
-                <div class="eta-bus-id">HAT ${l.rno} · ${l.dirData.to}</div>
+                <div class="line-head"><span class="line-badge is-waiting">${l.rno}</span><span class="line-name">${l.dirData.to}</span></div>
                 <div class="eta-bus-dist">Kalkış yeri: ${l.dirData.from}</div>
               </div>
               <div class="eta-time-box">

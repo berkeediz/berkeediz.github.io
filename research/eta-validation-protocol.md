@@ -69,7 +69,7 @@ Bu nedenle araştırmada “kesin gerçek varış” yerine **GPS ile tahmin edi
 
 Araştırma logger'ı SQLite veritabanında ham yoklamaları, API yanıtlarını, tahminleri ve GPS ile eşleştirilmiş geçişleri saklar. Ham veritabanı GitHub'a veya herkese açık siteye yüklenmemelidir.
 
-Örnek saha komutu (dosya adının ve GTFS veri klasörünün yerel konumuna göre uyarlanması gerekir):
+Saha toplayıcısı, daha önce paylaşılan eta_logger.py dosyasıdır; bu PR'da henüz repoya kopyalanmamıştır. Dosyayı proje kök dizinine eta_logger.py adıyla kaydedin. Ardından örnek saha komutunu çalıştırın (GTFS veri klasörünün yerel konumuna göre uyarlayın):
 
 ~~~bash
 python eta_logger.py --data-dir eshot/data --routes 330 515 800 --poll-sec 15 --hours 0

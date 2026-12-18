@@ -423,6 +423,9 @@
     }
     .tl-bus-text { font-size: 11.5px; font-weight: 700; color: var(--crimson); display: flex; align-items: center; gap: 6px; }
     .tl-bus-speed { font-family: var(--font-mono); font-weight: 500; font-size: 11px; color: #991b1b; }
+    .pos-age { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-muted); }
+    .tl-bus-gap .pos-age { color: #991b1b; }
+    .pos-age.old { color: #b45309; }
 
     /* Yön Oklu Otobüs İkonu (Numara dik kalır, ok gidiş açısına döner) */
     .bus-wrap {
@@ -492,7 +495,7 @@
 </head>
 <body>
   <div class="map-toolbar">
-    <div id="statusPill" class="live-pill">
+    <div id="statusPill" class="live-pill" title="Saat, verinin sorgulandığı andır; araç konumlarının ölçüm zamanı değildir. Araçların konum yaşı kendi bilgi kutularında gösterilir.">
       <span id="pulseDot" class="pulse-dot idle"></span>
       <span id="statusText">Hat seçin</span>
     </div>
@@ -560,7 +563,7 @@
     <div id="panelBody" class="panel-body">
       <div class="welcome-state">
         <div class="welcome-title">Canlı Hat ve Varış Takibi</div>
-        <div class="welcome-note">Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.</div>
+        <div class="welcome-note">Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir. Araç konumları API'den geldiği gibi gösterilir; API ölçüm zamanı vermediği için araçlardaki süre, konumun değiştiğinin bu tarayıcıda ilk görüldüğü andan hesaplanır ve gerçek ölçümden ~15 sn geç olabilir. Üstteki saat, verinin sorgulandığı andır.</div>
         <div class="welcome-desc">Hat numarası, semt adı veya 5 haneli durak kodu arayın; haritadan ya da durak çizelgesinden durak seçerek canlı trafik destekli varış süresini görün.</div>
         <div class="quick-label">Hızlı Başlangıç Hatları</div>
         <div class="quick-grid">
@@ -719,6 +722,65 @@
     const busMemory = new Map();
     const busMarkers = new Map(); // busId -> { marker, lat, lon, animId }
     const trafficCache = new Map();
+
+    // ====== KONUM YAŞI (şeffaflık) ======
+    // İzmir API'si konumun ölçüm zamanını vermez. Bu yüzden yalnızca bu tarayıcının
+    // bir aracın koordinatının DEĞİŞTİĞİNİ ilk gördüğü an bilinir. Gerçek ölçüm bu andan
+    // ~15 sn öncesine kadar (10 sn yoklama + 5 sn Worker önbelleği) gidebilir.
+    // Hiçbir tahmin/ekstrapolasyon yapılmaz; konum ham olarak gösterilir.
+    const POS_GAP_RESET_MS = 45000; // bu kadar süre veri alınmadıysa izleme sıfırlanır
+    const posChange = new Map();    // "hat_araç" -> { lat, lon, since, observed, lastSeen }
+
+    function trackPosChange(key, lat, lon, now) {
+      let p = posChange.get(key);
+      if (!p || now - p.lastSeen > POS_GAP_RESET_MS) {
+        // Yeni izleme: değişimin ne zaman olduğu bilinmiyor, "en az X süredir aynı" denir
+        p = { lat, lon, since: now, observed: false, lastSeen: now };
+        posChange.set(key, p);
+      } else if (p.lat !== lat || p.lon !== lon) {
+        p.lat = lat; p.lon = lon; p.since = now; p.observed = true;
+      }
+      p.lastSeen = now;
+      return p;
+    }
+
+    function fmtClock(ts) {
+      return new Date(ts).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function fmtAge(ms) {
+      const s = Math.max(0, Math.round(ms / 1000));
+      if (s < 60) return `${s} sn`;
+      if (s < 3600) return `${Math.floor(s / 60)} dk ${s % 60} sn`;
+      return `${Math.floor(s / 3600)} sa ${Math.floor((s % 3600) / 60)} dk`;
+    }
+
+    function posAgeText(since, observed, short, now = Date.now()) {
+      const age = fmtAge(now - since);
+      if (short) return observed ? `${age} önce` : `≥ ${age}`;
+      return observed
+        ? `Son konum değişimi: ${fmtClock(since)} · ${age} önce`
+        : `Konum değişmedi (en az ${age})`;
+    }
+
+    const POS_AGE_TITLE =
+      "API ölçüm zamanı vermez. Süre, bu tarayıcının konumun değiştiğini gördüğü andan hesaplanır; " +
+      "gerçek ölçüm en fazla ~15 sn daha eski olabilir. “≥” sayfa açıldıktan beri değişim görülmediği anlamına gelir.";
+
+    function posAgeHtml(since, observed, short = false) {
+      return `<span class="pos-age" data-since="${since}" data-obs="${observed ? 1 : 0}"${short ? ' data-short="1"' : ""} title="${POS_AGE_TITLE}">${posAgeText(since, observed, short)}</span>`;
+    }
+
+    // Yoklamalar arasında yaşlar akmaya devam eder (yalnızca ekranda görünen metin güncellenir)
+    setInterval(() => {
+      if (document.hidden) return;
+      const now = Date.now();
+      document.querySelectorAll(".pos-age").forEach((el) => {
+        const since = Number(el.dataset.since);
+        el.textContent = posAgeText(since, el.dataset.obs === "1", el.dataset.short === "1", now);
+        el.classList.toggle("old", now - since >= 60000);
+      });
+    }, 1000);
 
     const sidebar = document.getElementById("sidebar");
     const sheetHandle = document.getElementById("sheetHandle");
@@ -1241,12 +1303,14 @@
         }
       }
       busMemory.set(key, { lat, lon, lastMoved, speedKmh, anchor });
+      const pc = trackPosChange(key, lat, lon, now);
       if (match && match.distM < MODEL.terminalM) return null; // henüz kalkmadı
       const staleSec = Math.round((now - lastMoved) / 1000);
       const isStale = staleSec >= MODEL.staleSec;
 
       const stopsLeft = Number(item.KalanDurakSayisi) || 0;
-      const base = { key, id, rno, lat, lon, speedKmh, staleSec, isStale, stopsLeft, name: item.HatAdi || "", live: false };
+      const base = { key, id, rno, lat, lon, speedKmh, staleSec, isStale, stopsLeft, name: item.HatAdi || "", live: false,
+        posSince: pc.since, posObserved: pc.observed };
       const baseKmh = peak ? MODEL.fallbackKmh.peak : MODEL.fallbackKmh.off;
 
       if (match) {
@@ -1309,7 +1373,7 @@
 
         renderStopBuses(view);
         renderStopPanel(view, false);
-        setStatus(`${rows.length} araç · ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`, "live");
+        setStatus(`${rows.length} araç · sorgu ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`, "live");
       } finally {
         view.busy = false;
       }
@@ -1320,7 +1384,7 @@
       for (const r of view.rows) {
         seen.add(r.key);
         const icon = makeBusIcon(r.rno, r.bearing, r.isStale);
-        const popup = `<b>Hat ${r.rno}</b> · Araç #${r.id}<br>${r.stopsLeft} durak kaldı`;
+        const popup = `<b>Hat ${r.rno}</b> · Araç #${r.id}<br>${r.stopsLeft} durak kaldı<br>${posAgeHtml(r.posSince, r.posObserved)}`;
         const entry = busMarkers.get(r.key);
         if (entry) {
           entry.marker.setIcon(icon);
@@ -1658,6 +1722,7 @@
               <div class="tl-bus-text">
                 <span>Araç #${b.id}</span>
                 <span class="tl-bus-speed">${sp}</span>
+                <span class="tl-bus-speed">· ${posAgeHtml(b.posSince, b.posObserved, true)}</span>
               </div>
             </div>
           `;
@@ -1879,12 +1944,14 @@
           const isStale = staleSec >= MODEL.staleSec;
           const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
 
-          latestActiveBuses.push({ ...bus, speedKmh, staleSec, isStale, bearing });
+          const pc = trackPosChange(`${currentRoute.no}_${bus.id}`, bus.lat, bus.lon, now);
+          latestActiveBuses.push({ ...bus, speedKmh, staleSec, isStale, bearing, posSince: pc.since, posObserved: pc.observed });
 
           const speedText = speedKmh ? `${Math.round(speedKmh)} km/sa` : "Ölçülüyor";
           const popupHtml =
             `<b>Hat ${currentRoute.no}</b> · Araç #${bus.id}<br>` +
             `Hız: <b>${speedText}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
+            `<br>${posAgeHtml(pc.since, pc.observed)}` +
             (isStale ? `<br>${Math.round(staleSec / 60)} dk'dır sabit` : "");
 
           const icon = makeBusIcon(currentRoute.no, bearing, isStale);
@@ -1903,7 +1970,7 @@
         }
 
         const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        setStatus(`${bestByBusId.size} araç · ${timeStr}`, "live");
+        setStatus(`${bestByBusId.size} araç · sorgu ${timeStr}`, "live");
 
         renderTimeline();
         if (selectedStopIdx !== null) updateEtaPanel(false);

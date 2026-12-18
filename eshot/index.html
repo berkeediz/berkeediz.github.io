@@ -503,7 +503,7 @@
       </button>
       <button id="trafficToggle" class="tool-btn is-warn" title="Trafik haritası katmanını değiştirir; ETA trafik hesabı bundan bağımsızdır">
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
-        <span id="trafficLbl" class="lbl">Trafik Katmanı</span>
+        <span id="trafficLbl" class="lbl">Gecikme</span>
       </button>
       <button id="baseToggle" class="tool-btn" title="Harita altlığını değiştir">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
@@ -682,7 +682,7 @@
         map.removeLayer(trafficLayer);
       } else {
         trafficMode = "delay";
-        trafficLbl.textContent = "Yoğunluk";
+        trafficLbl.textContent = "Gecikme";
         trafficBtn.className = "tool-btn is-warn";
         trafficLayer.setUrl(trafficUrl("delay"));
         trafficLayer.addTo(map);

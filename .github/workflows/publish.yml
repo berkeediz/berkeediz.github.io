@@ -26,6 +26,9 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
+      - name: Test ESHOT ETA metrics exporter
+        run: python -m unittest discover -s scripts -p 'test_export_eta_metrics.py' -v
+
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 

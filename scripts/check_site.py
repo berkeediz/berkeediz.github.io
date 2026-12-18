@@ -29,6 +29,8 @@ REQUIRED = [
     "statik-analiz/assets/Berke_Ediz_Betonarme_Proje_Raporu.pdf",
     "statik-analiz/assets/Yuk_Kombinasyonlari.xlsx",
     "eshot/index.html",
+    "eshot/performance.html",
+    "eshot/data/eta_metrics.json",
     "eshot/manifest.json",
     "eshot/icon.svg",
     "eshot/data/routes_index.json",

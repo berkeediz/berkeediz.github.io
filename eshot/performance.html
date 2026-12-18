@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13294b">
+<title>ESHOT · Tahmin Performansı</title>
+<style>
+:root{--navy:#13294b;--ink:#17212d;--muted:#667085;--line:#e3e7ed;--bg:#f5f7fa;--green:#087f5b;--amber:#a45a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:20px max(20px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}.top h1{margin:3px 0 0;font-size:25px}.top p{margin:6px 0 0;color:#dbe4f0;font-size:13px}.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:8px 12px;font-weight:600}
+main{max-width:1180px;margin:24px auto;padding:0 18px 44px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.status{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff4e5;color:var(--amber)}.status.ready{background:#e8f5ef;color:var(--green)}.meta{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 2px 8px #14243b08}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric-value{font-size:29px;font-weight:800;letter-spacing:-.03em;margin-top:5px}.metric-note{font-size:11px;color:var(--muted);margin-top:4px}
+.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 10px}.section-intro{font-size:13px;color:var(--muted);margin:-4px 0 12px}.split{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:var(--muted);font-weight:700}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.bar-track{height:9px;border-radius:99px;background:#edf0f4;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:#55769f}.bar-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.note{padding:14px 16px;border-left:3px solid #8295aa;background:#eef2f6;border-radius:0 10px 10px 0;font-size:13px;color:#344054}.warn{border-left-color:#d59a45;background:#fff7e9}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cdd5df;border-radius:12px;background:#fff}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}code{background:#eef2f6;border-radius:5px;padding:2px 5px;font-size:12px}.cmd{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#111d2d;color:#e5edf7;padding:12px;border-radius:9px;font:12px/1.6 ui-monospace,Consolas,monospace;margin:8px 0}.foot{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.top h1{font-size:21px}}@media(max-width:430px){.metric-value{font-size:24px}.bar-row{grid-template-columns:95px 1fr 52px;gap:7px}}
+</style></head>
+<body>
+<header class="top"><div><div class="brand">İzmir Urban Bus Mobility Intelligence</div><h1>Tahmin Performansı</h1><p>Saha logger'ının kaydettiği varış tahminlerini GPS ile gözlenen durak geçişleriyle karşılaştırır.</p></div><a class="back" href="./">← Canlı haritaya dön</a></header>
+<main>
+<div class="row"><div><strong>Model doğruluk ve güvenilirlik paneli</strong><div class="meta" id="generated">Veri dosyası okunuyor…</div></div><span class="status" id="status">Veri yükleniyor</span></div>
+<div class="grid" id="kpis"></div>
+<div id="empty" class="empty section" hidden><strong>Henüz doğrulanmış tahmin verisi yok</strong>Veri toplama başladığında ve tahminler GPS geçişleriyle eşleştiğinde bu panel dolacaktır. Henüz başarı veya hata değeri üretilmedi.
+<div style="text-align:left;margin-top:14px"><div class="metric-label">1. Saha veri toplayıcısını çalıştır</div><code class="cmd">python eta_logger.py --data-dir eshot/data --routes 330 515 800 --poll-sec 15 --hours 0</code><div class="metric-label">2. Ölçümleri JSON'a aktar</div><code class="cmd">python scripts/export_eta_metrics.py --db eta_validation.db --output eshot/data/eta_metrics.json</code></div></div>
+<div id="results">
+<div class="split section"><section class="card"><h2>Hat bazında tahmin hatası</h2><p class="section-intro">Daha düşük MAE daha iyi tahmin performansını gösterir.</p><div id="routes"></div></section><section class="card"><h2>Veri kalitesi</h2><div id="quality"></div></section></div>
+<div class="split section"><section class="card"><h2>Yoğun saat etkisi</h2><div id="period"></div></section><section class="card"><h2>Tahmin yöntemi</h2><div id="method"></div></section></div>
+<section class="card section"><h2>Tahmin ufkuna göre hata</h2><p class="section-intro">Tahmin üretildiği andan GPS ile gözlenen durak geçişine kadar kalan süreye göre gruplama.</p><div id="lead"></div></section>
+<section class="card section"><h2>Referans model karşılaştırması</h2><div id="baseline"></div></section>
+</div>
+<section class="section note warn"><strong>Ölçümün doğru yorumu:</strong> “Gözlenen varış”, ardışık GPS konum güncellemeleri arasında aracın durak geçiş çizgisini geçtiği zamanın enterpolasyonla tahminidir. Bu, kapı açılma sensöründen alınmış kesin varış zamanı değildir. Aynı araç-durak olayı için birden fazla tahmin anı bulunabilir; bunlar bağımsız sefer gibi değerlendirilmemelidir. Google Maps otomobil ETA'sı tek başına otobüs varışının gerçek referansı değildir. Ayrıca ilk sürüm panel, eta_logger.py içindeki eta_model_sec alanını değerlendirir; tarayıcıda ayrıca uygulanan varış sırası düzeltmesi henüz bu veritabanına kaydedilmediğinden sonuçlar canlı kartta görülen her ETA ile birebir aynı kabul edilmemelidir.</section>
+<div class="foot">ESHOT araştırma modülü · Toplulaştırılmış JSON kullanılır; ham araç gözlemleri web sayfasında yayınlanmaz.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=s=>s==null?"—":(s>=60?(s/60).toFixed(1)+" dk":Math.round(s)+" sn");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function table(rows,cols){if(!rows||!rows.length)return '<div class="empty">Bu grupta henüz yeterli gözlem yok.</div>';return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+c.label+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td class="'+(c.right?'num':'')+'">'+esc(c.value(r))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function bars(rows){if(!rows||!rows.length)return '<div class="empty">Henüz gözlem yok.</div>';const max=Math.max(1,...rows.map(r=>Number(r.mae_sec)||0));return rows.map(r=>'<div class="bar-row"><div>'+esc(r.group)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(0,Math.min(100,100*(Number(r.mae_sec)||0)/max))+'%"></div></div><div class="bar-value">'+fmt(r.mae_sec)+'</div></div>').join('');}
+function render(d){
+const o=d.overall||{},q=d.data_quality||{};
+$("generated").textContent="Son dışa aktarma: "+(d.generated_at||"bilinmiyor")+" · Kaynak: "+(d.source_db||"SQLite");
+$("status").textContent=d.status==="ready"?"Ölçüm verisi mevcut":"Veri toplanıyor";$("status").className="status "+(d.status==="ready"?"ready":"");
+$("kpis").innerHTML=[["Eşleşen tahmin",o.n??0,"GPS geçişiyle eşleşen tahmin sayısı"],["Ortalama mutlak hata (MAE)",fmt(o.mae_sec),"Ortalama mutlak sapma"],["Ortalama sapma",fmt(o.mean_error_sec),"Pozitif: geç; negatif: erken tahmin"],["P90 mutlak hata",fmt(o.p90_abs_error_sec),"Gözlemlerin %90'ında aşılmayan hata"]].map(x=>'<div class="card"><div class="metric-label">'+x[0]+'</div><div class="metric-value">'+x[1]+'</div><div class="metric-note">'+x[2]+'</div></div>').join('');
+const empty=!o.n;$("empty").hidden=!empty;$("results").hidden=empty;if(empty)return;
+$("routes").innerHTML=bars(d.by_route);
+$("quality").innerHTML=table([{name:"Farklı araç-durak varış olayı",value:o.arrival_events??"—"},{name:"API yoklaması",value:q.n_polls??"—"},{name:"Başarılı yoklama",value:q.success_pct==null?"—":q.success_pct+"%"},{name:"Hatalı yoklama",value:q.n_errors??"—"},{name:"Medyan GPS güncelleme aralığı",value:fmt(q.median_fix_gap_sec)},{name:"Medyan geçiş zamanı belirsizliği",value:fmt(q.median_crossing_uncertainty_sec)}],[{label:"Gösterge",value:r=>r.name},{label:"Değer",right:true,value:r=>r.value}]);
+$("period").innerHTML=table(d.by_period||[],[{label:"Zaman dilimi",value:r=>r.group},{label:"Tahmin",right:true,value:r=>r.n},{label:"MAE",right:true,value:r=>fmt(r.mae_sec)},{label:"P90",right:true,value:r=>fmt(r.p90_abs_error_sec)},{label:"Erken tahmin",right:true,value:r=>r.underestimate_pct+"%"}]);
+$("method").innerHTML=table(d.by_method||[],[{label:"Kaynak",value:r=>r.group},{label:"Tahmin",right:true,value:r=>r.n},{label:"MAE",right:true,value:r=>fmt(r.mae_sec)},{label:"Ort. sapma",right:true,value:r=>fmt(r.mean_error_sec)}]);
+$("lead").innerHTML=table(d.by_lead_time||[],[{label:"Tahmin ufku",value:r=>r.group},{label:"Tahmin",right:true,value:r=>r.n},{label:"MAE",right:true,value:r=>fmt(r.mae_sec)},{label:"P90",right:true,value:r=>fmt(r.p90_abs_error_sec)}]);
+const b=o.static_baseline||{};$("baseline").innerHTML=table([{model:"Mevcut hibrit model",n:o.n,mae:o.mae_sec,rmse:o.rmse_sec},{model:"Sabit hız referansı",n:b.n,mae:b.mae_sec,rmse:b.rmse_sec}],[{label:"Model",value:r=>r.model},{label:"Tahmin",right:true,value:r=>r.n},{label:"MAE",right:true,value:r=>fmt(r.mae)},{label:"RMSE",right:true,value:r=>fmt(r.rmse)}]);
+}
+fetch("data/eta_metrics.json?ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("missing");return r.json();}).then(render).catch(()=>{$("generated").textContent="Henüz dışa aktarılmış araştırma verisi yok.";$("status").textContent="Veri bekleniyor";$("empty").hidden=false;$("results").hidden=true;});
+</script></body></html>

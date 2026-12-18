@@ -91,6 +91,7 @@ JSON yalnızca toplulaştırılmış araştırma göstergeleri içerir. GitHub P
 - Araç ID'si, hat ve yön eşleştirmeleri kontrol edilmeli; araçların servise giriş/çıkış ve terminal beklemeleri ayıklanmalıdır.
 - Bir varış olayına ait çok sayıda tahmin gözlemi istatistiksel bağımsızlık varsayımını bozabilir.
 - Model katsayıları yeterli saha verisi toplanmadan yeniden ayarlanmamalıdır. Önce mevcut model ölçülmeli, sonra eğitim ve test dönemleri zamana göre ayrılarak kalibrasyon yapılmalıdır.
+- Saha logger'ının eta_model_sec değeri ile web sayfasında gösterilen son ETA şu an birebir aynı olmayabilir. Tarayıcıdaki consistentEta/varış sırası düzeltmesi yerel olarak uygulanıyor ve logger veritabanına yazılmıyor. İlk panel saha logger modelinin performansını gösterir; canlı kullanıcı arayüzü için iddia kurmadan önce tarayıcıda gösterilen son ETA ve model sürümü ayrıca kaydedilmeli veya algoritmalar eşitlenmelidir.
 - ESHOT API ve TomTom hizmetlerinin kullanım koşulları, istek sınırları ve atıf yükümlülükleri gözetilmelidir.
 
 ## İlk teslimatlar

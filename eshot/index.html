@@ -2182,7 +2182,7 @@
               ? ""
               : `<span class="leg-item"><span class="leg-dot" style="background:#94a3b8"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
             const correctionText = Math.abs(r.consistencyAdjustmentSec || 0) >= 30
-              ? `<span class="leg-item">Varış sırası düzeltmesi ${r.consistencyAdjustmentSec > 0 ? "+" : "−"}${Math.max(1, Math.round(Math.abs(r.consistencyAdjustmentSec) / 60))} dk</span>`
+              ? `<span class="leg-item">Toplam süre uyarlaması ${r.consistencyAdjustmentSec > 0 ? "+" : "−"}${Math.max(1, Math.round(Math.abs(r.consistencyAdjustmentSec) / 60))} dk</span>`
               : "";
 
             return `

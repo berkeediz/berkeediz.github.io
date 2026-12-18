@@ -501,14 +501,18 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
         <span class="lbl">En Yakın Durak</span>
       </button>
-      <button id="trafficToggle" class="tool-btn is-warn" title="Trafik görünümü: Yoğunluk / Tümü / Kapalı">
+      <button id="trafficToggle" class="tool-btn is-warn" title="Trafik haritası katmanını değiştirir; ETA trafik hesabı bundan bağımsızdır">
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
-        <span id="trafficLbl" class="lbl">Yoğunluk</span>
+        <span id="trafficLbl" class="lbl">Trafik Katmanı</span>
       </button>
       <button id="baseToggle" class="tool-btn" title="Harita altlığını değiştir">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
         <span id="baseLbl" class="lbl">CARTO Harita</span>
       </button>
+      <a class="tool-btn" href="performance.html" title="Tahmin doğruluk ve güvenilirlik paneli">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/><path d="M17 6h3v3"/></svg>
+        <span class="lbl">Tahmin Performansı</span>
+      </a>
       <a class="tool-btn" href="../" title="Siteye Dön" aria-label="Siteye Dön">
         <svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         <span class="lbl">Siteye Dön</span>
@@ -2077,7 +2081,7 @@
             tt = await getRouteLockedTraffic(b, selectedStopIdx, stopDistM);
           }
 
-          let totalSec, baseDriveSec, delaySec, mode;
+          let totalSec, baseDriveSec, delaySec, mode, consistencyAdjustmentSec = 0;
           if (tt.enabled && tt.travelTimeSec !== null) {
             const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
             const liveDriveSec = tt.travelTimeSec * factor;
@@ -2100,7 +2104,10 @@
             totalSec = baseDriveSec + dwell.totalDwellSec;
             mode = "probe";
           }
-          totalSec = consistentEta(paceKey, stopDistM, totalSec, mode === "live");
+          const componentTotalSec = baseDriveSec + delaySec + dwell.totalDwellSec;
+          const consistentTotalSec = consistentEta(paceKey, stopDistM, totalSec, mode === "live");
+          consistencyAdjustmentSec = consistentTotalSec - componentTotalSec;
+          totalSec = consistentTotalSec;
 
           return {
             ...b,
@@ -2112,6 +2119,7 @@
             dwellMin: Math.round(dwell.totalDwellSec / 60),
             etaSec: totalSec,
             etaMin: Math.max(1, Math.round(totalSec / 60)),
+            consistencyAdjustmentSec,
             mode,
             trafficSegments: tt.trafficSegments || []
           };
@@ -2173,6 +2181,9 @@
             const dwellText = r.dwell.count === 0
               ? ""
               : `<span class="leg-item"><span class="leg-dot" style="background:#94a3b8"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
+            const correctionText = Math.abs(r.consistencyAdjustmentSec || 0) >= 30
+              ? `<span class="leg-item">Varış sırası düzeltmesi ${r.consistencyAdjustmentSec > 0 ? "+" : "−"}${Math.max(1, Math.round(Math.abs(r.consistencyAdjustmentSec) / 60))} dk</span>`
+              : "";
 
             return `
               <div class="eta-item">
@@ -2196,6 +2207,7 @@
                   <span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Yol ${r.baseDriveMin} dk</span>
                   ${delayText}
                   ${dwellText}
+                  ${correctionText}
                 </div>
               </div>
             `;

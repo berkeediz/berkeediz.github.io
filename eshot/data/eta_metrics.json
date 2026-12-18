@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "collecting",
+  "generated_at": null,
+  "source_db": "eta_validation.db",
+  "method_note": "Henüz fix_v2 eşleşmiş tahmin yok. Bu dosya saha verisi toplanıp export_eta_metrics.py çalıştırıldığında yenilenir.",
+  "overall": {
+    "n": 0,
+    "arrival_events": 0,
+    "mae_sec": null,
+    "rmse_sec": null,
+    "mean_error_sec": null,
+    "median_abs_error_sec": null,
+    "p90_abs_error_sec": null,
+    "underestimate_pct": null,
+    "overestimate_pct": null,
+    "static_baseline": {"n": 0, "mae_sec": null, "rmse_sec": null}
+  },
+  "by_route": [],
+  "by_period": [],
+  "by_method": [],
+  "by_lead_time": [],
+  "data_quality": {
+    "n_polls": 0,
+    "n_errors": 0,
+    "success_pct": null,
+    "latest_poll": null,
+    "by_source": [],
+    "median_fix_gap_sec": null,
+    "median_crossing_uncertainty_sec": null
+  }
+}

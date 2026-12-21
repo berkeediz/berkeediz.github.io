@@ -1094,6 +1094,17 @@
       return new Date(Date.now() + sec * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    // Kısa ETA'larda dakika yuvarlamak yerine saniyeyi de göster.
+    function formatEtaMarkup(sec) {
+      const safeSec = Math.max(0, Math.round(sec));
+      if (safeSec < 60) return `${safeSec}<small>sn</small>`;
+      const minutes = Math.floor(safeSec / 60);
+      const seconds = safeSec % 60;
+      return seconds < 5
+        ? `${minutes}<small>dk</small>`
+        : `${minutes}<small>dk</small> ${seconds}<small>sn</small>`;
+    }
+
     // 1. Veri İndekslerini Yükle (routes_index + arka planda stop_routes)
     fetch("data/stop_routes.json")
       .then((r) => (r.ok ? r.json() : {}))
@@ -1368,7 +1379,7 @@
                 <div class="eta-arr">${near ? "Şimdi" : formatClockAfter(r.etaSec)}</div>
               </div>
             </div>
-            ${r.isStale ? `<div class="eta-stale">${Math.round(r.staleSec / 60)} dk'dır aynı konumda · tahmin belirsiz</div>` : ""}
+            ${r.isStale ? `<div class="eta-stale">${r.staleSec >= 60 ? `${Math.floor(r.staleSec / 60)} dk` : `${r.staleSec} sn`} konum değişmedi · tahmin belirsiz</div>` : ""}
           </div>`;
       }).join("");
       // Yolda aracı olmayan hatlar, sonraki planlı kalkışa göre sıralanır
@@ -2161,8 +2172,16 @@
             const pDelay = Math.round((r.delaySec / sum) * 100);
             const pDwell = Math.max(0, 100 - pBase - pDelay);
 
-            const arrivalVal = r.remM < 120 ? "Durakta" : `${r.etaMin}<small>dk</small>`;
-            const clockStr = r.remM < 120 ? "Şimdi" : formatClockAfter(r.etaSec);
+            // Sadece güzergâh mesafesi çok kısa ve GPS hareketi güncelse "Durakta" de.
+            // 120 m eşiği artık varış değil, yaklaşma durumu olarak gösterilir.
+            const atStop = r.remM < 35 && !r.isStale;
+            const veryNear = r.remM < 120 && !atStop;
+            const arrivalVal = atStop
+              ? "Durakta"
+              : veryNear
+                ? "Yakın"
+                : formatEtaMarkup(r.etaSec);
+            const clockStr = atStop ? "Şimdi" : veryNear ? "Durağa yaklaşıyor" : formatClockAfter(r.etaSec);
             const stopsText = r.dwell.count === 0 ? "Sonraki durak" : `${r.dwell.count} ara durak`;
 
             const delayText = r.mode === "live"

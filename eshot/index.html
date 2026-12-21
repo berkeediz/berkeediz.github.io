@@ -2205,7 +2205,7 @@
                     <div class="eta-arr">${clockStr}</div>
                   </div>
                 </div>
-                ${r.isStale ? `<div class="eta-stale">${Math.round(r.staleSec / 60)} dk'dır aynı konumda · tahmin belirsiz</div>` : ""}
+                ${r.isStale ? `<div class="eta-stale">${r.staleSec >= 60 ? `${Math.floor(r.staleSec / 60)} dk` : `${r.staleSec} sn`} konum değişmedi · tahmin belirsiz</div>` : ""}
                 <div class="time-bar">
                   <div class="tb-base" style="width:${pBase}%"></div>
                   <div class="tb-delay" style="width:${pDelay}%"></div>

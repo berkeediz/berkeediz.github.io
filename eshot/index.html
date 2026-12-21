@@ -1094,6 +1094,26 @@
       return new Date(Date.now() + sec * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
     }
 
+    // Son GPS örneklerinden güzergâh boyunca ilerleme hızını doğrusal regresyonla tahmin et.
+    // Tek bir GPS sıçramasının sonucu bozmasını azaltmak için en az 3 örnek ve 20 sn aralık gerekir.
+    function estimateRouteSpeed(history) {
+      if (!history || history.length < 3) return null;
+      const samples = history.slice(-10);
+      const spanSec = (samples[samples.length - 1].t - samples[0].t) / 1000;
+      if (spanSec < 20) return null;
+
+      const t0 = samples[0].t;
+      const points = samples.map((p) => ({ x: (p.t - t0) / 1000, y: p.distM }));
+      const meanX = points.reduce((sum, p) => sum + p.x, 0) / points.length;
+      const meanY = points.reduce((sum, p) => sum + p.y, 0) / points.length;
+      const denom = points.reduce((sum, p) => sum + Math.pow(p.x - meanX, 2), 0);
+      if (!denom) return null;
+      const slopeMps = points.reduce((sum, p) => sum + (p.x - meanX) * (p.y - meanY), 0) / denom;
+      const speedKmh = slopeMps * 3.6;
+      if (!Number.isFinite(speedKmh) || speedKmh < 2 || speedKmh > 65) return null;
+      return { speedKmh, sampleCount: samples.length, spanSec };
+    }
+
     // Kısa ETA'larda dakika yuvarlamak yerine saniyeyi de göster.
     function formatEtaMarkup(sec) {
       const safeSec = Math.max(0, Math.round(sec));
@@ -1875,22 +1895,21 @@
           const hist = mem.history.filter((h) => now - h.t <= 120000);
           hist.push({ t: now, distM: bus.distM });
 
-          let speedKmh = mem.speedKmh;
-          if (hist.length >= 2) {
-            const dtSec = (now - hist[0].t) / 1000;
-            const dDist = bus.distM - hist[0].distM;
-            if (dtSec >= 18 && dDist >= 20) {
-              const v = (dDist / dtSec) * 3.6;
-              if (v >= 4 && v <= 75) speedKmh = speedKmh ? speedKmh * 0.4 + v * 0.6 : v;
-            }
-          }
+          const trend = estimateRouteSpeed(hist);
+          // Regresyon hızı tek örneğe dayanmaz; önceki tahminle yumuşatılır.
+          let speedKmh = trend
+            ? (mem.speedKmh ? mem.speedKmh * 0.35 + trend.speedKmh * 0.65 : trend.speedKmh)
+            : (mem.speedKmh && now - lastMoved < MODEL.staleSec * 1000 ? mem.speedKmh : null);
 
           busMemory.set(bus.id, { lat: bus.lat, lon: bus.lon, lastMoved, history: hist, speedKmh });
           const staleSec = Math.round((now - lastMoved) / 1000);
           const isStale = staleSec >= MODEL.staleSec;
           const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
 
-          latestActiveBuses.push({ ...bus, speedKmh, staleSec, isStale, bearing });
+          latestActiveBuses.push({
+            ...bus, speedKmh, speedSamples: trend?.sampleCount || 0,
+            speedSpanSec: trend?.spanSec || 0, staleSec, isStale, bearing
+          });
 
           const speedText = speedKmh ? `${Math.round(speedKmh)} km/sa` : "Ölçülüyor";
           const popupHtml =
@@ -2097,15 +2116,20 @@
             totalSec = liveDriveSec + dwell.totalDwellSec;
             mode = "live";
             rememberPace(paceKey, liveDriveSec, b.remM);
+          } else if (b.speedKmh && !b.isStale && b.speedSamples >= 3) {
+            // Öncelik: son GPS örneklerinden hesaplanan güzergâh hızı.
+            const effSpeedKmh = b.speedKmh * 0.75 + (corridorSpeedKmh || b.speedKmh) * 0.25;
+            baseDriveSec = b.remM / (effSpeedKmh / 3.6);
+            delaySec = 0;
+            totalSec = baseDriveSec + dwell.totalDwellSec;
+            mode = "gps";
           } else if (recentPace(paceKey) !== null) {
             baseDriveSec = b.remM * recentPace(paceKey);
             delaySec = 0;
             totalSec = baseDriveSec + dwell.totalDwellSec;
             mode = "pace";
           } else {
-            const effSpeedKmh = b.speedKmh && !b.isStale
-              ? b.speedKmh * 0.65 + (corridorSpeedKmh || fallbackBaseKmh) * 0.35
-              : (corridorSpeedKmh || fallbackBaseKmh);
+            const effSpeedKmh = corridorSpeedKmh || fallbackBaseKmh;
             baseDriveSec = b.remM / (effSpeedKmh / 3.6);
             delaySec = 0;
             totalSec = baseDriveSec + dwell.totalDwellSec;
@@ -2186,8 +2210,9 @@
 
             const delayText = r.mode === "live"
               ? (r.delayMin >= 1 ? `<span class="leg-item leg-delay-hi"><span class="leg-dot" style="background:var(--crimson)"></span>Trafik +${r.delayMin} dk</span>` : `<span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span>Trafik akıcı</span>`)
+              : r.mode === "gps" ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son GPS hareketi</span>`
               : r.mode === "pace" ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son trafik hızı</span>`
-              : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Canlı araç hızı</span>`;
+              : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Genel ortalama hız</span>`;
 
             const dwellText = r.dwell.count === 0
               ? ""

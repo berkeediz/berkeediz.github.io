@@ -3,7 +3,7 @@ title: "Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara"
 subtitle: "Yapı malzemelerinin sınıflandırılması, mekanik davranışı ve temel özellikleri"
 author: "Berke Ediz"
 date: 2026-12-15
-image: "https://commons.wikimedia.org/wiki/Special:FilePath/A_bunch_of_rebar_up_close.jpg"
+image: "images/nervurlu-donati-cubugu.jpg"
 image-alt: "Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu"
 description: "İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar."
 categories:
@@ -22,7 +22,7 @@ format:
 
 Bu yazı, malzeme seçiminin temelini oluşturan mekanik davranıştan başlayıp metallere, polimerlere ve ahşaba, doğal taşlara ve kil esaslı kagir birimlere, ardından alçı, kireç ve puzolan gibi bağlayıcılara kadar yapı malzemelerinin temel esaslarını kısaca özetler. Çimento ve beton konuları kapsam dışında bırakılmıştır; onlar için [Beton Teknolojisi](beton-teknolojisi.qmd) yazısına bakabilirsiniz.
 
-![Nervürlü donatı çubukları: betonarmede çekme gerilmelerini karşılayan çelik. <span class="img-credit">Görsel: [W.carter, CC BY-SA 4.0 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg)</span>](https://commons.wikimedia.org/wiki/Special:FilePath/A_bunch_of_rebar_up_close.jpg){fig-alt="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu" loading="lazy" width=100%}
+![Nervürlü donatı çubukları: betonarmede çekme gerilmelerini karşılayan çelik. <span class="img-credit">Görsel: [W.carter, CC BY-SA 4.0 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg)</span>](images/nervurlu-donati-cubugu.jpg){fig-alt="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu" loading="lazy" width=100%}
 
 ## 1. Malzeme Mühendisliğinin Temelleri ve Sınıflandırma Çerçevesi
 

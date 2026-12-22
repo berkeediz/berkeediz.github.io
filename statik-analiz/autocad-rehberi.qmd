@@ -4,6 +4,7 @@ subtitle: "Temel komutlar, proje çizimi, ölçülendirme, layout ve sık yapıl
 author: "Berke Ediz"
 date: 2026-12-08
 image: "https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png"
+image-alt: "AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı"
 description: "İnşaat ve mimari projeler için AutoCAD arayüzü, temel komutlar, layer düzeni, aks-kolon-kiriş çizimi, ölçülendirme, pafta hazırlığı, kısayollar ve sık hatalar."
 categories:
   - "AutoCAD"
@@ -17,7 +18,7 @@ format:
 ---
 
 ::: {.article-hero .article-hero-cad}
-![AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı](https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png){.article-hero-image loading="eager"}
+![AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı](https://files.upskill-dev.autodesk.com/public/autocad-design-drafting-cert-prep/ACADCP24/img/ACD.01.04.02-exhibit.png){.article-hero-image fig-alt="AutoCAD arayüzünde Home sekmesi, Draw ve Modify araçları ile çizim alanı" loading="eager"}
 
 ::: {.article-hero-overlay}
 **TEKNİK ÇİZİM · İNŞAAT MÜHENDİSLİĞİ**

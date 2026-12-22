@@ -1,8 +1,12 @@
 ---
-title: "Berke Ediz"
-subtitle: "İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi"
+pagetitle: "Berke Ediz | Mühendislik Portfolyosu"
 image: assets/profil-20261210.webp
+image-alt: "Berke Ediz profil fotoğrafı"
 description: "Berke Ediz'in akademik ve mesleki mühendislik portfolyosu."
+open-graph:
+  title: "Berke Ediz | Mühendislik Portfolyosu"
+twitter-card:
+  title: "Berke Ediz | Mühendislik Portfolyosu"
 listing:
   id: son-yazilar
   contents:
@@ -22,13 +26,15 @@ listing:
 
 ::: {.home-hero}
 ::: {.home-portrait}
-![Berke Ediz](assets/profil-20261210.webp){.profile-photo}
+![](assets/profil-20261210.webp){.profile-photo fig-alt="Berke Ediz profil fotoğrafı"}
 :::
 
 ::: {.home-intro}
 <p class="eyebrow">BERKE EDİZ · MÜHENDİSLİK PORTFOLYOSU</p>
 
-### İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi
+# Berke Ediz
+
+<p class="home-role">İnşaat Mühendisi | Ulaştırma Mühendisliği Yüksek Lisans Öğrencisi</p>
 
 **Trafik analizi, veri bilimi ve mühendislik uygulamalarını bir araya getiren çalışmalar.**
 
@@ -43,7 +49,7 @@ listing:
 ::: {.eshot-spotlight}
 <p class="eyebrow">CANLI UYGULAMA · İZMİR TOPLU TAŞIMA</p>
 
-### İzmir Canlı ESHOT Takip
+## İzmir Canlı ESHOT Takip
 
 ::: {.eshot-note}
 Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.

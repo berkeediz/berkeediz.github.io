@@ -4,9 +4,10 @@ subtitle: "Berke Ediz · İnşaat Mühendisi | Ulaştırma Mühendisliği Yükse
 author: "Berke Ediz"
 description: "Berke Ediz'in eğitim geçmişi, saha ve teknik iş deneyimi, ulaştırma mühendisliği çalışmaları ve teknik yetkinlikleri."
 image: assets/profil-20261210.webp
+image-alt: "Berke Ediz profil fotoğrafı"
 ---
 
-**İzmir, Türkiye** · +90 554 688 31 25 · [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [GitHub](https://github.com/berkeediz)
+**İzmir, Türkiye** · [berkeediz.ksk@gmail.com](mailto:berkeediz.ksk@gmail.com) · [LinkedIn](https://www.linkedin.com/in/berke-ediz-463a79191/) · [GitHub](https://github.com/berkeediz)
 
 [PDF özgeçmişi indir](assets/berke-ediz-cv-2026-public.pdf){.btn .btn-primary}
 

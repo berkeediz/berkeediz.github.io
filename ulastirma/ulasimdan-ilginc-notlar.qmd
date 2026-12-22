@@ -4,6 +4,7 @@ subtitle: "Yolun üzerinde fark ettiğimiz küçük ayrıntılardan, trafik akı
 author: "Berke Ediz"
 date: 2026-12-08
 image: https://upload.wikimedia.org/wikipedia/commons/f/f2/Portlandroadrut.jpg
+image-alt: "Otobüs durağında tekrarlı ağır taşıt yükleriyle oluşmuş asfalt tekerlek izi deformasyonu"
 description: "Ulaştırma mühendisliğinden saha gözlemleri, trafik akımı ve yol tasarımı üzerine kısa notlar."
 categories:
   - Ulaştırma Mühendisliği

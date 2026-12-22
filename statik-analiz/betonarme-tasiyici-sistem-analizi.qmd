@@ -5,6 +5,7 @@ author: "Berke Ediz"
 date: 2026-12-08
 description: "Altı katlı betonarme yapı projesinin SAP2000 modeli, yük kombinasyonları, deprem etkileri ve taşıyıcı eleman tasarımı."
 image: "assets/sap2000-model-3d.png"
+image-alt: "Altı katlı betonarme taşıyıcı sistemin SAP2000 üç boyutlu çerçeve modeli"
 categories:
   - "Statik Analiz"
   - "SAP2000"

@@ -4,6 +4,7 @@ subtitle: "Çimento kimyasından karışım tasarımı ve kalite kontrolüne"
 author: "Berke Ediz"
 date: 2026-12-08
 image: "https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg"
+image-alt: "Şantiyede taze beton çökme (slump) deneyi yapan teknisyen"
 description: "Betonun bileşenleri, hidratasyon kimyası, karışım tasarımı, taze ve sertleşmiş beton, durabilite ve kalite kontrolü."
 categories:
   - "Malzeme Bilimi"
@@ -18,7 +19,7 @@ format:
 ---
 
 ::: {.article-hero}
-![Şantiyede taze beton çökme deneyi yapan teknisyen](https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg){.article-hero-image loading="eager"}
+![Şantiyede taze beton çökme deneyi yapan teknisyen](https://www.betlab.com.tr/uploads/project-416430-20260619030311.jpeg){.article-hero-image fig-alt="Şantiyede taze beton çökme (slump) deneyi yapan teknisyen" loading="eager"}
 
 ::: {.article-hero-overlay}
 **YAPI MALZEMELERİ · MALZEME BİLİMİ**

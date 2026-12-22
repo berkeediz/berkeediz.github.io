@@ -14,7 +14,7 @@ listing:
 ::: {.eshot-spotlight}
 <p class="eyebrow">CANLI PROJE · ULAŞTIRMA MÜHENDİSLİĞİ</p>
 
-### Trafik destekli otobüs varış süresi tahmini
+## Trafik destekli otobüs varış süresi tahmini
 
 ::: {.eshot-note}
 Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.

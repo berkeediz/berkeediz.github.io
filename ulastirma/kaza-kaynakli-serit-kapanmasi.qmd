@@ -5,6 +5,7 @@ author: "Berke Ediz"
 date: 2026-12-06
 description: "Kaza kaynaklı şerit kapanmasının trafik akımı, kapasite, kuyruk oluşumu ve şok dalgaları üzerindeki etkisini video ve literatür üzerinden inceliyorum."
 image: "../assets/lane-closure-poster.jpg"
+image-alt: "İki şeritli yolda kaza kaynaklı şerit kapanması ve trafik kuyruğu saha gözlemi"
 categories:
   - "Ulaştırma Mühendisliği"
   - "Trafik Akımı"

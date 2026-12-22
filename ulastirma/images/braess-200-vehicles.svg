@@ -44,10 +44,10 @@
   <circle class="node" cx="385" cy="255" r="24"/><text class="nodeText" x="385" y="255">B</text>
   <circle class="node" cx="385" cy="555" r="24"/><text class="nodeText" x="385" y="555">C</text>
   <circle class="node" cx="645" cy="405" r="24"/><text class="nodeText" x="645" y="405">D</text>
-  <text class="edgeLabel" x="255" y="286">100 araç · 10 dk</text>
-  <text class="edgeLabel" x="515" y="286">20 dk</text>
-  <text class="edgeLabel" x="255" y="536">20 dk</text>
-  <text class="edgeLabel" x="515" y="536">100 araç · 10 dk</text>
+  <text class="edgeLabel" x="208" y="296">100 araç · 10 dk</text>
+  <text class="edgeLabel" x="545" y="308">20 dk</text>
+  <text class="edgeLabel" x="218" y="518">20 dk</text>
+  <text class="edgeLabel" x="560" y="518">100 araç · 10 dk</text>
   <text class="small" x="125" y="455" text-anchor="middle">Başlangıç</text>
   <text class="small" x="645" y="455" text-anchor="middle">Varış</text>
   <rect class="resultA" x="105" y="655" width="590" height="95" rx="16"/>
@@ -66,10 +66,10 @@
   <circle class="node" cx="1185" cy="255" r="24"/><text class="nodeText" x="1185" y="255">B</text>
   <circle class="node" cx="1185" cy="555" r="24"/><text class="nodeText" x="1185" y="555">C</text>
   <circle class="node" cx="1445" cy="405" r="24"/><text class="nodeText" x="1445" y="405">D</text>
-  <text class="edgeLabel" x="1055" y="286">200 araç · 20 dk</text>
-  <text class="edgeLabelLight" x="1315" y="286">20 dk</text>
-  <text class="edgeLabelLight" x="1055" y="536">20 dk</text>
-  <text class="edgeLabel" x="1315" y="536">200 araç · 20 dk</text>
+  <text class="edgeLabel" x="1008" y="296">200 araç · 20 dk</text>
+  <text class="edgeLabelLight" x="1345" y="308">20 dk</text>
+  <text class="edgeLabelLight" x="1018" y="518">20 dk</text>
+  <text class="edgeLabel" x="1360" y="518">200 araç · 20 dk</text>
   <rect x="1200" y="370" width="118" height="48" rx="12" fill="#fff4e5" stroke="#f2d3a6"/>
   <text class="edgeLabelNew" x="1259" y="401">0 dakika</text>
   <text class="small" x="925" y="455" text-anchor="middle">Başlangıç</text>

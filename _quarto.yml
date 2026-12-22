@@ -8,15 +8,14 @@ website:
   title: "Berke Ediz | Mühendislik Portfolyosu"
   description: "Berke Ediz'in inşaat mühendisliği, ulaştırma mühendisliği, veri analizi ve mühendislik uygulamalarına odaklanan akademik ve mesleki portfolyosu."
   site-url: "https://berkeediz.github.io"
+  favicon: assets/favicon.svg
   open-graph: true
   twitter-card: true
   navbar:
     title: "Berke Ediz"
-    background: light
-    foreground: dark
     pinned: true
     collapse: true
-    collapse-below: xl
+    collapse-below: lg
     left:
       - text: "Ana Sayfa"
         href: index.qmd
@@ -83,8 +82,8 @@ format:
     toc: false
     smooth-scroll: true
     code-copy: true
+    canonical-url: true
     html-math-method: mathjax
-    lang: tr
     include-in-header: _includes/google-site-verification.html
 
 lang: tr

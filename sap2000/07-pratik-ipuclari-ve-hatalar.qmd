@@ -56,11 +56,10 @@ Analiz tamamlandığında **`File → Show Input/Output Text Files → .LOG`** d
 SAP2000 model dosyası (`.sdb`) bozulursa veya daha eski bir sürümde açmanız gerekirse, aynı klasördeki **`.$2k`** (veya `File → Export → SAP2000 .s2k Text File`) dosyasını saklayın. `.s2k` düz metin formatındadır; `File → Import → SAP2000 .s2k Text File` ile modeli sıfırdan temiz veritabanıyla yeniden kurabilirsiniz.
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Analyze → Check Model Penceresi ve .LOG Dosyası Uyarı Örneği</p>
-<p><code>Analyze → Check Model</code> penceresinde çakışan çizgi/alan ve düğüm toleransı (<code>0.001 m</code>) ayarları ile temiz kontrol raporunun (<code>Model has been checked, no warning messages were generated</code>) ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/07-check-model-ve-analiz-log.png</code></p>
+::: {.sap-diagram}
+![Analyze Check Model penceresi ve .LOG dosyasında instability düğüm teşhisi](../assets/images/sap2000/07-check-model-ve-analiz-log.svg)
+
+**Şekil 7.1 — Check Model ve .LOG Teşhisi (Şematik Görünüm).** Analiz öncesi `Check Model` (`0.001 m` tolerans) kontrolü ile `.LOG` dosyasındaki `Lost accuracy digits` uyarısından düğüm numarası bulma akışı.
 :::
 
 ## Aranabilir Klavye Kısayolları Tablosu {#klavye-kisayollari}

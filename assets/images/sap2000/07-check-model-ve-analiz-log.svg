@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 332" role="img" aria-labelledby="title desc">
+  <title id="title">Check Model ve .LOG Uyarı Teşhisi</title>
+  <desc id="desc">Analyze Check Model penceresi ve .LOG dosyasında instability/tekillik düğüm teşhisi.</desc>
+  <rect width="880" height="332" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="404" height="304" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="404" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="404" height="6" fill="#202b30"/>
+    <circle cx="402" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="387" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="372" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Analyze → Check Model (Model Kontrolü)</text>
+  </g>  <g>
+    <rect x="434" y="14" width="432" height="304" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="434" y="14" width="432" height="28" rx="3" fill="#202b30"/>
+    <rect x="434" y="36" width="432" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="446" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Bina6Kat.LOG — Analiz Mesajları</text>
+  </g>
+  <!-- Left: Check Model -->
+  <rect x="28" y="54" width="376" height="162" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="42" y="76" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" font-weight="700" fill="#202b30">Kontrol Seçenekleri</text>
+    <rect x="42" y="88" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 45,95 L 48,98.5 L 53.5,92" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="63" y="99" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Joint Checks (Çakışan düğümler)</text>
+    <rect x="42" y="112" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 45,119 L 48,122.5 L 53.5,116" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="63" y="123" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Frame Checks (Üst üste binen kiriş/kolon)</text>
+    <rect x="42" y="136" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 45,143 L 48,146.5 L 53.5,140" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="63" y="147" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Area Checks (Örtüşen / bozuk kabuk)</text>
+    <text x="42" y="183" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Check Tolerance:</text>
+  <rect x="236" y="168" width="146" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="244" y="183" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.001 m</text>
+
+  <rect x="28" y="228" width="376" height="76" rx="2" fill="#e5f2ec" stroke="#1f8b4c" stroke-width="1.4"/>
+  <text x="42" y="250" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#1f8b4c">✓ Temiz Kontrol Sonucu</text>
+  <text x="42" y="271" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" fill="#202b30">Model has been checked, no warning</text>
+  <text x="42" y="288" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" fill="#202b30">messages were generated.</text>
+
+  <!-- Right: .LOG file comparison -->
+  <rect x="448" y="54" width="404" height="250" rx="2" fill="#182024" stroke="#28343a"/>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5">
+    <text x="462" y="78" fill="#95a5ae">--- BEGIN ANALYSIS LOG (Bina6Kat.LOG) ---</text>
+    <text x="462" y="98" fill="#c2ced4">NUMBER OF JOINTS         = 1248</text>
+    <text x="462" y="116" fill="#c2ced4">NUMBER OF FRAME ELEMENTS = 642</text>
+    <text x="462" y="134" fill="#c2ced4">NUMBER OF SHELL ELEMENTS = 864</text>
+
+    <rect x="458" y="148" width="384" height="62" rx="2" fill="#2f1c1d" stroke="#f97066"/>
+    <text x="468" y="168" font-weight="700" fill="#f97066">* * * W A R N I N G * * *</text>
+    <text x="468" y="186" fill="#ffd6d3">THE STRUCTURE IS UNSTABLE OR ILL-CONDITIONED</text>
+    <text x="468" y="202" fill="#ffd6d3">LOST 13.4 DIGITS AT JOINT 142, DOF R3</text>
+
+    <text x="462" y="234" fill="#6eb5c4">→ Teşhis: Select → Labels → Joint → 142</text>
+    <text x="462" y="252" fill="#6eb5c4">→ 142 nolu düğümdeki mafsal/mesneti düzelt</text>
+    <text x="462" y="284" font-weight="700" fill="#52b788">✓ Düzeltme sonrası: ANALYSIS COMPLETE (0 Warnings)</text>
+  </g>
+
+</svg>

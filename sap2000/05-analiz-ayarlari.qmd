@@ -96,11 +96,10 @@ Elastik spektrum eğrisini SAP2000’e $g = 9{,}81$ ile girip tasarım azaltmas�
 
 **TBDY 2018 Bölüm 4.5.10** gereğince kat kütle merkezlerinin her iki doğrultuda kat boyutunun **%5’i** kadar kaydırılması gerekir. `Response Spectrum` penceresindeki **Diaphragm Eccentricity** kutusuna **`0.05`** (veya `+0.05` / `-0.05` ayrı yükleme durumları) girilebilir.
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Modal (Ritz/Eigen) ve Response Spectrum Load Case Pencereleri</p>
-<p><code>Define → Load Cases</code> altında <code>Response Spectrum</code> penceresinde <code>CQC</code>, <code>0.05</code> sönüm, <code>U1</code> yönü, <code>Scale Factor</code> ve <code>Diaphragm Eccentricity = 0.05</code> ayarlarının gösterildiği ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/05-modal-ve-spektrum-ayarlari.png</code></p>
+::: {.sap-diagram}
+![Modal Ritz vektörleri ve TBDY 2018 Response Spectrum Load Case ayar pencereleri](../assets/images/sap2000/05-modal-ve-spektrum-ayarlari.svg)
+
+**Şekil 5.2 — Modal ve Response Spectrum Ayarları (Şematik Görünüm).** Ritz vektörleriyle mod sayısı ($3N$), `CQC` mod birleştirme, `%5` sönüm, `Scale Factor = 9.80665` ve `%5` ek dışmerkezlik.
 :::
 
 ## P-Delta (İkinci Mertebe) Ayarları {#p-delta}
@@ -120,9 +119,8 @@ SAP2000’de P-Delta’yı **doğrusal spektrum ve modal analizle uyumlu** biçi
 **TBDY 2018 Bölüm 4.9.2** gereğince her katta ikinci mertebe gösterge değeri $\theta_{II,i}$ hesaplanır. $\theta_{II,\max} \le 0{,}12 C_h$ sağlanıyorsa ikinci mertebe etkileri ihmal edilebilir veya doğrudan P-Delta analiziyle alınabilir; sınırı aşması hâlinde taşıyıcı sistem rijitliği artırılmalıdır.
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Nonlinear Static P-Delta Ön Yükleme ve Modal Başlangıç Rijitliği Penceresi</p>
-<p><code>Geometric Nonlinearity: P-Delta</code> seçili <code>PDELTA_PRE</code> yük durumu ile <code>MODAL</code> penceresindeki <code>Stiffness at end of nonlinear case</code> bağlantısını gösteren ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/05-pdelta-analiz-tanimi.png</code></p>
+::: {.sap-diagram}
+![Nonlinear Static P-Delta ön yükleme ve Modal başlangıç rijitliği bağlantı şeması](../assets/images/sap2000/05-pdelta-analiz-tanimi.svg)
+
+**Şekil 5.3 — P-Delta ve Modal Rijitlik Bağlantısı (Şematik Görünüm).** `PDELTA_PRE` doğrusal olmayan ön yüklemesinin sonundaki rijitlik matrisi `MODAL` ve `SPEC_X/Y` analizlerine aktarılır.
 :::

@@ -73,11 +73,10 @@ Deprem kuvvetleri $F = m \cdot a$ ilkesine göre doğrudan **yapı kütlesinden*
 | Depo, antrepo vb. | **0,80** |
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Load Patterns ve Mass Source Definition Pencereleri</p>
-<p><code>Define → Load Patterns</code> tablosunda yalnızca <code>G_OZ</code> için <code>Self Weight Multiplier = 1</code> ayarı ile <code>Define → Mass Source</code> penceresinde <code>Specified Load Patterns</code> (<code>1.0 G + 0.3 Q</code>) kurulumunu gösteren ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/04-load-patterns-ve-mass-source.png</code></p>
+::: {.sap-diagram}
+![Define Load Patterns tablosunda tek öz ağırlık çarpanı ve TBDY 2018 Mass Source penceresi](../assets/images/sap2000/04-load-patterns-ve-mass-source.svg)
+
+**Şekil 4.1 — Load Patterns ve Mass Source (Şematik Görünüm).** Yalnızca `G_OZ` deseninde `Self Weight Multiplier = 1` ve kütle kaynağında `Specified Load Patterns` ($1{,}0\,G + 0{,}30\,Q$).
 :::
 
 ## Temel Yük Kombinasyonları (TS 500 & TBDY 2018) {#yuk-kombinasyonlari}
@@ -128,9 +127,8 @@ Burada $0{,}3\,E_d^{(Z)} = 0{,}3 \times \frac{2}{3} S_{DS} G = 0{,}2\,S_{DS}\,G$
 Tepki Spektrumu (`Response Spectrum`) analizinden elde edilen sonuçlar her zaman **pozitif (mutlak değer)** çıkar. Bu yüzden kombinasyonlarda hem `+EX` hem `-EX` (ve `±0.3 EY`) işaret permütasyonlarının tamamının tanımlanması şarttır; aksi hâlde kolon ve kirişlerin bir yüzündeki negatif/pozitif moment uçları eksik değerlendirilir.
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Load Combination Data Penceresi (TBDY 2018 Deprem Birleşimi ve Envelope)</p>
-<p><code>Define → Load Combinations</code> altında <code>Linear Add</code> tipi bir TBDY 2018 deprem birleşimi (<code>1+0.2·SDS</code> sabit yük, <code>1.0 Q</code>, <code>+1.0 SPEC_X</code>, <code>+0.3 SPEC_Y</code>) ile <code>Envelope</code> zarf kombinasyonunun tanım ekranı.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/04-yuk-kombinasyonlari.png</code></p>
+::: {.sap-diagram}
+![TBDY 2018 deprem yük kombinasyonu ve Envelope zarf kombinasyonu tanımlama pencereleri](../assets/images/sap2000/04-yuk-kombinasyonlari.svg)
+
+**Şekil 4.2 — Load Combination Data (Şematik Görünüm).** Sol pencerede `Linear Add` tipi TBDY 2018 deprem birleşimi, sağ pencerede tüm birleşimleri toplayan `Envelope` (Zarf) kombinasyonu.
 :::

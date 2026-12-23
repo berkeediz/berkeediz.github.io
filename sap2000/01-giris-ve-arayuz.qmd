@@ -31,11 +31,10 @@ Program açıldığında model penceresi genellikle iki görünüme bölünür: 
 | **Durum Çubuğu** | Alt şerit | Aktif imleç koordinatları (`X, Y, Z`), seçili eleman sayısı, global koordinat adı ve **birim açılır listesi** |
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">SAP2000 Ana Arayüzü ve Sağ Alt Birim Seçici</p>
-<p>Yeni bir <code>Grid Only</code> modeli açıldıktan sonra sol çizim araç çubuğu, yan yana <code>X-Y Plan</code> / <code>3-D View</code> pencereleri ve sağ alt köşedeki <code>kN, m, C</code> birim açılır menüsü vurgulanarak alınacak ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/01-arayuz-ve-birimler.png</code></p>
+::: {.sap-diagram}
+![SAP2000 ana arayüzü, 3-D View ve X-Y Plan çalışma pencereleri ile sağ alt kN-m-C birim seçicisi](../assets/images/sap2000/01-arayuz-ve-birimler.svg)
+
+**Şekil 1.1 — SAP2000 Ana Arayüzü (Şematik Görünüm).** Sol çizim çubuğu, yan yana `3-D View` / `X-Y Plan` pencereleri ve yeni modelde ilk kontrol edilmesi gereken sağ alt `kN, m, C` birim seçici.
 :::
 
 ### Temel Menü Akışı (Soldan Sağa Kuralı)
@@ -82,11 +81,10 @@ Yeni bir bina veya çerçeve projesine başlamanın en temiz yolu `File → New 
 5. **Bubble Size** değerini model büyüklüğüne göre ayarlayın (tipik 15–30 m genişlikteki binalar için `0.8–1.2 m` okunaklıdır).
 6. Çizim sırasında kaymaları önlemek için **Glue to Grid Lines** kutusunun işlevini bilin: İşaretliyse aks koordinatını sonradan değiştirdiğinizde o aks üzerindeki düğüm ve elemanlar da aksla birlikte taşınır.
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Define Grid System Data Penceresi (Ordinates vs. Spacing)</p>
-<p><code>Edit Grid Data → Modify/Show System</code> diyalog penceresinde X, Y, Z aks tabloları, <code>Ordinates / Spacing</code> radyo düğmeleri ve <code>Bubble Size</code> ayarını gösteren ekran görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/01-grid-koordinat-duzenleme.png</code></p>
+::: {.sap-diagram}
+![Define Grid System Data penceresinde X, Y, Z aks tabloları ve Ordinates/Spacing seçimi](../assets/images/sap2000/01-grid-koordinat-duzenleme.svg)
+
+**Şekil 1.2 — Define Grid System Data (Şematik Görünüm).** Kat kotlarının `Ordinates` modunda kümülatif girilmesi, `Bubble Size` ve `Glue to Grid Lines` ayarları.
 :::
 
 ## Global ve Lokal Eksenler {#global-lokal-eksenler}
@@ -102,7 +100,7 @@ SAP2000’de tüm hesaplamalar iki koordinat sisteminin ilişkisine dayanır:
 ::: {.sap-diagram}
 ![SAP2000 Global X-Y-Z ve Lokal 1-2-3 eksen sistemleri şeması](../assets/images/sap2000/global-lokal-eksenler.svg)
 
-**Şekil 1.1 — Global ve Lokal Eksen Sistemleri.** Çerçeve (Frame) elemanında lokal 1 ekseni çizim yönünde (`i → j`), kabuk (Shell) elemanında ise lokal 3 ekseni elemanın yüzeyine diktir.
+**Şekil 1.3 — Global ve Lokal Eksen Sistemleri.** Çerçeve (Frame) elemanında lokal 1 ekseni çizim yönünde (`i → j`), kabuk (Shell) elemanında ise lokal 3 ekseni elemanın yüzeyine diktir.
 :::
 
 ### Çerçeve (Frame) Elemanlarında Lokal Eksenlerin Anlamı

@@ -59,11 +59,10 @@ $$E_c = 3250\sqrt{f_{ck}} + 14000 \quad (\text{MPa})$$
 `Weight per Unit Volume` kutusuna `25 kN/m³` yazdığınızda SAP2000, `Mass per Unit Volume` değerini otomatik olarak $25 / 9{,}80665 \approx 2{,}549\text{ kN}\cdot\text{s}^2/\text{m}^4$ (ton/m³) olarak günceller. Bu kutuya yanlışlıkla tekrar `25` yazmayın; aksi hâlde deprem kütleleri ~10 kat fazla hesaplanır!
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Material Property Data Penceresi (C30 Beton Tanımı)</p>
-<p><code>Define → Materials → Modify/Show Material</code> penceresinde <code>Weight per Unit Volume = 25</code>, <code>Modulus of Elasticity = 31800000</code>, <code>Poisson's Ratio = 0.2</code> ve <code>f'c = 30000</code> (kN, m, C) alanlarının doldurulmuş hâli.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/02-malzeme-tanimlama-c30.png</code></p>
+::: {.sap-diagram}
+![Material Property Data penceresinde TS 500 C30 beton parametrelerinin kN-m-C biriminde girişi](../assets/images/sap2000/02-malzeme-tanimlama-c30.svg)
+
+**Şekil 2.1 — Material Property Data: C30 Beton (Şematik Görünüm).** `Weight = 25 kN/m³`, otomatik `Mass = 2.5493`, $E_c = 31\,800\,000\text{ kN/m}^2$ ve $f_{ck} = 30\,000\text{ kN/m}^2$.
 :::
 
 ## Çerçeve (Frame) Kesit Özellikleri {#frame-kesitleri}
@@ -133,9 +132,8 @@ Deprem etkisi altında betonarme kesitler çekme bölgesinde çatladığı için
 Etkin rijitlik çarpanlarını hem **`Define → Frame/Area Sections → Set Modifiers`** içinde hem de eleman seçerek **`Assign → Frame/Area → Property Modifiers`** üzerinden **iki kez** uygularsanız, SAP2000 bu iki çarpanı birbirleriyle çarpar (örn. $0{,}35 \times 0{,}35 = 0{,}1225$!). Çarpanları yalnızca **kesit tanımı (`Define`)** düzeyinde verin; özel bir istisna (örn. bodrum perdesi veya bağ kirişi) için ayrı bir kesit tanımlayın (`P30_Bodrum`, `BK30x70`).
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Frame &amp; Shell Property/Stiffness Modification Factors Pencereleri</p>
-<p>Kiriş kesitinde <code>I22 = 0.35</code>, <code>I33 = 0.35</code> ve perde kabuk kesitinde <code>f11/f22/f12 = 0.50</code>, <code>m11/m22/m12 = 0.25</code> girilmiş hâlini gösteren yan yana iki pencere görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/02-kesit-rijitlik-carpanlari.png</code></p>
+::: {.sap-diagram}
+![TBDY 2018 Tablo 4.2 uyarınca kiriş ve perde Property Modifiers ayarları](../assets/images/sap2000/02-kesit-rijitlik-carpanlari.svg)
+
+**Şekil 2.2 — Etkin Kesit Rijitlik Çarpanları (Şematik Görünüm).** Kirişlerde `I22/I33 = 0.35`, perdelerde `f11/f22/f12 = 0.50` ve `m11/m22/m12 = 0.25`; kütle ve ağırlık çarpanları `1.00`.
 :::

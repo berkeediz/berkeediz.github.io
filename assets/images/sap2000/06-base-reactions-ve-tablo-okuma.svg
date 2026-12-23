@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 364" role="img" aria-labelledby="title desc">
+  <title id="title">Base Reactions ve Modal Katılım Tabloları</title>
+  <desc id="desc">Taban kesme kuvveti ve TBDY 2018 %95 etkin kütle katılım oranı tabloları.</desc>
+  <rect width="880" height="364" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="852" height="336" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="852" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="852" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Display → Show Tables (Ctrl+T) — Base Reactions &amp; Modal Participating Mass Ratios</text>
+  </g>
+  <!-- Table 1: Base Reactions -->
+  <text x="32" y="64" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="12" font-weight="700" fill="#202b30">1. Base Reactions (Taban Tepkileri — kN)</text>
+  <rect x="32" y="72" width="816" height="106" fill="#ffffff" stroke="#c7d2d6"/>
+  <rect x="32" y="72" width="816" height="24" fill="#eef2f3" stroke="#c7d2d6"/>
+  <text x="44" y="88" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#202b30">OutputCase        CaseType           GlobalFX (kN)    GlobalFY (kN)    GlobalFZ (kN)</text>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="11" fill="#202b30">
+    <text x="44" y="114">G_TOPLAM          LinStatic                0.00             0.00          14 820.50</text>
+    <rect x="33" y="122" width="814" height="24" fill="#e6f2f4"/>
+    <text x="44" y="138" font-weight="700" fill="#244a53">SPEC_X            LinRespSpec          1 645.20           118.40               0.00</text>
+    <text x="44" y="162" font-weight="700" fill="#244a53">SPEC_Y            LinRespSpec          124.10           1 592.80               0.00</text>
+  </g>
+    <rect x="678" y="124" width="160" height="20" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1"/>
+  <text x="758.0" y="138" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#365f69">VtX ≥ β·VtE Kontrolü</text>
+
+  <!-- Table 2: Modal Participating Mass Ratios -->
+  <text x="32" y="202" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="12" font-weight="700" fill="#202b30">2. Modal Participating Mass Ratios (TBDY 2018 %95 Kontrolü)</text>
+  <rect x="32" y="210" width="816" height="126" fill="#ffffff" stroke="#c7d2d6"/>
+  <rect x="32" y="210" width="816" height="24" fill="#eef2f3" stroke="#c7d2d6"/>
+  <text x="44" y="226" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#202b30">Mode   Period (s)     UX       UY       RZ     SumUX     SumUY    Yorum</text>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="11" fill="#202b30">
+    <text x="44" y="252">  1      0.642      0.74     0.01     0.02     0.74      0.01     1. X öteleme modu</text>
+    <text x="44" y="274">  2      0.618      0.01     0.73     0.02     0.75      0.74     1. Y öteleme modu</text>
+    <text x="44" y="296">  3      0.485      0.01     0.02     0.71     0.76      0.76     Burulma modu</text>
+    <rect x="33" y="305" width="814" height="26" fill="#e5f2ec"/>
+    <text x="44" y="322" font-weight="700" fill="#1f8b4c"> 18      0.071      0.01     0.01     0.00     0.97      0.96     ✓ ≥ 0.95 SAĞLANDI</text>
+  </g>
+
+</svg>

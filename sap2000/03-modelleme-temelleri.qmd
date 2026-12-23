@@ -79,11 +79,10 @@ Mafsal atamak için ilgili elemanı seçip **`Assign → Frame → Releases/Part
 `Releases` penceresinde `Torsion` kutusunu **hem Start hem End** için işaretlerseniz eleman kendi uzun ekseni etrafında sınırsız dönebilir ve çözücü **instability (tekillik)** hatası verir. Benzer şekilde bir düğüme bağlanan **tüm** elemanların aynı uçlarını mafsallarsanız o düğüm mekanizma hâline gelir; bir düğümde en az bir elemanın sürekli (mafsalsız) kalmasına dikkat edin.
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Joint Restraints ve Frame Releases/Partial Fixity Pencereleri</p>
-<p><code>Assign → Joint → Restraints</code> (Fast Restraints ikonları: Fixed, Pinned, Roller) ile <code>Assign → Frame → Releases/Partial Fixity</code> penceresinde <code>M33 Start/End</code> işaretlenmiş görünümü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/03-mesnet-ve-mafsal-atama.png</code></p>
+::: {.sap-diagram}
+![Joint Restraints hızlı mesnet seçimi ve Frame Releases M33 mafsal atama pencereleri](../assets/images/sap2000/03-mesnet-ve-mafsal-atama.svg)
+
+**Şekil 3.3 — Joint Restraints ve Frame Releases/Partial Fixity (Şematik Görünüm).** Ankastre mesnet (`U1–R3` kilitli) ve tali kirişlerde uç `M33` serbest bırakma ayarı (`Torsion` kapalı).
 :::
 
 ## Rijit Diyafram (Rigid Diaphragm) {#rijit-diyafram}
@@ -112,7 +111,7 @@ SAP2000’de kabuk (Shell) elemanlar — yani döşeme ve perdeler — yalnızca
 ::: {.sap-diagram}
 ![Uyumsuz ayrık mesh ile uyumlu ortak düğümlü mesh karşılaştırması](../assets/images/sap2000/mesh-baglanti-mantigi.svg)
 
-**Şekil 3.3 — Mesh Uyumluluğu.** Komşu döşeme panelleri ve kiriş/perde sınırlarında düğümlerin birbirini tutması, sürekli şekil değiştirme ve doğru yük aktarımı için zorunludur.
+**Şekil 3.4 — Mesh Uyumluluğu.** Komşu döşeme panelleri ve kiriş/perde sınırlarında düğümlerin birbirini tutması, sürekli şekil değiştirme ve doğru yük aktarımı için zorunludur.
 :::
 
 ### Doğru Meshleme İçin İki Yöntem ve Altın Kurallar
@@ -130,9 +129,8 @@ SAP2000’de kabuk (Shell) elemanlar — yani döşeme ve perdeler — yalnızca
 Kabuk elemanların mümkün olduğunca **kareye yakın dörtgenler** olması gerekir. Uzun kenarın kısa kenara oranı (**aspect ratio**) **1:2**’yi aşmamalı, zorunlu bölgelerde en fazla **1:4** ile sınırlandırılmalıdır; sivri üçgenlerden kaçının.
 :::
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Automatic Area Mesh ve Diaphragm Constraint Ayar Pencereleri</p>
-<p><code>Assign → Area → Automatic Area Mesh</code> (maksimum mesh boyutu 0.5–1.0 m) ile <code>Define → Joint Constraints → Diaphragm</code> (her Z kotuna ayrı diyafram seçeneği) pencerelerinin görünümü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/03-diyafram-ve-mesh-ayarlari.png</code></p>
+::: {.sap-diagram}
+![Automatic Area Mesh 0.50 m bölme ayarı ve her Z kotuna ayrı Diaphragm Constraint penceresi](../assets/images/sap2000/03-diyafram-ve-mesh-ayarlari.svg)
+
+**Şekil 3.5 — Automatic Area Mesh ve Diaphragm Constraint (Şematik Görünüm).** Otomatik kabuk meshleme boyutu (`0.50 m`) ile her kat kotuna ayrı rijit diyafram tanımlanması.
 :::

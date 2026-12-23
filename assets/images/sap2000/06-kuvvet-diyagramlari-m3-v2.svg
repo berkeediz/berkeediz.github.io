@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 348" role="img" aria-labelledby="title desc">
+  <title id="title">Frame M3 Diyagramı ve Sağ Tık Eleman Detayı</title>
+  <desc id="desc">Sürekli kiriş M3 eğilme momenti diyagramı ve V2/M3/sehim detay penceresi.</desc>
+  <rect width="880" height="348" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="444" height="320" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="444" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="444" height="6" fill="#202b30"/>
+    <circle cx="442" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="427" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="412" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Display Frame Forces (F8) — Moment 3-3 (1.4G+1.6Q)</text>
+  </g>  <g>
+    <rect x="474" y="14" width="392" height="320" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="474" y="14" width="392" height="28" rx="3" fill="#202b30"/>
+    <rect x="474" y="36" width="392" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="486" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Diagram for Frame Object (Sağ Tık Detayı)</text>
+  </g>
+  <!-- Left: 2-span continuous frame M3 diagram -->
+  <rect x="28" y="54" width="416" height="264" fill="#ffffff" stroke="#c7d2d6"/>
+  <g transform="translate(56, 155)">
+    <!-- Columns -->
+    <line x1="0" y1="0" x2="0" y2="115" stroke="#202b30" stroke-width="3"/>
+    <line x1="180" y1="0" x2="180" y2="115" stroke="#202b30" stroke-width="3"/>
+    <line x1="360" y1="0" x2="360" y2="115" stroke="#202b30" stroke-width="3"/>
+    <!-- Beam -->
+    <line x1="0" y1="0" x2="360" y2="0" stroke="#202b30" stroke-width="3"/>
+    <!-- Continuous beam M3 diagram (tension side down) -->
+    <path d="M 0,0 L 0,-36 Q 90,74 180,-56 Q 270,74 360,-36 L 360,0 Z" fill="rgba(54,95,105,0.16)" stroke="#365f69" stroke-width="2.2"/>
+    <!-- Value labels -->
+    <text x="-10" y="-44" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" font-weight="700" fill="#d92d20">-84.2</text>
+    <text x="156" y="-64" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" font-weight="700" fill="#d92d20">-128.6 kNm</text>
+    <text x="326" y="-44" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" font-weight="700" fill="#d92d20">-84.2</text>
+    <text x="68" y="42" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" font-weight="700" fill="#1f8b4c">+69.4</text>
+    <text x="248" y="42" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" font-weight="700" fill="#1f8b4c">+69.4</text>
+    <!-- Supports -->
+    <rect x="-12" y="115" width="24" height="6" fill="#365f69"/>
+    <rect x="168" y="115" width="24" height="6" fill="#365f69"/>
+    <rect x="348" y="115" width="24" height="6" fill="#365f69"/>
+    <text x="0" y="142" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#5b6a70">Show Values on Diagram açık — Çekme yüzü (pozitif) altta</text>
+  </g>
+
+  <!-- Right: Right-click detail popup -->
+  <rect x="488" y="54" width="364" height="264" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="502" y="74" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="700" fill="#202b30">Frame: K102 (L = 5.00 m) | Combo: 1.4G+1.6Q</text>
+  <!-- Mini V2 chart -->
+  <text x="502" y="98" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.2" font-weight="700" fill="#365f69">Shear V2 (kN)</text>
+  <rect x="502" y="104" width="336" height="52" fill="#f8f9f7" stroke="#d5dde0"/>
+  <line x1="514" y1="130" x2="826" y2="130" stroke="#9eb0b7" stroke-dasharray="3 3"/>
+  <polygon points="514,130 514,112 670,130" fill="rgba(14,116,144,0.22)" stroke="#0e7490" stroke-width="1.6"/>
+  <polygon points="670,130 826,148 826,130" fill="rgba(14,116,144,0.22)" stroke="#0e7490" stroke-width="1.6"/>
+  <text x="520" y="119" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#0e7490">+112.4</text>
+  <text x="776" y="148" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#0e7490">-112.4</text>
+
+  <!-- Mini M3 chart -->
+  <text x="502" y="176" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.2" font-weight="700" fill="#d92d20">Moment M3 (kN·m)</text>
+  <rect x="502" y="182" width="336" height="56" fill="#f8f9f7" stroke="#d5dde0"/>
+  <line x1="514" y1="208" x2="826" y2="208" stroke="#9eb0b7" stroke-dasharray="3 3"/>
+  <path d="M 514,208 L 514,191 Q 670,248 826,191 L 826,208 Z" fill="rgba(217,45,32,0.14)" stroke="#d92d20" stroke-width="1.6"/>
+  <line x1="670" y1="184" x2="670" y2="236" stroke="#202b30" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="676" y="232" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" font-weight="700" fill="#202b30">x = 2.50 m → +69.4 kNm</text>
+
+  <!-- Deflection readout -->
+  <rect x="502" y="248" width="336" height="58" rx="2" fill="#e6f2f4" stroke="#365f69"/>
+  <text x="514" y="268" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#244a53">Scroll for Values (x = 2.50 m):</text>
+  <text x="514" y="288" font-family='"JetBrains Mono", Consolas, monospace' font-size="10.5" fill="#202b30">V2 = 0.0 kN  |  M3 = +69.4 kNm  |  δ = 6.2 mm</text>
+
+</svg>

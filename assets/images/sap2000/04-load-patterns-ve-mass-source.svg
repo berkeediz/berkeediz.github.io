@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" role="img" aria-labelledby="title desc">
+  <title id="title">Load Patterns ve Mass Source Ayarları</title>
+  <desc id="desc">Self Weight Multiplier tek seferde 1 ayarı ve TBDY 2018 kütle kaynağı (1.0 G + n Q).</desc>
+  <rect width="880" height="352" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="434" height="324" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="434" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="434" height="6" fill="#202b30"/>
+    <circle cx="432" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="417" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="402" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Define Load Patterns (Yük Desenleri)</text>
+  </g>  <g>
+    <rect x="464" y="14" width="402" height="324" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="464" y="14" width="402" height="28" rx="3" fill="#202b30"/>
+    <rect x="464" y="36" width="402" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="476" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Mass Source Data (TBDY 2018)</text>
+  </g>
+  <!-- Left: Load Patterns table -->
+  <rect x="28" y="54" width="406" height="224" fill="#ffffff" stroke="#c7d2d6"/>
+  <rect x="28" y="54" width="406" height="26" fill="#eef2f3" stroke="#c7d2d6"/>
+  <text x="38" y="71" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#202b30">Load Name      Type           Self Wt Mult.</text>
+  <rect x="29" y="81" width="404" height="26" fill="#e5f2ec"/>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="11" fill="#202b30">
+    <text x="38" y="99" font-weight="700" fill="#1f8b4c">G_OZ           DEAD                1</text>
+    <text x="38" y="125">G_KAPLAMA      SUPER DEAD          0</text>
+    <text x="38" y="151">G_DUVAR        SUPER DEAD          0</text>
+    <text x="38" y="177">Q              LIVE                0</text>
+    <text x="38" y="203">S              SNOW                0</text>
+    <text x="38" y="229">W_X            WIND                0</text>
+    <text x="38" y="255">EX             QUAKE               0</text>
+  </g>
+  <rect x="28" y="286" width="406" height="38" rx="2" fill="#fff5f5" stroke="#d92d20"/>
+  <text x="40" y="309" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#b42318">Yalnızca G_OZ = 1; diğer tüm desenlerde Self Wt = 0!</text>
+
+  <!-- Right: Mass Source -->
+  <rect x="478" y="54" width="374" height="92" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="492" y="74" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" font-weight="700" fill="#202b30">Mass Source</text>
+    <rect x="492" y="84" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="513" y="95" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Element Self Mass (Kapalı!)</text>
+    <rect x="492" y="106" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="513" y="117" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Additional Mass (Kapalı)</text>
+    <rect x="492" y="126" width="14" height="14" rx="2" fill="#1f8b4c" stroke="#1f8b4c" stroke-width="1.2"/>
+  <path d="M 495,133 L 498,136.5 L 503.5,130" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="513" y="137" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Specified Load Patterns (Açık)</text>
+
+  <rect x="478" y="154" width="374" height="110" fill="#ffffff" stroke="#c7d2d6"/>
+  <rect x="478" y="154" width="374" height="24" fill="#e6f2f4" stroke="#365f69"/>
+  <text x="492" y="170" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#244a53">Load Pattern               Multiplier</text>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="11" fill="#202b30">
+    <text x="492" y="194">G_OZ                       1.00</text>
+    <text x="492" y="214">G_KAPLAMA / G_DUVAR        1.00</text>
+    <text x="492" y="234" font-weight="700" fill="#365f69">Q  (Konut/Ofis n)          0.30</text>
+    <text x="492" y="254">S  (Kar varsa)             0.20</text>
+  </g>
+  <rect x="478" y="272" width="374" height="52" rx="2" fill="#f8f9f7" stroke="#c7d2d6"/>
+    <rect x="492" y="282" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 495,289 L 498,292.5 L 503.5,286" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="513" y="293" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Include Lateral Mass (Zorunlu)</text>
+    <rect x="492" y="304" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 495,311 L 498,314.5 L 503.5,308" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="513" y="315" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Lump Lateral Mass at Story Levels</text>
+
+</svg>

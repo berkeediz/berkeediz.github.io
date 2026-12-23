@@ -45,11 +45,10 @@ MODÜL 06 · ANALİZ VE UYGULAMA
 * **`F11`, `F22`, `F12`:** Perdelerde düzlem içi normal ve kayma kuvveti akıları ($\text{kN/m}$).
 * **Perde toplam kesit kuvveti (`Section Cut`):** Perdenin tabanındaki toplam $N$, $V$ ve $M$ kuvvetlerini okumak için perde taban düğümlerini ve perde kabuklarını bir gruba (`Define → Groups`) alıp **`Define → Section Cuts`** tanımlayarak **`Display → Show Tables → Section Cut Forces`** tablosundan okuyabilirsiniz.
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Çerçeve M3-V2 Diyagramı ve Sağ Tık Eleman Detay Penceresi</p>
-<p><code>1.4G + 1.6Q</code> kombinasyonunda kiriş <code>Moment 3-3</code> diyagramı (<code>Show Values</code> açık) ile bir kirişe sağ tıklandığında açılan <code>Diagram for Frame Object</code> penceresi.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/06-kuvvet-diyagramlari-m3-v2.png</code></p>
+::: {.sap-diagram}
+![İki açıklıklı sürekli çerçevede Moment 3-3 diyagramı ve sağ tık eleman detay penceresi](../assets/images/sap2000/06-kuvvet-diyagramlari-m3-v2.svg)
+
+**Şekil 6.1 — Frame M3 Diyagramı ve Sağ Tık Detay Penceresi (Şematik Görünüm).** `1.4G + 1.6Q` yüklemesinde mesnet negatif / açıklık pozitif moment değerleri ile `V2`, `M3` ve sehim okuması.
 :::
 
 ## Taban Kesme Kuvveti ve $\beta V_{tE}$ Alt Sınır Kontrolü (TBDY 2018) {#taban-kesme}
@@ -64,11 +63,10 @@ $$V_{tx} < \beta\,V_{tE}^{(X)} \quad \Longrightarrow \quad \gamma_E^{(X)} = \fra
 * **$\beta = 0{,}80$:** Söz konusu düzensizliklerin hiçbiri yoksa.
 * Eğer $V_{tx} < \beta V_{tE}^{(X)}$ çıkarsa, `SPEC_X` analiz durumundaki `Scale Factor` değeri $\gamma_E^{(X)}$ katsayısıyla çarpılarak **tüm iç kuvvetler ve yer değiştirmeler** büyütülür (aynı kontrol Y doğrultusu için bağımsız yapılır).
 
-::: {.sap-placeholder}
-<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
-<p class="sap-placeholder-title">Base Reactions ve Modal Participating Mass Ratios Tabloları</p>
-<p><code>Display → Show Tables</code> (`Ctrl+T`) üzerinden <code>Base Reactions</code> (<code>FX, FY, FZ</code>) ve <code>Modal Participating Mass Ratios</code> (<code>SumUX, SumUY ≥ 0.95</code>) çıktılarının görüntüsü.</p>
-<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/06-base-reactions-ve-tablo-okuma.png</code></p>
+::: {.sap-diagram}
+![Base Reactions taban kesme kuvveti ve Modal Participating Mass Ratios yüzde 95 katılım tabloları](../assets/images/sap2000/06-base-reactions-ve-tablo-okuma.svg)
+
+**Şekil 6.2 — Base Reactions ve Modal Katılım Tabloları (Şematik Görünüm).** `Ctrl+T` tablolarından toplam düşey ağırlık ($F_Z$), taban kesme ($V_{tX}, V_{tY}$) ve `SumUX / SumUY ≥ 0.95` doğrulaması.
 :::
 
 ## Etkin Göreli Kat Ötelemesi Kontrolü (TBDY 2018 Bölüm 4.9.1) {#goreli-kat-otelemesi}

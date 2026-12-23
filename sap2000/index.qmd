@@ -30,16 +30,18 @@ Bu rehber, **SAP2000** ortamında yapısal analiz modeli kurmak isteyen inşaat 
 <span><strong>Kapsam:</strong> 7 Modül · SVG Şemalar · Hata Matrisi</span>
 :::
 
-::: {.sap-index-search}
-<div class="sap-search-box" data-sap-search="inline">
-  <label class="sap-search-label" for="sap-index-search-input">Rehber İçinde Hızlı Arama</label>
-  <div class="sap-search-input-wrap">
-    <input id="sap-index-search-input" class="sap-search-input" type="search" placeholder="Örn: mass source, rijitlik çarpanı, P-Delta, burulma, instability..." autocomplete="off" aria-label="SAP2000 rehberi içinde ara">
-    <button type="button" class="sap-search-clear" aria-label="Aramayı temizle">×</button>
+```{=html}
+<div class="sap-index-search">
+  <div class="sap-search-box" data-sap-search="inline">
+    <label class="sap-search-label" for="sap-index-search-input">Rehber İçinde Hızlı Arama</label>
+    <div class="sap-search-input-wrap">
+      <input id="sap-index-search-input" class="sap-search-input" type="search" placeholder="Örn: mass source, rijitlik çarpanı, P-Delta, burulma, instability..." autocomplete="off" aria-label="SAP2000 rehberi içinde ara">
+      <button type="button" class="sap-search-clear" aria-label="Aramayı temizle">×</button>
+    </div>
+    <div class="sap-search-results" role="region" aria-live="polite"></div>
   </div>
-  <div class="sap-search-results" role="region" aria-live="polite"></div>
 </div>
-:::
+```
 
 ## Rehber Modülleri
 

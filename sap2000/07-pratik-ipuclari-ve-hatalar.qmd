@@ -1,0 +1,246 @@
+---
+title: "07. Pratik İpuçları ve Hatalar"
+pagetitle: "07. Pratik İpuçları ve Hatalar | SAP2000 Rehberi"
+subtitle: "Sık alınan analiz uyarıları (instability, sıfır rijitlik, negatif özdeğer), çözüm yöntemleri, analiz öncesi kontrol listesi ve aranabilir klavye kısayolları"
+description: "SAP2000'de instability/tekillik, sıfır rijitlik, negatif özdeğer ve ayrık mesh hatalarının çözüm matrisi, analiz öncesi kontrol listesi ve aranabilir klavye kısayolları tablosu."
+open-graph:
+  title: "07. Pratik İpuçları ve Hatalar | SAP2000 Rehberi"
+  description: "SAP2000 sık hatalar, instability/tekillik çözümleri ve aranabilir klavye kısayolları."
+twitter-card:
+  title: "07. Pratik İpuçları ve Hatalar | SAP2000 Rehberi"
+  description: "SAP2000 sık hatalar, instability/tekillik çözümleri ve aranabilir klavye kısayolları."
+---
+
+::: {.sap-eyebrow}
+MODÜL 07 · ANALİZ VE UYGULAMA
+:::
+
+SAP2000’de karşılaşılan hata ve uyarıların çoğu yazılım kaynaklı değil, **eksik mesnet, yanlış mafsal, kopuk düğüm veya hatalı malzeme/birim girdisinden** kaynaklanan fiziksel kararsızlıklardır. Bu bölüm, `.LOG` dosyasındaki uyarıları hızlıca teşhis etmenizi ve günlük modelleme hızınızı artırmanızı sağlar.
+
+## Sık Alınan Uyarılar ve Çözüm Matrisi {#sik-hatalar}
+
+Analiz tamamlandığında **`File → Show Input/Output Text Files → .LOG`** dosyasını açıp `WARNING` veya `ERROR` kelimelerini arayın.
+
+::: {.sap-table-wrap}
+| Uyarı / Belirti | Olası Kök Neden | Hızlı Çözüm Adımları |
+|---|---|---|
+| **`Structure is unstable or ill-conditioned` / `Lost accuracy digits > 11`** | Sistem veya bir düğüm mekanizma hâlinde (yetersiz mesnet, tüm uçları mafsallı düğüm, her iki uçta `Torsion` release) | 1) `.LOG` dosyasında verilen **Joint (düğüm) numarasını** bulun (`Select → Select → Labels → Joint`).<br>2) O düğüme bağlı elemanların mafsallarını ve mesnetlerini kontrol edin.<br>3) `MODAL` 1. mod animasyonunu oynatın; aşırı/tek başına hareket eden parça hatanın yeridir. |
+| **`Zero stiffness` (Sıfır Rijitlik)** | Boşta kalmış düğüm, mesnetsiz 2B sistemde düzlem dışı serbestlik, `Property Modifiers` içinde sıfır girilmiş `I` veya `A`, tanımlanmamış malzeme ($E = 0$) | 1) `Analyze → Check Model` çalıştırın.<br>2) Boş düğümleri silin; 2B modelde `Set Analysis Options` içinden `Plane Frame` seçin.<br>3) Malzeme elastisite modülünü ve kesit çarpanlarını kontrol edin. |
+| **`Negative eigenvalue` / Çok büyük periyot ($T_1 > 10\text{ s}$)** | P-Delta ön yüklemesinde burkulma sınırı aşılmış veya lokal serbest dönen/uçan eleman var | 1) P-Delta yük katsayılarını ve birimlerini (`kN, m, C`) kontrol edin.<br>2) `MODAL` 1. mod şeklini açıp yapının tamamı yerine yalnızca tek bir küçük parçanın sallanıp sallanmadığına bakın. |
+| **Döşeme yükü kirişlere aktarılmıyor** | Döşeme meshlenmemiş veya döşeme düğümleri kiriş ara düğümleriyle birleşmemiş | 1) Döşemeye `Automatic Area Mesh`, kirişlere `Automatic Frame Mesh` atayın.<br>2) Gerekirse `Assign → Area → Generate Edge Constraints` etkinleştirin. |
+| **Analiz sonucu yok / Model düzenlenemiyor (Kilit ikonu kapalı)** | Analiz sonrası sonuçları korumak için model otomatik kilitlenir | Üst araç çubuğundaki **Asma Kilit (`Lock/Unlock Model`)** simgesine tıklayıp kilidi açın (bu işlem mevcut analiz sonuçlarını siler). |
+| **Toplam taban tepkisi ($F_Z$) beklenenin 2 katı** | Birden fazla `Load Pattern` için `Self Weight Multiplier = 1` bırakılmış | `Define → Load Patterns` tablosunda yalnızca `G_OZ` / `DEAD` satırını `1`, diğer tüm satırları `0` yapın. |
+| **Deprem taban kesmesi aşırı küçük veya sıfır** | `Mass Source` içinde kaplama/duvar/`Q` eksik, `Include Lateral Mass` kapalı veya `SPEC` ölçek katsayısı (`9.81`) unutulmuş | 1) `Define → Mass Source` içinden `Specified Load Patterns` ($1{,}0G + nQ$) kontrol edin.<br>2) `Modal Participating Mass Ratios` tablosunda `SumUX, SumUY ≥ 0.95` olduğunu doğrulayın. |
+:::
+
+::: {.callout-tip title="İpucu — Tekillik (Instability) Avında En Hızlı Yöntem"}
+`.LOG` dosyasında `Lost accuracy digits = 13.4 at Joint 142, DOF R3` gibi bir satır gördüğünüzde tahminde bulunmayın: **`Select → Select → Labels → Joint`** ile doğrudan `142` numaralı düğümü seçin, `View → Show Selection Only` yapın ve çevresindeki elemanların mafsal (`Releases`) ile bağlantılarını inceleyin.
+:::
+
+## Analiz Öncesi 10 Maddelik Kontrol Listesi {#kontrol-listesi}
+
+`F5` tuşuna basmadan önce şu hızlı denetimi alışkanlık hâline getirin:
+
+1. Sağ alt birim göstergesi **`kN, m, C`** mi?
+2. **`Analyze → Check Model`** (tolerans `0.001 m` – `0.01 m`) çalıştırıldığında sıfır uyarı veriyor mu?
+3. Tüm temel düğümlerinde (`Z = 0`) mesnet (`Restraints` veya `Springs`) atanmış mı?
+4. **TBDY 2018 Tablo 4.2** etkin rijitlik çarpanları (`I33/I22`, `f11/m11`) kesitlerde tanımlı mı ve `Mass/Weight` çarpanları `1.0` olarak bırakılmış mı?
+5. `Self Weight Multiplier` yalnızca tek bir sabit yük deseninde mi `1`?
+6. `Mass Source` yalnızca `Specified Load Patterns` ($1{,}0G + nQ$) seçili ve `Include Lateral Mass` aktif mi?
+7. Döşeme ve perdelerde `Automatic Area Mesh` ile kirişlerde `Automatic Frame Mesh` tanımlı mı?
+8. Kolon ve kiriş yönleri (`Ctrl+E → Local Axes`) mimari projedeki uzun/kısa kenar yerleşimiyle örtüşüyor mu?
+9. Her kat için ayrı rijit diyafram atanmış mı (veya A2 boşluklu döşemelerde yarı-rijit kabuk bırakılmış mı)?
+10. Model dosyası boşluksuz, Türkçe karaktersiz temiz bir klasöre kaydedilmiş mi? (Örn. `C:\Projeler\Bina6Kat\model_v1.sdb` — uzun ve özel karakterli dosya yolları bazı çözücü sürümlerinde geçici dosya hatasına yol açabilir.)
+
+::: {.callout-warning title="Dikkat — Yedekleme ve .$2k Metin Dosyası"}
+SAP2000 model dosyası (`.sdb`) bozulursa veya daha eski bir sürümde açmanız gerekirse, aynı klasördeki **`.$2k`** (veya `File → Export → SAP2000 .s2k Text File`) dosyasını saklayın. `.s2k` düz metin formatındadır; `File → Import → SAP2000 .s2k Text File` ile modeli sıfırdan temiz veritabanıyla yeniden kurabilirsiniz.
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Analyze → Check Model Penceresi ve .LOG Dosyası Uyarı Örneği</p>
+<p><code>Analyze → Check Model</code> penceresinde çakışan çizgi/alan ve düğüm toleransı (<code>0.001 m</code>) ayarları ile temiz kontrol raporunun (<code>Model has been checked, no warning messages were generated</code>) ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/07-check-model-ve-analiz-log.png</code></p>
+:::
+
+## Aranabilir Klavye Kısayolları Tablosu {#klavye-kisayollari}
+
+Aşağıdaki arama kutusu ve kategori düğmelerini kullanarak sık kullanılan SAP2000 kısayollarını anlık filtreleyebilirsiniz.
+
+```{=html}
+<div class="sap-shortcut-controls" data-shortcut-toolbar>
+  <input id="sap-shortcut-search" type="search" placeholder="Kısayol veya komut ara (örn: F8, diyagram, seçim, replicate, 3D)..." autocomplete="off" aria-label="Klavye kısayollarında ara">
+  <div class="sap-filter-pills" role="group" aria-label="Kısayol kategorileri">
+    <button type="button" class="sap-filter-pill active" data-cat="all">Tümü</button>
+    <button type="button" class="sap-filter-pill" data-cat="gorunum">Görünüm</button>
+    <button type="button" class="sap-filter-pill" data-cat="secim">Seçim &amp; Düzenleme</button>
+    <button type="button" class="sap-filter-pill" data-cat="analiz">Analiz &amp; Sonuç</button>
+    <button type="button" class="sap-filter-pill" data-cat="dosya">Dosya &amp; Genel</button>
+  </div>
+</div>
+<p class="sap-shortcut-count" id="sap-shortcut-count" aria-live="polite"></p>
+<div class="sap-table-wrap">
+  <table class="table" id="sap-shortcut-table">
+    <thead>
+      <tr>
+        <th>Kısayol</th>
+        <th>Komut / Menü Yolu</th>
+        <th>Kategori</th>
+        <th>İşlevi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-cat="dosya">
+        <td><kbd>Ctrl</kbd> + <kbd>N</kbd></td>
+        <td><code>File → New Model</code></td>
+        <td>Dosya &amp; Genel</td>
+        <td>Yeni model şablon penceresini açar</td>
+      </tr>
+      <tr data-cat="dosya">
+        <td><kbd>Ctrl</kbd> + <kbd>O</kbd></td>
+        <td><code>File → Open</code></td>
+        <td>Dosya &amp; Genel</td>
+        <td>Mevcut <code>.sdb</code> model dosyasını açar</td>
+      </tr>
+      <tr data-cat="dosya">
+        <td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
+        <td><code>File → Save</code></td>
+        <td>Dosya &amp; Genel</td>
+        <td>Aktif modeli kaydeder</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td>
+        <td><code>Edit → Undo / Redo</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Son işlemi geri alır veya yineler</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Ctrl</kbd> + <kbd>A</kbd></td>
+        <td><code>Select → Select → All</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Modeldeki tüm elemanları seçer</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Ctrl</kbd> + <kbd>J</kbd></td>
+        <td><code>Select → Get Previous Selection</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Bir önceki seçim kümesini (PS) tek tuşla geri çağırır</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Esc</kbd></td>
+        <td><code>Select Mode / Cancel</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Aktif çizim komutundan çıkar ve seçim okuna döner</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Ctrl</kbd> + <kbd>R</kbd></td>
+        <td><code>Edit → Replicate</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Seçili elemanları doğrusal, radyal veya aynalayarak çoğaltır</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Ctrl</kbd> + <kbd>M</kbd></td>
+        <td><code>Edit → Move</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Seçili düğüm veya elemanları belirtilen dx, dy, dz kadar taşır</td>
+      </tr>
+      <tr data-cat="secim">
+        <td><kbd>Delete</kbd></td>
+        <td><code>Edit → Delete</code></td>
+        <td>Seçim &amp; Düzenleme</td>
+        <td>Seçili nesneleri siler</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>Ctrl</kbd> + <kbd>E</kbd></td>
+        <td><code>View → Set Display Options</code></td>
+        <td>Görünüm</td>
+        <td>Lokal eksen, kesit adı, extrude görünüm, düğüm etiketi aç/kapa</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>Ctrl</kbd> + <kbd>W</kbd></td>
+        <td><code>View → Set Display Options (Hızlı)</code></td>
+        <td>Görünüm</td>
+        <td>Bazı sürümlerde görünüm seçeneklerini doğrudan açar</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>F2</kbd></td>
+        <td><code>View → Restore Full View</code></td>
+        <td>Görünüm</td>
+        <td>Tüm modeli pencereye sığdırır (Zoom Extents)</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>F3</kbd></td>
+        <td><code>View → Refresh View</code></td>
+        <td>Görünüm</td>
+        <td>Aktif pencereyi yeniden çizer</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>Shift</kbd> + <kbd>F3</kbd></td>
+        <td><code>View → Refresh Window</code></td>
+        <td>Görünüm</td>
+        <td>Tüm pencereleri ve grafik tamponunu yeniler</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>F4</kbd></td>
+        <td><code>Display → Show Undeformed Shape</code></td>
+        <td>Görünüm</td>
+        <td>Deforme olmamış (orijinal) model görünümüne döner</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>Shift</kbd> + <kbd>Orta Tuş</kbd></td>
+        <td><code>3D Rotate</code></td>
+        <td>Görünüm</td>
+        <td>3B pencerede modeli serbest eksende döndürür</td>
+      </tr>
+      <tr data-cat="gorunum">
+        <td><kbd>↑</kbd> / <kbd>↓</kbd></td>
+        <td><code>Move Up / Down in List</code></td>
+        <td>Görünüm</td>
+        <td>Plan veya kesit görünümünde bir üst/alt aks veya kata geçer</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>F5</kbd></td>
+        <td><code>Analyze → Run Analysis</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Analiz çalıştırma penceresini açar</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>F6</kbd></td>
+        <td><code>Display → Show Deformed Shape</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Seçilen yükleme veya modun deforme olmuş şeklini gösterir</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>F7</kbd></td>
+        <td><code>Display → Show Joint Reactions</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Mesnet reaksiyon kuvvet ve momentlerini gösterir</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>F8</kbd></td>
+        <td><code>Display → Show Frame Forces</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Çerçeve elemanları için P, V2, V3, T, M2, M3 diyagramlarını açar</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>F9</kbd></td>
+        <td><code>Display → Show Shell Stresses/Forces</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Kabuk (döşeme/perde) gerilme ve moment haritalarını açar</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>Ctrl</kbd> + <kbd>T</kbd></td>
+        <td><code>Display → Show Tables</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Taban kesmesi, modal katılım, deplasman ve iç kuvvet tablolarını açar</td>
+      </tr>
+      <tr data-cat="analiz">
+        <td><kbd>Shift</kbd> + <kbd>F6</kbd></td>
+        <td><code>Design → Start Steel Design/Check</code></td>
+        <td>Analiz &amp; Sonuç</td>
+        <td>Çelik çerçeve tasarım kontrolünü başlatır</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```

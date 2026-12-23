@@ -866,3 +866,533 @@ hr { border-color: var(--line); opacity: 1; }
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   SAP2000 Documentation Section (/sap2000/)
+   ========================================================================== */
+
+/* Isolate Quarto 3-column docs grid when docked sidebar is active */
+body:has(#quarto-sidebar) #quarto-content.page-columns {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+body:has(#quarto-sidebar) #quarto-content main.content {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: 0;
+  padding: 2.2rem 0 4.2rem;
+  min-width: 0;
+}
+body:has(#quarto-sidebar) #title-block-header {
+  margin-bottom: 1.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+body:has(#quarto-sidebar) .quarto-title .title {
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  letter-spacing: -.045em;
+}
+
+/* Left docked sidebar + mobile secondary nav drawer */
+#quarto-sidebar.sidebar {
+  background: var(--page);
+  border-right: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+#quarto-sidebar .sidebar-title {
+  color: var(--ink);
+  font-size: .96rem;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  margin-bottom: .75rem;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+#quarto-sidebar .sidebar-item-text {
+  color: var(--body-text);
+  font-size: .88rem;
+  line-height: 1.45;
+  padding: .24rem 0;
+}
+#quarto-sidebar .sidebar-item .sidebar-link:hover,
+#quarto-sidebar .sidebar-item .sidebar-link:focus-visible {
+  color: var(--accent) !important;
+}
+#quarto-sidebar .sidebar-item .sidebar-link.active {
+  color: var(--accent) !important;
+  font-weight: 680;
+}
+#quarto-sidebar .sidebar-item-container:has(> .sidebar-link.active) {
+  border-left: 2px solid var(--accent);
+  padding-left: .55rem;
+  margin-left: -.55rem;
+  background: var(--accent-soft);
+  border-radius: 2px;
+}
+.quarto-secondary-nav {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.quarto-secondary-nav .quarto-btn-toggle,
+.quarto-secondary-nav .quarto-page-breadcrumbs,
+.quarto-secondary-nav .breadcrumb-item,
+.quarto-secondary-nav .breadcrumb-item a {
+  color: var(--ink);
+  font-size: .86rem;
+}
+body.quarto-dark .quarto-secondary-nav .quarto-btn-toggle {
+  color: var(--ink);
+}
+
+/* Right sticky TOC */
+body:has(#quarto-sidebar) #quarto-margin-sidebar {
+  padding-top: 2.2rem;
+}
+body:has(#quarto-sidebar) #TOC {
+  position: sticky;
+  top: 5.2rem;
+  font-size: .84rem;
+}
+body:has(#quarto-sidebar) #TOC #toc-title {
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .65rem;
+}
+
+/* In-guide quick search widget */
+.sap-search-box {
+  margin: 0 0 1.05rem;
+  position: relative;
+}
+.sap-search-label {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sap-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sap-search-input {
+  width: 100%;
+  padding: .46rem 2rem .46rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.4;
+  transition: border-color .15s ease;
+}
+.sap-search-input::placeholder { color: var(--muted); }
+.sap-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.sap-search-clear {
+  position: absolute;
+  right: .35rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: .15rem .35rem;
+  cursor: pointer;
+  display: none;
+}
+.sap-search-clear.visible { display: inline-flex; align-items: center; }
+.sap-search-clear:hover { color: var(--ink); }
+.sap-search-results {
+  margin-top: .45rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  max-height: 320px;
+  overflow-y: auto;
+  display: none;
+}
+.sap-search-results.open { display: block; }
+.sap-search-meta {
+  padding: .35rem .65rem;
+  font-size: .73rem;
+  color: var(--muted);
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.sap-search-item {
+  display: block;
+  padding: .55rem .68rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none !important;
+  color: var(--ink);
+}
+.sap-search-item:last-child { border-bottom: 0; }
+.sap-search-item:hover,
+.sap-search-item:focus-visible {
+  background: var(--soft);
+}
+.sap-search-item-title {
+  display: block;
+  color: var(--ink);
+  font-size: .83rem;
+  font-weight: 660;
+  line-height: 1.35;
+}
+.sap-search-item-section {
+  display: block;
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 650;
+  margin-bottom: .12rem;
+}
+.sap-search-item-snippet {
+  display: block;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.45;
+  margin-top: .18rem;
+}
+.sap-search-item mark {
+  background: var(--search-mark-bg);
+  color: var(--ink);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.sap-search-empty {
+  padding: .75rem .68rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* Inline search card on sap2000/index.qmd */
+.sap-index-search {
+  margin: 1.5rem 0 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  border-radius: 2px;
+}
+.sap-index-search .sap-search-box { margin-bottom: 0; }
+
+/* Page Prev / Next navigation cards */
+body:has(#quarto-sidebar) .page-navigation {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  gap: 1rem;
+}
+body:has(#quarto-sidebar) .page-navigation .nav-page a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+body:has(#quarto-sidebar) .page-navigation .nav-page a:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+/* Guide overview header & module cards */
+.sap-eyebrow {
+  margin: 0 0 .45rem;
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.sap-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .85rem;
+  margin: 1rem 0 1.65rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 2px;
+  font-size: .83rem;
+  color: var(--body-text);
+}
+.sap-meta-strip strong { color: var(--ink); }
+.sap-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.4rem 0 2.2rem;
+}
+.sap-module-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.sap-module-card:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.sap-module-num {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .06em;
+  margin-bottom: .35rem;
+}
+.sap-module-card h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.06rem;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.sap-module-card p {
+  margin: 0 0 .75rem;
+  font-size: .88rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+.sap-module-link {
+  margin-top: auto;
+  font-size: .83rem;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+/* Screenshot placeholder cards */
+.sap-placeholder {
+  margin: 1.55rem 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px dashed var(--accent);
+  border-radius: 2px;
+  background: var(--soft);
+}
+.sap-placeholder-badge {
+  display: inline-block;
+  margin-bottom: .45rem;
+  padding: .14rem .48rem;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.sap-placeholder-title {
+  margin: 0 0 .4rem;
+  color: var(--ink);
+  font-size: .96rem;
+  font-weight: 680;
+}
+.sap-placeholder p {
+  margin: 0 0 .5rem;
+  font-size: .88rem;
+  line-height: 1.58;
+  color: var(--body-text);
+}
+.sap-placeholder-file {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.sap-placeholder-file code {
+  word-break: break-all;
+}
+
+/* Technical SVG diagram container */
+.sap-diagram {
+  margin: 1.6rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+}
+.sap-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.sap-diagram figcaption {
+  margin-top: .75rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--line);
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+body.quarto-dark .sap-diagram {
+  background: #f4f7f8;
+  border-color: var(--line);
+}
+body.quarto-dark .sap-diagram figcaption {
+  color: #3b4b52;
+  border-top-color: #d6dfe2;
+}
+
+/* Callout visual polish (Tip / Warning / Caution / Note) */
+body:has(#quarto-sidebar) .callout {
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 2px;
+  background: var(--paper);
+  margin: 1.45rem 0;
+}
+body:has(#quarto-sidebar) .callout .callout-header {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 680;
+  font-size: .92rem;
+}
+body:has(#quarto-sidebar) .callout .callout-body-container {
+  font-size: .93rem;
+}
+body:has(#quarto-sidebar) .callout-tip { border-left-color: #2f7d5b; }
+body:has(#quarto-sidebar) .callout-warning { border-left-color: #b7791f; }
+body:has(#quarto-sidebar) .callout-caution { border-left-color: #c53030; }
+body:has(#quarto-sidebar) .callout-note { border-left-color: var(--accent); }
+body.quarto-dark:has(#quarto-sidebar) .callout-tip { border-left-color: #52b788; }
+body.quarto-dark:has(#quarto-sidebar) .callout-warning { border-left-color: #e0a443; }
+body.quarto-dark:has(#quarto-sidebar) .callout-caution { border-left-color: #f97066; }
+
+/* Responsive tables inside docs */
+.sap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0 1.6rem;
+}
+.sap-table-wrap table {
+  margin: 0;
+  min-width: 520px;
+}
+
+/* Keyboard keycaps & shortcut filter toolbar */
+kbd {
+  display: inline-block;
+  padding: .14rem .42rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.sap-shortcut-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  align-items: center;
+  margin: 1rem 0 .85rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--soft);
+}
+.sap-shortcut-controls input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: .45rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .88rem;
+}
+.sap-shortcut-controls input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.sap-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+.sap-filter-pill {
+  padding: .32rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--body-text);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sap-filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sap-filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+body.quarto-dark .sap-filter-pill.active {
+  color: #111619;
+}
+.sap-shortcut-count {
+  font-size: .8rem;
+  color: var(--muted);
+  margin: 0 0 .5rem;
+}
+
+/* Mobile adjustments for /sap2000/ docs */
+@media (max-width: 991.98px) {
+  body:has(#quarto-sidebar) #quarto-content main.content {
+    max-width: 100%;
+    padding: 1.5rem 0 3.2rem;
+  }
+  .sap-module-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  body:has(#quarto-sidebar) .page-navigation {
+    flex-direction: column;
+  }
+  body:has(#quarto-sidebar) .page-navigation .nav-page {
+    width: 100%;
+  }
+  .sap-placeholder,
+  .sap-diagram,
+  .sap-shortcut-controls {
+    padding: .85rem;
+  }
+}

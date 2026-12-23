@@ -1,0 +1,128 @@
+---
+title: "05. Analiz Ayarları"
+pagetitle: "05. Analiz Ayarları | SAP2000 Rehberi"
+subtitle: "Modal analiz (Eigen/Ritz), doğrusal statik analiz, TBDY 2018 Tepki Spektrumu (Response Spectrum) ve P-Delta ayarları"
+description: "SAP2000'de modal analiz (%95 kütle katılımı), doğrusal statik analiz, TBDY 2018 tepki spektrumu (CQC, ölçek katsayısı) ve P-Delta ikinci mertebe ayarları."
+open-graph:
+  title: "05. Analiz Ayarları | SAP2000 Rehberi"
+  description: "SAP2000 modal analiz, doğrusal statik, TBDY 2018 tepki spektrumu ve P-Delta ayarları."
+twitter-card:
+  title: "05. Analiz Ayarları | SAP2000 Rehberi"
+  description: "SAP2000 modal analiz, doğrusal statik, TBDY 2018 tepki spektrumu ve P-Delta ayarları."
+---
+
+::: {.sap-eyebrow}
+MODÜL 05 · ANALİZ VE UYGULAMA
+:::
+
+Yük desenleri tanımlandığında SAP2000 her biri için otomatik olarak bir doğrusal statik analiz durumu (**Load Case**) oluşturur. Deprem hesabının sağlıklı yapılabilmesi için buna ek olarak **Modal Analiz**, **Tepki Spektrumu (Response Spectrum)** ve gerekirse **P-Delta** analiz durumlarının doğru parametrelerle kurulması gerekir.
+
+## Analiz Serbestlik Dereceleri (`Analyze → Set Analysis Options`) {#analiz-serbestlikleri}
+
+Çözüme geçmeden önce modelin boyutuna uygun aktif serbestlik derecelerini seçin:
+
+* **3B Bina / Uzay Çerçeve:** `Space Frame` (`UX, UY, UZ, RX, RY, RZ` tamamı aktif).
+* **2B Düzlem Çerçeve (X-Z):** `Plane Frame` (`UX, UZ, RY` aktif) — düzlem dışı tekillik uyarılarını önler.
+* **2B Makas (X-Z):** `Plane Truss` (`UX, UZ` aktif).
+
+## Modal Analiz Ayarları {#modal-analiz}
+
+Modal analiz, yapının doğal titreşim periyotlarını ($T_1, T_2, T_3, \dots$) ve mod şekillerini belirler. **`Define → Load Cases → MODAL → Modify/Show Load Case`** üzerinden ayarlanır.
+
+### Eigen vs. Ritz Vektörleri
+
+::: {.sap-table-wrap}
+| Özellik | Eigen Vectors (Özvektörler) | Ritz Vectors (Ritz Vektörleri) |
+|---|---|---|
+| **Hesap Mantığı** | Sistemin serbest titreşim özdeğer problemini çözer | Tanımlı başlangıç yük vektörlerinin (`Accel UX, UY, UZ`) uyardığı modları üretir |
+| **Kütle Katılımı** | Yüksek modlarda yerel titreşimler araya girebilir | Daha az mod sayısıyla **%95+ kütle katılımına** hızlıca ulaşır |
+| **Önerilen Kullanım** | Temel periyot kontrolü, basit/düzenli yapılar | Büyük çok katlı binalar, Tepki Spektrumu (`Response Spectrum`) analizleri |
+:::
+
+### Mod Sayısı ve TBDY 2018 %95 Şartı
+
+* **TBDY 2018 Bölüm 4.8.2.2** uyarınca, her iki yatay doğrultuda ($X$ ve $Y$) dikkate alınan titreşim modlarının **toplam etkin kütle katılım oranı** bina toplam kütlesinin en az **%95’ine** ulaşmalıdır.
+* Başlangıç için rijit diyaframlı $N$ katlı düzenli bir binada `Maximum Number of Modes` en az **$3N$** (örneğin 6 katlı bina için en az 18–24 mod; yarı-rijit döşemeli veya bodrumlu binalarda 30–60+ mod) seçilmelidir.
+* Analiz sonrası **`Display → Show Tables → Analysis Results → Structure Output → Modal Information → Modal Participating Mass Ratios`** tablosundan `SumUX` ve `SumUY` değerlerinin **$\ge 0{,}95$** olduğunu mutlaka teyit edin.
+
+## Doğrusal Statik Analiz {#dogrusal-statik}
+
+`G_OZ`, `G_KAPLAMA`, `G_DUVAR`, `Q`, `S`, `W` gibi yerçekimi ve rüzgâr yük durumları varsayılan olarak **`Load Case Type: Static`** ve **`Analysis Type: Linear`** biçiminde tanımlıdır.
+
+* Doğrusal analizde süperpozisyon geçerlidir; bu nedenle ayrı çözülen yük durumları kombinasyonlarda katsayılarla toplanabilir.
+* P-Delta dikkate alınacaksa (aşağıdaki bölüm), doğrusal analiz durumlarının **P-Delta başlangıç rijitliğinden** (`Stiffness at End of Nonlinear Case`) başlatılması gerekir.
+
+## Tepki Spektrumu Analizi (Response Spectrum — TBDY 2018) {#tepki-spektrumu}
+
+TBDY 2018’de yeni binaların büyük çoğunluğu **Mod Birleştirme Yöntemi (Tepki Spektrumu)** ile çözülür.
+
+### 1. Adım: Yatay Elastik Tasarım Spektrumunu Tanımlama
+
+1. AFAD **Türkiye Deprem Tehlike Haritaları (TDTH)** uygulamasından parsel koordinatı, deprem yer hareketi düzeyi (tipik olarak **DD-2**) ve yerel zemin sınıfına (ZA–ZE) göre **$S_{DS}$** ve **$S_{D1}$** değerlerini alın.
+2. Köşe periyotlarını kontrol edin:
+   $$T_A = 0{,}2\,\frac{S_{D1}}{S_{DS}}, \qquad T_B = \frac{S_{D1}}{S_{DS}}, \qquad T_L = 6\text{ s}$$
+3. **`Define → Functions → Response Spectrum`** penceresini açın:
+   * Güncel SAP2000 sürümlerinde yerleşik **`Turkey TBDY-2018`** fonksiyonu mevcutsa doğrudan $S_{DS}$, $S_{D1}$ ve $T_L = 6\text{ s}$ girin.
+   * Eski sürümlerde **`From File`** seçerek AFAD TDTH veya Excel’den ürettiğiniz iki sütunlu (`Periyot [s]` – `Sae(T) [g]`) `.txt` dosyasını (`Period vs Value`) içe aktarın ve **`Convert to User Defined`** ile model içine gömün (dosya taşındığında yol kopmaz!).
+
+::: {.sap-diagram}
+![TBDY 2018 yatay elastik tasarım ivme spektrumu Sae(T) ve köşe periyotları TA, TB, TL](../assets/images/sap2000/tbdy2018-spektrum-sema.svg)
+
+**Şekil 5.1 — TBDY 2018 Yatay Elastik Tasarım Spektrumu.** `T = 0`’da $0{,}4\,S_{DS}$ ile başlar, $[T_A, T_B]$ aralığında $S_{DS}$ platosunda sabit kalır, $T_B$ sonrası $S_{D1}/T$ ile azalır.
+:::
+
+### 2. Adım: `SPEC_X` ve `SPEC_Y` Analiz Durumlarını Kurma
+
+**`Define → Load Cases → Add New Load Case`** ile X ve Y doğrultuları için iki ayrı analiz durumu oluşturun:
+
+1. **Load Case Name:** `SPEC_X` (ve ayrı olarak `SPEC_Y`).
+2. **Load Case Type:** `Response Spectrum`.
+3. **Modal Load Case:** `MODAL` (P-Delta kullanıyorsanız P-Delta’dan türeyen `MODAL_PD`).
+4. **Modal Combination Method:** **`CQC`** (Complete Quadratic Combination — birbirine yakın periyotlu modları doğru birleştirir; **TBDY 2018 Bölüm 4.8.2.4** gereğince CQC tercih edilmelidir).
+5. **Modal Damping:** `Constant = 0.05` (%5 sönüm oranı).
+6. **Loads Applied:**
+   * `Load Type`: `Acceleration`
+   * `Load Name`: `SPEC_X` için **`U1`**, `SPEC_Y` için **`U2`**
+   * `Function`: Tanımladığınız TBDY 2018 spektrum fonksiyonu
+   * `Scale Factor`: Birim sisteminiz `kN, m, C` ve spektrum eğriniz **`g` birimindeyse**, temel yerçekimi ölçeği **$g = 9{,}80665\text{ m/s}^2$**’dir.
+
+::: {.callout-warning title="Dikkat — Deprem Yükü Azaltma Katsayısı Ra(T) ve Ölçekleme"}
+Elastik spektrum eğrisini SAP2000’e $g = 9{,}81$ ile girip tasarım azaltmasını uygulamanın iki yaygın yolu vardır:
+1. **Azaltılmış Tasarım Spektrumu ($S_{aR}(T) = S_{ae}(T)/R_a(T)$) ile:** TBDY 2018 Denk. (4.1)’e göre periyoda bağlı $R_a(T)$ (özellikle $T \le T_B$ bölgesinde $R_a(T) = D + (\frac{R}{I} - D)\frac{T}{T_B}$ değişimi) dışarıda hesaplanıp azaltılmış spektrum eğrisi doğrudan `From File` ile tanımlanır; `Scale Factor = 9.80665` alınır. **En doğru yöntem budur.**
+2. **Sabit Ölçekleme ($T_1 > T_B$ binalarda):** $T > T_B$ bölgesinde $R_a(T) = R/I$ sabit olduğundan elastik spektrum girilip `Scale Factor = 9.80665 * I / R` yazılabilir; ancak yüksek modların $T < T_B$ bölgesine düşebileceği unutulmamalı ve 6. Modüldeki **$\beta V_{tE}$ taban kesme alt sınırı** ile mutlaka ölçekleme kontrolü yapılmalıdır.
+:::
+
+### 3. Adım: Ek Dışmerkezlik (`Diaphragm Eccentricity`)
+
+**TBDY 2018 Bölüm 4.5.10** gereğince kat kütle merkezlerinin her iki doğrultuda kat boyutunun **%5’i** kadar kaydırılması gerekir. `Response Spectrum` penceresindeki **Diaphragm Eccentricity** kutusuna **`0.05`** (veya `+0.05` / `-0.05` ayrı yükleme durumları) girilebilir.
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Modal (Ritz/Eigen) ve Response Spectrum Load Case Pencereleri</p>
+<p><code>Define → Load Cases</code> altında <code>Response Spectrum</code> penceresinde <code>CQC</code>, <code>0.05</code> sönüm, <code>U1</code> yönü, <code>Scale Factor</code> ve <code>Diaphragm Eccentricity = 0.05</code> ayarlarının gösterildiği ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/05-modal-ve-spektrum-ayarlari.png</code></p>
+:::
+
+## P-Delta (İkinci Mertebe) Ayarları {#p-delta}
+
+Yüksek veya narin yapılarda düşey yüklerin yatay yer değiştirmelerle çarpımından doğan ek eğilme momentleri (**P-Delta etkisi**) yapının yanal rijitliğini azaltır ve periyodunu uzatır.
+
+SAP2000’de P-Delta’yı **doğrusal spektrum ve modal analizle uyumlu** biçimde hesaba katmanın doğru yolu, önce düşey servis/deprem yükü altında tek bir doğrusal olmayan statik ön yükleme oluşturmaktır:
+
+1. **`Define → Load Cases → Add New Load Case`** → Adı: **`PDELTA_PRE`**.
+2. `Load Case Type`: **`Static`**, `Analysis Type`: **`Nonlinear`**.
+3. `Geometric Nonlinearity Parameters`: **`P-Delta`** seçin.
+4. `Loads Applied`: Kütle kaynağına karşılık gelen düşey yükleri ekleyin (örn. $1{,}0\,G + n\,Q$ veya $1{,}2\,G + 0{,}5\,Q$ — projenin ilgili yönetmelik kombinasyonuna uygun olarak).
+5. `MODAL` analiz durumunu açın → `Stiffness to Use` bölümünde **`Stiffness at end of nonlinear case: PDELTA_PRE`** seçin.
+6. `SPEC_X` ve `SPEC_Y` analiz durumlarının bu güncellenmiş `MODAL` durumunu kullandığından emin olun.
+
+::: {.callout-note title="Yönetmelik Notu — TBDY 2018 İkinci Mertebe Göstergesi (θII)"}
+**TBDY 2018 Bölüm 4.9.2** gereğince her katta ikinci mertebe gösterge değeri $\theta_{II,i}$ hesaplanır. $\theta_{II,\max} \le 0{,}12 C_h$ sağlanıyorsa ikinci mertebe etkileri ihmal edilebilir veya doğrudan P-Delta analiziyle alınabilir; sınırı aşması hâlinde taşıyıcı sistem rijitliği artırılmalıdır.
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Nonlinear Static P-Delta Ön Yükleme ve Modal Başlangıç Rijitliği Penceresi</p>
+<p><code>Geometric Nonlinearity: P-Delta</code> seçili <code>PDELTA_PRE</code> yük durumu ile <code>MODAL</code> penceresindeki <code>Stiffness at end of nonlinear case</code> bağlantısını gösteren ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/05-pdelta-analiz-tanimi.png</code></p>
+:::

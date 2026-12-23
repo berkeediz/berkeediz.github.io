@@ -1,0 +1,137 @@
+---
+title: "01. Giriş ve Arayüz"
+pagetitle: "01. Giriş ve Arayüz | SAP2000 Rehberi"
+subtitle: "Ekran düzeni, kN-m-C birim sistemi, grid/koordinat ayarları ve global–lokal eksen mantığı"
+description: "SAP2000 ekran düzeni, kN-m-C birim seçimi, aks ve koordinat sistemi tanımlama ile global X-Y-Z ve lokal 1-2-3 eksen yönlerinin teknik açıklaması."
+open-graph:
+  title: "01. Giriş ve Arayüz | SAP2000 Rehberi"
+  description: "SAP2000 arayüzü, birim sistemleri, grid ayarları ve global/lokal eksen renk kodları."
+twitter-card:
+  title: "01. Giriş ve Arayüz | SAP2000 Rehberi"
+  description: "SAP2000 arayüzü, birim sistemleri, grid ayarları ve global/lokal eksen renk kodları."
+---
+
+::: {.sap-eyebrow}
+MODÜL 01 · TEMEL KURULUM
+:::
+
+SAP2000’de doğru bir yapısal modelin ilk şartı, modelleme araçlarına geçmeden önce **arayüzün nasıl düzenlendiğini, birimlerin nasıl davrandığını ve eleman eksenlerinin hangi yöne baktığını** tam olarak kavramaktır. Sonuç okuma aşamasında yaşanan işaret ve yön karışıklıklarının büyük bölümü bu temel ayarların gözden kaçmasından kaynaklanır.
+
+## Ekran Düzeni ve Çalışma Alanı {#ekran-duzeni}
+
+Program açıldığında model penceresi genellikle iki görünüme bölünür: solda **3-D View**, sağda **X-Y Plan** görünümü. Görünüm sayısı `Options → Windows` menüsünden 1, 2, 3 veya 4 pencereye ayarlanabilir.
+
+::: {.sap-table-wrap}
+| Arayüz Bölümü | Konumu | Temel Görevi |
+|---|---|---|
+| **Ana Menü Çubuğu** | Üst şerit | `File`, `Edit`, `View`, `Define`, `Draw`, `Select`, `Assign`, `Analyze`, `Display`, `Design` komutları |
+| **Üst Araç Çubuğu** | Menü altı | Dosya işlemleri, zoom/pan, 3B döndürme, kilit (`Lock/Unlock Model`) ve analiz başlatma (`F5`) |
+| **Sol Çizim Çubuğu** | Sol kenar | Seçim oku, düğüm, çerçeve (`Frame`), kabuk (`Area`) çizim ve hızlı çizim araçları |
+| **Çalışma Pencereleri** | Orta alan | Plan (`X-Y`), düşey kesit (`X-Z`, `Y-Z`) ve izometrik `3-D` model görünümleri |
+| **Durum Çubuğu** | Alt şerit | Aktif imleç koordinatları (`X, Y, Z`), seçili eleman sayısı, global koordinat adı ve **birim açılır listesi** |
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">SAP2000 Ana Arayüzü ve Sağ Alt Birim Seçici</p>
+<p>Yeni bir <code>Grid Only</code> modeli açıldıktan sonra sol çizim araç çubuğu, yan yana <code>X-Y Plan</code> / <code>3-D View</code> pencereleri ve sağ alt köşedeki <code>kN, m, C</code> birim açılır menüsü vurgulanarak alınacak ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/01-arayuz-ve-birimler.png</code></p>
+:::
+
+### Temel Menü Akışı (Soldan Sağa Kuralı)
+
+SAP2000 üst menüsü tesadüfi değildir; bir analizin doğal sırasını izler:
+
+1. **Define:** Malzeme, kesit, yük deseni, kütle kaynağı, tepki spektrumu ve kombinasyonları tanımla.
+2. **Draw:** Eleman geometrisini oluştur.
+3. **Select → Assign:** Elemanları seç ve kesit, mesnet, mafsal, diyafram veya yük ata.
+4. **Analyze:** Model kontrolü (`Check Model`) ve analiz çözümlerini çalıştır.
+5. **Display / Design:** Deplasman, iç kuvvet, reaksiyon ve kesit tasarım sonuçlarını incele.
+
+## Birim Sistemleri (`kN, m, C`) {#birim-sistemleri}
+
+SAP2000, model verilerini dahili olarak tutarlı bir sayısal veritabanında saklar ve kullanıcı birim değiştirdiğinde mevcut tüm değerleri otomatik dönüştürür. Yine de **giriş anındaki birim** yanlışsa girilen sayı yanlış büyüklükte kaydedilir.
+
+Türkiye’deki betonarme ve çelik bina projelerinde önerilen standart çalışma birimi **`kN, m, C`** (kilonewton – metre – santigrat) sistemidir:
+
+* **Uzunluk ve aks aralıkları:** metre (`m`) — örn. $5{,}00\text{ m}$ açıklık, $3{,}00\text{ m}$ kat yüksekliği.
+* **Yayılı kiriş yükleri:** $\text{kN/m}$, döşeme alan yükleri: $\text{kN/m}^2$.
+* **Kesit momentleri:** $\text{kN}\cdot\text{m}$, kesme ve eksenel kuvvetler: $\text{kN}$.
+* **Malzeme dayanımı girerken kısa süreli geçiş:** Beton dayanımı $f_{ck} = 30\text{ MPa}$ (`N/mm²`) girileceği sırada sağ alttan geçici olarak **`N, mm, C`** seçilebilir; değer `30` yazıldıktan sonra tekrar **`kN, m, C`** birimine dönülür.
+
+::: {.callout-warning title="Dikkat — Yeni Model Açarken Birim Seçimi"}
+`File → New Model` penceresindeki sağ üst açılır listeden en başta **`kN, m, C`** seçin. Varsayılan olarak `kip, ft, F` açık kalırsa, şablonla oluşturulan grid aralıkları ve varsayılan kesitler ABD birim sisteminde kurulur.
+:::
+
+::: {.callout-tip title="İpucu — Formül ve Birimle Doğrudan Giriş"}
+SAP2000’in sayısal giriş kutularında dört işlem yapabilirsiniz. Örneğin birim `kN, m, C` iken $30\text{ cm} \times 50\text{ cm}$ kiriş yüksekliği kutusuna `0.5` veya `50/100` yazabilirsiniz; elastisite modülü kutusunda `32000*1000` yazıp Enter’a basmak `32000000` kN/m² olarak hesaplanır.
+:::
+
+## Koordinat ve Aks (Grid) Ayarları {#grid-ayarlari}
+
+Yeni bir bina veya çerçeve projesine başlamanın en temiz yolu `File → New Model → Grid Only` şablonunu kullanmaktır.
+
+### Adım Adım Aks Sistemi Kurulumu
+
+1. `File → New Model` menüsünü açın, birimi `kN, m, C` yapın ve **Grid Only** seçeneğine tıklayın.
+2. Başlangıçta X, Y ve Z doğrultularındaki yaklaşık aks sayılarını ve tipik aralıkları girin (`Number of Grid Lines`, `Grid Spacing`).
+3. Düzensiz açıklıklar ve farklı kat yükseklikleri için çalışma alanına sağ tıklayıp **Edit Grid Data → Modify/Show System** penceresini açın.
+4. `Display Grid Data as` bölümünde ihtiyacınıza göre şu iki moddan birini seçin:
+   * **Ordinates (Koordinatlar):** Her aksın orijinden (`0.00`) kümülatif mesafesini girersiniz (örn. `0`, `4.5`, `9.2`, `13.7`). Mimari projedeki kotları (`Z = 0, 3.5, 6.5, 9.5`) girerken hata yapmayı önler.
+   * **Spacing (Aralıklar):** İki aks arasındaki net mesafeyi doğrudan girersiniz (örn. `4.5`, `4.7`, `4.5`, son aks `0`).
+5. **Bubble Size** değerini model büyüklüğüne göre ayarlayın (tipik 15–30 m genişlikteki binalar için `0.8–1.2 m` okunaklıdır).
+6. Çizim sırasında kaymaları önlemek için **Glue to Grid Lines** kutusunun işlevini bilin: İşaretliyse aks koordinatını sonradan değiştirdiğinizde o aks üzerindeki düğüm ve elemanlar da aksla birlikte taşınır.
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Define Grid System Data Penceresi (Ordinates vs. Spacing)</p>
+<p><code>Edit Grid Data → Modify/Show System</code> diyalog penceresinde X, Y, Z aks tabloları, <code>Ordinates / Spacing</code> radyo düğmeleri ve <code>Bubble Size</code> ayarını gösteren ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/01-grid-koordinat-duzenleme.png</code></p>
+:::
+
+## Global ve Lokal Eksenler {#global-lokal-eksenler}
+
+SAP2000’de tüm hesaplamalar iki koordinat sisteminin ilişkisine dayanır:
+
+* **Global Eksenler (`X, Y, Z`):** Tüm yapı için tektir ve sabittir. Yatay plan `X-Y` düzlemindedir; **`+Z` her zaman yukarı**, yerçekimi (**Gravity**) ise **`-Z`** yönündedir.
+* **Lokal Eksenler (`1, 2, 3`):** Her düğüm, çerçeve (Frame) ve kabuk (Shell) elemanının kendisine ait yerel eksen takımıdır. SAP2000’de lokal eksenler sabit bir renk koduyla gösterilir (**RGB = 1-2-3**):
+  * **Eksen 1 → Kırmızı (Red)**
+  * **Eksen 2 → Yeşil (Green)**
+  * **Eksen 3 → Camgöbeği / Mavi (Cyan)**
+
+::: {.sap-diagram}
+![SAP2000 Global X-Y-Z ve Lokal 1-2-3 eksen sistemleri şeması](../assets/images/sap2000/global-lokal-eksenler.svg)
+
+**Şekil 1.1 — Global ve Lokal Eksen Sistemleri.** Çerçeve (Frame) elemanında lokal 1 ekseni çizim yönünde (`i → j`), kabuk (Shell) elemanında ise lokal 3 ekseni elemanın yüzeyine diktir.
+:::
+
+### Çerçeve (Frame) Elemanlarında Lokal Eksenlerin Anlamı
+
+Bir kiriş veya kolon çizdiğinizde iç kuvvet diyagramlarının adları doğrudan lokal eksenlerden gelir:
+
+::: {.sap-table-wrap}
+| İç Kuvvet / Özellik | İlişkili Lokal Eksen | Fiziksel Anlamı (Tipik Kiriş İçin) |
+|---|---|---|
+| **`P` (Axial Force)** | Eksen **1** (Kırmızı) | Eleman boyuna eksenel basınç (-) / çekme (+) kuvveti |
+| **`V2` (Shear 2-2)** | Eksen **2** (Yeşil) | Ana eğilme düzlemindeki (düşey) kesme kuvveti |
+| **`V3` (Shear 3-3)** | Eksen **3** (Camgöbeği) | Zayıf eksen yönündeki (yatay) kesme kuvveti |
+| **`T` (Torsion)** | Eksen **1** etrafında | Eleman ekseni etrafındaki burulma momenti |
+| **`M3` (Moment 3-3)** | Eksen **3** etrafında | **Düşey yük altında ana eğilme momenti** (kirişin asıl eğilmesi) |
+| **`M2` (Moment 2-2)** | Eksen **2** etrafında | Yanal / ikincil eksen eğilme momenti |
+:::
+
+::: {.callout-caution title="Hata Kaynağı — M2 ve M3 Karışıklığı"}
+Yeni başlayanların en sık yaptığı hatalardan biri, düşey yük altındaki kiriş eğilme momentini `M2` sanmaktır. **Sağ el kuralına göre**, düşey düzlemde (eksen 2 yönünde) yüklenen bir kiriş **lokal 3 ekseni etrafında** eğilir; bu yüzden kiriş ana eğilme momenti **`M3`**, ana kesme kuvveti ise **`V2`** olarak okunur. Kolonlarda ise kesit yönüne göre lokal 2 ve lokal 3 eksenlerinin hangi global aksa baktığını `Ctrl+E → Local Axes` açarak mutlaka doğrulayın.
+:::
+
+### Kabuk (Shell) Elemanlarında Lokal Eksenler
+
+Döşeme ve perdelerde:
+
+* **Lokal 1 (Kırmızı)** ve **Lokal 2 (Yeşil):** Eleman yüzeyi içindeki birbirine dik iki eksendir.
+* **Lokal 3 (Camgöbeği):** Yüzeye dik (normal) eksendir. Döşemelerde genellikle `+Z` (yukarı) yönünde olması istenir.
+* Perde ve döşemelerde lokal eksen yönleri birbiriyle tutarlı değilse (örneğin yan yana iki perde parçasının lokal 3 ekseni zıt yöne bakıyorsa), moment ve gerilme haritalarında (`M11`, `M22`, `S11`) yapay işaret sıçramaları görülür. Gerekirse `Assign → Area → Reverse Local 3` veya `Assign → Area → Local Axes` ile tüm panel yönleri hizalanmalıdır.
+
+::: {.callout-tip title="İpucu — Eksenleri Hızlıca Görüntüleme"}
+Çalışma ekranında **`Ctrl + E`** (Set Display Options) penceresini açıp **Frames → Local Axes** ve **Areas → Local Axes** kutularını işaretleyerek eleman yönlerini tek bakışta kontrol edebilirsiniz. Kolonları döndürmek için `Assign → Frame → Local Axes` komutunda `90°` açısı verilir.
+:::

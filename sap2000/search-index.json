@@ -1,0 +1,219 @@
+[
+  {
+    "page": "index.html",
+    "anchor": "",
+    "module": "Genel Bakış",
+    "title": "SAP2000 Rehberi ve Yol Haritası",
+    "text": "TBDY 2018 ve TS 500 uyumlu yedi modüllü yapısal analiz rehberi, sekiz adımlı çalışma disiplini, kN-m-C birim sistemi ve sürüm bağımsız menü akışı."
+  },
+  {
+    "page": "01-giris-ve-arayuz.html",
+    "anchor": "ekran-duzeni",
+    "module": "01. Giriş ve Arayüz",
+    "title": "Ekran Düzeni ve Çalışma Alanı",
+    "text": "Ana menü çubuğu, üst araç çubuğu, sol çizim çubuğu, 3-D View ve X-Y Plan pencereleri, durum çubuğu, soldan sağa Define Draw Select Assign Analyze Display Design akışı."
+  },
+  {
+    "page": "01-giris-ve-arayuz.html",
+    "anchor": "birim-sistemleri",
+    "module": "01. Giriş ve Arayüz",
+    "title": "Birim Sistemleri (kN, m, C)",
+    "text": "kN-m-C standart SI birim sistemi, N-mm-C geçici MPa girişi, kutularda dört işlem, kip-ft-F varsayılan şablon uyarısı."
+  },
+  {
+    "page": "01-giris-ve-arayuz.html",
+    "anchor": "grid-ayarlari",
+    "module": "01. Giriş ve Arayüz",
+    "title": "Koordinat ve Aks (Grid) Ayarları",
+    "text": "Grid Only şablonu, Edit Grid Data, Ordinates kümülatif koordinat vs Spacing net aralık, Bubble Size, Glue to Grid Lines."
+  },
+  {
+    "page": "01-giris-ve-arayuz.html",
+    "anchor": "global-lokal-eksenler",
+    "module": "01. Giriş ve Arayüz",
+    "title": "Global ve Lokal Eksenler (1-2-3 Renk Kodu)",
+    "text": "Global X Y Z (+Z yukarı, Gravity -Z), lokal eksen renkleri RGB 1 Kırmızı 2 Yeşil 3 Camgöbeği, Frame P V2 V3 T M2 M3 eğilme ekseni, Shell M11 M22 lokal 3 yönü ve Reverse Local 3."
+  },
+  {
+    "page": "02-malzeme-ve-kesit.html",
+    "anchor": "malzeme-tanimlama",
+    "module": "02. Malzeme ve Kesit",
+    "title": "Beton ve Çelik Malzeme Tanımlama",
+    "text": "TS 500 C25 C30 C35 beton elastisite modülü Ec = 3250 sqrt(fck) + 14000 MPa, birim hacim ağırlık 25 kN/m3, Poisson 0.2, B420C B500C donatı çeliği, S275 S355 yapı çeliği, Mass per Unit Volume uyarısı."
+  },
+  {
+    "page": "02-malzeme-ve-kesit.html",
+    "anchor": "frame-kesitleri",
+    "module": "02. Malzeme ve Kesit",
+    "title": "Çerçeve (Frame) Kesit Özellikleri",
+    "text": "Kiriş K30x50 ve kolon C40x60 dikdörtgen kesit, Depth t3 Width t2, Concrete Reinforcement Beam M3 Design Only ve Column P-M2-M3, Euro.pro IPE HEA HEB çelik profiller."
+  },
+  {
+    "page": "02-malzeme-ve-kesit.html",
+    "anchor": "shell-kesitleri",
+    "module": "02. Malzeme ve Kesit",
+    "title": "Kabuk (Shell) Kesit Özellikleri: Döşeme ve Perdeler",
+    "text": "Area Sections, Shell-Thin ince döşeme Kirchhoff, Shell-Thick kalın radye plak ve perde Mindlin/Reissner kayma deformasyonu, Membrane farkı."
+  },
+  {
+    "page": "02-malzeme-ve-kesit.html",
+    "anchor": "rijitlik-carpanlari",
+    "module": "02. Malzeme ve Kesit",
+    "title": "Etkin Kesit Rijitlik Çarpanları (TBDY 2018 Tablo 4.2)",
+    "text": "Property Modifiers, çatlamış kesit rijitliği: kiriş 0.35, kolon 0.70, bağ kirişi 0.15, perde düzlem içi 0.50 düzlem dışı 0.25, döşeme 0.25, bodrum perdesi 0.80/0.50, Mass ve Weight 1.0 kalmalı, çift çarpan hatası."
+  },
+  {
+    "page": "03-modelleme-temelleri.html",
+    "anchor": "cizim-araclari",
+    "module": "03. Modelleme Temelleri",
+    "title": "Çizim ve Düzenleme Araçları",
+    "text": "Draw Frame, Quick Draw Frame, Draw Poly Area, Draw Rectangular Area, Quick Draw Area, Replicate Ctrl+R kat kopyalama, Divide Frames, Extrude Points to Frames."
+  },
+  {
+    "page": "03-modelleme-temelleri.html",
+    "anchor": "mesnetler",
+    "module": "03. Modelleme Temelleri",
+    "title": "Mesnet Koşulları (Joint Restraints)",
+    "text": "Ankastre Fixed U1 U2 U3 R1 R2 R3, sabit mafsal Pinned U1 U2 U3, hareketli mesnet Roller U3, elastik zemin yayları Joint Springs Area Springs yatak katsayısı ks."
+  },
+  {
+    "page": "03-modelleme-temelleri.html",
+    "anchor": "moment-release",
+    "module": "03. Modelleme Temelleri",
+    "title": "Moment Release (Mafsal Atama)",
+    "text": "Assign Frame Releases Partial Fixity, Moment 3-3 M33 Start End mafsal atama, tali kiriş, çelik çapraz brace, makas, iki uçta Torsion serbest bırakmama kuralı."
+  },
+  {
+    "page": "03-modelleme-temelleri.html",
+    "anchor": "rijit-diyafram",
+    "module": "03. Modelleme Temelleri",
+    "title": "Rijit Diyafram (Rigid Diaphragm)",
+    "text": "Define Joint Constraints Diaphragm, her Z kotuna ayrı diyafram atama, TBDY 2018 A2 döşeme süreksizliği boşluklu döşemelerde yarı-rijit semi-rigid kabuk."
+  },
+  {
+    "page": "03-modelleme-temelleri.html",
+    "anchor": "meshleme",
+    "module": "03. Modelleme Temelleri",
+    "title": "Sonlu Eleman Meshleme Mantığı",
+    "text": "Automatic Area Mesh, Automatic Frame Mesh, Divide Areas, Generate Edge Constraints, uyumlu conforming mesh, aspect ratio en/boy oranı 1:2, döşeme yük aktarımı."
+  },
+  {
+    "page": "04-yuk-tanimlari-ve-kombinasyonlar.html",
+    "anchor": "yuk-tipleri",
+    "module": "04. Yük Tanımları ve Kombinasyonlar",
+    "title": "Yük Tipleri (Load Patterns: G, Q, S, W, E)",
+    "text": "Dead G_OZ, Super Dead G_KAPLAMA G_DUVAR, Live Q hareketli yük TS 498, Snow S kar, Wind W rüzgar, Quake E, Self Weight Multiplier yalnızca tek bir G yükünde 1, Replace vs Add."
+  },
+  {
+    "page": "04-yuk-tanimlari-ve-kombinasyonlar.html",
+    "anchor": "mass-source",
+    "module": "04. Yük Tanımları ve Kombinasyonlar",
+    "title": "Kütle Kaynağı (Mass Source — TBDY 2018 Tablo 4.3)",
+    "text": "Define Mass Source, Specified Load Patterns 1.0 G + n Q, hareketli yük katılım katsayısı n konut ofis 0.30, okul AVM 0.60, depo 0.80, Include Lateral Mass, Lump Lateral Mass."
+  },
+  {
+    "page": "04-yuk-tanimlari-ve-kombinasyonlar.html",
+    "anchor": "yuk-kombinasyonlari",
+    "module": "04. Yük Tanımları ve Kombinasyonlar",
+    "title": "Temel Yük Kombinasyonları (TS 500 & TBDY 2018)",
+    "text": "1.4G + 1.6Q, G + Q + 0.2S + EdH + 0.3EdZ, 0.9G + EdH - 0.3EdZ, yüzde 100 + 30 kuralı, düşey deprem 2/3 SDS G, Envelope zarf kombinasyonu, tepki spektrumu işaret permütasyonları."
+  },
+  {
+    "page": "05-analiz-ayarlari.html",
+    "anchor": "analiz-serbestlikleri",
+    "module": "05. Analiz Ayarları",
+    "title": "Analiz Serbestlik Dereceleri (Set Analysis Options)",
+    "text": "Space Frame 3B bina, Plane Frame 2B düzlem çerçeve UX UZ RY, Plane Truss 2B makas."
+  },
+  {
+    "page": "05-analiz-ayarlari.html",
+    "anchor": "modal-analiz",
+    "module": "05. Analiz Ayarları",
+    "title": "Modal Analiz Ayarları (Eigen / Ritz ve %95 Katılım)",
+    "text": "Eigen Vectors vs Ritz Vectors, mod sayısı 3N, TBDY 2018 %95 etkin kütle katılım oranı, Modal Participating Mass Ratios SumUX SumUY."
+  },
+  {
+    "page": "05-analiz-ayarlari.html",
+    "anchor": "dogrusal-statik",
+    "module": "05. Analiz Ayarları",
+    "title": "Doğrusal Statik Analiz",
+    "text": "Static Linear Load Case, süperpozisyon, P-Delta başlangıç rijitliğinden başlatma."
+  },
+  {
+    "page": "05-analiz-ayarlari.html",
+    "anchor": "tepki-spektrumu",
+    "module": "05. Analiz Ayarları",
+    "title": "Tepki Spektrumu Analizi (Response Spectrum — TBDY 2018)",
+    "text": "AFAD TDTH SDS SD1 TA TB TL = 6 s, Turkey TBDY-2018 veya From File spektrum, CQC mod birleştirme, %5 sönüm 0.05, Scale Factor g = 9.80665, Ra(T) azaltma, Diaphragm Eccentricity 0.05."
+  },
+  {
+    "page": "05-analiz-ayarlari.html",
+    "anchor": "p-delta",
+    "module": "05. Analiz Ayarları",
+    "title": "P-Delta (İkinci Mertebe) Ayarları",
+    "text": "Nonlinear Static P-Delta ön yükleme PDELTA_PRE, Stiffness at end of nonlinear case, TBDY 2018 ikinci mertebe göstergesi teta II."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "fiziksel-dogrulama",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "İlk Fiziksel Doğrulama (Denge, Deformasyon, Periyot)",
+    "text": "Base Reactions FZ ağırlık kontrolü, F6 Deformed Shape animasyon, temel periyot T1 = 0.07N-0.12N mantık kontrolü."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "kuvvet-diyagramlari",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "İç Kuvvet Diyagramlarını Okuma (P, V2, M3, Shell)",
+    "text": "F8 Frame Forces P V2 M3, Show Values on Diagram, sağ tık detay penceresi, Shell M11 M22 F11 F12, perde kuvvetleri için Section Cut."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "taban-kesme",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "Taban Kesme Kuvveti ve β·VtE Alt Sınır Kontrolü",
+    "text": "Base Reactions FX FY, TBDY 2018 Bölüm 4.8.3 eşdeğer deprem taban kesmesi alt sınırı beta = 0.80 veya 0.90, ölçek büyütme katsayısı gama E."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "goreli-kat-otelemesi",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "Etkin Göreli Kat Ötelemesi Kontrolü (TBDY 2018)",
+    "text": "Joint Displacements U1 U2, delta_i = (R/I)*Delta_i, lambda*(delta_max/h_i) <= 0.008 kappa bitişik duvar veya 0.016 kappa esnek derz."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "burulma-duzensizligi",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "Burulma Düzensizliği Kontrolü (ηbi — A1)",
+    "text": "TBDY 2018 Tablo 3.6 burulma düzensizliği katsayısı eta_bi = Delta_max / Delta_ort > 1.2, ek dışmerkezlik büyütme katsayısı Dbi."
+  },
+  {
+    "page": "06-sonuc-okuma-ve-kontroller.html",
+    "anchor": "kesit-tasarimi",
+    "module": "06. Sonuç Okuma ve Kontroller",
+    "title": "Kesit Tasarımı Kontrolleri (Betonarme & Çelik)",
+    "text": "Concrete Frame Design, Steel Frame Design Shift+F6, P-M-M etkileşim, D/C kapasite oranı, ACI 318 vs TBDY 2018 güçlü kolon zayıf kiriş ve sargı donatısı uyarısı."
+  },
+  {
+    "page": "07-pratik-ipuclari-ve-hatalar.html",
+    "anchor": "sik-hatalar",
+    "module": "07. Pratik İpuçları ve Hatalar",
+    "title": "Sık Alınan Uyarılar ve Çözüm Matrisi",
+    "text": "Instability, Structure is unstable, ill-conditioned, tekillik, Lost accuracy digits > 11, Zero stiffness, sıfır rijitlik, Negative eigenvalue, negatif özdeğer, ayrık mesh, Model Locked, kilit açma, .LOG inceleme."
+  },
+  {
+    "page": "07-pratik-ipuclari-ve-hatalar.html",
+    "anchor": "kontrol-listesi",
+    "module": "07. Pratik İpuçları ve Hatalar",
+    "title": "Analiz Öncesi 10 Maddelik Kontrol Listesi ve .$2k Yedekleme",
+    "text": "Check Model tolerans, kN-m-C, mesnet, rijitlik çarpanları, Mass Source, dosya yolu Türkçe karakter uyarısı, .sdb ve .$2k .s2k metin dosyası kurtarma."
+  },
+  {
+    "page": "07-pratik-ipuclari-ve-hatalar.html",
+    "anchor": "klavye-kisayollari",
+    "module": "07. Pratik İpuçları ve Hatalar",
+    "title": "Aranabilir Klavye Kısayolları Tablosu",
+    "text": "F2 F3 F4 F5 F6 F7 F8 F9, Ctrl+E Ctrl+J Ctrl+R Ctrl+M Ctrl+T, Shift+F6, 3D döndürme, görünüm seçim ve analiz kısayolları."
+  }
+]

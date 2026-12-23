@@ -1,0 +1,138 @@
+---
+title: "03. Modelleme Temelleri"
+pagetitle: "03. Modelleme Temelleri | SAP2000 Rehberi"
+subtitle: "Çizim araçları, mesnet koşulları, moment release (mafsal atama), rijit diyafram ve sonlu eleman meshleme mantığı"
+description: "SAP2000'de Frame/Area çizim araçları, ankastre/mafsallı/hareketli mesnetler, moment release (mafsal atama), rijit diyafram ve doğru meshleme teknikleri."
+open-graph:
+  title: "03. Modelleme Temelleri | SAP2000 Rehberi"
+  description: "SAP2000 çizim araçları, mesnetler, moment release, rijit diyafram ve meshleme mantığı."
+twitter-card:
+  title: "03. Modelleme Temelleri | SAP2000 Rehberi"
+  description: "SAP2000 çizim araçları, mesnetler, moment release, rijit diyafram ve meshleme mantığı."
+---
+
+::: {.sap-eyebrow}
+MODÜL 03 · MODELLEME VE YÜKLEME
+:::
+
+Malzeme ve kesit kütüphanesi hazırlandıktan sonra sıra yapının taşıyıcı geometrisini ve sınır koşullarını kurmaya gelir. Bir sonlu elemanlar modelinin gerçek yapı davranışını yansıtması, elemanların **birbirine nasıl bağlandığına** (mesnet, mafsal, diyafram ve düğüm uyumluluğu) doğrudan bağlıdır.
+
+## Çizim ve Düzenleme Araçları {#cizim-araclari}
+
+Sol dikey araç çubuğundaki temel modelleme araçları:
+
+::: {.sap-table-wrap}
+| Araç | Görevi | Pratik Kullanım Önerisi |
+|---|---|---|
+| **Draw Frame/Cable/Tendon** | İki nokta tıklayarak kiriş/kolon/çapraz çizer | Sürekli çizimden çıkmak için sağ tık, komuttan çıkmak için `Esc` |
+| **Quick Draw Frame** | Tıklanan tek bir aks aralığını doğrudan doldurur | Düzenli grid üzerindeki kiriş ve kolonları hızla çizmek için idealdir |
+| **Draw Poly Area** | Çokgen köşelerini tıklayarak düzensiz döşeme/perde çizer | Köşeleri saat yönünün tersine tıklarsanız lokal 3 ekseni `+Z` bakar |
+| **Draw Rectangular Area** | İki çapraz köşeyle dikdörtgen döşeme/perde çizer | X-Y planında tipik döşeme panelleri için en hızlı araçtır |
+| **Quick Draw Area** | Tıklanan kapalı aks hücresini tek tıkla alanla doldurur | Düzenli kat planlarında saniyeler içinde döşeme oluşturur |
+:::
+
+### Hızlı Çoğaltma ve Düzenleme (`Edit` Menüsü)
+
+* **Kat kopyalama (`Edit → Replicate` / `Ctrl+R`):** Tipik bir katı çizdikten sonra tüm kat elemanlarını seçin; `Linear` sekmesinde `dz = 3.0 m` (kat yüksekliği) ve `Number = 5` girerek üst katları tek seferde oluşturun.
+* **Kesişen kirişleri bölme (`Edit → Edit Lines → Divide Frames`):** Bir tali kiriş ana kirişin ortasına saplanıyorsa, iki elemanı seçip **Break at intersections with selected frames and joints** seçeneğini kullanın; böylece ortak düğüm oluşur ve yük sağlıklı aktarılır.
+* **Elemanları hizalama (`Extrude`):** Düğüm noktalarından kolon (`Extrude Points to Frames`) veya kirişlerden perde (`Extrude Lines to Areas`) üretmek özellikle karmaşık geometrilerde büyük hız kazandırır.
+
+::: {.callout-tip title="İpucu — Çizim Yönü Alışkanlığı"}
+Kirişleri soldan sağa (`+X`) ve aşağıdan yukarıya (`+Y`), kolonları ise her zaman alttan üste (`+Z`) doğru çizin. Böylece tüm elemanların lokal 1 eksenleri ve başlangıç/bitiş (`i/j`) uçları tutarlı olur; sonuç okurken ve mafsal atarken yön karmaşası yaşamazsınız.
+:::
+
+## Mesnet Koşulları (Joint Restraints) {#mesnetler}
+
+Mesnet atamak için temel kotundaki (`Z = 0`) tüm kolon ve perde taban düğümlerini seçin ve **`Assign → Joint → Restraints`** penceresini açın.
+
+::: {.sap-diagram}
+![Ankastre, sabit mafsallı ve hareketli mesnetlerde kilitlenen serbestlik dereceleri](../assets/images/sap2000/mesnet-turleri.svg)
+
+**Şekil 3.1 — Mesnet Türleri ve Serbestlik Dereceleri.** SAP2000’de düğüm mesnetleri global (veya atanmışsa düğüm lokal) `U1, U2, U3` öteleme ve `R1, R2, R3` dönme serbestliklerini kısıtlar.
+:::
+
+### Hangi Mesnet Ne Zaman Seçilir?
+
+* **Ankastre (Fixed — `U1, U2, U3, R1, R2, R3`):** Rijit radye veya sürekli temele monolitik bağlı betonarme kolon ve perdelerin üst yapı analizinde yaygın standart kabuldür.
+* **Sabit Mafsal (Pinned — `U1, U2, U3`):** Temele ankraj bulonlarıyla mafsallı bağlanan çelik kolon ayakları, makas mesnetleri veya moment aktarmayan mafsallı köprü mesnetleri için kullanılır.
+* **Hareketli Mesnet (Roller — yalnızca `U3`):** Isıl genleşmeye izin veren tek doğrultuda kayıcı köprü/kiriş mesnetlerinde kullanılır.
+* **Elastik Zemin Yayları (`Assign → Joint → Springs` / `Area Springs`):** Radye temel ve üst yapı etkileşimli (*soil-structure interaction*) modellerde sabit mesnet yerine yatak katsayısına ($k_s$) bağlı yaylar tanımlanır.
+
+## Moment Release (Mafsal Atama) {#moment-release}
+
+SAP2000’de aynı düğümde birleşen tüm çerçeve elemanları varsayılan olarak **rijit (moment aktaran)** bağlanır. Oysa bazı elemanların uçlarında eğilme momenti aktarmaması gerekir:
+
+* Çelik yapılarda tali kirişlerin (döşeme kirişlerinin) ana kirişlere cıvatalı gövde levhasıyla (**simple shear connection**) bağlandığı uçlar,
+* Çelik merkezi çapraz (`brace`) elemanlarının her iki ucu,
+* Makas çubuklarının düğüm noktaları,
+* Betonarme yapılarda ana kirişe saplanan ve mesnette moment aktarımı istenmeyen tali/sahanlık kiriş uçları.
+
+Mafsal atamak için ilgili elemanı seçip **`Assign → Frame → Releases/Partial Fixity`** penceresini açın ve eğilme eksenindeki **`Moment 3-3 (Major)`** (gerekirse **`Moment 2-2`**) kutularını `Start` ve/veya `End` için işaretleyin.
+
+::: {.sap-diagram}
+![Rijit birleşimli kiriş ile uçlarında M33 serbest bırakılmış mafsallı kirişin moment diyagramı karşılaştırması](../assets/images/sap2000/moment-release-karsilastirma.svg)
+
+**Şekil 3.2 — Moment Release Etkisi.** Uçlarda `M33` serbest bırakıldığında mesnet momenti sıfırlanır ve açıklık momenti $qL^2/24$ mertebesinden $qL^2/8$ değerine yükselir.
+:::
+
+::: {.callout-caution title="Hata Kaynağı — Burulmayı (Torsion) İki Uçta Birden Serbest Bırakmayın!"}
+`Releases` penceresinde `Torsion` kutusunu **hem Start hem End** için işaretlerseniz eleman kendi uzun ekseni etrafında sınırsız dönebilir ve çözücü **instability (tekillik)** hatası verir. Benzer şekilde bir düğüme bağlanan **tüm** elemanların aynı uçlarını mafsallarsanız o düğüm mekanizma hâline gelir; bir düğümde en az bir elemanın sürekli (mafsalsız) kalmasına dikkat edin.
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Joint Restraints ve Frame Releases/Partial Fixity Pencereleri</p>
+<p><code>Assign → Joint → Restraints</code> (Fast Restraints ikonları: Fixed, Pinned, Roller) ile <code>Assign → Frame → Releases/Partial Fixity</code> penceresinde <code>M33 Start/End</code> işaretlenmiş görünümü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/03-mesnet-ve-mafsal-atama.png</code></p>
+:::
+
+## Rijit Diyafram (Rigid Diaphragm) {#rijit-diyafram}
+
+Betonarme kirişli-plak döşemeler, kendi düzlemleri içindeki sonsuza yakın rijitlikleri sayesinde yatay deprem kuvvetlerini kat içindeki tüm kolon ve perdelere yanal rijitlikleriyle orantılı olarak dağıtır. Bu davranışı modellemek için kat bazında **Rijit Diyafram** atanır.
+
+### Rijit Diyafram Atama Adımları
+
+1. **`Define → Joint Constraints → Add New Constraint → Diaphragm`** seçin.
+2. **`Assign a different diaphragm constraint to each different selected Z level`** kutusunu işaretleyin (böylece tek tanım altında her kat kendi bağımsız rijit diyaframını alır; tüm bina tek bir rijit blok gibi kilitlenmez!).
+3. Üst katlardaki (temel hariç) tüm kat düğümlerini seçin.
+4. **`Assign → Joint → Constraints`** üzerinden oluşturduğunuz diyaframı atayın.
+
+::: {.callout-warning title="Dikkat — Rijit Diyafram Ne Zaman Uygun Değildir? (TBDY 2018)"}
+**TBDY 2018 Tablo 3.6 (A2 — Döşeme Süreksizliği)** kapsamında büyük galeri/merdiven boşlukları bulunan, planda dar ve uzun kanatlara sahip (L, T, U, H tipi) veya döşeme kalınlığı yetersiz yapılarda rijit diyafram kabulü hatalı kuvvet dağılımına yol açabilir. Bu tür yapılarda döşemeyi ince meshlenmiş **kabuk (Shell)** olarak modelleyip **yarı-rijit (semi-rigid)** davranışı doğrudan döşeme sonlu elemanlarına bırakın (diyafram atamayın).
+:::
+
+## Sonlu Eleman Meshleme Mantığı {#meshleme}
+
+SAP2000’de kabuk (Shell) elemanlar — yani döşeme ve perdeler — yalnızca **köşe düğümlerinden** çevre elemanlara kuvvet aktarır. Örneğin $6\text{ m} \times 6\text{ m}$ boyutunda tek bir parça olarak çizilmiş bir döşemeyi bölmeden (meshlemeden) çözerseniz:
+
+* Döşeme yükü kiriş boyunca düzgün yayılmak yerine yalnızca dört köşedeki kolon düğümlerine noktasal olarak gider,
+* Kirişlerdeki açıklık momentleri ciddi biçimde eksik hesaplanır,
+* Perdelerde eğilme ve kesme gerilmesi dağılımı gerçek dışı çıkar.
+
+::: {.sap-diagram}
+![Uyumsuz ayrık mesh ile uyumlu ortak düğümlü mesh karşılaştırması](../assets/images/sap2000/mesh-baglanti-mantigi.svg)
+
+**Şekil 3.3 — Mesh Uyumluluğu.** Komşu döşeme panelleri ve kiriş/perde sınırlarında düğümlerin birbirini tutması, sürekli şekil değiştirme ve doğru yük aktarımı için zorunludur.
+:::
+
+### Doğru Meshleme İçin İki Yöntem ve Altın Kurallar
+
+1. **Otomatik Mesh (`Assign → Area → Automatic Area Mesh` — Önerilen):**
+   * Geometriyi büyük paneller hâlinde temiz tutar, analize girerken SAP2000 arka planda otomatik böler.
+   * **Mesh Area Based on Points on Area Edges** ve **Intersections with Visible Grids** seçeneklerini etkinleştirin; `Maximum Size of Mesh` için betonarme döşeme ve perdelerde tipik olarak **`0.50 m – 1.00 m`** (perdelerde en az 4–6 bölme) kullanın.
+   * Çerçeve elemanların da bu ara düğümlerden bağlanması için kiriş/kolonları seçip **`Assign → Frame → Automatic Frame Mesh`** → *Auto Mesh at Intermediate Joints* ve *At Intersection with Other Frames, Area Edges* kutularını işaretleyin.
+2. **Fiziksel Bölme (`Edit → Edit Areas → Divide Areas`):**
+   * Özellikle perdelerde boşluk (kapı/pencere) açmak veya karmaşık radye temel kenarlarını tam çakıştırmak gerektiğinde tercih edilir.
+3. **Otomatik Kenar Kısıtı (`Assign → Area → Generate Edge Constraints`):**
+   * Farklı boyutlarda meshlenmiş iki kabuk elemanının sınırda tam çakışmayan düğümlerini enterpolasyonla birbirine bağlar. Yine de ilk hedef her zaman **uyumlu (conforming) mesh** kurmaktır.
+
+::: {.callout-note title="Kalite Kuralı — Mesh En/Boy Oranı (Aspect Ratio)"}
+Kabuk elemanların mümkün olduğunca **kareye yakın dörtgenler** olması gerekir. Uzun kenarın kısa kenara oranı (**aspect ratio**) **1:2**’yi aşmamalı, zorunlu bölgelerde en fazla **1:4** ile sınırlandırılmalıdır; sivri üçgenlerden kaçının.
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Automatic Area Mesh ve Diaphragm Constraint Ayar Pencereleri</p>
+<p><code>Assign → Area → Automatic Area Mesh</code> (maksimum mesh boyutu 0.5–1.0 m) ile <code>Define → Joint Constraints → Diaphragm</code> (her Z kotuna ayrı diyafram seçeneği) pencerelerinin görünümü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/03-diyafram-ve-mesh-ayarlari.png</code></p>
+:::

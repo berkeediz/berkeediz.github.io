@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="title desc">
+  <title id="title">SAP2000 Global ve Lokal Eksen Sistemleri</title>
+  <desc id="desc">Global X-Y-Z eksen takımı ile çerçeve (Frame) ve kabuk (Shell) elemanlarının lokal 1-2-3 eksen yönleri ve SAP2000 renk kodları.</desc>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#202b30"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1f8b4c"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#0e7490"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="340" fill="#ffffff"/>
+
+  <!-- Panel 1: Global Axes -->
+  <rect x="18" y="18" width="256" height="258" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="34" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">1. GLOBAL EKSENLER (X, Y, Z)</text>
+  <text x="34" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Tüm yapı için sabit referans takımı</text>
+
+  <!-- Origin -->
+  <g transform="translate(112, 188)">
+    <!-- Z up -->
+    <line x1="0" y1="0" x2="0" y2="-88" stroke="#202b30" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+    <text x="8" y="-82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">+Z (Düşey / Yukarı)</text>
+    <!-- X right -->
+    <line x1="0" y1="0" x2="96" y2="0" stroke="#202b30" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+    <text x="102" y="4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">+X</text>
+    <!-- Y depth -->
+    <line x1="0" y1="0" x2="-48" y2="38" stroke="#202b30" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+    <text x="-76" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">+Y</text>
+    <!-- Gravity -->
+    <line x1="68" y1="-58" x2="68" y2="-18" stroke="#365f69" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-ink)"/>
+    <text x="76" y="-36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#365f69">Gravity (-Z)</text>
+    <circle cx="0" cy="0" r="3.5" fill="#202b30"/>
+  </g>
+  <text x="34" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Sağ el kuralı: X × Y = +Z</text>
+
+  <!-- Panel 2: Frame Local Axes -->
+  <rect x="292" y="18" width="286" height="258" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="308" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">2. FRAME LOKAL EKSENLERİ (1, 2, 3)</text>
+  <text x="308" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Kiriş/Kolon: i düğümünden j düğümüne</text>
+
+  <!-- 3D Beam prism -->
+  <g transform="translate(330, 178)">
+    <!-- Beam body -->
+    <polygon points="0,-16 175,-46 196,-34 21,-4" fill="#dfe7ea" stroke="#365f69" stroke-width="1.4"/>
+    <polygon points="0,-16 21,-4 21,20 0,8" fill="#c7d5da" stroke="#365f69" stroke-width="1.4"/>
+    <polygon points="21,-4 196,-34 196,-10 21,20" fill="#eef3f4" stroke="#365f69" stroke-width="1.4"/>
+
+    <!-- Nodes i and j -->
+    <circle cx="10" cy="2" r="4" fill="#202b30"/>
+    <text x="-8" y="28" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#202b30">i (Start)</text>
+    <circle cx="186" cy="-28" r="4" fill="#202b30"/>
+    <text x="172" y="-50" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#202b30">j (End)</text>
+
+    <!-- Local 1 (Red) along member -->
+    <line x1="92" y1="-12" x2="156" y2="-23" stroke="#d92d20" stroke-width="2.6" marker-end="url(#arr-r)"/>
+    <text x="148" y="-3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#d92d20">1 (Eksenel P)</text>
+
+    <!-- Local 2 (Green) up -->
+    <line x1="92" y1="-12" x2="92" y2="-74" stroke="#1f8b4c" stroke-width="2.6" marker-end="url(#arr-g)"/>
+    <text x="100" y="-68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f8b4c">2 (V2 / Ana düzlem)</text>
+
+    <!-- Local 3 (Cyan) lateral -->
+    <line x1="92" y1="-12" x2="48" y2="26" stroke="#0e7490" stroke-width="2.6" marker-end="url(#arr-c)"/>
+    <text x="36" y="45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e7490">3 (M3 eğilme ekseni)</text>
+  </g>
+  <text x="308" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Düşey yük kirişte V2 kesme ve M3 momenti oluşturur</text>
+
+  <!-- Panel 3: Shell Local Axes -->
+  <rect x="596" y="18" width="266" height="258" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="612" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">3. SHELL (KABUK) EKSENLERİ</text>
+  <text x="612" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Döşeme ve perde elemanları</text>
+
+  <g transform="translate(632, 186)">
+    <!-- Slab parallelogram -->
+    <polygon points="0,12 135,28 192,-24 57,-40" fill="#e6eff1" stroke="#365f69" stroke-width="1.5"/>
+    <!-- Internal grid lines -->
+    <line x1="68" y1="20" x2="125" y2="-32" stroke="#9eb3ba" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="28" y1="-14" x2="163" y2="2" stroke="#9eb3ba" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Center origin -->
+    <circle cx="96" cy="-6" r="3.5" fill="#202b30"/>
+
+    <!-- Local 1 (Red) in-plane -->
+    <line x1="96" y1="-6" x2="156" y2="2" stroke="#d92d20" stroke-width="2.6" marker-end="url(#arr-r)"/>
+    <text x="150" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#d92d20">1 (M11)</text>
+
+    <!-- Local 2 (Green) in-plane -->
+    <line x1="96" y1="-6" x2="128" y2="-36" stroke="#1f8b4c" stroke-width="2.6" marker-end="url(#arr-g)"/>
+    <text x="132" y="-36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f8b4c">2 (M22)</text>
+
+    <!-- Local 3 (Cyan) normal -->
+    <line x1="96" y1="-6" x2="96" y2="-72" stroke="#0e7490" stroke-width="2.6" marker-end="url(#arr-c)"/>
+    <text x="20" y="-66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e7490">3 (Yüzeye dik)</text>
+  </g>
+  <text x="612" y="260" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Eksen 3: Döşemede +Z, perdede düzleme dik</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="18" y="290" width="844" height="34" fill="#f0f3f1" stroke="#d5dde0" stroke-width="1"/>
+  <circle cx="40" cy="307" r="5" fill="#d92d20"/>
+  <text x="52" y="311" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#202b30">Eksen 1 = Kırmızı (Red)</text>
+  <circle cx="242" cy="307" r="5" fill="#1f8b4c"/>
+  <text x="254" y="311" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#202b30">Eksen 2 = Yeşil (Green)</text>
+  <circle cx="448" cy="307" r="5" fill="#0e7490"/>
+  <text x="460" y="311" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#202b30">Eksen 3 = Camgöbeği / Mavi (Cyan)</text>
+  <text x="706" y="311" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">SAP2000 RGB = 1-2-3</text>
+</svg>

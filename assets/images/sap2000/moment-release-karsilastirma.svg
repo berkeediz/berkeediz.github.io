@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">Moment Release (Mafsal Atama) Karşılaştırması</title>
+  <desc id="desc">Moment aktaran rijit birleşimli kiriş ile uçlarında M33 serbestliği tanımlanmış mafsallı kirişin eğilme momenti diyagramlarının karşılaştırması.</desc>
+  <defs>
+    <marker id="arr-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#365f69"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="300" fill="#ffffff"/>
+
+  <!-- Left: Rigid Beam -->
+  <rect x="18" y="18" width="414" height="264" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="36" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">A) RİJİT BİRLEŞİM (Varsayılan — Release Yok)</text>
+  <text x="36" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Kiriş uçları kolona moment aktarır (M33 sürekli)</text>
+
+  <!-- Load arrows -->
+  <g transform="translate(70, 118)">
+    <line x1="0" y1="-28" x2="310" y2="-28" stroke="#365f69" stroke-width="1.4"/>
+    <text x="142" y="-34" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#365f69">q (kN/m)</text>
+    <g stroke="#365f69" stroke-width="1.3" marker-end="url(#arr-q)">
+      <line x1="20" y1="-28" x2="20" y2="-6"/>
+      <line x1="75" y1="-28" x2="75" y2="-6"/>
+      <line x1="130" y1="-28" x2="130" y2="-6"/>
+      <line x1="185" y1="-28" x2="185" y2="-6"/>
+      <line x1="240" y1="-28" x2="240" y2="-6"/>
+      <line x1="290" y1="-28" x2="290" y2="-6"/>
+    </g>
+    <!-- Beam & fixed walls -->
+    <line x1="0" y1="0" x2="310" y2="0" stroke="#202b30" stroke-width="4"/>
+    <rect x="-10" y="-14" width="10" height="36" fill="#365f69"/>
+    <rect x="310" y="-14" width="10" height="36" fill="#365f69"/>
+
+    <!-- Moment diagram M33 (fixed-fixed) -->
+    <g transform="translate(0, 96)">
+      <line x1="0" y1="0" x2="310" y2="0" stroke="#7c8b92" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M 0,0 L 0,-42 Q 155,66 310,-42 L 310,0 Z" fill="rgba(54,95,105,0.16)" stroke="#365f69" stroke-width="2.2"/>
+      <text x="6" y="-46" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#365f69">-qL²/12</text>
+      <text x="254" y="-46" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#365f69">-qL²/12</text>
+      <text x="128" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#202b30">+qL²/24</text>
+      <text x="0" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">M33 Diyagramı: Negatif mesnet momenti oluşur</text>
+    </g>
+  </g>
+
+  <!-- Right: Moment Released Beam -->
+  <rect x="448" y="18" width="414" height="264" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="466" y="44" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#202b30">B) UÇ MAFSALLI (M33 Start &amp; End Release)</text>
+  <text x="466" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Tali kiriş / tali çelik eleman: uçlarda M33 = 0</text>
+
+  <g transform="translate(500, 118)">
+    <line x1="0" y1="-28" x2="310" y2="-28" stroke="#365f69" stroke-width="1.4"/>
+    <text x="142" y="-34" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#365f69">q (kN/m)</text>
+    <g stroke="#365f69" stroke-width="1.3" marker-end="url(#arr-q)">
+      <line x1="20" y1="-28" x2="20" y2="-6"/>
+      <line x1="75" y1="-28" x2="75" y2="-6"/>
+      <line x1="130" y1="-28" x2="130" y2="-6"/>
+      <line x1="185" y1="-28" x2="185" y2="-6"/>
+      <line x1="240" y1="-28" x2="240" y2="-6"/>
+      <line x1="290" y1="-28" x2="290" y2="-6"/>
+    </g>
+    <!-- Beam & hinges -->
+    <line x1="0" y1="0" x2="310" y2="0" stroke="#202b30" stroke-width="4"/>
+    <rect x="-10" y="-14" width="10" height="36" fill="#365f69"/>
+    <rect x="310" y="-14" width="10" height="36" fill="#365f69"/>
+    <!-- Hinge circles (SAP2000 green dots) -->
+    <circle cx="14" cy="0" r="6" fill="#ffffff" stroke="#1f8b4c" stroke-width="2.4"/>
+    <circle cx="296" cy="0" r="6" fill="#ffffff" stroke="#1f8b4c" stroke-width="2.4"/>
+    <text x="4" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1f8b4c">M33 = 0</text>
+    <text x="266" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1f8b4c">M33 = 0</text>
+
+    <!-- Moment diagram M33 (simply supported) -->
+    <g transform="translate(0, 82)">
+      <line x1="0" y1="0" x2="310" y2="0" stroke="#7c8b92" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M 0,0 Q 155,104 310,0 Z" fill="rgba(217,45,32,0.12)" stroke="#d92d20" stroke-width="2.2"/>
+      <text x="128" y="42" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#d92d20">+qL²/8</text>
+      <text x="0" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Dikkat: Her iki uçta Torsion serbest bırakılmaz (stabilite!)</text>
+    </g>
+  </g>
+</svg>

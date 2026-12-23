@@ -12,6 +12,7 @@ listing:
   contents:
     - "ulastirma/*.qmd"
     - "statik-analiz/*.qmd"
+    - "sap2000/index.qmd"
     - "malzeme-bilimi/*.qmd"
     - "planlama/*.qmd"
   sort: "date desc"

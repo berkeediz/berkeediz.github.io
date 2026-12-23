@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="title desc">
+  <title id="title">TBDY 2018 Yatay Elastik Tasarım İvme Spektrumu</title>
+  <desc id="desc">TBDY 2018 Bölüm 2.3.4 uyarınca periyoda (T) bağlı yatay elastik tasarım spektral ivmesi Sae(T) eğrisi ve TA, TB, TL köşe periyotları.</desc>
+  <defs>
+    <marker id="arr-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#202b30"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="340" fill="#ffffff"/>
+  <rect x="18" y="18" width="844" height="304" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+
+  <text x="40" y="46" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#202b30">TBDY 2018 — YATAY ELASTİK TASARIM İVME SPEKTRUMU, Sae(T)</text>
+  <text x="40" y="64" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5b6a70">SAP2000 Define → Functions → Response Spectrum (AFAD TDTH parametreleri: SDS, SD1, TL = 6 s)</text>
+
+  <!-- Plot area -->
+  <g transform="translate(105, 266)">
+    <!-- Subtle region fills -->
+    <rect x="0" y="-175" width="46" height="175" fill="rgba(54,95,105,0.05)"/>
+    <rect x="46" y="-175" width="154" height="175" fill="rgba(54,95,105,0.11)"/>
+    <rect x="200" y="-175" width="320" height="175" fill="rgba(54,95,105,0.04)"/>
+
+    <!-- Grid guidelines -->
+    <line x1="0" y1="-155" x2="660" y2="-155" stroke="#d5dde0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="46" y1="0" x2="46" y2="-155" stroke="#657279" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="200" y1="0" x2="200" y2="-155" stroke="#657279" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="520" y1="0" x2="520" y2="-38" stroke="#657279" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Axes -->
+    <line x1="0" y1="0" x2="690" y2="0" stroke="#202b30" stroke-width="2" marker-end="url(#arr-ax)"/>
+    <line x1="0" y1="0" x2="0" y2="-190" stroke="#202b30" stroke-width="2" marker-end="url(#arr-ax)"/>
+
+    <!-- Spectrum Curve -->
+    <!-- T=0 -> 0.4*SDS (-62), TA=46 -> SDS (-155), TB=200 -> SDS (-155), T=520 (TL) -> -38, T=660 -> -21 -->
+    <path d="M 0,-62 L 46,-155 L 200,-155 C 275,-155 360,-62 520,-38 C 575,-29 620,-24 665,-20" fill="none" stroke="#365f69" stroke-width="3.2"/>
+
+    <!-- Key points -->
+    <circle cx="0" cy="-62" r="4.5" fill="#d92d20"/>
+    <circle cx="46" cy="-155" r="4.5" fill="#365f69"/>
+    <circle cx="200" cy="-155" r="4.5" fill="#365f69"/>
+    <circle cx="520" cy="-38" r="4.5" fill="#365f69"/>
+
+    <!-- Y-axis labels -->
+    <text x="-74" y="-151" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#202b30">SDS</text>
+    <text x="-74" y="-58" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#d92d20">0.4·SDS</text>
+    <text x="-82" y="-178" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#202b30">Sae(T) [g]</text>
+
+    <!-- X-axis labels -->
+    <text x="-6" y="20" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" fill="#202b30">0</text>
+    <text x="36" y="20" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#202b30">TA</text>
+    <text x="190" y="20" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#202b30">TB</text>
+    <text x="498" y="20" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#202b30">TL = 6 s</text>
+    <text x="646" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#202b30">Periyot, T (s)</text>
+
+    <!-- Formula callouts -->
+    <text x="64" y="-164" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#365f69">Sabit İvme Platosu: Sae = SDS</text>
+    <text x="278" y="-110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#202b30">Sabit Hız Bölgesi:</text>
+    <text x="278" y="-92" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" fill="#365f69">Sae(T) = SD1 / T</text>
+    <text x="536" y="-66" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#202b30">T &gt; TL:</text>
+    <text x="536" y="-48" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#365f69">SD1 · TL / T²</text>
+
+    <!-- Corner period box -->
+    <rect x="444" y="-162" width="234" height="58" rx="2" fill="#ffffff" stroke="#d5dde0" stroke-width="1"/>
+    <text x="456" y="-142" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#202b30">TA = 0.2 · (SD1 / SDS)</text>
+    <text x="456" y="-122" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#202b30">TB = SD1 / SDS</text>
+  </g>
+</svg>

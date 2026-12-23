@@ -1,0 +1,15 @@
+sidebar: sap2000
+page-navigation: true
+author: "Berke Ediz"
+date: 2026-12-23
+lang: tr
+format:
+  html:
+    toc: true
+    toc-location: right
+    toc-title: "Bu Sayfada"
+    toc-depth: 3
+    number-sections: false
+    include-after-body:
+      - text: |
+          <script src="sap2000-guide.js" defer></script>

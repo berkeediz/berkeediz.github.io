@@ -3,6 +3,9 @@ project:
   output-dir: _site
   resources:
     - "eshot/**"
+    - "sap2000/sap2000-guide.js"
+    - "sap2000/search-index.json"
+    - "assets/images/sap2000/**"
 
 website:
   title: "Berke Ediz | Mühendislik Portfolyosu"
@@ -11,6 +14,7 @@ website:
   favicon: assets/favicon.svg
   open-graph: true
   twitter-card: true
+  page-navigation: true
   navbar:
     title: "Berke Ediz"
     pinned: true
@@ -35,6 +39,8 @@ website:
         menu:
           - text: "Genel Bakış"
             href: statik-analiz.qmd
+          - text: "SAP2000 Rehberi"
+            href: sap2000/index.qmd
           - text: "Altı Katlı Betonarme Yapı"
             href: statik-analiz/betonarme-tasiyici-sistem-analizi.qmd
           - text: "AutoCAD Rehberi"
@@ -69,6 +75,35 @@ website:
       - icon: envelope
         href: mailto:berkeediz.ksk@gmail.com
         aria-label: E-posta
+  sidebar:
+    - id: sap2000
+      title: "SAP2000 Rehberi"
+      style: "docked"
+      collapse-level: 2
+      align: left
+      contents:
+        - text: "Genel Bakış ve Yol Haritası"
+          href: sap2000/index.qmd
+        - section: "Temel Kurulum"
+          contents:
+            - text: "01. Giriş ve Arayüz"
+              href: sap2000/01-giris-ve-arayuz.qmd
+            - text: "02. Malzeme ve Kesit"
+              href: sap2000/02-malzeme-ve-kesit.qmd
+        - section: "Modelleme ve Yükleme"
+          contents:
+            - text: "03. Modelleme Temelleri"
+              href: sap2000/03-modelleme-temelleri.qmd
+            - text: "04. Yük Tanımları ve Kombinasyonlar"
+              href: sap2000/04-yuk-tanimlari-ve-kombinasyonlar.qmd
+        - section: "Analiz ve Uygulama"
+          contents:
+            - text: "05. Analiz Ayarları"
+              href: sap2000/05-analiz-ayarlari.qmd
+            - text: "06. Sonuç Okuma ve Kontroller"
+              href: sap2000/06-sonuc-okuma-ve-kontroller.qmd
+            - text: "07. Pratik İpuçları ve Hatalar"
+              href: sap2000/07-pratik-ipuclari-ve-hatalar.qmd
   page-footer:
     left: "© 2026 Berke Ediz · Mühendislik Portfolyosu"
     right: "İzmir, Türkiye"

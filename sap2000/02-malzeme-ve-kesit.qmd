@@ -1,0 +1,141 @@
+---
+title: "02. Malzeme ve Kesit Tanımlama"
+pagetitle: "02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi"
+subtitle: "TS 500 beton ve donatı çeliği, yapı çeliği, Frame/Shell kesit özellikleri ve TBDY 2018 Tablo 4.2 etkin kesit rijitlik çarpanları"
+description: "SAP2000'de C25, C30, C35 beton, B420C donatı, S275/S355 çelik tanımlama, kiriş-kolon-perde-döşeme kesitleri ve TBDY 2018 Tablo 4.2 etkin kesit rijitlik çarpanları."
+open-graph:
+  title: "02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi"
+  description: "TS 500 malzeme parametreleri, Frame/Shell kesit tanımları ve TBDY 2018 etkin rijitlik çarpanları."
+twitter-card:
+  title: "02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi"
+  description: "TS 500 malzeme parametreleri, Frame/Shell kesit tanımları ve TBDY 2018 etkin rijitlik çarpanları."
+---
+
+::: {.sap-eyebrow}
+MODÜL 02 · TEMEL KURULUM
+:::
+
+Yapının doğrusal elastik davranışını ve deprem altındaki periyodunu doğrudan belirleyen iki temel girdi **malzeme elastisite modülü ($E$)** ve **kesit atalet momentleridir ($I$)**. Bu bölümde Türkiye’deki standartlara (**TS 500** ve **TBDY 2018**) göre malzeme ve kesitlerin SAP2000’de nasıl tanımlanacağı adım adım ele alınmaktadır.
+
+## Beton ve Çelik Malzeme Tanımlama {#malzeme-tanimlama}
+
+Malzeme tanımlama penceresine **`Define → Materials → Add New Material`** yolundan ulaşılır.
+
+* Hazır standart listesinde `Region: Europe` (Eurocode) veya `Region: User` seçilebilir.
+* Türkiye standartlarına (**TS 500**) tam uyum için **`Region: User`** seçip malzeme türünü (`Concrete`, `Rebar` veya `Steel`) kendiniz belirlemek ve tüm mekanik sabitleri elle girmek en şeffaf ve hatasız yöntemdir.
+
+### TS 500 Beton Sınıfları İçin SAP2000 Girdileri
+
+TS 500’e göre beton elastisite modülü şu bağıntıyla hesaplanır:
+
+$$E_c = 3250\sqrt{f_{ck}} + 14000 \quad (\text{MPa})$$
+
+::: {.sap-table-wrap}
+| Parametre | C25/30 | C30/37 | C35/45 | SAP2000 Birimi (`kN, m, C`) |
+|---|---:|---:|---:|---|
+| **Karakteristik Basınç Dayanımı ($f_{ck}$)** | 25 MPa | 30 MPa | 35 MPa | `25000` / `30000` / `35000` kN/m² |
+| **Elastisite Modülü ($E_c$)** | 30 250 MPa | 31 800 MPa | 33 227 MPa | `30250000` / `31800000` / `33227000` kN/m² |
+| **Birim Hacim Ağırlık ($\gamma$)** | 25 kN/m³ | 25 kN/m³ | 25 kN/m³ | `25` kN/m³ (donatılı betonarme) |
+| **Poisson Oranı ($\nu$)** | 0,20 | 0,20 | 0,20 | `0.2` |
+| **Isıl Genleşme Katsayısı ($\alpha$)** | $1{,}0 \times 10^{-5}$ | $1{,}0 \times 10^{-5}$ | $1{,}0 \times 10^{-5}$ | `0.00001` /°C |
+:::
+
+::: {.callout-note title="Yönetmelik Notu — Minimum Beton Sınıfı (TBDY 2018)"}
+**TBDY 2018 Bölüm 7.2.5.1** uyarınca, deprem etkisi altında tasarlanacak tüm yeni betonarme binalarda kullanılabilecek en düşük beton sınıfı **C25/30**’dur ($f_{ck} \ge 25\text{ MPa}$). Yüksek binalarda ve bazı süneklik sınıfı uygulamalarında C30 ve üzeri tercih edilir.
+:::
+
+### Donatı Çeliği (Rebar) ve Yapı Çeliği (Steel) Parametreleri
+
+::: {.sap-table-wrap}
+| Malzeme | Tür | Akma Dayanımı ($f_{yk}$ / $F_y$) | Çekme Dayanımı ($f_{uk}$ / $F_u$) | Elastisite Modülü ($E_s$) | Birim Ağırlık ($\gamma$) | Poisson ($\nu$) |
+|---|---|---:|---:|---:|---:|---:|
+| **B420C** | `Rebar` | 420 MPa | 500 MPa | 200 000 MPa | 78,5 kN/m³ | 0,30 |
+| **B500C** | `Rebar` | 500 MPa | 550 MPa | 200 000 MPa | 78,5 kN/m³ | 0,30 |
+| **S275** | `Steel` | 275 MPa | 430 MPa | 210 000 MPa | 78,5 kN/m³ | 0,30 |
+| **S355** | `Steel` | 355 MPa | 510 MPa | 210 000 MPa | 78,5 kN/m³ | 0,30 |
+:::
+
+::: {.callout-warning title="Dikkat — Kütle Yoğunluğu (Mass per Unit Volume)"}
+`Weight per Unit Volume` kutusuna `25 kN/m³` yazdığınızda SAP2000, `Mass per Unit Volume` değerini otomatik olarak $25 / 9{,}80665 \approx 2{,}549\text{ kN}\cdot\text{s}^2/\text{m}^4$ (ton/m³) olarak günceller. Bu kutuya yanlışlıkla tekrar `25` yazmayın; aksi hâlde deprem kütleleri ~10 kat fazla hesaplanır!
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Material Property Data Penceresi (C30 Beton Tanımı)</p>
+<p><code>Define → Materials → Modify/Show Material</code> penceresinde <code>Weight per Unit Volume = 25</code>, <code>Modulus of Elasticity = 31800000</code>, <code>Poisson's Ratio = 0.2</code> ve <code>f'c = 30000</code> (kN, m, C) alanlarının doldurulmuş hâli.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/02-malzeme-tanimlama-c30.png</code></p>
+:::
+
+## Çerçeve (Frame) Kesit Özellikleri {#frame-kesitleri}
+
+Kiriş, kolon ve çelik profiller **`Define → Section Properties → Frame Sections → Add New Property`** üzerinden tanımlanır.
+
+### Betonarme Kiriş ve Kolon Tanımlarken İzlenecek Adımlar
+
+1. **Add New Property** → `Concrete` → `Rectangular` seçin.
+2. Anlaşılır, tutarlı bir adlandırma kullanın:
+   * Kirişler için: `K30x50`, `K25x60`
+   * Kolonlar için: `C40x60`, `C50x50`
+3. **Depth (t3)** ve **Width (t2)** boyutlarını girin:
+   * **`Depth (t3)`:** Lokal **2** ekseni doğrultusundaki yükseklik (kirişin derinliği $h$, örn. `0.50 m`).
+   * **`Width (t2)`:** Lokal **3** ekseni doğrultusundaki genişlik (kirişin eni $b_w$, örn. `0.30 m`).
+4. **Concrete Reinforcement** düğmesine tıklayın:
+   * Kirişlerde **`Beam (M3 Design Only)`** seçin; üst/alt paspayını (`Cover to Longitudinal Rebar Group Centroid`, örn. `0.04–0.05 m`) ve boyuna donatı malzemesini (`B420C`) tanımlayın.
+   * Kolonlarda **`Column (P-M2-M3 Design)`** seçin; paspayını (`Clear Cover for Confinement Bars`, örn. `0.04 m`), boyuna ve etriye malzemesini (`B420C`) seçin.
+5. **Set Modifiers** düğmesine tıklayarak **TBDY 2018 Tablo 4.2** etkin kesit rijitlik çarpanlarını girin (aşağıdaki bölüme bakın).
+
+### Çelik Profiller
+
+Çelik projelerde hazır Avrupa profillerini (`IPE`, `HEA`, `HEB`, `UPN`, `CHS`, `SHS`) içe aktarmak için:
+
+* **`Define → Section Properties → Frame Sections → Import New Property`** → `Steel` → `I/Wide Flange` → `Euro.pro` (SAP2000 kurulum klasöründeki kütüphane) dosyasından kesitleri seçin ve malzeme olarak tanımladığınız `S275` veya `S355`’i atayın.
+
+## Kabuk (Shell) Kesit Özellikleri: Döşeme ve Perdeler {#shell-kesitleri}
+
+Döşeme ve betonarme perdeler **`Define → Section Properties → Area Sections → Shell → Add New Section`** yoluyla tanımlanır.
+
+### `Shell-Thin`, `Shell-Thick` ve `Membrane` Farkı
+
+::: {.sap-table-wrap}
+| Kabuk Türü | Eğilme (Plate) | Düzlem İçi (Membrane) | Düzlem Dışı Kayma Deformasyonu | Ne Zaman Kullanılır? |
+|---|---|---|---|---|
+| **`Shell-Thin`** | Var | Var | Yok (Kirchhoff) | İnce döşemeler ($h/L < 1/15$) ve standart betonarme perdeler |
+| **`Shell-Thick`** | Var | Var | Var (Mindlin/Reissner) | Kalın temel radye plakları, kalın kirişsiz döşemeler ve yüksek kesmeli perdeler |
+| **`Membrane`** | **Yok** | Var | Yok | Yalnızca düzlem içi yük aktaran veya yalnızca yük dağıtan tek/çift doğrultulu basit döşeme idealleştirmeleri |
+:::
+
+::: {.callout-tip title="İpucu — Döşeme ve Perde İçin Pratik Seçim"}
+Genel betonarme bina analizinde döşemeler için **`Shell-Thin`** (örn. `D15` → Membrane `0.15 m`, Bending `0.15 m`), betonarme perdeler ve radye temeller için **`Shell-Thick`** kullanmak hem sayısal kararlılık hem de kayma şekil değiştirmelerinin yakalanması açısından güvenilir bir yaklaşımdır.
+:::
+
+## Etkin Kesit Rijitlik Çarpanları (TBDY 2018 Tablo 4.2) {#rijitlik-carpanlari}
+
+Deprem etkisi altında betonarme kesitler çekme bölgesinde çatladığı için brüt (çatlaksız) kesit rijitliğiyle yapılan analiz, yapıyı gerçekte olduğundan **daha rijit** gösterir. Bu da yapay olarak **daha kısa periyot**, **daha küçük deplasman** ve bazen yanlış kuvvet dağılımı üretir.
+
+**TBDY 2018 Bölüm 4.5.8 ve Tablo 4.2**, doğrusal hesapta tüm betonarme taşıyıcı elemanlara **etkin kesit rijitliği çarpanları** uygulanmasını zorunlu kılar.
+
+::: {.sap-table-wrap}
+| Betonarme Taşıyıcı Eleman | Etkin Rijitlik Çarpanı (TBDY 2018 Tablo 4.2) | SAP2000 `Property Modifiers` Karşılığı |
+|---|---|---|
+| **Kiriş (Çerçeve)** | Eğilme: **0,35** · Kesme: **1,00** | `I22 = 0.35`, `I33 = 0.35`, `Shear Area 2 & 3 = 1.0`, `Area = 1.0` |
+| **Kolon (Çerçeve)** | Eğilme: **0,70** · Kesme: **1,00** | `I22 = 0.70`, `I33 = 0.70`, `Shear Area 2 & 3 = 1.0`, `Area = 1.0` |
+| **Bağ Kirişi (Coupling Beam)** | Eğilme: **0,15** · Kesme: **1,00** | `I22 = 0.15`, `I33 = 0.15`, `Shear Area = 1.0` |
+| **Perde — Kabuk (Shell)** | Düzlem içi (Eksenel/Kesme): **0,50** · Düzlem dışı (Eğilme): **0,25** | `f11 = 0.50`, `f22 = 0.50`, `f12 = 0.50`, `m11 = 0.25`, `m22 = 0.25`, `m12 = 0.25` |
+| **Döşeme — Kabuk (Shell)** | Düzlem içi: **0,25** · Düzlem dışı (Eğilme): **0,25** | `f11 = 0.25`, `f22 = 0.25`, `f12 = 0.25`, `m11 = 0.25`, `m22 = 0.25`, `m12 = 0.25` |
+| **Bodrum Çevre Perdesi (Kabuk)** | Düzlem içi: **0,80** · Düzlem dışı: **0,50** | `f11 = f22 = f12 = 0.80`, `m11 = m22 = m12 = 0.50` |
+:::
+
+::: {.callout-caution title="Kritik Kontrol — Mass ve Weight Çarpanlarına Dokunmayın!"}
+`Set Modifiers` penceresindeki **Mass** ve **Weight** satırları her zaman **`1.0`** kalmalıdır. Rijitlik çatlama nedeniyle azalır, ancak betonun ağırlığı ve deprem kütlesi azalmaz. Burulma sabiti (`Torsional Constant`) için ise betonarme kirişlerde çatlama sonrası uyumluluk burulmasını azaltmak amacıyla uygulamada sıkça küçük bir çarpan (örn. `0.05–0.10`, ancak denge burulması olan elemanlarda `1.0` veya yönetmelik kontrolü) değerlendirilir.
+:::
+
+::: {.callout-warning title="Dikkat — Çift Çarpan Uygulama Hatası"}
+Etkin rijitlik çarpanlarını hem **`Define → Frame/Area Sections → Set Modifiers`** içinde hem de eleman seçerek **`Assign → Frame/Area → Property Modifiers`** üzerinden **iki kez** uygularsanız, SAP2000 bu iki çarpanı birbirleriyle çarpar (örn. $0{,}35 \times 0{,}35 = 0{,}1225$!). Çarpanları yalnızca **kesit tanımı (`Define`)** düzeyinde verin; özel bir istisna (örn. bodrum perdesi veya bağ kirişi) için ayrı bir kesit tanımlayın (`P30_Bodrum`, `BK30x70`).
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Frame &amp; Shell Property/Stiffness Modification Factors Pencereleri</p>
+<p>Kiriş kesitinde <code>I22 = 0.35</code>, <code>I33 = 0.35</code> ve perde kabuk kesitinde <code>f11/f22/f12 = 0.50</code>, <code>m11/m22/m12 = 0.25</code> girilmiş hâlini gösteren yan yana iki pencere görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/02-kesit-rijitlik-carpanlari.png</code></p>
+:::

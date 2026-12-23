@@ -9,7 +9,7 @@
 
 - **Ana Sayfa (`index.qmd`):** Profil özeti, Canlı ESHOT vitrini, son yayınlanan yazılar, eğitim, deneyim ve seçilmiş çalışmalar.
 - **Ulaştırma (`ulastirma/`):** Braess Paradoksu, YOLOv8 ile otomatik araç tespiti, kaza kaynaklı şerit kapanması vaka gözlemi ve saha notları.
-- **Statik Analiz (`statik-analiz/`):** Altı katlı betonarme taşıyıcı sistemin SAP2000 modeli ve AutoCAD mühendislik rehberi.
+- **Statik Analiz (`statik-analiz/` & `sap2000/`):** Altı katlı betonarme taşıyıcı sistemin SAP2000 modeli, AutoCAD mühendislik rehberi ve 7 modüllü TBDY 2018 / TS 500 uyumlu [SAP2000 Rehberi](https://berkeediz.github.io/sap2000/).
 - **Malzeme Bilimi (`malzeme-bilimi/`):** Yapı malzemeleri mekanik davranışı ve beton teknolojisi rehberleri.
 - **Planlama (`planlama/`):** İnşaat proje yönetimi, zaman çizelgeleme, metraj, maliyet tahmini ve risk analizi rehberi.
 - **Özgeçmiş (`cv.qmd`):** Web özgeçmişi ve GitHub Actions ile otomatik üretilen kamuya açık PDF sürümü (`assets/berke-ediz-cv-2026-public.pdf`).

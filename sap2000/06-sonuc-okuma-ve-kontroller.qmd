@@ -1,0 +1,110 @@
+---
+title: "06. Sonuç Okuma ve Kontroller"
+pagetitle: "06. Sonuç Okuma ve Kontroller | SAP2000 Rehberi"
+subtitle: "İç kuvvet diyagramları, taban kesme kuvveti (β·VtE), etkin göreli kat ötelemesi, burulma düzensizliği ve kesit tasarımı kontrolleri"
+description: "SAP2000'de P-V2-M3 kuvvet diyagramları, taban kesme kuvveti alt sınır kontrolü, TBDY 2018 göreli kat ötelemesi, burulma düzensizliği (ηbi) ve tasarım doğrulamaları."
+open-graph:
+  title: "06. Sonuç Okuma ve Kontroller | SAP2000 Rehberi"
+  description: "SAP2000 iç kuvvet okuma, taban kesme, göreli kat ötelemesi, burulma düzensizliği ve tasarım kontrolleri."
+twitter-card:
+  title: "06. Sonuç Okuma ve Kontroller | SAP2000 Rehberi"
+  description: "SAP2000 iç kuvvet okuma, taban kesme, göreli kat ötelemesi, burulma düzensizliği ve tasarım kontrolleri."
+---
+
+::: {.sap-eyebrow}
+MODÜL 06 · ANALİZ VE UYGULAMA
+:::
+
+`F5` ile analizin hatasız bitmesi işin yalnızca yarısıdır. Mühendislik sorumluluğu, programın ürettiği sayısal sonuçları **denge, deplasman, dinamik davranış ve yönetmelik sınırları** açısından sistematik biçimde doğrulamakla başlar.
+
+## İlk Fiziksel Doğrulama (Analizden Hemen Sonra) {#fiziksel-dogrulama}
+
+İç kuvvetlere bakmadan önce her modelde şu üç temel kontrolü mutlaka yapın:
+
+1. **Düşey denge kontrolü (`Base Reactions`):** `G_OZ + G_KAPLAMA + G_DUVAR` altındaki toplam taban tepkisi $F_Z$ değerini el hesabındaki yaklaşık bina ağırlığı ($10\text{–}13\text{ kN/m}^2 \times \text{toplam kat alanı}$) ile kıyaslayın. İki kat ya da onda bir fark varsa birim, öz ağırlık çarpanı veya yük atama hatası vardır.
+2. **Deforme olmuş şekil (`F6` — Deformed Shape):** `G`, `MODAL` (1., 2., 3. mod animasyonu) ve `SPEC_X`/`SPEC_Y` şekil değiştirmelerini oynatın (`Start Animation`). Kopuk düğüm, havada kalan döşeme veya aşırı sallanan tekil eleman anında göze çarpar.
+3. **Temel periyot mantık kontrolü:** Betonarme çerçeve/perde-çerçeve binalarda birinci doğal periyot kabaca $T_1 \approx 0{,}07N\text{–}0{,}12N$ saniye mertebesindedir ($N$: kat sayısı). 6 katlı bir binada $T_1 = 0{,}02\text{ s}$ veya $T_1 = 4{,}5\text{ s}$ çıkıyorsa kütle veya rijitlik girdisinde kesin bir hata vardır.
+
+## İç Kuvvet Diyagramlarını Okuma {#kuvvet-diyagramlari}
+
+### Çerçeve (Frame) Elemanları — Kısayol: `F8`
+
+**`Display → Show Forces/Stresses → Frames/Cables/Tendons`** penceresinden ilgili yük durumunu veya kombinasyonu seçin:
+
+* **`Axial Force` ($P$):** Kolon ve çaprazların eksenel basınç/çekme kuvvetleri (basınç genellikle negatif `-`).
+* **`Shear 2-2` ($V_2$):** Kirişlerin düşey ana kesme diyagramı.
+* **`Moment 3-3` ($M_3$):** Kirişlerin düşey ana eğilme momenti diyagramı.
+* **`Options → Show Values on Diagram`:** Sayısal uç ve açıklık değerlerini doğrudan çizim üzerinde gösterir.
+* **Detay penceresi:** Diyagram açıkken herhangi bir kiriş veya kolona **sağ tıklayın**; elemanın tüm boyu boyunca kesme, moment, dönme ve sehim diyagramlarını eş zamanlı ve imleçle kaydırarak okuyabilirsiniz.
+
+### Kabuk (Shell) Elemanları — Döşeme ve Perdeler
+
+**`Display → Show Forces/Stresses → Shells`** menüsünde:
+
+* **`M11` ve `M22`:** Döşeme ve perdelerde lokal 1 ve lokal 2 doğrultularındaki birim genişlik başına eğilme momentleri ($\text{kN}\cdot\text{m/m}$).
+* **`F11`, `F22`, `F12`:** Perdelerde düzlem içi normal ve kayma kuvveti akıları ($\text{kN/m}$).
+* **Perde toplam kesit kuvveti (`Section Cut`):** Perdenin tabanındaki toplam $N$, $V$ ve $M$ kuvvetlerini okumak için perde taban düğümlerini ve perde kabuklarını bir gruba (`Define → Groups`) alıp **`Define → Section Cuts`** tanımlayarak **`Display → Show Tables → Section Cut Forces`** tablosundan okuyabilirsiniz.
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Çerçeve M3-V2 Diyagramı ve Sağ Tık Eleman Detay Penceresi</p>
+<p><code>1.4G + 1.6Q</code> kombinasyonunda kiriş <code>Moment 3-3</code> diyagramı (<code>Show Values</code> açık) ile bir kirişe sağ tıklandığında açılan <code>Diagram for Frame Object</code> penceresi.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/06-kuvvet-diyagramlari-m3-v2.png</code></p>
+:::
+
+## Taban Kesme Kuvveti ve $\beta V_{tE}$ Alt Sınır Kontrolü (TBDY 2018) {#taban-kesme}
+
+Mod Birleştirme Yöntemi (Tepki Spektrumu) ile bulunan toplam taban kesme kuvveti ($V_{tx}, V_{ty}$), SAP2000’de **`Display → Show Tables → Analysis Results → Structure Output → Base Reactions`** tablosundan (`SPEC_X` için `FX`, `SPEC_Y` için `FY`) okunur.
+
+**TBDY 2018 Bölüm 4.8.3** uyarınca, mod birleştirme yöntemiyle elde edilen taban kesme kuvveti, Eşdeğer Deprem Yükü Yöntemi ile hesaplanan taban kesme kuvvetinin ($V_{tE}$) belirli bir oranından küçük olamaz:
+
+$$V_{tx} < \beta\,V_{tE}^{(X)} \quad \Longrightarrow \quad \gamma_E^{(X)} = \frac{\beta\,V_{tE}^{(X)}}{V_{tx}}$$
+
+* **$\beta = 0{,}90$:** A1 (Burulma), B2 (Yumuşak Kat) veya B3 (Düşey Eleman Süreksizliği) düzensizliklerinden **en az biri** varsa veya $DTS = 1, 1a, 2, 2a$ için ilgili şartlarda.
+* **$\beta = 0{,}80$:** Söz konusu düzensizliklerin hiçbiri yoksa.
+* Eğer $V_{tx} < \beta V_{tE}^{(X)}$ çıkarsa, `SPEC_X` analiz durumundaki `Scale Factor` değeri $\gamma_E^{(X)}$ katsayısıyla çarpılarak **tüm iç kuvvetler ve yer değiştirmeler** büyütülür (aynı kontrol Y doğrultusu için bağımsız yapılır).
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Base Reactions ve Modal Participating Mass Ratios Tabloları</p>
+<p><code>Display → Show Tables</code> (`Ctrl+T`) üzerinden <code>Base Reactions</code> (<code>FX, FY, FZ</code>) ve <code>Modal Participating Mass Ratios</code> (<code>SumUX, SumUY ≥ 0.95</code>) çıktılarının görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/06-base-reactions-ve-tablo-okuma.png</code></p>
+:::
+
+## Etkin Göreli Kat Ötelemesi Kontrolü (TBDY 2018 Bölüm 4.9.1) {#goreli-kat-otelemesi}
+
+Deprem altında taşıyıcı olmayan bölme duvarların ve taşıyıcı elemanların hasarını sınırlamak için her $i$. katta azaltılmış göreli kat ötelemesi ($\Delta_i$) ve etkin göreli kat ötelemesi ($\delta_i$) kontrol edilir:
+
+$$\Delta_i^{(X)} = u_i^{(X)} - u_{i-1}^{(X)}, \qquad \delta_i^{(X)} = \frac{R}{I}\,\Delta_i^{(X)}$$
+
+SAP2000’den kat köşe kolonlarının `SPEC_X` ve `SPEC_Y` altındaki yatay yer değiştirmeleri (`Joint Displacements` — `U1` ve `U2`) okunur ve aşağıdaki sınır koşulu her katta ($h_i$: kat yüksekliği) doğrulanır:
+
+::: {.sap-table-wrap}
+| Bölme Duvar / Dolgu Bağlantı Durumu | TBDY 2018 Sınır Koşulu (Denk. 4.34) | Açıklama |
+|---|---|---|
+| **Gevrek dolgu duvarlar çerçeveye bitişik (derzsiz)** | $\lambda\,\dfrac{\delta_{i,\max}}{h_i} \le 0{,}008\,\kappa$ | Türkiye’deki klasik tuğla/gazbeton dolgulu betonarme binalar ($\kappa = 1{,}0$ betonarme, $0{,}5$ çelik) |
+| **Dolgu duvarlar çerçeveden esnek derzle ayrılmış** | $\lambda\,\dfrac{\delta_{i,\max}}{h_i} \le 0{,}016\,\kappa$ | Özel derz ve düzlem dışı bağlantı detayı uygulanan yapılar |
+:::
+
+Burada $\lambda$, binanın hâkim periyodu için **DD-3** (sık deprem) spektral ivmesinin **DD-2** (tasarım depremi) spektral ivmesine oranıdır ($\lambda = S_{ae,\text{DD-3}}(T) / S_{ae,\text{DD-2}}(T)$).
+
+## Burulma Düzensizliği Kontrolü ($\eta_{bi}$ — TBDY 2018 Tablo 3.6) {#burulma-duzensizligi}
+
+Kat planında rijitlik merkezi ile kütle merkezi arasındaki açıklık büyüdükçe deprem sırasında kat döşemesi dönmeye (burulmaya) zorlanır. Her $i$. katta, ek dışmerkezlik ($\%5$) etkileri dâhil olmak üzere, o kattaki en büyük ve ortalama göreli kat ötelemelerinin oranı hesaplanır:
+
+$$\eta_{bi} = \frac{(\Delta_i)_{\max}}{(\Delta_i)_{\text{ort}}}, \qquad (\Delta_i)_{\text{ort}} = \frac{(\Delta_i)_{\max} + (\Delta_i)_{\min}}{2}$$
+
+* **$\eta_{bi} \le 1{,}2$:** A1 burulma düzensizliği yoktur.
+* **$1{,}2 < \eta_{bi} \le 2{,}0$:** A1 düzensizliği vardır; ilgili katta ek dışmerkezlik $D_{bi} = \left(\dfrac{\eta_{bi}}{1{,}2}\right)^2$ katsayısıyla büyütülür ve $\beta = 0{,}90$ alınır.
+* **$\eta_{bi} > 2{,}0$:** Taşıyıcı sistemde ciddi burulma düzensizliği vardır; mimari/statik düzende perde veya kolon yerleşimini simetrikleştirerek burulmayı azaltmak en sağlıklı mühendislik çözümüdür.
+
+## Kesit Tasarımı Kontrolleri (`Design` Menüsü) {#kesit-tasarimi}
+
+SAP2000, analiz sonuçlarını doğrudan betonarme (`Design → Concrete Frame Design`) ve çelik (`Design → Steel Frame Design`) kesit tasarım modüllerine aktarabilir:
+
+* **Çelik Frame Tasarımı (`Shift+F6`):** `AISC 360` veya `Eurocode 3` seçilerek eleman bazında **kapasite/talep (D/C — Demand/Capacity) oranı** renk kodlarıyla izlenir (`< 1.0` güvenli, `> 1.0` kırmızı — kesit büyütülmeli).
+* **Betonarme Frame Tasarımı:** Kolon P-M-M etkileşim oranı, gerekli boyuna donatı alanı ($A_s$) ve etriye alanı ($A_v / s$) görülür; bir elemana sağ tıklayıp **Details** penceresinden kesit hesap adımları incelenebilir.
+
+::: {.callout-caution title="Önemli Yönetmelik Uyarısı — SAP2000 Tasarım Modülü ve TBDY 2018"}
+SAP2000’in yerleşik betonarme tasarım modülü **ACI 318** veya **Eurocode 2** gibi uluslararası kodları çalıştırır; **TBDY 2018’in tüm özel detay şartlarını** (örneğin *güçlü kolon–zayıf kiriş* $M_{ra}+M_{r\ddot{u}} \ge 1{,}2(M_{ri}+M_{rj})$, kolon-kiriş birleşim bölgesi kesme güvenliği $V_e \le V_{\max}$, minimum donatı oranları, sargı bölgesi etriye sıklaştırması ve perde başlık bölgesi kuralları) **otomatik olarak sağlamaz**. Bu kontrollerin SAP2000 iç kuvvet tabloları (`Excel` / Python hesap çizelgesi veya yerli tasarım doğrulama araçları) üzerinden ayrıca doğrulanması zorunludur.
+:::

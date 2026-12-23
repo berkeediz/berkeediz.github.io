@@ -1,0 +1,136 @@
+---
+title: "04. Yük Tanımları ve Kombinasyonlar"
+pagetitle: "04. Yük Tanımları ve Kombinasyonlar | SAP2000 Rehberi"
+subtitle: "Yük tipleri (G, Q, S, W, E), Self Weight Multiplier, TBDY 2018 kütle kaynağı (Mass Source) ve TS 500 + TBDY 2018 yük kombinasyonları"
+description: "SAP2000'de G, Q, S, W, E yük desenleri, kütle kaynağı (Mass Source) hareketli yük katılım katsayısı n ve TS 500 ile TBDY 2018 yük kombinasyonlarının kurulumu."
+open-graph:
+  title: "04. Yük Tanımları ve Kombinasyonlar | SAP2000 Rehberi"
+  description: "SAP2000 yük desenleri, TBDY 2018 kütle kaynağı ve temel + deprem yük kombinasyonları."
+twitter-card:
+  title: "04. Yük Tanımları ve Kombinasyonlar | SAP2000 Rehberi"
+  description: "SAP2000 yük desenleri, TBDY 2018 kütle kaynağı ve temel + deprem yük kombinasyonları."
+---
+
+::: {.sap-eyebrow}
+MODÜL 04 · MODELLEME VE YÜKLEME
+:::
+
+Doğru geometri kadar, yapıya etkiyen yüklerin **ayrı sınıflar hâlinde tanımlanması**, **deprem kütlesinin (Mass Source) eksiksiz kurulması** ve **yönetmelik birleşim katsayılarının hatasız uygulanması** da kritik öneme sahiptir.
+
+## Yük Tipleri (`Define → Load Patterns`) {#yuk-tipleri}
+
+SAP2000’de her farklı fiziksel yük kaynağı ayrı bir **Load Pattern** olarak tanımlanmalıdır. Böylece hem yönetmelik katsayıları doğru uygulanır hem de yük kaynaklarının etkisi sonuçlarda ayrı ayrı izlenebilir.
+
+::: {.sap-table-wrap}
+| Önerilen Ad | Sembol | SAP2000 `Type` | `Self Weight Multiplier` | Açıklama ve Tipik Uygulama |
+|---|---|---|---:|---|
+| **`G_OZ`** (veya `DEAD`) | $G$ | `Dead` | **`1`** | Kolon, kiriş, perde ve döşemelerin program tarafından hesaplanan öz ağırlığı |
+| **`G_KAPLAMA`** | $G$ | `Super Dead` | **`0`** | Döşeme kaplaması, şap, sıva, tavan yükleri (örn. $1{,}5\text{–}2{,}5\text{ kN/m}^2$) |
+| **`G_DUVAR`** | $G$ | `Super Dead` | **`0`** | Kirişlere çizgisel veya döşemeye eşdeğer alan yükü olarak atanan bölme duvarlar |
+| **`Q`** | $Q$ | `Live` | **`0`** | TS 498 hareketli kullanım yükleri (konut $2{,}0$, ofis $2{,}5\text{–}3{,}5$, merdiven $3{,}5\text{–}5{,}0\text{ kN/m}^2$) |
+| **`S`** | $S$ | `Snow` | **`0`** | TS 498 çatı kar yükü |
+| **`W_X`, `W_Y`** | $W$ | `Wind` | **`0`** | TS 498 / EN 1991-1-4 rüzgâr yükleri |
+| **`EX`, `EY`** | $E$ | `Quake` | **`0`** | Eşdeğer deprem yükü (Modal Tepki Spektrumu kullanılıyorsa `Load Cases` altında ayrıca tanımlanır) |
+:::
+
+::: {.callout-caution title="Kritik Hata — Self Weight Multiplier Yalnızca Bir Kez 1 Olmalı!"}
+`Self Weight Multiplier` değeri **yalnızca tek bir sabit yük deseninde** (`G_OZ` / `DEAD`) **`1`** olmalıdır. `G_KAPLAMA` veya `G_DUVAR` için de `1` bırakırsanız yapının kendi beton ağırlığını modele **iki veya üç kez** yüklemiş olursunuz!
+:::
+
+### Yük Atama Komutları
+
+* **Döşemelere alan yükü:** Döşemeleri seçin → **`Assign → Area Loads → Uniform (Shell)`** → `Load Pattern Name`, `Coord Sys: GLOBAL`, `Direction: Gravity` (pozitif değer `-Z` yönünde aşağı etkir).
+* **Kirişlere yayılı duvar yükü:** Kirişleri seçin → **`Assign → Frame Loads → Distributed`** → `Direction: Gravity`, `Uniform Load` ($\text{kN/m}$).
+* **Tekil yükler:** Düğümlere **`Assign → Joint Loads → Forces`** (`Force Global Z` negatif girilir).
+
+::: {.callout-tip title="İpucu — Yük Atarken Replace vs. Add Seçeneği"}
+Aynı yük deseni (`G_KAPLAMA`) altında bir elemana ikinci kez yük atarken `Options` bölümünde **`Replace Existing Loads`** önceki değeri siler, **`Add to Existing Loads`** üstüne ekler. Atama sonrası **`Display → Show Object Load Assigns`** ile ekranda tüm yüklerin beklenen büyüklük ve yönde olduğunu mutlaka gözle kontrol edin.
+:::
+
+## Kütle Kaynağı (`Define → Mass Source`) {#mass-source}
+
+Deprem kuvvetleri $F = m \cdot a$ ilkesine göre doğrudan **yapı kütlesinden** doğar. SAP2000’de varsayılan kütle kaynağı yalnızca eleman öz ağırlığını (`Element Self Mass`) içerir; **kaplama, duvar ve hareketli yüklerin bir bölümünü dâhil etmez!** Bu ayar düzeltilmezse deprem kuvvetleri ve yapı periyodu tamamen yanlış çıkar.
+
+### TBDY 2018’e Göre Doğru `Mass Source` Ayarı
+
+1. **`Define → Mass Source → Modify/Show Mass Source`** penceresini açın.
+2. `Mass Source` altında **yalnızca** **`Specified Load Patterns`** kutusunu işaretleyin (`Element Self Mass` ve `Additional Mass` kutularının işaretini kaldırın — aksi hâlde öz ağırlık çift sayılır!).
+3. Aşağıdaki yük desenlerini ve katsayılarını ekleyin:
+   * `G_OZ` → Multiplier: **`1.0`**
+   * `G_KAPLAMA` → Multiplier: **`1.0`**
+   * `G_DUVAR` → Multiplier: **`1.0`**
+   * `Q` → Multiplier: **`n`** (**TBDY 2018 Tablo 4.3** hareketli yük katılım katsayısı)
+   * `S` (varsa) → Multiplier: **`0.2`** (çatı kar yükü katılımı)
+4. `Mass Options` bölümünde:
+   * **`Include Lateral Mass`** kutusunu işaretleyin (yatay deprem modu için zorunlu).
+   * **`Lump Lateral Mass at Story Levels`** seçeneği, kat kütlesini kat düzeylerinde toplayarak yerel ara düğüm modlarını temizler. (Düşey deprem modu çözülecekse **`Include Vertical Mass`** da değerlendirilir.)
+
+::: {.sap-table-wrap}
+| Bina Kullanım Türü (TBDY 2018 Tablo 4.3) | Hareketli Yük Katılım Katsayısı ($n$) |
+|---|---:|
+| Konut, ofis, otel, hastane odaları | **0,30** |
+| Okul, öğrenci yurdu, spor tesisi, sinema, konser salonu, garaj, lokanta, mağaza | **0,60** |
+| Depo, antrepo vb. | **0,80** |
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Load Patterns ve Mass Source Definition Pencereleri</p>
+<p><code>Define → Load Patterns</code> tablosunda yalnızca <code>G_OZ</code> için <code>Self Weight Multiplier = 1</code> ayarı ile <code>Define → Mass Source</code> penceresinde <code>Specified Load Patterns</code> (<code>1.0 G + 0.3 Q</code>) kurulumunu gösteren ekran görüntüsü.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/04-load-patterns-ve-mass-source.png</code></p>
+:::
+
+## Temel Yük Kombinasyonları (TS 500 & TBDY 2018) {#yuk-kombinasyonlari}
+
+Yük birleşimleri **`Define → Load Combinations → Add New Combo`** menüsünden (`Combination Type: Linear Add`) tanımlanır.
+
+### 1. Düşey Yük Kombinasyonları (TS 500)
+
+* **Temel taşıma gücü kombinasyonu:**
+  $$1{,}4\,G + 1{,}6\,Q$$
+* **Kar yükü varsa (TS 500 / TS 498):**
+  $$1{,}4\,G + 1{,}6\,Q + 0{,}5\,S \quad \text{veya} \quad 1{,}4\,G + 1{,}6\,S + 1{,}0\,Q$$
+* **Kullanılabilirlik / sehim kontrolü (karakteristik):**
+  $$1{,}0\,G + 1{,}0\,Q$$
+
+*(Not: $G$ burada `G_OZ + G_KAPLAMA + G_DUVAR` sabit yüklerinin tamamını temsil eder.)*
+
+### 2. Deprem Etkili Yük Kombinasyonları (TBDY 2018 Bölüm 4.4.4)
+
+TBDY 2018’de iki doğrultulu yatay deprem etkileri **%100 + %30 kuralı** ile birleştirilir:
+
+$$E_d^{(H)} = \pm E_d^{(X)} \pm 0{,}30\,E_d^{(Y)} \quad \text{ve} \quad E_d^{(H)} = \pm 0{,}30\,E_d^{(X)} \pm E_d^{(Y)}$$
+
+Düşey deprem etkisi ($E_d^{(Z)}$), aksi özel bir hesap gerektirmiyorsa TBDY 2018 Denk. (4.10) ile sabit yüke bağlı yaklaşık olarak alınabilir:
+
+$$E_d^{(Z)} \approx \left(\frac{2}{3}\right) S_{DS}\,G$$
+
+Buna göre ana deprem kombinasyon şablonları şunlardır:
+
+1. **Artırılmış eksenel yük durumu:**
+   $$G + Q + 0{,}2\,S + E_d^{(H)} + 0{,}3\,E_d^{(Z)}$$
+2. **Azaltılmış düşey yük / çekme-devrilme durumu:**
+   $$0{,}9\,G + H + E_d^{(H)} - 0{,}3\,E_d^{(Z)}$$
+
+Burada $0{,}3\,E_d^{(Z)} = 0{,}3 \times \frac{2}{3} S_{DS} G = 0{,}2\,S_{DS}\,G$ olduğundan, sabit yük katsayısı pratikte üst kombinasyonda **$(1 + 0{,}2\,S_{DS})G$**, alt kombinasyonda ise **$(0{,}9 - 0{,}2\,S_{DS})G$** biçiminde doğrudan tek satırda yazılabilir.
+
+::: {.sap-table-wrap}
+| Kombinasyon Grubu | Formül Özeti | Adet | Amaç |
+|---|---|---:|---|
+| **`COMB_DUS`** | $1{,}4G + 1{,}6Q$ | 1 | Düşey yük altında taşıma gücü |
+| **`COMB_EX_1..8`** | $(1 + 0{,}2S_{DS})G + Q + 0{,}2S \pm E_X \pm 0{,}3E_Y$ | 4 | X baskın deprem + basınç durumu |
+| **`COMB_EY_1..8`** | $(1 + 0{,}2S_{DS})G + Q + 0{,}2S \pm 0{,}3E_X \pm E_Y$ | 4 | Y baskın deprem + basınç durumu |
+| **`COMB_09_EX/EY`** | $(0{,}9 - 0{,}2S_{DS})G \pm E_X \pm 0{,}3E_Y$ (ve Y baskın) | 8 | Devrilme, çekme ve minimum eksenel yük |
+| **`ZARF (ENVELOPE)`** | Yukarıdaki tüm kombinasyonlar (`Type: Envelope`) | 1 | Eleman bazında en elverişsiz max/min iç kuvvetleri tek ekranda görme |
+:::
+
+::: {.callout-warning title="Dikkat — Tepki Spektrumu İşaret Kaybı ve Kombinasyonlar"}
+Tepki Spektrumu (`Response Spectrum`) analizinden elde edilen sonuçlar her zaman **pozitif (mutlak değer)** çıkar. Bu yüzden kombinasyonlarda hem `+EX` hem `-EX` (ve `±0.3 EY`) işaret permütasyonlarının tamamının tanımlanması şarttır; aksi hâlde kolon ve kirişlerin bir yüzündeki negatif/pozitif moment uçları eksik değerlendirilir.
+:::
+
+::: {.sap-placeholder}
+<span class="sap-placeholder-badge">Ekran Görüntüsü Yer Tutucu</span>
+<p class="sap-placeholder-title">Load Combination Data Penceresi (TBDY 2018 Deprem Birleşimi ve Envelope)</p>
+<p><code>Define → Load Combinations</code> altında <code>Linear Add</code> tipi bir TBDY 2018 deprem birleşimi (<code>1+0.2·SDS</code> sabit yük, <code>1.0 Q</code>, <code>+1.0 SPEC_X</code>, <code>+0.3 SPEC_Y</code>) ile <code>Envelope</code> zarf kombinasyonunun tanım ekranı.</p>
+<p class="sap-placeholder-file">Önerilen dosya adı: <code>assets/images/sap2000/04-yuk-kombinasyonlari.png</code></p>
+:::

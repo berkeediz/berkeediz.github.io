@@ -1,0 +1,119 @@
+---
+title: "SAP2000 Rehberi"
+pagetitle: "SAP2000 Rehberi | İnşaat Mühendisliği İçin Uygulamalı Kılavuz"
+subtitle: "Arayüzden TBDY 2018 ve TS 500 kontrollerine yapısal analiz ve sonlu elemanlar modelleme rehberi"
+description: "İnşaat mühendisliği öğrencileri ve yeni başlayan yapı mühendisleri için TBDY 2018 ve TS 500 esaslı kapsamlı Türkçe SAP2000 rehberi: arayüz, malzeme, modelleme, yükler, analiz ayarları ve hata çözümleri."
+image: ../assets/images/sap2000/global-lokal-eksenler.svg
+image-alt: "SAP2000 global ve lokal eksen sistemleri teknik şeması"
+categories:
+  - "Statik Analiz"
+  - "SAP2000"
+  - "TBDY 2018"
+open-graph:
+  title: "SAP2000 Rehberi | Berke Ediz"
+  description: "TBDY 2018 ve TS 500 uyumlu, yedi modüllü uygulamalı Türkçe SAP2000 yapısal analiz rehberi."
+twitter-card:
+  title: "SAP2000 Rehberi | Berke Ediz"
+  description: "TBDY 2018 ve TS 500 uyumlu, yedi modüllü uygulamalı Türkçe SAP2000 yapısal analiz rehberi."
+---
+
+::: {.sap-eyebrow}
+STATİK ANALİZ · YAPISAL MODELLEME DOKÜMANTASYONU
+:::
+
+Bu rehber, **SAP2000** ortamında yapısal analiz modeli kurmak isteyen inşaat mühendisliği öğrencileri ve mesleğe yeni başlayan yapı mühendisleri için hazırlanmıştır. Amaç, yalnızca menü yerlerini göstermek değil; **doğru mekanik kabuller, tutarlı birim sistemi ve yönetmelik kontrolleriyle doğrulanabilir bir sonlu elemanlar modeli** oluşturma alışkanlığı kazandırmaktır.
+
+::: {.sap-meta-strip}
+<span><strong>Referans Standartlar:</strong> TBDY 2018 &amp; TS 500</span>
+<span><strong>Sürüm Kapsamı:</strong> Genel sürüm bağımsız (v24–v26 menü yapısı)</span>
+<span><strong>Birim Sistemi:</strong> SI (<code>kN, m, C</code>)</span>
+<span><strong>Kapsam:</strong> 7 Modül · SVG Şemalar · Hata Matrisi</span>
+:::
+
+::: {.sap-index-search}
+<div class="sap-search-box" data-sap-search="inline">
+  <label class="sap-search-label" for="sap-index-search-input">Rehber İçinde Hızlı Arama</label>
+  <div class="sap-search-input-wrap">
+    <input id="sap-index-search-input" class="sap-search-input" type="search" placeholder="Örn: mass source, rijitlik çarpanı, P-Delta, burulma, instability..." autocomplete="off" aria-label="SAP2000 rehberi içinde ara">
+    <button type="button" class="sap-search-clear" aria-label="Aramayı temizle">×</button>
+  </div>
+  <div class="sap-search-results" role="region" aria-live="polite"></div>
+</div>
+:::
+
+## Rehber Modülleri
+
+Aşağıdaki yedi bölüm, gerçek bir yapısal analiz projesinin baştan sona izlediği iş akışına göre sıralanmıştır. Sol taraftaki konu ağacından (mobilde üstteki menü çekmecesinden) veya sayfa altındaki **Önceki / Sonraki Konu** bağlantılarından sırayla ilerleyebilirsiniz.
+
+::: {.sap-module-grid}
+<a class="sap-module-card" href="01-giris-ve-arayuz.html">
+  <span class="sap-module-num">MODÜL 01</span>
+  <h3>Giriş ve Arayüz</h3>
+  <p>Ekran düzeni, kN-m-C birim disiplini, koordinat ve aks (grid) yönetimi, global ile lokal 1-2-3 eksen yönleri.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="02-malzeme-ve-kesit.html">
+  <span class="sap-module-num">MODÜL 02</span>
+  <h3>Malzeme ve Kesit Tanımlama</h3>
+  <p>C25/C30/C35 beton, B420C donatı ve S275–S355 yapı çeliği; Frame/Shell kesitleri ve TBDY 2018 Tablo 4.2 etkin rijitlik çarpanları.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="03-modelleme-temelleri.html">
+  <span class="sap-module-num">MODÜL 03</span>
+  <h3>Modelleme Temelleri</h3>
+  <p>Çizim araçları, ankastre/mafsallı mesnetler, moment release (mafsal atama), rijit diyafram ve sonlu eleman meshleme mantığı.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="04-yuk-tanimlari-ve-kombinasyonlar.html">
+  <span class="sap-module-num">MODÜL 04</span>
+  <h3>Yük Tanımları ve Kombinasyonlar</h3>
+  <p>G, Q, S, W, E yük tipleri, öz ağırlık çarpanı, TBDY 2018 kütle kaynağı (Mass Source) ve TS 500 + TBDY 2018 yük kombinasyonları.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="05-analiz-ayarlari.html">
+  <span class="sap-module-num">MODÜL 05</span>
+  <h3>Analiz Ayarları</h3>
+  <p>Modal analiz (Eigen/Ritz, %95 kütle katılımı), doğrusal statik analiz, TBDY 2018 tepki spektrumu ve P-Delta ayarları.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="06-sonuc-okuma-ve-kontroller.html">
+  <span class="sap-module-num">MODÜL 06</span>
+  <h3>Sonuç Okuma ve Kontroller</h3>
+  <p>İç kuvvet diyagramları, taban kesme alt sınırı (β·VtE), etkin göreli kat ötelemesi, burulma düzensizliği ve tasarım kontrolleri.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+
+<a class="sap-module-card" href="07-pratik-ipuclari-ve-hatalar.html">
+  <span class="sap-module-num">MODÜL 07</span>
+  <h3>Pratik İpuçları ve Hatalar</h3>
+  <p>Instability/tekillik, sıfır rijitlik, negatif özdeğer uyarılarının çözümleri, analiz öncesi kontrol listesi ve aranabilir klavye kısayolları.</p>
+  <span class="sap-module-link">Modüle git →</span>
+</a>
+:::
+
+## Önerilen Çalışma Disiplini
+
+SAP2000’de hatasız model kurmanın en hızlı yolu, her projede aynı sekiz adımlı sırayı bozmamaktır:
+
+1. **Birimleri sabitle:** Yeni model açılır açılmaz sağ alttan `kN, m, C` seç.
+2. **Aks sistemini kur:** Kat yükseklikleri ve aks aralıklarını mimari projeden kontrol ederek gir.
+3. **Malzeme ve kesitleri tanımla:** Etkin kesit rijitlik çarpanlarını (`Property Modifiers`) kesit tanımlarken ekle.
+4. **Geometriyi çiz ve sınır koşullarını ata:** Kolon, kiriş, perde, döşeme, mesnet, mafsal ve diyaframları yerleştir.
+5. **Meshle ve modeli denetle:** Kabuk elemanları böl ve `Analyze → Check Model` ile üst üste binme/kopuk düğüm kontrolü yap.
+6. **Yükleri, kütle kaynağını ve kombinasyonları tanımla:** Deprem hesabında kütle kaynağı ile düşey yükleri karıştırma.
+7. **Analiz durumlarını ayarla ve çöz:** Önce yalnızca düşey yük + modal analizle davranışı kontrol et, ardından deprem spektrumunu çalıştır.
+8. **Sayısal sonuçları fiziksel sezgiyle doğrula:** Toplam düşey reaksiyonu el hesabındaki ağırlıkla, temel periyodu kat adediyle ($T_1 \approx 0.08N\text{–}0.12N$) kıyasla.
+
+::: {.callout-tip title="İpucu — Örnek Proje İncelemesi"}
+Bu rehberde anlatılan adımların altı katlı gerçek bir betonarme taşıyıcı sistem üzerinde nasıl uygulandığını görmek için [Altı Katlı Betonarme Yapı Analizi](../statik-analiz/betonarme-tasiyici-sistem-analizi.qmd) çalışma sayfasını da inceleyebilirsiniz.
+:::
+
+## Yönetmelik ve Sürüm Notu
+
+* **Yönetmelik kapsamı:** Türkiye’deki güncel bina tasarımı pratiğine uygun olarak **TBDY 2018** (Türkiye Bina Deprem Yönetmeliği) ve **TS 500** (Betonarme Yapıların Tasarım ve Yapım Kuralları) esas alınmıştır. Çelik yapı ve karşılaştırma notlarında **ÇYTHY 2016 / AISC 360** ve **Eurocode** terminolojisine yer yer değinilir.
+* **Sürüm bağımsızlığı:** Menü yolları `Define → Materials` biçiminde İngilizce arayüz adlarıyla verilmiştir; v24, v25 ve v26 sürümlerinde aynı mantık korunur.

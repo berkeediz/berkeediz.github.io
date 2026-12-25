@@ -11,10 +11,14 @@ import {
   getPlannedHeadwayMin,
   getNextPlannedDeparture,
   parseCoord,
-  apiYonToGtfsDir,
+  matchesRouteDirection,
+  isRetrogradeMotion,
   isPeakHour,
   computeBearing,
-  estimateRouteSpeed
+  estimateRunningSpeed,
+  computeBusStopEta,
+  estimateEtaFromStopsLeft,
+  createEtaConsistencyTracker
 } from "./eta-engine.js";
 
 const L = window.L;
@@ -140,12 +144,12 @@ let selectedStopIdx = null;
 let latestActiveBuses = [];
 let userCoords = null;
 let etaReqSeq = 0;
+let pollSnapshotId = 0;
 
 const busMemory = new Map();
 const busMarkers = new Map();
 const trafficCache = new Map();
-const busPace = new Map();
-const busArrivals = new Map();
+const etaTracker = createEtaConsistencyTracker({ paceTtlMs: PACE_TTL_MS, arrivalTtlMs: ARRIVAL_TTL_MS });
 
 const sidebar = document.getElementById("sidebar");
 const sheetHandle = document.getElementById("sheetHandle");
@@ -224,8 +228,7 @@ function clearTransientVehicleState() {
   clearBusMarkers();
   busMemory.clear();
   trafficCache.clear();
-  busPace.clear();
-  busArrivals.clear();
+  etaTracker.clear();
   latestActiveBuses = [];
 }
 
@@ -580,42 +583,60 @@ function buildStopRow(view, item, peak) {
   const key = `${rno}_${id}`;
   const now = Date.now();
 
-  let match = null;
-  for (const line of view.lines.filter((l) => l.rno === rno)) {
-    const proj = projectOntoShape(lat, lon, line.dirData.shape, line.cum, 0);
-    const stopIdx = line.idxs.find((i) => proj.distM <= line.dists[i] + 60);
-    if (stopIdx === undefined || proj.errM > MAX_OFF_ROUTE_M) continue;
-    if (!match || proj.errM < match.errM) match = { line, stopIdx, errM: proj.errM, distM: proj.distM };
-  }
-
   const mem = busMemory.get(key);
   const moved = !mem || Math.abs(mem.lat - lat) >= 0.00005 || Math.abs(mem.lon - lon) >= 0.00005;
   const lastMoved = moved ? now : mem.lastMoved;
-  let speedKmh = mem?.speedKmh || null;
-  let anchor = mem?.anchor || null;
-  if (match) {
-    anchor = anchor || { t: now, distM: match.distM };
-    const dtSec = (now - anchor.t) / 1000;
-    if (dtSec >= 25) {
-      const v = ((match.distM - anchor.distM) / dtSec) * 3.6;
-      if (v >= 4 && v <= 75) speedKmh = speedKmh ? speedKmh * 0.4 + v * 0.6 : v;
-      anchor = { t: now, distM: match.distM };
-    }
+  const moveDistM = mem ? haversineM(mem.lat, mem.lon, lat, lon) : 0;
+  const moveBearingDeg = moveDistM >= 18 ? computeBearing(mem.lat, mem.lon, lat, lon) : (mem?.moveBearingDeg ?? null);
+
+  let match = null;
+  for (const line of view.lines.filter((l) => l.rno === rno)) {
+    const lineKey = `${line.rno}:${line.dir}`;
+    const projOpts = mem && mem.lineKey === lineKey && now - (mem.lastSeen || 0) < 180000
+      ? { prevDistM: mem.distM, moveBearingDeg }
+      : (moveBearingDeg !== null ? { moveBearingDeg } : null);
+    const proj = projectOntoShape(lat, lon, line.dirData.shape, line.cum, 0, projOpts);
+    const stopIdx = line.idxs.find((i) => proj.distM <= line.dists[i] + 60);
+    if (stopIdx === undefined || proj.errM > MAX_OFF_ROUTE_M) continue;
+    if (!match || proj.errM < match.errM) match = { line, lineKey, stopIdx, errM: proj.errM, distM: proj.distM };
   }
-  busMemory.set(key, { lat, lon, lastMoved, speedKmh, anchor });
-  if (match && match.distM < MODEL.terminalM) return null;
+
+  let runningKmh = mem?.runningKmh || null;
+  const hist = (mem?.history || []).filter((h) => now - h.t <= 120000);
+  if (match) {
+    if (mem?.lineKey && mem.lineKey !== match.lineKey) hist.length = 0;
+    hist.push({ t: now, distM: match.distM });
+    if (isRetrogradeMotion(hist)) return null;
+    const trend = estimateRunningSpeed(hist, { stopDists: match.line.dists });
+    if (trend) runningKmh = runningKmh ? runningKmh * 0.4 + trend.runningKmh * 0.6 : trend.runningKmh;
+  }
+
+  busMemory.set(key, {
+    lat,
+    lon,
+    lastMoved,
+    lastSeen: now,
+    distM: match ? match.distM : null,
+    lineKey: match ? match.lineKey : null,
+    moveBearingDeg,
+    runningKmh,
+    history: hist
+  });
+
   const staleSec = Math.round((now - lastMoved) / 1000);
+  if (staleSec >= MODEL.ghostSec) return null;
   const isStale = staleSec >= MODEL.staleSec;
+  if (match && isStale && match.distM < MODEL.terminalM) return null;
 
   const stopsLeft = Number(item.KalanDurakSayisi) || 0;
-  const base = { key, id, rno, lat, lon, speedKmh, staleSec, isStale, stopsLeft, name: String(item.HatAdi || ""), live: false };
-  const baseKmh = peak ? MODEL.fallbackKmh.peak : MODEL.fallbackKmh.off;
+  const base = { key, id, rno, lat, lon, speedKmh: runningKmh, staleSec, isStale, stopsLeft, name: String(item.HatAdi || ""), live: false };
+  const baseRunKmh = peak ? MODEL.fallbackRunningKmh.peak : MODEL.fallbackRunningKmh.off;
 
   if (match) {
     const { line, stopIdx, distM } = match;
     const remM = Math.max(0, line.dists[stopIdx] - distM);
     const dwell = computeWeightedDwell(distM, stopIdx, line.dirData.stops, peak, line.dists);
-    const kmh = speedKmh && !isStale ? speedKmh * 0.65 + baseKmh * 0.35 : baseKmh;
+    const kmh = runningKmh && !isStale ? runningKmh * 0.65 + baseRunKmh * 0.35 : baseRunKmh;
     return {
       ...base,
       line,
@@ -629,13 +650,12 @@ function buildStopRow(view, item, peak) {
     };
   }
 
-  const perStopSec = MODEL.avgStopGapM / (baseKmh / 3.6) + (peak ? MODEL.dwellSec.stop.peak : MODEL.dwellSec.stop.off);
   return {
     ...base,
     line: null,
     remM: haversineM(lat, lon, view.lat, view.lon),
     bearing: computeBearing(lat, lon, view.lat, view.lon),
-    etaSec: Math.max(1, stopsLeft) * perStopSec
+    etaSec: estimateEtaFromStopsLeft(stopsLeft, peak)
   };
 }
 
@@ -654,6 +674,9 @@ async function updateStopView(signal, seq) {
   }
   if (!coordinator.isCurrentView(seq) || stopView !== view || signal.aborted) return;
 
+  const snapId = ++pollSnapshotId;
+  const nowMs = Date.now();
+  etaTracker.prune(nowMs);
   const peak = isPeakHour();
   const rows = items.map((item) => buildStopRow(view, item, peak)).filter(Boolean);
   rows.sort((a, b) => a.etaSec - b.etaSec);
@@ -665,7 +688,7 @@ async function updateStopView(signal, seq) {
       const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
       r.etaSec = tt.travelTimeSec * factor + r.dwell.totalDwellSec;
       r.live = true;
-      rememberPace(`${r.line.rno}_${r.line.dir}_${r.id}`, tt.travelTimeSec * factor, r.remM);
+      etaTracker.rememberPace(`${r.line.rno}_${r.line.dir}_${r.id}`, tt.travelTimeSec * factor, r.remM, nowMs);
     })
   );
 
@@ -674,9 +697,9 @@ async function updateStopView(signal, seq) {
   for (const r of rows) {
     if (!r.line) continue;
     const key = `${r.line.rno}_${r.line.dir}_${r.id}`;
-    const pace = recentPace(key);
+    const pace = etaTracker.recentPace(key, nowMs);
     if (!r.live && pace !== null) r.etaSec = r.remM * pace + r.dwell.totalDwellSec;
-    r.etaSec = consistentEta(key, r.line.dists[r.stopIdx], r.etaSec, r.live);
+    r.etaSec = etaTracker.consistentEta(key, snapId, r.line.dists[r.stopIdx], r.etaSec, r.live, nowMs);
   }
 
   rows.sort((a, b) => a.etaSec - b.etaSec);
@@ -1227,7 +1250,6 @@ async function fetchLiveBuses(signal, seq) {
   const dirSnap = currentDir;
   const dirData = routeSnap.dirs[dirSnap];
   if (!dirData) return;
-  const hasMultipleDirs = Object.keys(routeSnap.dirs).length > 1;
 
   try {
     const res = await fetch(`${WORKER_BASE}/?hat=${encodeURIComponent(routeSnap.no)}`, { signal });
@@ -1242,6 +1264,10 @@ async function fetchLiveBuses(signal, seq) {
     }
     if (!coordinator.isCurrentView(seq) || signal.aborted || currentRoute !== routeSnap || currentDir !== dirSnap) return;
 
+    const now = Date.now();
+    pollSnapshotId += 1;
+    etaTracker.prune(now);
+
     const raw = Array.isArray(json.HatOtobusKonumlari) ? json.HatOtobusKonumlari : [];
     const bestByBusId = new Map();
 
@@ -1249,13 +1275,28 @@ async function fetchLiveBuses(signal, seq) {
       const lat = parseCoord(item.KoorX);
       const lon = parseCoord(item.KoorY);
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 37.8 || lat > 39.5 || lon < 26.2 || lon > 28.5) continue;
-      if (hasMultipleDirs && apiYonToGtfsDir(item.Yon, INVERT_API_YON) !== dirSnap) continue;
-
-      const proj = projectOntoShape(lat, lon, dirData.shape, shapeCumDist, 0);
-      if (proj.errM > MAX_OFF_ROUTE_M) continue;
+      if (!matchesRouteDirection(item.Yon, dirSnap, routeSnap.dirs, INVERT_API_YON)) continue;
 
       const busId = String(item.OtobusId ?? "");
       if (!busId) continue;
+
+      const prevMem = busMemory.get(busId);
+      const hasRecentMem = Boolean(prevMem && now - (prevMem.lastSeen || 0) < 180000);
+      const moveDistM = hasRecentMem ? haversineM(prevMem.lat, prevMem.lon, lat, lon) : 0;
+      const moveBearingDeg = moveDistM >= 18
+        ? computeBearing(prevMem.lat, prevMem.lon, lat, lon)
+        : (hasRecentMem ? (prevMem.moveBearingDeg ?? null) : null);
+
+      const proj = projectOntoShape(
+        lat,
+        lon,
+        dirData.shape,
+        shapeCumDist,
+        0,
+        hasRecentMem ? { prevDistM: prevMem.distM, moveBearingDeg } : null
+      );
+      if (proj.errM > MAX_OFF_ROUTE_M) continue;
+
       const prev = bestByBusId.get(busId);
       if (!prev || proj.errM < prev.errM) {
         bestByBusId.set(busId, {
@@ -1264,57 +1305,95 @@ async function fetchLiveBuses(signal, seq) {
           lon,
           errM: proj.errM,
           distM: proj.distM,
-          yon: item.Yon
+          yon: item.Yon,
+          moveBearingDeg
         });
       }
     }
 
-    for (const [id, entry] of busMarkers.entries()) {
-      if (!bestByBusId.has(id)) {
-        if (entry.animId) cancelAnimationFrame(entry.animId);
-        busLayer.removeLayer(entry.marker);
-        busMarkers.delete(id);
-      }
-    }
-
-    const now = Date.now();
-    latestActiveBuses = [];
-
+    const acceptedBuses = [];
     for (const bus of bestByBusId.values()) {
-      const mem = busMemory.get(bus.id) || { lat: bus.lat, lon: bus.lon, lastMoved: now, history: [], speedKmh: null };
+      const mem = busMemory.get(bus.id) || {
+        lat: bus.lat,
+        lon: bus.lon,
+        lastMoved: now,
+        lastSeen: now,
+        distM: bus.distM,
+        moveBearingDeg: bus.moveBearingDeg,
+        history: [],
+        runningKmh: null
+      };
       const moved = Math.abs(mem.lat - bus.lat) >= 0.00005 || Math.abs(mem.lon - bus.lon) >= 0.00005;
       const lastMoved = moved ? now : mem.lastMoved;
 
       const hist = mem.history.filter((h) => now - h.t <= 120000);
       hist.push({ t: now, distM: bus.distM });
 
-      const trend = estimateRouteSpeed(hist);
-      const speedKmh = trend
-        ? (mem.speedKmh ? mem.speedKmh * 0.35 + trend.speedKmh * 0.65 : trend.speedKmh)
-        : (mem.speedKmh && now - lastMoved < MODEL.staleSec * 1000 ? mem.speedKmh : null);
+      if (isRetrogradeMotion(hist)) {
+        busMemory.set(bus.id, {
+          lat: bus.lat,
+          lon: bus.lon,
+          lastMoved,
+          lastSeen: now,
+          distM: bus.distM,
+          moveBearingDeg: bus.moveBearingDeg,
+          history: hist,
+          runningKmh: null
+        });
+        continue;
+      }
 
-      busMemory.set(bus.id, { lat: bus.lat, lon: bus.lon, lastMoved, history: hist, speedKmh });
+      const trend = estimateRunningSpeed(hist, { stopDists: stopDistList });
+      const runningKmh = trend
+        ? (mem.runningKmh ? mem.runningKmh * 0.35 + trend.runningKmh * 0.65 : trend.runningKmh)
+        : (mem.runningKmh && now - lastMoved < MODEL.staleSec * 1000 ? mem.runningKmh : null);
+
+      busMemory.set(bus.id, {
+        lat: bus.lat,
+        lon: bus.lon,
+        lastMoved,
+        lastSeen: now,
+        distM: bus.distM,
+        moveBearingDeg: bus.moveBearingDeg,
+        history: hist,
+        runningKmh
+      });
+
       const staleSec = Math.round((now - lastMoved) / 1000);
       const isStale = staleSec >= MODEL.staleSec;
       const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
 
-      latestActiveBuses.push({
+      acceptedBuses.push({
         ...bus,
-        speedKmh,
+        runningKmh,
+        speedKmh: runningKmh,
         speedSamples: trend?.sampleCount || 0,
         speedSpanSec: trend?.spanSec || 0,
         staleSec,
         isStale,
         bearing
       });
+    }
 
-      const speedText = speedKmh ? `${Math.round(speedKmh)} km/sa` : "Ölçülüyor";
+    const acceptedIds = new Set(acceptedBuses.map((b) => b.id));
+    for (const [id, entry] of busMarkers.entries()) {
+      if (!acceptedIds.has(id)) {
+        if (entry.animId) cancelAnimationFrame(entry.animId);
+        busLayer.removeLayer(entry.marker);
+        busMarkers.delete(id);
+      }
+    }
+
+    latestActiveBuses = acceptedBuses;
+
+    for (const bus of acceptedBuses) {
+      const speedText = bus.speedKmh ? `${Math.round(bus.speedKmh)} km/sa` : "Ölçülüyor";
       const popupHtml =
         `<b>Hat ${escapeHtml(routeSnap.no)}</b> · Araç #${escapeHtml(bus.id)}<br>` +
         `Hız: <b>${escapeHtml(speedText)}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
-        (isStale ? `<br>${Math.round(staleSec / 60)} dk'dır sabit` : "");
+        (bus.isStale ? `<br>${Math.round(bus.staleSec / 60)} dk'dır sabit` : "");
 
-      const icon = makeBusIcon(routeSnap.no, bearing, isStale);
+      const icon = makeBusIcon(routeSnap.no, bus.bearing, bus.isStale);
 
       if (busMarkers.has(bus.id)) {
         const entry = busMarkers.get(bus.id);
@@ -1330,7 +1409,7 @@ async function fetchLiveBuses(signal, seq) {
     }
 
     const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    setStatus(`${bestByBusId.size} araç · ${timeStr}`, "live");
+    setStatus(`${acceptedBuses.length} araç · ${timeStr}`, "live");
 
     renderTimeline();
     if (selectedStopIdx !== null) {
@@ -1387,29 +1466,6 @@ async function getRouteLockedTraffic(bus, stopIdx, stopDistM, line = null, paren
   } finally {
     cleanup();
   }
-}
-
-function rememberPace(key, driveSec, remM) {
-  if (remM > 300) busPace.set(key, { ts: Date.now(), secPerM: driveSec / remM });
-}
-
-function recentPace(key) {
-  const p = busPace.get(key);
-  return p && Date.now() - p.ts < PACE_TTL_MS ? p.secPerM : null;
-}
-
-function consistentEta(key, stopDistM, etaSec, live) {
-  const now = Date.now();
-  const list = (busArrivals.get(key) || []).filter((e) => now - e.ts < ARRIVAL_TTL_MS && Math.abs(e.dist - stopDistM) > 1);
-  let at = now + etaSec * 1000;
-  for (const e of list) {
-    if (live && !e.live) continue;
-    if (e.dist < stopDistM) at = Math.max(at, e.at);
-    else at = Math.min(at, e.at);
-  }
-  list.push({ ts: now, dist: stopDistM, at, live });
-  busArrivals.set(key, list);
-  return Math.max(0, (at - now) / 1000);
 }
 
 function computeWeightedDwell(busDistM, stopIdx, stops, peak, dists = stopDistList) {
@@ -1493,10 +1549,11 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
     `;
   }
 
-  const movingSpeeds = latestActiveBuses.filter((b) => !b.isStale).map((b) => b.speedKmh).filter((v) => v && v >= 5);
-  const corridorSpeedKmh = movingSpeeds.length ? movingSpeeds.reduce((a, b) => a + b, 0) / movingSpeeds.length : null;
+  const movingSpeeds = latestActiveBuses.filter((b) => !b.isStale).map((b) => b.runningKmh).filter((v) => v && v >= 5);
+  const corridorRunningKmh = movingSpeeds.length ? movingSpeeds.reduce((a, b) => a + b, 0) / movingSpeeds.length : null;
   const peak = isPeakHour();
-  const fallbackBaseKmh = peak ? MODEL.fallbackKmh.peak : MODEL.fallbackKmh.off;
+  const snapId = pollSnapshotId;
+  const nowMs = Date.now();
 
   const results = await Promise.all(
     approaching.slice(0, 3).map(async (b, idx) => {
@@ -1507,37 +1564,27 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
         tt = await getRouteLockedTraffic(b, selectedStopIdx, stopDistM, null, parentSignal);
       }
 
-      let totalSec;
-      let baseDriveSec;
-      let delaySec;
-      let mode;
-      if (tt.enabled && tt.travelTimeSec !== null) {
-        const factor = tt.vehicleMode === "bus" ? MODEL.tomtomFactor.bus : MODEL.tomtomFactor.car;
-        const liveDriveSec = tt.travelTimeSec * factor;
-        delaySec = Math.max(0, (tt.trafficDelaySec || 0) * factor);
-        baseDriveSec = tt.noTrafficSec ? tt.noTrafficSec * factor : Math.max(0, liveDriveSec - delaySec);
-        totalSec = liveDriveSec + dwell.totalDwellSec;
-        mode = "live";
-        rememberPace(paceKey, liveDriveSec, b.remM);
-      } else if (b.speedKmh && !b.isStale && b.speedSamples >= 3) {
-        const effSpeedKmh = b.speedKmh * 0.75 + (corridorSpeedKmh || b.speedKmh) * 0.25;
-        baseDriveSec = b.remM / (effSpeedKmh / 3.6);
-        delaySec = 0;
-        totalSec = baseDriveSec + dwell.totalDwellSec;
-        mode = "gps";
-      } else if (recentPace(paceKey) !== null) {
-        baseDriveSec = b.remM * recentPace(paceKey);
-        delaySec = 0;
-        totalSec = baseDriveSec + dwell.totalDwellSec;
-        mode = "pace";
-      } else {
-        const effSpeedKmh = corridorSpeedKmh || fallbackBaseKmh;
-        baseDriveSec = b.remM / (effSpeedKmh / 3.6);
-        delaySec = 0;
-        totalSec = baseDriveSec + dwell.totalDwellSec;
-        mode = "probe";
+      const eta = computeBusStopEta({
+        remM: b.remM,
+        dwell,
+        traffic: tt,
+        busRunningKmh: b.runningKmh,
+        speedSamples: b.speedSamples,
+        isStale: b.isStale,
+        corridorRunningKmh,
+        paceSecPerM: etaTracker.recentPace(paceKey, nowMs),
+        peak
+      });
+      if (eta.mode === "live") {
+        etaTracker.rememberPace(paceKey, eta.liveDriveSec, b.remM, nowMs);
       }
-      totalSec = consistentEta(paceKey, stopDistM, totalSec, mode === "live");
+
+      const totalSec = etaTracker.consistentEta(paceKey, snapId, stopDistM, eta.totalSec, eta.mode === "live", nowMs);
+      const adjDriveSec = Math.max(0, totalSec - dwell.totalDwellSec);
+      const rawDriveSum = eta.baseDriveSec + eta.delaySec;
+      const scale = rawDriveSum > 0 ? adjDriveSec / rawDriveSum : 1;
+      const baseDriveSec = eta.baseDriveSec * scale;
+      const delaySec = eta.delaySec * scale;
 
       return {
         ...b,
@@ -1549,7 +1596,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
         dwellMin: Math.round(dwell.totalDwellSec / 60),
         etaSec: totalSec,
         etaMin: Math.max(1, Math.round(totalSec / 60)),
-        mode,
+        mode: eta.mode,
         trafficSegments: tt.trafficSegments || []
       };
     })

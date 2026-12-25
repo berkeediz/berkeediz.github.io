@@ -34,13 +34,14 @@ const INVERT_API_YON = true;
 const TRAFFIC_CACHE_MS = 45000;
 const PACE_TTL_MS = 3 * 60 * 1000;
 const ARRIVAL_TTL_MS = 60 * 1000;
-const FAV_STORAGE_KEY = "eshot_fav_routes_v1";
+const LEGACY_FAV_KEY = "eshot_fav_routes_v1";
+const FAV_ITEMS_KEY = "eshot_fav_items_v2";
+const LAST_STATE_KEY = "eshot_last_state_v1";
 
 // ====== HARİTA ======
 const map = L.map("map", { zoomControl: false }).setView([38.435, 27.145], 12);
-L.control.zoom({ position: "bottomright" }).addTo(map);
+L.control.zoom({ position: "topright" }).addTo(map);
 
-// CARTO anahtarı tarayıcıda görünür; CARTO panelinde site (Referer) kısıtlaması açık tutulmalı
 const CARTO_KEY = "cb1_5ro8_1_836860022ade45c4dfaa5c10";
 const cartoUrl = (style) => `https://{s}.basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`;
 const cartoAttr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attributions">CARTO</a> | Veri: İzmir BB & TomTom';
@@ -75,7 +76,7 @@ baseBtn.addEventListener("click", () => {
   }
 });
 
-// ====== CANLI TRAFİK KATMANI (3 MOD: delay -> all -> off) ======
+// ====== CANLI TRAFİK KATMANI (crossOrigin: "anonymous" ile Referer kırpılmalarına dayanıklı) ======
 const trafficBucket = () => Math.floor(Date.now() / 120000);
 let trafficMode = "delay";
 let lastTrafficRefresh = Date.now();
@@ -93,7 +94,8 @@ const trafficLayer = L.tileLayer(trafficUrl("delay"), {
   minZoom: 10,
   maxZoom: 19,
   opacity: 0.9,
-  pane: "traffic"
+  pane: "traffic",
+  crossOrigin: "anonymous"
 }).addTo(map);
 
 const trafficBtn = document.getElementById("trafficToggle");
@@ -131,10 +133,17 @@ const busLayer = L.layerGroup().addTo(map);
 const coordinator = createPollingCoordinator({ clientTimeoutMs: CLIENT_TIMEOUT_MS });
 let activeViewSeq = 0;
 
-// ====== DURUM ======
+// ====== DURUM & LAZY VERİ ÖNBELLEKLERİ ======
 let routesIndex = [];
-let stopRoutesMap = {};
-let stopNames = {};
+let stopRoutesMap = null;
+let stopNames = null;
+let stopCoordsMap = null;
+let stopsPromise = null;
+let stopRoutesPromise = null;
+let stopCoordsPromise = null;
+const routeJsonCache = new Map();
+const routeJsonInFlight = new Map();
+
 let currentRoute = null;
 let stopView = null;
 let currentDir = "0";
@@ -145,6 +154,12 @@ let latestActiveBuses = [];
 let userCoords = null;
 let etaReqSeq = 0;
 let pollSnapshotId = 0;
+let activeSugIndex = -1;
+
+// Tazelik & ağ dayanıklılığı durumu
+let lastLiveSuccessMs = 0;
+let lastLiveCount = 0;
+let nextRetryAllowedAt = 0;
 
 const busMemory = new Map();
 const busMarkers = new Map();
@@ -153,16 +168,19 @@ const etaTracker = createEtaConsistencyTracker({ paceTtlMs: PACE_TTL_MS, arrival
 
 const sidebar = document.getElementById("sidebar");
 const sheetHandle = document.getElementById("sheetHandle");
+const panelScroll = document.getElementById("panelScroll");
 const routePlaque = document.getElementById("routePlaque");
 const searchInput = document.getElementById("routeSearch");
 const clearSearch = document.getElementById("clearSearch");
 const sugBox = document.getElementById("suggestions");
 const favBtn = document.getElementById("favBtn");
 const favStrip = document.getElementById("favStrip");
+const netBanner = document.getElementById("netBanner");
 const locateBtn = document.getElementById("locateBtn");
 const dirSection = document.getElementById("dirSection");
 const dirSegment = document.getElementById("dirSegment");
 const etaDrawer = document.getElementById("etaDrawer");
+const etaFavStopBtn = document.getElementById("etaFavStopBtn");
 const etaClose = document.getElementById("etaClose");
 const etaTitle = document.getElementById("etaTitle");
 const etaSub = document.getElementById("etaSub");
@@ -173,6 +191,141 @@ const statusText = document.getElementById("statusText");
 const pulseDot = document.getElementById("pulseDot");
 const idleBtn = document.getElementById("idleResume");
 
+// ====== LAZY VERİ YÜKLEYİCİLERİ (İlk açılışta yalnızca routes_index.json indirilir) ======
+async function ensureStopsLoaded() {
+  if (stopNames) return stopNames;
+  if (!stopsPromise) {
+    stopsPromise = fetch("data/stops.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => {
+        stopNames = d || {};
+        return stopNames;
+      })
+      .catch(() => {
+        stopsPromise = null;
+        return {};
+      });
+  }
+  return stopsPromise;
+}
+
+async function ensureStopRoutesLoaded() {
+  if (stopRoutesMap) return stopRoutesMap;
+  if (!stopRoutesPromise) {
+    stopRoutesPromise = fetch("data/stop_routes.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => {
+        stopRoutesMap = d || {};
+        return stopRoutesMap;
+      })
+      .catch(() => {
+        stopRoutesPromise = null;
+        return {};
+      });
+  }
+  return stopRoutesPromise;
+}
+
+async function ensureStopCoordsLoaded() {
+  if (stopCoordsMap) return stopCoordsMap;
+  if (!stopCoordsPromise) {
+    stopCoordsPromise = fetch("data/stop_coords.json")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => {
+        stopCoordsMap = d || {};
+        return stopCoordsMap;
+      })
+      .catch(() => {
+        stopCoordsPromise = null;
+        return {};
+      });
+  }
+  return stopCoordsPromise;
+}
+
+async function fetchRouteJson(rno, signal = null) {
+  const key = String(rno).trim();
+  if (routeJsonCache.has(key)) return routeJsonCache.get(key);
+  if (!signal && routeJsonInFlight.has(key)) return routeJsonInFlight.get(key);
+
+  const p = fetch(`data/routes/${encodeURIComponent(key)}.json`, signal ? { signal } : undefined).then(async (res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const obj = await res.json();
+    routeJsonCache.set(key, obj);
+    return obj;
+  });
+  if (!signal) {
+    routeJsonInFlight.set(key, p);
+    p.finally(() => routeJsonInFlight.delete(key));
+  }
+  return p;
+}
+
+function popupOptions() {
+  const mobile = window.innerWidth <= 768;
+  return {
+    autoPanPaddingTopLeft: mobile ? [18, 74] : [416, 74],
+    autoPanPaddingBottomRight: mobile ? [68, Math.round(window.innerHeight * 0.52)] : [74, 44]
+  };
+}
+
+// ====== VERİ TAZELİK SAYACI & AĞ UYARI BANDI ======
+function formatFreshnessAge(ageSec) {
+  if (ageSec < 5) return "Az önce";
+  if (ageSec < 60) return `Son güncelleme ${ageSec} sn önce`;
+  const min = Math.floor(ageSec / 60);
+  return `Son güncelleme ${min} dk önce`;
+}
+
+function refreshLiveStatusTicker() {
+  if (!lastLiveSuccessMs || (!currentRoute && !stopView) || idle || document.hidden) return;
+  const ageSec = Math.max(0, Math.round((Date.now() - lastLiveSuccessMs) / 1000));
+  const staleWarn = ageSec >= 25 || !navigator.onLine;
+  statusText.textContent = `${lastLiveCount} araç · ${formatFreshnessAge(ageSec)}`;
+  statusPill.className = !navigator.onLine ? "live-pill err" : (staleWarn ? "live-pill warn" : "live-pill");
+  pulseDot.className = !navigator.onLine ? "pulse-dot idle" : (staleWarn ? "pulse-dot warn" : "pulse-dot");
+}
+
+setInterval(refreshLiveStatusTicker, 1000);
+
+function showNetBanner(msg, isOffline = false) {
+  if (!msg) {
+    netBanner.style.display = "none";
+    netBanner.textContent = "";
+    netBanner.classList.remove("is-offline");
+    return;
+  }
+  netBanner.textContent = msg;
+  netBanner.classList.toggle("is-offline", isOffline);
+  netBanner.style.display = "flex";
+}
+
+function markLiveSuccess(vehicleCount) {
+  lastLiveCount = vehicleCount;
+  lastLiveSuccessMs = Date.now();
+  nextRetryAllowedAt = 0;
+  if (navigator.onLine) showNetBanner("");
+  refreshLiveStatusTicker();
+}
+
+window.addEventListener("offline", () => {
+  showNetBanner("Çevrimdışı görünüyorsunuz · Son bilinen konumlar korunuyor, bağlantı gelince otomatik yenilenecek.", true);
+  refreshLiveStatusTicker();
+});
+
+window.addEventListener("online", () => {
+  showNetBanner("");
+  nextRetryAllowedAt = 0;
+  if (idle || document.hidden) return;
+  if (trafficMode !== "off") {
+    trafficLayer.setUrl(trafficUrl(trafficMode));
+    lastTrafficRefresh = Date.now();
+  }
+  if (currentRoute && coordinator.isCurrentView(activeViewSeq)) startPolling(activeViewSeq);
+  else if (stopView && coordinator.isCurrentView(activeViewSeq)) startStopPolling(activeViewSeq);
+});
+
+// ====== HAREKETSİZLİK & PAGE VISIBILITY ======
 let idle = false;
 let lastActivity = Date.now();
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) =>
@@ -186,13 +339,12 @@ function clearIdle() {
 }
 
 setInterval(() => {
-  if (!document.hidden && !idle && trafficMode !== "off") {
+  if (!document.hidden && !idle && navigator.onLine && trafficMode !== "off") {
     trafficLayer.setUrl(trafficUrl(trafficMode));
     lastTrafficRefresh = Date.now();
   }
 }, 120000);
 
-// ====== PAGE VISIBILITY API (Arka Planda Durdur, Dönünce Tazele) ======
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     coordinator.stopPoll();
@@ -208,7 +360,6 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-// ====== HAREKETSİZLİKTE DURAKLAT ======
 setInterval(() => {
   if (idle || !coordinator.isPolling() || Date.now() - lastActivity < IDLE_LIMIT_MS) return;
   idle = true;
@@ -230,6 +381,8 @@ function clearTransientVehicleState() {
   trafficCache.clear();
   etaTracker.clear();
   latestActiveBuses = [];
+  lastLiveSuccessMs = 0;
+  lastLiveCount = 0;
 }
 
 function clearBusMarkers() {
@@ -240,70 +393,237 @@ function clearBusMarkers() {
   busLayer.clearLayers();
 }
 
-let sheetState = 0;
-sheetHandle.addEventListener("click", () => {
-  sheetState = (sheetState + 1) % 3;
+// ====== MOBİL ALT ÇEKMECE: POINTER SÜRÜKLEME (MIN / MID / MAX) & ARAMA ODAK GENİŞLETME ======
+let sheetState = 0; // 0: mid (50dvh), 1: max (82dvh), 2: min (136px)
+
+function setSheetState(nextState) {
+  sheetState = nextState;
+  sidebar.style.height = "";
   sidebar.classList.toggle("sheet-max", sheetState === 1);
   sidebar.classList.toggle("sheet-min", sheetState === 2);
+}
+
+let dragInfo = null;
+sheetHandle.addEventListener("pointerdown", (e) => {
+  if (window.innerWidth > 768) return;
+  const rect = sidebar.getBoundingClientRect();
+  dragInfo = {
+    pointerId: e.pointerId,
+    startY: e.clientY,
+    startH: rect.height,
+    moved: false
+  };
+  sidebar.classList.add("is-dragging");
+  try {
+    sheetHandle.setPointerCapture(e.pointerId);
+  } catch {}
 });
+
+sheetHandle.addEventListener("pointermove", (e) => {
+  if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+  const dy = dragInfo.startY - e.clientY;
+  if (Math.abs(dy) > 6) dragInfo.moved = true;
+  if (!dragInfo.moved) return;
+  const minH = 136;
+  const maxH = Math.round(window.innerHeight * 0.86);
+  const nextH = Math.max(minH, Math.min(maxH, Math.round(dragInfo.startH + dy)));
+  sidebar.style.height = `${nextH}px`;
+});
+
+function finishSheetDrag(e) {
+  if (!dragInfo || (e && e.pointerId !== dragInfo.pointerId)) return;
+  const info = dragInfo;
+  dragInfo = null;
+  sidebar.classList.remove("is-dragging");
+  try {
+    sheetHandle.releasePointerCapture(info.pointerId);
+  } catch {}
+
+  if (!info.moved) {
+    setSheetState((sheetState + 1) % 3);
+    return;
+  }
+  const h = sidebar.getBoundingClientRect().height;
+  const vh = window.innerHeight || 844;
+  if (h < vh * 0.30) setSheetState(2);
+  else if (h > vh * 0.65) setSheetState(1);
+  else setSheetState(0);
+}
+
+sheetHandle.addEventListener("pointerup", finishSheetDrag);
+sheetHandle.addEventListener("pointercancel", finishSheetDrag);
 
 function setStatus(msg, mode = "idle") {
   statusText.textContent = msg;
-  statusPill.className = mode === "err" ? "live-pill err" : "live-pill";
-  pulseDot.className = mode === "live" ? "pulse-dot" : "pulse-dot idle";
+  statusPill.className = mode === "err" ? "live-pill err" : (mode === "warn" ? "live-pill warn" : "live-pill");
+  pulseDot.className = mode === "live" ? "pulse-dot" : (mode === "warn" ? "pulse-dot warn" : "pulse-dot idle");
 }
 
-// ====== FAVORİLER ======
-function loadFavs() {
+// ====== FAVORİLER (HAT + DURAK) & SON SEÇİM KALICILIĞI (localStorage) ======
+function loadFavItems() {
   try {
-    const arr = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
-    return Array.isArray(arr)
-      ? arr.filter((f) => f && typeof f.no === "string" && /^[0-9A-Za-z-]{1,8}$/.test(f.no))
-      : [];
-  } catch {
-    return [];
-  }
+    const rawV2 = localStorage.getItem(FAV_ITEMS_KEY);
+    if (rawV2) {
+      const arr = JSON.parse(rawV2);
+      if (Array.isArray(arr)) {
+        return arr.filter((f) =>
+          f &&
+          (f.type === "route" || f.type === "stop") &&
+          typeof f.id === "string" &&
+          (f.type === "stop" ? /^\d{5}$/.test(f.id) : /^[0-9A-Za-z-]{1,8}$/.test(f.id))
+        );
+      }
+    }
+    const rawV1 = JSON.parse(localStorage.getItem(LEGACY_FAV_KEY) || "[]");
+    if (Array.isArray(rawV1) && rawV1.length) {
+      const migrated = rawV1
+        .filter((f) => f && typeof f.no === "string" && /^[0-9A-Za-z-]{1,8}$/.test(f.no))
+        .map((f) => ({ type: "route", id: f.no, name: String(f.name || "") }));
+      saveFavItems(migrated);
+      return migrated;
+    }
+  } catch {}
+  return [];
 }
 
-function saveFavs(list) {
+function saveFavItems(list) {
   try {
-    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+    localStorage.setItem(FAV_ITEMS_KEY, JSON.stringify(list.slice(0, 16)));
   } catch {}
 }
 
-function isFav(no) {
-  return loadFavs().some((f) => f.no === String(no));
+function isFavItem(type, id) {
+  return loadFavItems().some((f) => f.type === type && f.id === String(id));
 }
 
-function updateFavBtn() {
-  if (!currentRoute) {
-    favBtn.disabled = true;
-    favBtn.classList.remove("is-fav");
+function toggleFavItem(type, id, name = "") {
+  const cleanId = String(id);
+  let favs = loadFavItems();
+  if (favs.some((f) => f.type === type && f.id === cleanId)) {
+    favs = favs.filter((f) => !(f.type === type && f.id === cleanId));
+  } else {
+    favs = [{ type, id: cleanId, name: String(name || "") }, ...favs].slice(0, 16);
+  }
+  saveFavItems(favs);
+  updateFavControls();
+  renderFavStrip();
+}
+
+function saveLastState(state) {
+  try {
+    localStorage.setItem(LAST_STATE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+function loadLastState() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(LAST_STATE_KEY) || "null");
+    if (!obj || typeof obj !== "object") return null;
+    if (obj.type === "route" && /^[0-9A-Za-z-]{1,8}$/.test(String(obj.hat || ""))) return obj;
+    if (obj.type === "stop" && /^\d{5}$/.test(String(obj.durak || ""))) return obj;
+  } catch {}
+  return null;
+}
+
+function renderRecentBox() {
+  const recentBox = document.getElementById("recentBox");
+  if (!recentBox) return;
+  const last = loadLastState();
+  if (!last) {
+    recentBox.style.display = "none";
+    recentBox.innerHTML = "";
     return;
   }
-  favBtn.disabled = false;
-  const on = isFav(currentRoute.no);
-  favBtn.classList.toggle("is-fav", on);
-  favBtn.title = on ? "Favorilerden çıkar" : "Favorilere ekle";
+  recentBox.style.display = "block";
+  if (last.type === "route") {
+    const rInfo = routesIndex.find((r) => r.no === String(last.hat));
+    const label = rInfo ? rInfo.name : String(last.name || "Kayıtlı hat");
+    recentBox.innerHTML = `
+      <div class="quick-label">Son Baktığınız</div>
+      <button type="button" class="recent-card" data-recent-route="${escapeHtml(last.hat)}" data-recent-dir="${escapeHtml(last.yon || "0")}">
+        <div>
+          <div class="recent-card-title">Hat ${escapeHtml(last.hat)}</div>
+          <div class="recent-card-sub">${escapeHtml(label)}</div>
+        </div>
+        <span aria-hidden="true">→</span>
+      </button>
+    `;
+  } else {
+    recentBox.innerHTML = `
+      <div class="quick-label">Son Baktığınız</div>
+      <button type="button" class="recent-card" data-recent-stop="${escapeHtml(last.durak)}">
+        <div>
+          <div class="recent-card-title">Durak #${escapeHtml(last.durak)}</div>
+          <div class="recent-card-sub">${escapeHtml(last.name || "Durak varış ekranı")}</div>
+        </div>
+        <span aria-hidden="true">→</span>
+      </button>
+    `;
+  }
+}
+
+function updateFavControls() {
+  if (currentRoute) {
+    favBtn.disabled = false;
+    const on = isFavItem("route", currentRoute.no);
+    favBtn.classList.toggle("is-fav", on);
+    const lbl = on ? `Hat ${currentRoute.no} favorilerden çıkar` : `Hat ${currentRoute.no} favorilere ekle`;
+    favBtn.title = lbl;
+    favBtn.setAttribute("aria-label", lbl);
+  } else if (stopView) {
+    favBtn.disabled = false;
+    const on = isFavItem("stop", stopView.stopId);
+    favBtn.classList.toggle("is-fav", on);
+    const lbl = on ? `Durak ${stopView.stopId} favorilerden çıkar` : `Durak ${stopView.stopId} favorilere ekle`;
+    favBtn.title = lbl;
+    favBtn.setAttribute("aria-label", lbl);
+  } else {
+    favBtn.disabled = true;
+    favBtn.classList.remove("is-fav");
+  }
+
+  if (currentRoute && selectedStopIdx !== null) {
+    const s = currentRoute.dirs[currentDir]?.stops?.[selectedStopIdx];
+    if (s) {
+      const stopId = String(s[0]);
+      const onStop = isFavItem("stop", stopId);
+      etaFavStopBtn.classList.toggle("is-fav", onStop);
+      const sLbl = onStop ? `Durak ${stopId} favorilerden çıkar` : `Durak ${stopId} favorilere ekle`;
+      etaFavStopBtn.title = sLbl;
+      etaFavStopBtn.setAttribute("aria-label", sLbl);
+    }
+  }
 }
 
 function renderFavStrip() {
-  const favs = loadFavs();
+  const favs = loadFavItems();
   if (!favs.length) {
     favStrip.style.display = "none";
     favStrip.innerHTML = "";
     return;
   }
   favStrip.style.display = "flex";
-  const curNo = currentRoute ? String(currentRoute.no) : "";
+  const curRouteNo = currentRoute ? String(currentRoute.no) : "";
+  const curStopId = stopView
+    ? String(stopView.stopId)
+    : (currentRoute && selectedStopIdx !== null
+        ? String(currentRoute.dirs[currentDir]?.stops?.[selectedStopIdx]?.[0] || "")
+        : "");
+
   favStrip.innerHTML = favs
     .map((f) => {
-      const safeNo = escapeHtml(f.no);
-      const safeName = escapeHtml(f.name || "");
+      const isStop = f.type === "stop";
+      const isActive = isStop ? f.id === curStopId && Boolean(stopView) : f.id === curRouteNo;
+      const safeId = escapeHtml(f.id);
+      const safeName = escapeHtml(f.name || (isStop ? `Durak ${f.id}` : `Hat ${f.id}`));
+      const prefix = isStop ? "D·" : "";
+      const delLabel = isStop ? `Durak ${safeId} favorilerden sil` : `Hat ${safeId} favorilerden sil`;
       return `
-        <span class="fav-tag ${f.no === curNo ? "active" : ""}" data-no="${safeNo}" title="${safeName}">
-          <span>${safeNo}</span>
-          <span class="x-del" data-del="${safeNo}">&times;</span>
+        <span class="fav-pill ${isStop ? "is-stop-fav" : ""} ${isActive ? "active" : ""}">
+          <button type="button" class="fav-open" data-fav-type="${isStop ? "stop" : "route"}" data-fav-id="${safeId}" title="${safeName}">
+            <span>${prefix}${safeId}</span>
+          </button>
+          <button type="button" class="fav-del" data-del-type="${isStop ? "stop" : "route"}" data-del-id="${safeId}" title="${delLabel}" aria-label="${delLabel}">&times;</button>
         </span>
       `;
     })
@@ -311,31 +631,41 @@ function renderFavStrip() {
 }
 
 favBtn.addEventListener("click", () => {
-  if (!currentRoute) return;
-  let favs = loadFavs();
-  const no = String(currentRoute.no);
-  if (favs.some((f) => f.no === no)) favs = favs.filter((f) => f.no !== no);
-  else favs = [{ no, name: String(currentRoute.name || "") }, ...favs].slice(0, 12);
-  saveFavs(favs);
-  updateFavBtn();
-  renderFavStrip();
+  if (currentRoute) {
+    toggleFavItem("route", currentRoute.no, currentRoute.name);
+  } else if (stopView) {
+    const sName = (stopNames && stopNames[stopView.stopId]) || `Durak ${stopView.stopId}`;
+    toggleFavItem("stop", stopView.stopId, sName);
+  }
+});
+
+etaFavStopBtn.addEventListener("click", () => {
+  if (!currentRoute || selectedStopIdx === null) return;
+  const s = currentRoute.dirs[currentDir]?.stops?.[selectedStopIdx];
+  if (!s) return;
+  toggleFavItem("stop", String(s[0]), String(s[1] || ""));
 });
 
 favStrip.addEventListener("click", (e) => {
-  const del = e.target.closest(".x-del");
+  const del = e.target.closest(".fav-del");
   if (del) {
     e.stopPropagation();
-    saveFavs(loadFavs().filter((f) => f.no !== del.dataset.del));
-    updateFavBtn();
+    const t = del.dataset.delType;
+    const id = del.dataset.delId;
+    saveFavItems(loadFavItems().filter((f) => !(f.type === t && f.id === id)));
+    updateFavControls();
     renderFavStrip();
     return;
   }
-  const tag = e.target.closest(".fav-tag");
-  if (tag) selectRoute(tag.dataset.no);
+  const openBtn = e.target.closest(".fav-open");
+  if (openBtn) {
+    if (openBtn.dataset.favType === "stop") selectStopCode(openBtn.dataset.favId);
+    else selectRoute(openBtn.dataset.favId);
+  }
 });
 renderFavStrip();
 
-// ====== KONUMUM & EN YAKIN DURAK ======
+// ====== KONUMUM & EN YAKIN DURAK (Hat seçili değilken tüm 11.894 durak içinde en yakını açar!) ======
 function drawUserLocation(lat, lon, accuracyM) {
   userLocLayer.clearLayers();
   if (accuracyM && accuracyM < 1500) {
@@ -377,27 +707,52 @@ function selectNearestStopOnCurrentDir(lat, lon) {
   }
 }
 
+async function selectGlobalNearestStop(lat, lon) {
+  setStatus("En yakın durak aranıyor...", "idle");
+  const [coords] = await Promise.all([
+    ensureStopCoordsLoaded(),
+    ensureStopsLoaded(),
+    ensureStopRoutesLoaded()
+  ]);
+  let bestId = null;
+  let bestDistM = Infinity;
+  for (const [sid, pair] of Object.entries(coords || {})) {
+    if (!Array.isArray(pair) || pair.length < 2) continue;
+    const d = haversineM(lat, lon, pair[0], pair[1]);
+    if (d < bestDistM) {
+      bestDistM = d;
+      bestId = sid;
+    }
+  }
+  if (!bestId) {
+    map.setView([lat, lon], 15);
+    setStatus("Yakın durak verisi alınamadı", "err");
+    return;
+  }
+  await selectStopCode(bestId, bestDistM);
+}
+
 locateBtn.addEventListener("click", () => {
   if (!navigator.geolocation) return setStatus("Konum desteklenmiyor", "err");
   if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
     return setStatus("GPS için HTTPS gerekir", "err");
   }
   locateBtn.disabled = true;
+  locateBtn.classList.add("is-locating");
   setStatus("Konum alınıyor...", "idle");
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
+    async (pos) => {
       locateBtn.disabled = false;
+      locateBtn.classList.remove("is-locating");
       const { latitude: lat, longitude: lon, accuracy } = pos.coords;
       userCoords = { lat, lon };
       drawUserLocation(lat, lon, accuracy);
       if (currentRoute) selectNearestStopOnCurrentDir(lat, lon);
-      else {
-        map.setView([lat, lon], 15);
-        setStatus("Konum bulundu", "idle");
-      }
+      else await selectGlobalNearestStop(lat, lon);
     },
     (err) => {
       locateBtn.disabled = false;
+      locateBtn.classList.remove("is-locating");
       setStatus(err.code === 1 ? "Konum izni verilmedi" : "Konum alınamadı", "err");
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 20000 }
@@ -406,15 +761,18 @@ locateBtn.addEventListener("click", () => {
 
 // ====== YARDIMCI BİÇİMLENDİRME ======
 function isHubStop(stopId) {
+  if (!stopRoutesMap) return false;
   const list = stopRoutesMap[String(stopId)] || [];
   return new Set(list.map((e) => e.split(":")[0])).size >= MODEL.hubMinRoutes;
 }
 
 function isOutOfService(bus) {
   if (bus.staleSec >= MODEL.ghostSec) return true;
-  if (!bus.isStale) return false;
   const total = shapeCumDist[shapeCumDist.length - 1] || 0;
-  return bus.distM < MODEL.terminalM || bus.distM > total - MODEL.terminalM;
+  const atTerminal = bus.distM < MODEL.terminalM || bus.distM > total - MODEL.terminalM;
+  if (!bus.confirmedMove && atTerminal && bus.observedAgeSec >= 45) return true;
+  if (!bus.isStale) return false;
+  return atTerminal;
 }
 
 function formatDist(m) {
@@ -435,35 +793,47 @@ function formatEtaMarkup(sec) {
     : `${minutes}<small>dk</small> ${seconds}<small>sn</small>`;
 }
 
-// 1. Veri İndekslerini Yükle
-fetch("data/stop_routes.json")
-  .then((r) => (r.ok ? r.json() : {}))
-  .then((d) => { stopRoutesMap = d || {}; })
-  .catch(() => {});
-
-fetch("data/stops.json")
-  .then((r) => (r.ok ? r.json() : {}))
-  .then((d) => {
-    stopNames = d || {};
-    if (document.activeElement === searchInput) renderSuggestions(searchInput.value);
-  })
-  .catch(() => {});
-
+// 1. Açılışta YALNIZCA routes_index.json yüklenir (~11 KB gzip)
 fetch("data/routes_index.json")
   .then((r) => r.json())
   .then((data) => {
     routesIndex = Array.isArray(data) ? data : [];
+    renderRecentBox();
     if (!currentRoute && !stopView) setStatus(`${routesIndex.length} hat hazır`, "idle");
     const params = new URLSearchParams(location.search);
+    const initialDurak = params.get("durak");
     const initialHat = params.get("hat");
-    if (initialHat) {
+    if (initialDurak && /^\d{5}$/.test(initialDurak.trim())) {
+      selectStopCode(initialDurak.trim());
+    } else if (initialHat) {
       const match = routesIndex.find((r) => r.no.toLowerCase() === initialHat.trim().toLowerCase());
       if (match) selectRoute(match.no, params.get("yon"));
     }
   })
   .catch(() => setStatus("Veri indeksi yüklenemedi", "err"));
 
-// 2. Arama Kutusu
+// 2. Arama Kutusu (WCAG Combobox + Klavye Navigasyonu + Lazy Durak Arama)
+function closeSuggestions() {
+  sugBox.style.display = "none";
+  activeSugIndex = -1;
+  searchInput.setAttribute("aria-expanded", "false");
+  searchInput.removeAttribute("aria-activedescendant");
+}
+
+function syncActiveSuggestion() {
+  const opts = [...sugBox.querySelectorAll(".sug-item")];
+  opts.forEach((el, idx) => {
+    const active = idx === activeSugIndex;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-selected", active ? "true" : "false");
+    if (active) {
+      searchInput.setAttribute("aria-activedescendant", el.id);
+      el.scrollIntoView({ block: "nearest" });
+    }
+  });
+  if (activeSugIndex < 0) searchInput.removeAttribute("aria-activedescendant");
+}
+
 function renderSuggestions(query) {
   const q = query.trim().toLocaleLowerCase("tr-TR");
   clearSearch.style.display = q ? "inline-flex" : "none";
@@ -471,34 +841,86 @@ function renderSuggestions(query) {
     ? routesIndex.filter((r) => r.no.toLowerCase().startsWith(q) || r.name.toLocaleLowerCase("tr-TR").includes(q)).slice(0, 25)
     : routesIndex.slice(0, 25);
 
-  const stopIds = /^\d{3,5}$/.test(q)
-    ? Object.keys(stopNames).filter((id) => id.startsWith(q)).slice(0, 25)
-    : [];
+  let stopIds = [];
+  if (/^\d{2,5}$/.test(q)) {
+    if (!stopNames) {
+      ensureStopsLoaded().then(() => {
+        if (document.activeElement === searchInput) renderSuggestions(searchInput.value);
+      });
+    } else if (q.length >= 3) {
+      stopIds = Object.keys(stopNames).filter((id) => id.startsWith(q)).slice(0, 25);
+    }
+  }
 
-  sugBox.innerHTML = list
-    .map((r) => `<div class="sug-item" data-no="${escapeHtml(r.no)}"><span class="sug-no">${escapeHtml(r.no)}</span><span class="sug-name">${escapeHtml(r.name)}</span></div>`)
-    .concat(stopIds.map((id) => `<div class="sug-item" data-stop="${escapeHtml(id)}"><span class="sug-no is-stop">${escapeHtml(id)}</span><span class="sug-name">${escapeHtml(stopNames[id])} · Durak</span></div>`))
+  let optIdx = 0;
+  const html = list
+    .map((r) => {
+      const idAttr = `sug-opt-${optIdx++}`;
+      return `<button type="button" role="option" aria-selected="false" id="${idAttr}" class="sug-item" data-no="${escapeHtml(r.no)}"><span class="sug-no">${escapeHtml(r.no)}</span><span class="sug-name">${escapeHtml(r.name)}</span></button>`;
+    })
+    .concat(
+      stopIds.map((id) => {
+        const idAttr = `sug-opt-${optIdx++}`;
+        return `<button type="button" role="option" aria-selected="false" id="${idAttr}" class="sug-item" data-stop="${escapeHtml(id)}"><span class="sug-no is-stop">${escapeHtml(id)}</span><span class="sug-name">${escapeHtml(stopNames[id])} · Durak</span></button>`;
+      })
+    )
     .join("");
-  sugBox.style.display = sugBox.innerHTML ? "block" : "none";
+
+  sugBox.innerHTML = html;
+  activeSugIndex = -1;
+  const hasItems = Boolean(html);
+  sugBox.style.display = hasItems ? "block" : "none";
+  searchInput.setAttribute("aria-expanded", hasItems ? "true" : "false");
+  searchInput.removeAttribute("aria-activedescendant");
 }
 
 // ====== DURAK GÖRÜNÜMÜ ======
-async function selectStopCode(stopId) {
+async function selectStopCode(stopId, walkDistM = null) {
   const safeStopId = String(stopId).trim();
   const session = coordinator.beginView(`stop:${safeStopId}`);
   activeViewSeq = session.seq;
 
+  closeSuggestions();
   searchInput.value = safeStopId;
   clearSearch.style.display = "inline-flex";
   searchInput.blur();
   resetRouteView(false);
   clearIdle();
 
-  const view = (stopView = { stopId: safeStopId, seq: session.seq, lines: [], lat: null, lon: null, rows: [], focusBus: null });
-  const title = stopNames[safeStopId] || "Durak";
-  panelBody.innerHTML = `<div class="welcome-state"><div class="welcome-title">${escapeHtml(title)}</div><div class="welcome-desc">Yaklaşan araçlar aranıyor...</div></div>`;
+  routePlaque.textContent = safeStopId;
+  routePlaque.classList.remove("has-route");
+  routePlaque.classList.add("has-stop");
 
-  const entries = stopRoutesMap[safeStopId] || [];
+  const view = (stopView = {
+    stopId: safeStopId,
+    seq: session.seq,
+    lines: [],
+    lat: null,
+    lon: null,
+    rows: [],
+    focusBus: null,
+    walkDistM
+  });
+
+  panelBody.innerHTML = `<div class="welcome-state"><div class="welcome-title">Durak #${escapeHtml(safeStopId)}</div><div class="welcome-desc">Durak ve hat verileri yükleniyor...</div></div>`;
+
+  await Promise.all([ensureStopsLoaded(), ensureStopRoutesLoaded()]);
+  if (!coordinator.isCurrentView(session.seq) || stopView !== view) return;
+
+  const title = (stopNames && stopNames[safeStopId]) || "Durak";
+  saveLastState({ type: "stop", durak: safeStopId, name: title });
+  updateFavControls();
+  renderFavStrip();
+
+  try {
+    const nextUrl = new URL(location.href);
+    nextUrl.searchParams.delete("hat");
+    nextUrl.searchParams.delete("yon");
+    nextUrl.searchParams.set("durak", safeStopId);
+    history.replaceState(null, "", nextUrl);
+  } catch {}
+
+  const entries = (stopRoutesMap && stopRoutesMap[safeStopId]) || [];
   const uniqueRouteNos = [...new Set(entries.map((e) => e.split(":")[0]))];
   const routePayloads = new Map();
 
@@ -506,8 +928,8 @@ async function selectStopCode(stopId) {
     uniqueRouteNos.map(async (rno) => {
       const { signal, cleanup } = coordinator.createScopedSignal(session.signal, CLIENT_TIMEOUT_MS);
       try {
-        const res = await fetch(`data/routes/${encodeURIComponent(rno)}.json`, { signal });
-        if (res.ok) routePayloads.set(rno, await res.json());
+        const obj = await fetchRouteJson(rno, signal);
+        routePayloads.set(rno, obj);
       } catch {
         // İptal veya bulunamayan hat atlanır
       } finally {
@@ -541,8 +963,11 @@ async function selectStopCode(stopId) {
   const s = first.dirData.stops[first.idxs[0]];
   view.lat = s[2];
   view.lon = s[3];
-  L.circleMarker([view.lat, view.lon], { radius: 13, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
-  L.circleMarker([view.lat, view.lon], { radius: 6, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 })
+  if (view.walkDistM === null && userCoords) {
+    view.walkDistM = haversineM(userCoords.lat, userCoords.lon, view.lat, view.lon);
+  }
+  L.circleMarker([view.lat, view.lon], { radius: 14, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
+  L.circleMarker([view.lat, view.lon], { radius: 6.5, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 })
     .bindTooltip(`${escapeHtml(title)} (${escapeHtml(safeStopId)})`, { permanent: true, direction: "top", offset: [0, -10] })
     .addTo(selectedStopLayer);
   focusStop(view.lat, view.lon);
@@ -564,13 +989,21 @@ function startStopPolling(seq = activeViewSeq) {
 
 async function fetchStopBuses(stopId, signal) {
   const res = await fetch(`${WORKER_BASE}/?durak=${encodeURIComponent(stopId)}`, { signal });
+  const retryAfter = Number(res.headers.get("Retry-After")) || 0;
   let json = null;
   try {
     json = await res.json();
   } catch {
-    throw new Error("Geçersiz yanıt");
+    const err = new Error("Geçersiz yanıt");
+    err.status = res.status;
+    throw err;
   }
-  if (!res.ok || !Array.isArray(json)) throw new Error(json?.HataMesaj || `HTTP ${res.status}`);
+  if (!res.ok || !Array.isArray(json)) {
+    const err = new Error(json?.HataMesaj || `HTTP ${res.status}`);
+    err.status = res.status;
+    err.retryAfter = retryAfter;
+    throw err;
+  }
   return json;
 }
 
@@ -584,8 +1017,10 @@ function buildStopRow(view, item, peak) {
   const now = Date.now();
 
   const mem = busMemory.get(key);
-  const moved = !mem || Math.abs(mem.lat - lat) >= 0.00005 || Math.abs(mem.lon - lon) >= 0.00005;
-  const lastMoved = moved ? now : mem.lastMoved;
+  const firstSeen = mem?.firstSeen || now;
+  const moved = Boolean(mem && (Math.abs(mem.lat - lat) >= 0.00005 || Math.abs(mem.lon - lon) >= 0.00005));
+  const confirmedMove = Boolean(mem?.confirmedMove || moved);
+  const lastMoved = !mem ? now : (moved ? now : mem.lastMoved);
   const moveDistM = mem ? haversineM(mem.lat, mem.lon, lat, lon) : 0;
   const moveBearingDeg = moveDistM >= 18 ? computeBearing(mem.lat, mem.lon, lat, lon) : (mem?.moveBearingDeg ?? null);
 
@@ -614,8 +1049,10 @@ function buildStopRow(view, item, peak) {
   busMemory.set(key, {
     lat,
     lon,
+    firstSeen,
     lastMoved,
     lastSeen: now,
+    confirmedMove,
     distM: match ? match.distM : null,
     lineKey: match ? match.lineKey : null,
     moveBearingDeg,
@@ -624,12 +1061,26 @@ function buildStopRow(view, item, peak) {
   });
 
   const staleSec = Math.round((now - lastMoved) / 1000);
+  const observedAgeSec = Math.round((now - firstSeen) / 1000);
   if (staleSec >= MODEL.ghostSec) return null;
   const isStale = staleSec >= MODEL.staleSec;
-  if (match && isStale && match.distM < MODEL.terminalM) return null;
+  if (match && match.distM < MODEL.terminalM && (isStale || (!confirmedMove && observedAgeSec >= 45))) return null;
 
   const stopsLeft = Number(item.KalanDurakSayisi) || 0;
-  const base = { key, id, rno, lat, lon, speedKmh: runningKmh, staleSec, isStale, stopsLeft, name: String(item.HatAdi || ""), live: false };
+  const base = {
+    key,
+    id,
+    rno,
+    lat,
+    lon,
+    speedKmh: runningKmh,
+    staleSec,
+    isStale,
+    confirmedMove,
+    stopsLeft,
+    name: String(item.HatAdi || ""),
+    live: false
+  };
   const baseRunKmh = peak ? MODEL.fallbackRunningKmh.peak : MODEL.fallbackRunningKmh.off;
 
   if (match) {
@@ -659,16 +1110,35 @@ function buildStopRow(view, item, peak) {
   };
 }
 
+function handlePollFailure(err) {
+  if (!navigator.onLine) {
+    showNetBanner("Çevrimdışı görünüyorsunuz · Son bilinen konumlar korunuyor, bağlantı gelince otomatik yenilenecek.", true);
+    if (!lastLiveSuccessMs) setStatus("Çevrimdışı", "err");
+    else refreshLiveStatusTicker();
+    return;
+  }
+  if (err?.status === 429) {
+    const waitSec = Math.min(60, Math.max(10, Number(err.retryAfter) || 15));
+    nextRetryAllowedAt = Date.now() + waitSec * 1000;
+    showNetBanner(`Veri servisi şu an yoğun · Son bilinen araç konumları korunuyor (${waitSec} sn içinde yenilenecek).`, false);
+  } else {
+    showNetBanner("Geçici bağlantı gecikmesi · Son bilinen araç konumları korunuyor, otomatik yeniden denenecek.", false);
+  }
+  if (!lastLiveSuccessMs) setStatus("Bağlantı gecikmesi", "err");
+  else refreshLiveStatusTicker();
+}
+
 async function updateStopView(signal, seq) {
   const view = stopView;
   if (!view || document.hidden || !coordinator.isCurrentView(seq) || view.seq !== seq) return;
+  if (Date.now() < nextRetryAllowedAt) return;
 
   let items;
   try {
     items = await fetchStopBuses(view.stopId, signal);
   } catch (err) {
     if (signal.aborted || !coordinator.isCurrentView(seq) || stopView !== view) return;
-    setStatus("Bağlantı hatası", "err");
+    handlePollFailure(err);
     if (!view.rows.length) renderStopPanel(view, true);
     return;
   }
@@ -707,10 +1177,7 @@ async function updateStopView(signal, seq) {
 
   renderStopBuses(view);
   renderStopPanel(view, false);
-  setStatus(
-    `${rows.length} araç · ${new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`,
-    "live"
-  );
+  markLiveSuccess(rows.length);
 }
 
 function renderStopBuses(view) {
@@ -725,7 +1192,9 @@ function renderStopBuses(view) {
       entry.marker.setPopupContent(popup);
       animateMarker(entry, r.lat, r.lon, 1100);
     } else {
-      const marker = L.marker([r.lat, r.lon], { icon, zIndexOffset: 500 }).bindPopup(popup).addTo(busLayer);
+      const marker = L.marker([r.lat, r.lon], { icon, zIndexOffset: 500 })
+        .bindPopup(popup, popupOptions())
+        .addTo(busLayer);
       busMarkers.set(r.key, { marker, lat: r.lat, lon: r.lon, animId: null });
     }
   }
@@ -751,23 +1220,26 @@ function drawStopApproach(view) {
 function renderStopPanel(view, failed) {
   const items = view.rows
     .map((r) => {
-      const near = r.line ? r.remM < 120 : r.stopsLeft === 0;
+      const atStop = r.line ? (r.remM < 35 && !r.isStale) : (r.stopsLeft === 0 && !r.isStale);
+      const veryNear = r.line ? (r.remM < 120 && !atStop) : false;
       const source = !r.line ? "durak sayısından tahmin" : r.live ? "canlı trafik" : "yaklaşık";
       const dist = r.line ? `${formatDist(r.remM)} · ` : "";
+      const valText = atStop ? "Durakta" : veryNear ? "Yakın" : `${Math.max(1, Math.round(r.etaSec / 60))}<small>dk</small>`;
+      const arrText = atStop ? "Şimdi" : veryNear ? "Durağa yaklaşıyor" : formatClockAfter(r.etaSec);
       return `
-        <div class="eta-item stop-bus" data-key="${escapeHtml(r.key)}">
+        <button type="button" class="eta-item stop-bus" data-key="${escapeHtml(r.key)}">
           <div class="eta-item-top">
             <div>
               <div class="line-head"><span class="line-badge">${escapeHtml(r.rno)}</span><span class="line-name">${escapeHtml(r.name)}</span></div>
               <div class="eta-bus-dist">${dist}${Number(r.stopsLeft) || 0} durak kaldı · ${source}</div>
             </div>
             <div class="eta-time-box">
-              <div class="eta-val">${near ? "Durakta" : `${Math.max(1, Math.round(r.etaSec / 60))}<small>dk</small>`}</div>
-              <div class="eta-arr">${near ? "Şimdi" : formatClockAfter(r.etaSec)}</div>
+              <div class="eta-val">${valText}</div>
+              <div class="eta-arr">${arrText}</div>
             </div>
           </div>
           ${r.isStale ? `<div class="eta-stale">${r.staleSec >= 60 ? `${Math.floor(r.staleSec / 60)} dk` : `${r.staleSec} sn`} konum değişmedi · tahmin belirsiz</div>` : ""}
-        </div>`;
+        </button>`;
     })
     .join("");
 
@@ -781,7 +1253,7 @@ function renderStopPanel(view, failed) {
   const waitingHtml = waiting
     .map(
       (l) => `
-        <div class="eta-item wait-line" data-rno="${escapeHtml(l.rno)}" data-dir="${escapeHtml(l.dir)}" data-stop-id="${escapeHtml(view.stopId)}">
+        <button type="button" class="eta-item wait-line" data-rno="${escapeHtml(l.rno)}" data-dir="${escapeHtml(l.dir)}" data-stop-id="${escapeHtml(view.stopId)}">
           <div class="eta-item-top">
             <div>
               <div class="line-head"><span class="line-badge is-waiting">${escapeHtml(l.rno)}</span><span class="line-name">${escapeHtml(l.dirData.to)}</span></div>
@@ -792,23 +1264,27 @@ function renderStopPanel(view, failed) {
               <div class="eta-arr">${!l.dep ? "sefer yok" : l.dep.tomorrow ? "yarın" : "planlı kalkış"}</div>
             </div>
           </div>
-        </div>`
+        </button>`
     )
     .join("");
 
+  const walkInfo = Number.isFinite(view.walkDistM)
+    ? ` · Konumunuza ${formatDist(view.walkDistM)} (~${Math.max(1, Math.round((view.walkDistM * 1.25) / 75))} dk yürüme)`
+    : "";
+
   const empty = failed
-    ? `<div class="sched-empty">Canlı veri alınamadı, yeniden denenecek.</div>`
+    ? `<div class="sched-empty">Canlı veri alınamadı, otomatik yeniden denenecek.</div>`
     : `<div class="sched-empty">Bu durağa yaklaşan aktif araç görünmüyor.</div>`;
-  const scroll = panelBody.scrollTop;
+  const scroll = panelScroll.scrollTop;
   panelBody.innerHTML = `
     <div class="welcome-state">
-      <div class="welcome-title">${escapeHtml(stopNames[view.stopId] || "Durak")}</div>
-      <div class="welcome-desc">Durak kodu ${escapeHtml(view.stopId)}</div>
+      <div class="welcome-title">${escapeHtml((stopNames && stopNames[view.stopId]) || "Durak")}</div>
+      <div class="welcome-desc">Durak kodu ${escapeHtml(view.stopId)}${escapeHtml(walkInfo)}</div>
       <div class="quick-label">Yaklaşan otobüsler</div>
       ${items || empty}
-      ${waiting.length ? `<div class="quick-label">${failed ? "Planlı kalkışlar" : "Yaklaşan aracı olmayan hatlar"} (${waiting.length})</div>${waitingHtml}` : ""}
+      ${waiting.length ? `<div class="quick-label" style="margin-top:12px">${failed ? "Planlı kalkışlar" : "Yaklaşan aracı olmayan hatlar"} (${waiting.length})</div>${waitingHtml}` : ""}
     </div>`;
-  panelBody.scrollTop = scroll;
+  panelScroll.scrollTop = scroll;
 }
 
 async function openRouteAtStop(rno, dir, stopId) {
@@ -829,36 +1305,63 @@ function resetRouteView(stopPoll = true) {
   stopLayer.clearLayers();
   selectedStopLayer.clearLayers();
   routePlaque.textContent = "—";
-  routePlaque.classList.remove("has-route");
-  updateFavBtn();
+  routePlaque.classList.remove("has-route", "has-stop");
+  updateFavControls();
   renderFavStrip();
   setStatus("Durak seçildi", "idle");
-  try {
-    const nextUrl = new URL(location.href);
-    nextUrl.searchParams.delete("hat");
-    nextUrl.searchParams.delete("yon");
-    history.replaceState(null, "", nextUrl);
-  } catch {}
 }
 
 function pickSuggestion(item) {
-  sugBox.style.display = "none";
+  closeSuggestions();
   if (item.dataset.stop) selectStopCode(item.dataset.stop);
   else selectRoute(item.dataset.no);
 }
 
 searchInput.addEventListener("keydown", (e) => {
+  const opts = [...sugBox.querySelectorAll(".sug-item")];
+  if (e.key === "Escape") {
+    if (sugBox.style.display === "block") {
+      e.preventDefault();
+      closeSuggestions();
+    }
+    return;
+  }
+  if (e.key === "ArrowDown" && opts.length) {
+    e.preventDefault();
+    if (sugBox.style.display !== "block") sugBox.style.display = "block";
+    activeSugIndex = (activeSugIndex + 1) % opts.length;
+    syncActiveSuggestion();
+    return;
+  }
+  if (e.key === "ArrowUp" && opts.length) {
+    e.preventDefault();
+    if (sugBox.style.display !== "block") sugBox.style.display = "block";
+    activeSugIndex = activeSugIndex <= 0 ? opts.length - 1 : activeSugIndex - 1;
+    syncActiveSuggestion();
+    return;
+  }
   if (e.key !== "Enter") return;
+  if (activeSugIndex >= 0 && opts[activeSugIndex]) {
+    e.preventDefault();
+    searchInput.blur();
+    pickSuggestion(opts[activeSugIndex]);
+    return;
+  }
   const q = searchInput.value.trim();
-  const item = sugBox.querySelector(`[data-stop="${CSS.escape(q)}"]`) || sugBox.querySelector(".sug-item");
+  const item = (q ? sugBox.querySelector(`[data-stop="${CSS.escape(q)}"]`) : null) || opts[0];
   if (item && q) {
+    e.preventDefault();
     searchInput.blur();
     pickSuggestion(item);
   }
 });
 
-searchInput.addEventListener("input", (e) => renderSuggestions(e.target.value));
+searchInput.addEventListener("input", (e) => {
+  if (window.innerWidth <= 768 && sheetState === 2) setSheetState(1);
+  renderSuggestions(e.target.value);
+});
 searchInput.addEventListener("focus", (e) => {
+  if (window.innerWidth <= 768 && sheetState !== 1) setSheetState(1);
   searchInput.select();
   renderSuggestions(currentRoute && e.target.value === currentRoute.name ? "" : e.target.value);
 });
@@ -869,19 +1372,20 @@ clearSearch.addEventListener("click", () => {
   renderSuggestions("");
 });
 document.addEventListener("click", (e) => {
-  if (!e.target.closest(".search-box")) sugBox.style.display = "none";
+  if (!e.target.closest(".search-box")) closeSuggestions();
 });
 sugBox.addEventListener("click", (e) => {
   const item = e.target.closest(".sug-item");
   if (item) pickSuggestion(item);
 });
 
-// 3. Hat Seçimi (viewSeq yarış korumalı)
+// 3. Hat Seçimi (viewSeq yarış korumalı + routeJsonCache tekilleştirmeli)
 async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   const cleanNo = String(hatNo || "").trim();
   const session = coordinator.beginView(`route:${cleanNo}`);
   activeViewSeq = session.seq;
 
+  closeSuggestions();
   stopView = null;
   clearTransientVehicleState();
   selectedStopIdx = null;
@@ -890,16 +1394,15 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   approachLayer.clearLayers();
   stopLayer.clearLayers();
   selectedStopLayer.clearLayers();
+  routePlaque.classList.remove("has-stop");
 
   setStatus(`Hat ${cleanNo} yükleniyor...`, "idle");
 
   let loadedRoute;
   const { signal, cleanup } = coordinator.createScopedSignal(session.signal, CLIENT_TIMEOUT_MS);
   try {
-    const res = await fetch(`data/routes/${encodeURIComponent(cleanNo)}.json`, { signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    loadedRoute = await res.json();
-  } catch (err) {
+    loadedRoute = await fetchRouteJson(cleanNo, signal);
+  } catch {
     if (!coordinator.isCurrentView(session.seq) || session.signal.aborted) return;
     setStatus(`Hat ${cleanNo} bulunamadı`, "err");
     return;
@@ -918,18 +1421,22 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   const dirKeys = Object.keys(currentRoute.dirs).sort();
   currentDir = preferredDir !== null && dirKeys.includes(String(preferredDir)) ? String(preferredDir) : (dirKeys[0] || "0");
 
+  saveLastState({ type: "route", hat: currentRoute.no, yon: currentDir, name: currentRoute.name });
+
   try {
     const nextUrl = new URL(location.href);
+    nextUrl.searchParams.delete("durak");
     nextUrl.searchParams.set("hat", currentRoute.no);
     nextUrl.searchParams.set("yon", currentDir);
     history.replaceState(null, "", nextUrl);
   } catch {}
 
-  updateFavBtn();
+  updateFavControls();
   renderFavStrip();
   renderDirSegment(dirKeys);
   drawDirection(!userCoords && !preserveStopId);
   renderTimeline();
+  panelScroll.scrollTop = 0;
 
   if (preserveStopId !== null) {
     const stops = currentRoute.dirs[currentDir]?.stops || [];
@@ -950,8 +1457,9 @@ function renderDirSegment(dirKeys) {
       const info = currentRoute.dirs[d];
       const safeDir = escapeHtml(d);
       const safeTitle = escapeHtml(`${info.from} → ${info.to}`);
+      const isAct = d === currentDir;
       return `
-        <button class="dir-tab ${d === currentDir ? "active" : ""}" data-dir="${safeDir}" title="${safeTitle}">
+        <button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="dir-tab ${isAct ? "active" : ""}" data-dir="${safeDir}" title="${safeTitle}">
           <span class="dir-sub">Yön ${Number(d) + 1} · Hedef</span>
           <span class="dir-dest">${escapeHtml(info.to)}</span>
         </button>
@@ -974,6 +1482,8 @@ dirSegment.addEventListener("click", (e) => {
   approachLayer.clearLayers();
   clearTransientVehicleState();
 
+  saveLastState({ type: "route", hat: currentRoute.no, yon: currentDir, name: currentRoute.name });
+
   try {
     const nextUrl = new URL(location.href);
     nextUrl.searchParams.set("yon", currentDir);
@@ -983,6 +1493,7 @@ dirSegment.addEventListener("click", (e) => {
   renderDirSegment(Object.keys(currentRoute.dirs).sort());
   drawDirection(false);
   renderTimeline();
+  panelScroll.scrollTop = 0;
   if (userCoords) selectNearestStopOnCurrentDir(userCoords.lat, userCoords.lon);
   startPolling(session.seq);
 });
@@ -1001,7 +1512,7 @@ etaBody.addEventListener("click", (e) => {
   selectRoute(chip.dataset.rno, chip.dataset.dir, Number(chip.dataset.stopId));
 });
 
-// 4. Harita Güzergâh & Durak Çizimi
+// 4. Harita Güzergâh & Durak Çizimi (Geniş dokunma halkası ile tek elle kolay seçim)
 function drawDirection(fitBounds) {
   routeLayer.clearLayers();
   approachLayer.clearLayers();
@@ -1014,33 +1525,42 @@ function drawDirection(fitBounds) {
   stopDistList = computeStopDistances(dirData.stops, dirData.shape, shapeCumDist);
 
   L.polyline(dirData.shape, { color: "#13294b", weight: 6, opacity: 0.18 }).addTo(routeLayer);
-  const poly = L.polyline(dirData.shape, { color: "#13294b", weight: 3.5, opacity: 0.72 }).addTo(routeLayer);
+  const poly = L.polyline(dirData.shape, { color: "#13294b", weight: 3.5, opacity: 0.75 }).addTo(routeLayer);
 
   dirData.stops.forEach((s, idx) => {
     const isFirst = idx === 0;
     const isLast = idx === dirData.stops.length - 1;
+    // Görünmez 18px yarıçaplı (36px çap) dokunma halkası
     L.circleMarker([s[2], s[3]], {
-      radius: isFirst || isLast ? 6 : 4,
-      color: isFirst ? "#047857" : isLast ? "#b91c1c" : "#13294b",
-      weight: 2,
-      fillColor: isFirst ? "#0e9f6e" : isLast ? "#d92d20" : "#ffffff",
-      fillOpacity: 1
+      radius: 18,
+      stroke: false,
+      fillColor: "#000000",
+      fillOpacity: 0.001
     })
       .on("click", () => selectStop(idx, true))
       .bindTooltip(`${idx + 1}. ${escapeHtml(s[1])}`, { direction: "top" })
       .addTo(stopLayer);
+
+    L.circleMarker([s[2], s[3]], {
+      radius: isFirst || isLast ? 6.5 : 4.5,
+      color: isFirst ? "#047857" : isLast ? "#b91c1c" : "#13294b",
+      weight: 2,
+      fillColor: isFirst ? "#0e9f6e" : isLast ? "#d92d20" : "#ffffff",
+      fillOpacity: 1,
+      interactive: false
+    }).addTo(stopLayer);
   });
 
   if (fitBounds && dirData.shape.length) {
     const isMobile = window.innerWidth <= 768;
     map.fitBounds(poly.getBounds(), {
-      paddingTopLeft: isMobile ? [30, 70] : [415, 60],
-      paddingBottomRight: isMobile ? [30, Math.round(window.innerHeight * 0.5)] : [40, 40]
+      paddingTopLeft: isMobile ? [24, 74] : [424, 66],
+      paddingBottomRight: isMobile ? [68, Math.round(window.innerHeight * 0.54)] : [72, 44]
     });
   }
 }
 
-// 5. Dikey Durak Şeması
+// 5. Dikey Durak Şeması (<button> semantiği ile tam klavye erişilebilir)
 function renderTimeline() {
   const dirData = currentRoute?.dirs?.[currentDir];
   if (!dirData) return;
@@ -1072,17 +1592,21 @@ function renderTimeline() {
 
   stops.forEach((s, idx) => {
     for (const b of busesBeforeStop.get(idx) || []) {
-      const sp = b.isStale ? "Sabit" : b.speedKmh ? `${Math.round(b.speedKmh)} km/sa` : "Canlı";
+      const sp = b.isStale
+        ? "Sabit"
+        : b.speedKmh
+          ? `${Math.round(b.speedKmh)} km/sa`
+          : (b.confirmedMove ? "Hareketli" : "Konum izleniyor");
       html += `
-        <div class="tl-bus-gap" data-bus-lat="${Number(b.lat)}" data-bus-lon="${Number(b.lon)}">
-          <div class="tl-bus-dot">
+        <button type="button" class="tl-bus-gap" data-bus-lat="${Number(b.lat)}" data-bus-lon="${Number(b.lon)}">
+          <div class="tl-bus-dot" aria-hidden="true">
             <svg class="ico" style="width:10px;height:10px;stroke-width:2.2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v2m8-2v2"/></svg>
           </div>
           <div class="tl-bus-text">
             <span>Araç #${escapeHtml(b.id)}</span>
             <span class="tl-bus-speed">${escapeHtml(sp)}</span>
           </div>
-        </div>
+        </button>
       `;
     }
 
@@ -1095,13 +1619,13 @@ function renderTimeline() {
 
     const kmPos = ((stopDistList[idx] || 0) / 1000).toFixed(1);
     html += `
-      <div class="${cls}" data-stop-idx="${idx}">
-        <div class="tl-axis"><div class="tl-node"></div></div>
+      <button type="button" class="${cls}" data-stop-idx="${idx}" aria-pressed="${idx === selectedStopIdx ? "true" : "false"}">
+        <div class="tl-axis" aria-hidden="true"><div class="tl-node"></div></div>
         <div class="tl-info">
           <div class="tl-name">${escapeHtml(s[1])}</div>
           <div class="tl-meta">${idx + 1}. durak · ${kmPos} km</div>
         </div>
-      </div>
+      </button>
     `;
   });
 
@@ -1110,6 +1634,16 @@ function renderTimeline() {
 }
 
 panelBody.addEventListener("click", (e) => {
+  const recentRoute = e.target.closest("[data-recent-route]");
+  if (recentRoute) {
+    selectRoute(recentRoute.dataset.recentRoute, recentRoute.dataset.recentDir);
+    return;
+  }
+  const recentStop = e.target.closest("[data-recent-stop]");
+  if (recentStop) {
+    selectStopCode(recentStop.dataset.recentStop);
+    return;
+  }
   const chip = e.target.closest(".wait-line");
   if (chip) {
     openRouteAtStop(chip.dataset.rno, chip.dataset.dir, chip.dataset.stopId);
@@ -1123,8 +1657,8 @@ panelBody.addEventListener("click", (e) => {
       drawStopApproach(stopView);
       const mobile = sidebar.getBoundingClientRect().width > window.innerWidth * 0.8;
       map.fitBounds([[r.lat, r.lon], [stopView.lat, stopView.lon]], {
-        paddingTopLeft: mobile ? [40, 90] : [sidebar.getBoundingClientRect().right + 40, 90],
-        paddingBottomRight: mobile ? [40, window.innerHeight - sidebar.getBoundingClientRect().top + 30] : [60, 60],
+        paddingTopLeft: mobile ? [32, 84] : [sidebar.getBoundingClientRect().right + 40, 84],
+        paddingBottomRight: mobile ? [72, window.innerHeight - sidebar.getBoundingClientRect().top + 30] : [72, 60],
         maxZoom: 16
       });
     }
@@ -1150,7 +1684,7 @@ panelBody.addEventListener("click", (e) => {
   }
 });
 
-function selectStop(idx, scrollIntoTimeline = false) {
+function selectStop(idx, scrollToTop = false) {
   const dirData = currentRoute?.dirs?.[currentDir];
   if (!dirData || !dirData.stops[idx]) return;
   selectedStopIdx = idx;
@@ -1158,14 +1692,14 @@ function selectStop(idx, scrollIntoTimeline = false) {
   const s = dirData.stops[idx];
   selectedStopLayer.clearLayers();
   L.circleMarker([s[2], s[3]], {
-    radius: 12,
+    radius: 13,
     color: "#d92d20",
     weight: 2.5,
     fillColor: "#d92d20",
     fillOpacity: 0.16
   }).addTo(selectedStopLayer);
   L.circleMarker([s[2], s[3]], {
-    radius: 5,
+    radius: 5.5,
     color: "#ffffff",
     weight: 2,
     fillColor: "#d92d20",
@@ -1176,17 +1710,17 @@ function selectStop(idx, scrollIntoTimeline = false) {
   if (userCoords) {
     const dWalk = haversineM(userCoords.lat, userCoords.lon, s[2], s[3]);
     const walkMin = Math.max(1, Math.round((dWalk * 1.25) / 75));
-    etaSub.textContent = `Konumunuza ${formatDist(dWalk)} (~${walkMin} dk yürüme)`;
+    etaSub.textContent = `Durak #${s[0]} · Konumunuza ${formatDist(dWalk)} (~${walkMin} dk yürüme)`;
   } else {
-    etaSub.textContent = "";
+    etaSub.textContent = `Durak kodu: ${s[0]}`;
   }
 
   etaDrawer.style.display = "block";
+  updateFavControls();
   renderTimeline();
 
-  if (scrollIntoTimeline) {
-    const row = panelBody.querySelector(`.tl-stop[data-stop-idx="${idx}"]`);
-    if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (scrollToTop) {
+    panelScroll.scrollTop = 0;
   }
   updateEtaPanel(true, coordinator.getActiveViewSignal(), activeViewSeq);
 }
@@ -1236,7 +1770,7 @@ function animateMarker(entry, toLat, toLon, durationMs = 1100) {
   entry.animId = requestAnimationFrame(step);
 }
 
-// 7. Ardışık Polling (Slow 3G öz-iptalsiz setTimeout döngüsü)
+// 7. Ardışık Polling (Slow 3G öz-iptalsiz + 429/Offline marker koruyucu)
 function startPolling(seq = activeViewSeq) {
   clearIdle();
   if (document.hidden || !currentRoute || !coordinator.isCurrentView(seq)) return;
@@ -1245,6 +1779,7 @@ function startPolling(seq = activeViewSeq) {
 
 async function fetchLiveBuses(signal, seq) {
   if (!currentRoute || document.hidden || !coordinator.isCurrentView(seq)) return;
+  if (Date.now() < nextRetryAllowedAt) return;
 
   const routeSnap = currentRoute;
   const dirSnap = currentDir;
@@ -1253,14 +1788,20 @@ async function fetchLiveBuses(signal, seq) {
 
   try {
     const res = await fetch(`${WORKER_BASE}/?hat=${encodeURIComponent(routeSnap.no)}`, { signal });
+    const retryAfter = Number(res.headers.get("Retry-After")) || 0;
     let json = null;
     try {
       json = await res.json();
     } catch {
-      throw new Error("Geçersiz yanıt");
+      const err = new Error("Geçersiz yanıt");
+      err.status = res.status;
+      throw err;
     }
     if (!res.ok || json?.HataVarMi) {
-      throw new Error(json?.HataMesaj || `HTTP ${res.status}`);
+      const err = new Error(json?.HataMesaj || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.retryAfter = retryAfter;
+      throw err;
     }
     if (!coordinator.isCurrentView(seq) || signal.aborted || currentRoute !== routeSnap || currentDir !== dirSnap) return;
 
@@ -1313,28 +1854,23 @@ async function fetchLiveBuses(signal, seq) {
 
     const acceptedBuses = [];
     for (const bus of bestByBusId.values()) {
-      const mem = busMemory.get(bus.id) || {
-        lat: bus.lat,
-        lon: bus.lon,
-        lastMoved: now,
-        lastSeen: now,
-        distM: bus.distM,
-        moveBearingDeg: bus.moveBearingDeg,
-        history: [],
-        runningKmh: null
-      };
-      const moved = Math.abs(mem.lat - bus.lat) >= 0.00005 || Math.abs(mem.lon - bus.lon) >= 0.00005;
-      const lastMoved = moved ? now : mem.lastMoved;
+      const prevMem = busMemory.get(bus.id);
+      const firstSeen = prevMem?.firstSeen || now;
+      const moved = Boolean(prevMem && (Math.abs(prevMem.lat - bus.lat) >= 0.00005 || Math.abs(prevMem.lon - bus.lon) >= 0.00005));
+      const confirmedMove = Boolean(prevMem?.confirmedMove || moved);
+      const lastMoved = !prevMem ? now : (moved ? now : prevMem.lastMoved);
 
-      const hist = mem.history.filter((h) => now - h.t <= 120000);
+      const hist = (prevMem?.history || []).filter((h) => now - h.t <= 120000);
       hist.push({ t: now, distM: bus.distM });
 
       if (isRetrogradeMotion(hist)) {
         busMemory.set(bus.id, {
           lat: bus.lat,
           lon: bus.lon,
+          firstSeen,
           lastMoved,
           lastSeen: now,
+          confirmedMove,
           distM: bus.distM,
           moveBearingDeg: bus.moveBearingDeg,
           history: hist,
@@ -1345,14 +1881,16 @@ async function fetchLiveBuses(signal, seq) {
 
       const trend = estimateRunningSpeed(hist, { stopDists: stopDistList });
       const runningKmh = trend
-        ? (mem.runningKmh ? mem.runningKmh * 0.35 + trend.runningKmh * 0.65 : trend.runningKmh)
-        : (mem.runningKmh && now - lastMoved < MODEL.staleSec * 1000 ? mem.runningKmh : null);
+        ? (prevMem?.runningKmh ? prevMem.runningKmh * 0.35 + trend.runningKmh * 0.65 : trend.runningKmh)
+        : (prevMem?.runningKmh && now - lastMoved < MODEL.staleSec * 1000 ? prevMem.runningKmh : null);
 
       busMemory.set(bus.id, {
         lat: bus.lat,
         lon: bus.lon,
+        firstSeen,
         lastMoved,
         lastSeen: now,
+        confirmedMove,
         distM: bus.distM,
         moveBearingDeg: bus.moveBearingDeg,
         history: hist,
@@ -1360,6 +1898,7 @@ async function fetchLiveBuses(signal, seq) {
       });
 
       const staleSec = Math.round((now - lastMoved) / 1000);
+      const observedAgeSec = Math.round((now - firstSeen) / 1000);
       const isStale = staleSec >= MODEL.staleSec;
       const bearing = computeShapeBearing(bus.distM, dirData.shape, shapeCumDist);
 
@@ -1370,6 +1909,8 @@ async function fetchLiveBuses(signal, seq) {
         speedSamples: trend?.sampleCount || 0,
         speedSpanSec: trend?.spanSec || 0,
         staleSec,
+        observedAgeSec,
+        confirmedMove,
         isStale,
         bearing
       });
@@ -1387,7 +1928,9 @@ async function fetchLiveBuses(signal, seq) {
     latestActiveBuses = acceptedBuses;
 
     for (const bus of acceptedBuses) {
-      const speedText = bus.speedKmh ? `${Math.round(bus.speedKmh)} km/sa` : "Ölçülüyor";
+      const speedText = bus.speedKmh
+        ? `${Math.round(bus.speedKmh)} km/sa`
+        : (bus.confirmedMove ? "Ölçülüyor" : "Konum izleniyor");
       const popupHtml =
         `<b>Hat ${escapeHtml(routeSnap.no)}</b> · Araç #${escapeHtml(bus.id)}<br>` +
         `Hız: <b>${escapeHtml(speedText)}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
@@ -1402,14 +1945,13 @@ async function fetchLiveBuses(signal, seq) {
         animateMarker(entry, bus.lat, bus.lon, 1100);
       } else {
         const marker = L.marker([bus.lat, bus.lon], { icon, zIndexOffset: 500 })
-          .bindPopup(popupHtml)
+          .bindPopup(popupHtml, popupOptions())
           .addTo(busLayer);
         busMarkers.set(bus.id, { marker, lat: bus.lat, lon: bus.lon, animId: null });
       }
     }
 
-    const timeStr = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    setStatus(`${acceptedBuses.length} araç · ${timeStr}`, "live");
+    markLiveSuccess(acceptedBuses.length);
 
     renderTimeline();
     if (selectedStopIdx !== null) {
@@ -1417,7 +1959,7 @@ async function fetchLiveBuses(signal, seq) {
     }
   } catch (err) {
     if (signal?.aborted || !coordinator.isCurrentView(seq)) return;
-    setStatus("Bağlantı hatası", "err");
+    handlePollFailure(err);
   }
 }
 
@@ -1429,7 +1971,7 @@ function hasFreshTrafficCache(busId, stopIdx, busDistM) {
 
 async function getRouteLockedTraffic(bus, stopIdx, stopDistM, line = null, parentSignal = null) {
   const dirData = line ? line.dirData : currentRoute?.dirs?.[currentDir];
-  if (!dirData) return { enabled: false };
+  if (!dirData || !navigator.onLine) return { enabled: false };
   const cum = line ? line.cum : shapeCumDist;
   const cacheKey = `${line ? line.rno : currentRoute.no}_${line ? line.dir : currentDir}_${bus.id}_${stopIdx}`;
   const cached = trafficCache.get(cacheKey);
@@ -1482,6 +2024,7 @@ function computeWeightedDwell(busDistM, stopIdx, stops, peak, dists = stopDistLi
 }
 
 function renderOtherRoutesHtml(stopId) {
+  if (!stopRoutesMap) return "";
   const list = stopRoutesMap[String(stopId)] || [];
   const others = list
     .map((entry) => {
@@ -1495,7 +2038,7 @@ function renderOtherRoutesHtml(stopId) {
     <div class="other-routes">
       <div class="other-routes-lbl">Bu duraktan geçen diğer hatlar (${others.length})</div>
       <div class="other-routes-list">
-        ${others.map((o) => `<button class="other-chip" data-rno="${escapeHtml(o.rno)}" data-dir="${escapeHtml(o.dir)}" data-stop-id="${escapeHtml(stopId)}">${escapeHtml(o.rno)}</button>`).join("")}
+        ${others.map((o) => `<button type="button" class="other-chip" data-rno="${escapeHtml(o.rno)}" data-dir="${escapeHtml(o.dir)}" data-stop-id="${escapeHtml(stopId)}">${escapeHtml(o.rno)}</button>`).join("")}
       </div>
     </div>
   `;
@@ -1506,7 +2049,13 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
   if (!dirData || selectedStopIdx === null || !coordinator.isCurrentView(viewSeq)) return;
 
   const reqSeq = ++etaReqSeq;
+  if (!stopRoutesMap) {
+    await ensureStopRoutesLoaded();
+    if (reqSeq !== etaReqSeq || !coordinator.isCurrentView(viewSeq) || parentSignal?.aborted) return;
+  }
+
   const stopInfo = dirData.stops[selectedStopIdx];
+  if (!stopInfo) return;
   const stopId = stopInfo[0];
   const stopDistM = stopDistList[selectedStopIdx];
   const otherRoutesHtml = renderOtherRoutesHtml(stopId);
@@ -1633,7 +2182,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
     const planned = headwayMin ? `, planlı aralık ~${headwayMin} dk` : "";
     warnHtml = `
       <div class="bunch-banner">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span>Otobüs yığılması: İlk iki araç peş peşe (${results[0].etaMin} ve ${results[1].etaMin} dk${planned})</span>
       </div>
     `;
@@ -1657,7 +2206,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
         const delayText = r.mode === "live"
           ? (r.delayMin >= 1
               ? `<span class="leg-item leg-delay-hi"><span class="leg-dot" style="background:var(--crimson)"></span>Trafik +${r.delayMin} dk</span>`
-              : `<span class="leg-item"><span class="leg-dot" style="background:var(--green)"></span>Trafik akıcı</span>`)
+              : `<span class="leg-item"><span class="leg-dot" style="background:var(--green-dot)"></span>Trafik akıcı</span>`)
           : r.mode === "gps"
             ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son GPS hareketi</span>`
             : r.mode === "pace"
@@ -1666,7 +2215,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
 
         const dwellText = r.dwell.count === 0
           ? ""
-          : `<span class="leg-item"><span class="leg-dot" style="background:#94a3b8"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
+          : `<span class="leg-item"><span class="leg-dot" style="background:#64748b"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
 
         return `
           <div class="eta-item">

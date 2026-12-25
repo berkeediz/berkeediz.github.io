@@ -74,6 +74,7 @@ REQUIRED = [
     "eshot/data/routes_index.json",
     "eshot/data/stop_routes.json",
     "eshot/data/stops.json",
+    "eshot/data/stop_coords.json",
     "robots.txt",
     "sitemap.xml",
 ]

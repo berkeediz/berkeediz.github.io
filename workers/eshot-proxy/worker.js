@@ -132,7 +132,7 @@ function logUpstreamError(service, endpoint, err) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const referer = request.headers.get("Referer") || "";
     const allowedOrigin = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGINS[0];
@@ -320,7 +320,8 @@ export default {
         );
       }
 
-      // Belediye servisine giden yükü azaltmak için başarılı yanıtlar Cloudflare'de kısa süre tutulur
+      // Belediye servisine giden yükü azaltmak için başarılı yanıtlar Cloudflare'de kısa süre tutulur;
+      // belediye API'si geçici 429/5xx döndürdüğünde son 35 sn'lik taze yedek veya tek seferlik kısa bekleme ile kurtarılır.
       const fetchIzmir = (path, ttl) =>
         fetch(`https://openapi.izmir.bel.tr/api/iztek/${path}`, {
           signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
@@ -331,19 +332,54 @@ export default {
           cf: { cacheTtlByStatus: { "200-299": ttl, "400-599": 0 } }
         });
 
-      // 2) DURAĞA YAKLAŞAN OTOBÜSLER
-      const durak = url.searchParams.get("durak");
-      if (durak !== null) {
-        if (!/^\d{5}$/.test(durak)) {
-          return jsonResponse({ HataVarMi: true, HataMesaj: "Gecersiz durak" }, 400, { "Cache-Control": "no-store" });
-        }
-        if (await isLimited(env, "bus", ip)) return tooMany();
+      const serveIzmirEndpoint = async (endpointName, path, ttl, emptyPayload) => {
+        const backupKey = `https://eshot-cache.internal/${path}`;
+        const cache = typeof caches !== "undefined" ? caches.default : null;
+
+        const readBackup = async () => {
+          if (!cache) return null;
+          try {
+            const hit = await cache.match(backupKey);
+            if (!hit) return null;
+            return new Response(hit.body, {
+              status: 200,
+              headers: {
+                ...jsonHeaders,
+                "Cache-Control": "public, max-age=3",
+                "X-Cache-Fallback": "stale-on-error"
+              }
+            });
+          } catch {
+            return null;
+          }
+        };
+
+        const writeBackup = (bodyStream) => {
+          if (!cache) return;
+          const backupRes = new Response(bodyStream, {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "public, max-age=35"
+            }
+          });
+          const p = cache.put(backupKey, backupRes).catch(() => {});
+          if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+        };
 
         let res;
         try {
-          res = await fetchIzmir(`duragayaklasanotobusler/${durak}`, 10);
+          res = await fetchIzmir(path, ttl);
+          if (res.status === 429) {
+            const cached = await readBackup();
+            if (cached) return cached;
+            await new Promise((r) => setTimeout(r, 850));
+            res = await fetchIzmir(path, ttl);
+          }
         } catch (err) {
-          logUpstreamError("izmir_bb", "duragayaklasanotobusler", err);
+          logUpstreamError("izmir_bb", endpointName, err);
+          const cached = await readBackup();
+          if (cached) return cached;
           return jsonResponse(
             { HataVarMi: true, HataMesaj: isTimeoutError(err) ? "Servis zaman asimi" : "Servis hatasi" },
             isTimeoutError(err) ? 504 : 502,
@@ -352,16 +388,50 @@ export default {
         }
 
         if (res.status === 204) {
-          return jsonResponse([], 200, { "Cache-Control": "public, max-age=10" });
+          const payloadStr = JSON.stringify(emptyPayload);
+          writeBackup(payloadStr);
+          return new Response(payloadStr, {
+            status: 200,
+            headers: { ...jsonHeaders, "Cache-Control": `public, max-age=${ttl}` }
+          });
         }
+
         if (!res.ok || isHtmlPayload(res)) {
+          const cached = await readBackup();
+          if (cached) return cached;
+          if (res.status === 429) {
+            return jsonResponse(
+              { HataVarMi: true, HataMesaj: "Belediye servisi yogun, yeniden deneniyor" },
+              429,
+              { "Retry-After": "5", "Cache-Control": "no-store" }
+            );
+          }
           return jsonResponse({ HataVarMi: true, HataMesaj: "Servis hatasi" }, 502, { "Cache-Control": "no-store" });
+        }
+
+        if (cache && res.body) {
+          const [clientStream, cacheStream] = res.body.tee();
+          writeBackup(cacheStream);
+          return new Response(clientStream, {
+            status: 200,
+            headers: { ...jsonHeaders, "Cache-Control": `public, max-age=${ttl}` }
+          });
         }
 
         return new Response(res.body, {
           status: 200,
-          headers: { ...jsonHeaders, "Cache-Control": "public, max-age=10" }
+          headers: { ...jsonHeaders, "Cache-Control": `public, max-age=${ttl}` }
         });
+      };
+
+      // 2) DURAĞA YAKLAŞAN OTOBÜSLER
+      const durak = url.searchParams.get("durak");
+      if (durak !== null) {
+        if (!/^\d{5}$/.test(durak)) {
+          return jsonResponse({ HataVarMi: true, HataMesaj: "Gecersiz durak" }, 400, { "Cache-Control": "no-store" });
+        }
+        if (await isLimited(env, "bus", ip)) return tooMany();
+        return serveIzmirEndpoint("duragayaklasanotobusler", `duragayaklasanotobusler/${durak}`, 10, []);
       }
 
       // 3) CANLI ESHOT KONUMLARI
@@ -370,30 +440,7 @@ export default {
         return jsonResponse({ HataVarMi: true, HataMesaj: "Gecersiz hat" }, 400, { "Cache-Control": "no-store" });
       }
       if (await isLimited(env, "bus", ip)) return tooMany();
-
-      let res;
-      try {
-        res = await fetchIzmir(`hatotobuskonumlari/${hat}`, 5);
-      } catch (err) {
-        logUpstreamError("izmir_bb", "hatotobuskonumlari", err);
-        return jsonResponse(
-          { HataVarMi: true, HataMesaj: isTimeoutError(err) ? "Servis zaman asimi" : "Servis hatasi" },
-          isTimeoutError(err) ? 504 : 502,
-          { "Cache-Control": "no-store" }
-        );
-      }
-
-      if (res.status === 204) {
-        return jsonResponse({ HatOtobusKonumlari: [] }, 200, { "Cache-Control": "public, max-age=5" });
-      }
-      if (!res.ok || isHtmlPayload(res)) {
-        return jsonResponse({ HataVarMi: true, HataMesaj: "Servis hatasi" }, 502, { "Cache-Control": "no-store" });
-      }
-
-      return new Response(res.body, {
-        status: 200,
-        headers: { ...jsonHeaders, "Cache-Control": "public, max-age=5" }
-      });
+      return serveIzmirEndpoint("hatotobuskonumlari", `hatotobuskonumlari/${hat}`, 8, { HatOtobusKonumlari: [] });
     } catch (err) {
       console.error(JSON.stringify({
         message: "unhandled_worker_error",

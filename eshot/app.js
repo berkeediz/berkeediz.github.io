@@ -37,6 +37,26 @@ const ARRIVAL_TTL_MS = 60 * 1000;
 const LEGACY_FAV_KEY = "eshot_fav_routes_v1";
 const FAV_ITEMS_KEY = "eshot_fav_items_v2";
 const LAST_STATE_KEY = "eshot_last_state_v1";
+const QUARTO_THEME_KEY = "quarto-color-scheme";
+
+// ====== TEMA SENKRONİZASYONU (Quarto quarto-color-scheme + prefers-color-scheme) ======
+function readStoredQuartoTheme() {
+  try {
+    const raw = localStorage.getItem(QUARTO_THEME_KEY);
+    if (raw === "alternate" || raw === "dark") return true;
+    if (raw === "default" || raw === "light") return false;
+  } catch {}
+  return null;
+}
+
+function resolveInitialDarkTheme() {
+  const stored = readStoredQuartoTheme();
+  if (stored !== null) return stored;
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+let isDarkTheme = resolveInitialDarkTheme();
+document.body.classList.toggle("quarto-dark", isDarkTheme);
 
 // ====== HARİTA ======
 const map = L.map("map", { zoomControl: false }).setView([38.435, 27.145], 12);
@@ -50,27 +70,40 @@ const labelPane = map.createPane("labels");
 labelPane.style.zIndex = 300;
 labelPane.style.pointerEvents = "none";
 
-const cartoBase = L.layerGroup([
+const cartoLightBase = L.layerGroup([
   L.tileLayer(cartoUrl("voyager_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr }),
   L.tileLayer(cartoUrl("voyager_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" })
-]).addTo(map);
+]);
+
+// CARTO dark_all katmanının etiket ayrıştırılmış karşılığı (trafik şeritleri etiketlerin altında net kalır)
+const cartoDarkBase = L.layerGroup([
+  L.tileLayer(cartoUrl("dark_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr }),
+  L.tileLayer(cartoUrl("dark_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" })
+]);
 
 const osmBase = L.tileLayer(
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   { maxZoom: 19, className: "osm-tile", attribution: "&copy; OpenStreetMap | Veri: İzmir BB & TomTom" }
 );
 
+function activeCartoLayer() {
+  return isDarkTheme ? cartoDarkBase : cartoLightBase;
+}
+
+activeCartoLayer().addTo(map);
+
 let usingCarto = true;
 const baseBtn = document.getElementById("baseToggle");
 const baseLbl = document.getElementById("baseLbl");
 baseBtn.addEventListener("click", () => {
   usingCarto = !usingCarto;
+  map.removeLayer(cartoLightBase);
+  map.removeLayer(cartoDarkBase);
+  map.removeLayer(osmBase);
   if (usingCarto) {
-    map.removeLayer(osmBase);
-    cartoBase.addTo(map);
+    activeCartoLayer().addTo(map);
     baseLbl.textContent = "CARTO Harita";
   } else {
-    map.removeLayer(cartoBase);
     osmBase.addTo(map);
     baseLbl.textContent = "OSM Harita";
   }
@@ -87,7 +120,7 @@ function trafficUrl(mode) {
 
 const trafficPane = map.createPane("traffic");
 trafficPane.style.zIndex = 250;
-trafficPane.style.mixBlendMode = "multiply";
+trafficPane.style.mixBlendMode = isDarkTheme ? "normal" : "multiply";
 trafficPane.style.pointerEvents = "none";
 
 const trafficLayer = L.tileLayer(trafficUrl("delay"), {
@@ -190,6 +223,76 @@ const statusPill = document.getElementById("statusPill");
 const statusText = document.getElementById("statusText");
 const pulseDot = document.getElementById("pulseDot");
 const idleBtn = document.getElementById("idleResume");
+const themeBtn = document.getElementById("themeToggle");
+const themeLbl = document.getElementById("themeLbl");
+const themeIco = document.getElementById("themeIco");
+const themeColorMeta = document.getElementById("themeColorMeta");
+
+const MOON_SVG_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const SUN_SVG_PATH = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+function routeAccentHex() {
+  return isDarkTheme ? "#6eb5c4" : "#365f69";
+}
+
+function syncThemeUi() {
+  document.body.classList.toggle("quarto-dark", isDarkTheme);
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isDarkTheme ? "#111619" : "#365f69");
+  trafficPane.style.mixBlendMode = isDarkTheme ? "normal" : "multiply";
+  if (themeBtn) {
+    themeBtn.setAttribute("aria-pressed", isDarkTheme ? "true" : "false");
+    const nextActionLbl = isDarkTheme ? "Açık görünüme geç" : "Karanlık görünüme geç";
+    themeBtn.title = nextActionLbl;
+    themeBtn.setAttribute("aria-label", nextActionLbl);
+  }
+  if (themeLbl) themeLbl.textContent = isDarkTheme ? "Açık Mod" : "Gece Modu";
+  if (themeIco) themeIco.innerHTML = isDarkTheme ? SUN_SVG_PATH : MOON_SVG_PATH;
+}
+
+function applyTheme(nextDark, persist = false) {
+  isDarkTheme = Boolean(nextDark);
+  if (persist) {
+    try {
+      localStorage.setItem(QUARTO_THEME_KEY, isDarkTheme ? "alternate" : "default");
+    } catch {}
+  }
+  syncThemeUi();
+  if (usingCarto) {
+    map.removeLayer(cartoLightBase);
+    map.removeLayer(cartoDarkBase);
+    activeCartoLayer().addTo(map);
+  }
+  if (currentRoute) {
+    const savedIdx = selectedStopIdx;
+    drawDirection(false);
+    if (savedIdx !== null && currentRoute.dirs[currentDir]?.stops?.[savedIdx]) {
+      const s = currentRoute.dirs[currentDir].stops[savedIdx];
+      L.circleMarker([s[2], s[3]], { radius: 13, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
+      L.circleMarker([s[2], s[3]], { radius: 5.5, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 }).addTo(selectedStopLayer);
+    }
+  }
+  if (userCoords) {
+    drawUserLocation(userCoords.lat, userCoords.lon, userCoords.accuracy);
+  }
+}
+
+syncThemeUi();
+
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => applyTheme(!isDarkTheme, true));
+}
+
+if (window.matchMedia) {
+  const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+  const onMqlChange = (ev) => {
+    if (readStoredQuartoTheme() === null) applyTheme(ev.matches, false);
+  };
+  if (typeof darkMql.addEventListener === "function") darkMql.addEventListener("change", onMqlChange);
+}
+
+window.addEventListener("storage", (e) => {
+  if (e.key === QUARTO_THEME_KEY) applyTheme(resolveInitialDarkTheme(), false);
+});
 
 // ====== LAZY VERİ YÜKLEYİCİLERİ (İlk açılışta yalnızca routes_index.json indirilir) ======
 async function ensureStopsLoaded() {
@@ -668,13 +771,14 @@ renderFavStrip();
 // ====== KONUMUM & EN YAKIN DURAK (Hat seçili değilken tüm 11.894 durak içinde en yakını açar!) ======
 function drawUserLocation(lat, lon, accuracyM) {
   userLocLayer.clearLayers();
+  const accent = routeAccentHex();
   if (accuracyM && accuracyM < 1500) {
     L.circle([lat, lon], {
       radius: accuracyM,
-      color: "#13294b",
+      color: accent,
       weight: 1,
-      fillColor: "#13294b",
-      fillOpacity: 0.08
+      fillColor: accent,
+      fillOpacity: 0.10
     }).addTo(userLocLayer);
   }
   const dot = L.divIcon({
@@ -745,7 +849,7 @@ locateBtn.addEventListener("click", () => {
       locateBtn.disabled = false;
       locateBtn.classList.remove("is-locating");
       const { latitude: lat, longitude: lon, accuracy } = pos.coords;
-      userCoords = { lat, lon };
+      userCoords = { lat, lon, accuracy };
       drawUserLocation(lat, lon, accuracy);
       if (currentRoute) selectNearestStopOnCurrentDir(lat, lon);
       else await selectGlobalNearestStop(lat, lon);
@@ -1184,18 +1288,14 @@ function renderStopBuses(view) {
   const seen = new Set();
   for (const r of view.rows) {
     seen.add(r.key);
-    const icon = makeBusIcon(r.rno, r.bearing, r.isStale);
     const popup = `<b>Hat ${escapeHtml(r.rno)}</b> · Araç #${escapeHtml(r.id)}<br>${Number(r.stopsLeft) || 0} durak kaldı`;
     const entry = busMarkers.get(r.key);
     if (entry) {
-      entry.marker.setIcon(icon);
+      updateBusMarkerInPlace(entry, r.rno, r.bearing, r.isStale);
       entry.marker.setPopupContent(popup);
       animateMarker(entry, r.lat, r.lon, 1100);
     } else {
-      const marker = L.marker([r.lat, r.lon], { icon, zIndexOffset: 500 })
-        .bindPopup(popup, popupOptions())
-        .addTo(busLayer);
-      busMarkers.set(r.key, { marker, lat: r.lat, lon: r.lon, animId: null });
+      busMarkers.set(r.key, createBusMarkerEntry(r.lat, r.lon, r.rno, r.bearing, r.isStale, popup));
     }
   }
   for (const [key, entry] of busMarkers.entries()) {
@@ -1524,8 +1624,11 @@ function drawDirection(fitBounds) {
   shapeCumDist = buildCumDist(dirData.shape);
   stopDistList = computeStopDistances(dirData.stops, dirData.shape, shapeCumDist);
 
-  L.polyline(dirData.shape, { color: "#13294b", weight: 6, opacity: 0.18 }).addTo(routeLayer);
-  const poly = L.polyline(dirData.shape, { color: "#13294b", weight: 3.5, opacity: 0.75 }).addTo(routeLayer);
+  const lineHex = routeAccentHex();
+  const stopFillBg = isDarkTheme ? "#182024" : "#ffffff";
+
+  L.polyline(dirData.shape, { color: lineHex, weight: 7, opacity: isDarkTheme ? 0.24 : 0.18 }).addTo(routeLayer);
+  const poly = L.polyline(dirData.shape, { color: lineHex, weight: 3.6, opacity: isDarkTheme ? 0.90 : 0.82 }).addTo(routeLayer);
 
   dirData.stops.forEach((s, idx) => {
     const isFirst = idx === 0;
@@ -1543,9 +1646,9 @@ function drawDirection(fitBounds) {
 
     L.circleMarker([s[2], s[3]], {
       radius: isFirst || isLast ? 6.5 : 4.5,
-      color: isFirst ? "#047857" : isLast ? "#b91c1c" : "#13294b",
+      color: isFirst ? "#0e9f6e" : isLast ? "#ef4444" : lineHex,
       weight: 2,
-      fillColor: isFirst ? "#0e9f6e" : isLast ? "#d92d20" : "#ffffff",
+      fillColor: isFirst ? "#10b981" : isLast ? "#d92d20" : stopFillBg,
       fillOpacity: 1,
       interactive: false
     }).addTo(stopLayer);
@@ -1560,13 +1663,52 @@ function drawDirection(fitBounds) {
   }
 }
 
-// 5. Dikey Durak Şeması (<button> semantiği ile tam klavye erişilebilir)
+// 5. Dikey Durak Şeması (Tam innerHTML yıkımı yerine yerinde DOM diff/patch + <button> semantiği)
+function formatTimelineBusSpeed(b) {
+  if (b.isStale) return "Sabit";
+  if (b.speedKmh) return `${Math.round(b.speedKmh)} km/sa`;
+  return b.confirmedMove ? "Hareketli" : "Konum izleniyor";
+}
+
+function createTimelineBusNode(b) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tl-bus-gap";
+  btn.dataset.busId = String(b.id);
+  btn.dataset.busLat = String(Number(b.lat));
+  btn.dataset.busLon = String(Number(b.lon));
+  btn.innerHTML = `
+    <div class="tl-bus-dot" aria-hidden="true">
+      <svg class="ico" style="width:10px;height:10px;stroke-width:2.2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v2m8-2v2"/></svg>
+    </div>
+    <div class="tl-bus-text">
+      <span class="tl-bus-id-lbl"></span>
+      <span class="tl-bus-speed"></span>
+    </div>
+  `;
+  btn.querySelector(".tl-bus-id-lbl").textContent = `Araç #${b.id}`;
+  btn.querySelector(".tl-bus-speed").textContent = formatTimelineBusSpeed(b);
+  return btn;
+}
+
+function patchTimelineBusNode(btn, b) {
+  btn.dataset.busLat = String(Number(b.lat));
+  btn.dataset.busLon = String(Number(b.lon));
+  const idLbl = btn.querySelector(".tl-bus-id-lbl");
+  const spLbl = btn.querySelector(".tl-bus-speed");
+  const nextIdText = `Araç #${b.id}`;
+  const nextSpText = formatTimelineBusSpeed(b);
+  if (idLbl && idLbl.textContent !== nextIdText) idLbl.textContent = nextIdText;
+  if (spLbl && spLbl.textContent !== nextSpText) spLbl.textContent = nextSpText;
+}
+
 function renderTimeline() {
   const dirData = currentRoute?.dirs?.[currentDir];
   if (!dirData) return;
 
   const stops = dirData.stops;
   const totalKm = (shapeCumDist[shapeCumDist.length - 1] || 0) / 1000;
+  const routeKey = `${currentRoute.no}:${currentDir}:${stops.length}`;
 
   const busesBeforeStop = new Map();
   for (const b of latestActiveBuses) {
@@ -1582,55 +1724,83 @@ function renderTimeline() {
     busesBeforeStop.get(targetIdx).push(b);
   }
 
-  let html = `
-    <div class="timeline-header">
-      <span>${stops.length} Durak · ${totalKm.toFixed(1)} km</span>
-      <span>${escapeHtml(dirData.from)}</span>
-    </div>
-    <div class="timeline-list">
-  `;
+  let headerEl = panelBody.querySelector(".timeline-header");
+  let listEl = panelBody.querySelector(".timeline-list");
 
-  stops.forEach((s, idx) => {
-    for (const b of busesBeforeStop.get(idx) || []) {
-      const sp = b.isStale
-        ? "Sabit"
-        : b.speedKmh
-          ? `${Math.round(b.speedKmh)} km/sa`
-          : (b.confirmedMove ? "Hareketli" : "Konum izleniyor");
+  // Yalnızca hat veya yön değiştiğinde durak iskeletini kur; aynı hat/yön güncellemelerinde yerinde yama uygula
+  if (!headerEl || !listEl || listEl.dataset.routeKey !== routeKey) {
+    let html = `
+      <div class="timeline-header">
+        <span class="tl-hdr-summary">${stops.length} Durak · ${totalKm.toFixed(1)} km</span>
+        <span class="tl-hdr-origin">${escapeHtml(dirData.from)}</span>
+      </div>
+      <div class="timeline-list" data-route-key="${escapeHtml(routeKey)}">
+    `;
+    stops.forEach((s, idx) => {
+      const cls = [
+        "tl-stop",
+        idx === 0 ? "is-origin" : "",
+        idx === stops.length - 1 ? "is-dest" : "",
+        idx === selectedStopIdx ? "is-selected" : ""
+      ].filter(Boolean).join(" ");
+      const kmPos = ((stopDistList[idx] || 0) / 1000).toFixed(1);
       html += `
-        <button type="button" class="tl-bus-gap" data-bus-lat="${Number(b.lat)}" data-bus-lon="${Number(b.lon)}">
-          <div class="tl-bus-dot" aria-hidden="true">
-            <svg class="ico" style="width:10px;height:10px;stroke-width:2.2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v2m8-2v2"/></svg>
-          </div>
-          <div class="tl-bus-text">
-            <span>Araç #${escapeHtml(b.id)}</span>
-            <span class="tl-bus-speed">${escapeHtml(sp)}</span>
+        <button type="button" class="${cls}" data-stop-idx="${idx}" aria-pressed="${idx === selectedStopIdx ? "true" : "false"}">
+          <div class="tl-axis" aria-hidden="true"><div class="tl-node"></div></div>
+          <div class="tl-info">
+            <div class="tl-name">${escapeHtml(s[1])}</div>
+            <div class="tl-meta">${idx + 1}. durak · ${kmPos} km</div>
           </div>
         </button>
       `;
+    });
+    html += `</div>`;
+    panelBody.innerHTML = html;
+    listEl = panelBody.querySelector(".timeline-list");
+  } else {
+    const sumSpan = headerEl.querySelector(".tl-hdr-summary");
+    const origSpan = headerEl.querySelector(".tl-hdr-origin");
+    const nextSummary = `${stops.length} Durak · ${totalKm.toFixed(1)} km`;
+    if (sumSpan && sumSpan.textContent !== nextSummary) sumSpan.textContent = nextSummary;
+    if (origSpan && origSpan.textContent !== dirData.from) origSpan.textContent = dirData.from;
+  }
+
+  if (!listEl) return;
+
+  // Mevcut .tl-bus-gap düğümlerini busId bazında indeksle, yeniden kullan veya sil
+  const existingBusNodes = new Map();
+  for (const el of [...listEl.querySelectorAll(".tl-bus-gap")]) {
+    const bid = el.dataset.busId;
+    if (bid && !existingBusNodes.has(bid)) existingBusNodes.set(bid, el);
+    else el.remove();
+  }
+
+  const usedBusIds = new Set();
+  const stopEls = listEl.querySelectorAll(".tl-stop");
+  stopEls.forEach((stopEl, idx) => {
+    const isSel = idx === selectedStopIdx;
+    stopEl.classList.toggle("is-selected", isSel);
+    stopEl.setAttribute("aria-pressed", isSel ? "true" : "false");
+
+    const busesHere = busesBeforeStop.get(idx) || [];
+    for (const b of busesHere) {
+      const bid = String(b.id);
+      usedBusIds.add(bid);
+      let busNode = existingBusNodes.get(bid);
+      if (busNode) {
+        patchTimelineBusNode(busNode, b);
+      } else {
+        busNode = createTimelineBusNode(b);
+      }
+      if (busNode.nextElementSibling !== stopEl) {
+        listEl.insertBefore(busNode, stopEl);
+      }
     }
-
-    const cls = [
-      "tl-stop",
-      idx === 0 ? "is-origin" : "",
-      idx === stops.length - 1 ? "is-dest" : "",
-      idx === selectedStopIdx ? "is-selected" : ""
-    ].filter(Boolean).join(" ");
-
-    const kmPos = ((stopDistList[idx] || 0) / 1000).toFixed(1);
-    html += `
-      <button type="button" class="${cls}" data-stop-idx="${idx}" aria-pressed="${idx === selectedStopIdx ? "true" : "false"}">
-        <div class="tl-axis" aria-hidden="true"><div class="tl-node"></div></div>
-        <div class="tl-info">
-          <div class="tl-name">${escapeHtml(s[1])}</div>
-          <div class="tl-meta">${idx + 1}. durak · ${kmPos} km</div>
-        </div>
-      </button>
-    `;
   });
 
-  html += `</div>`;
-  panelBody.innerHTML = html;
+  for (const [bid, el] of existingBusNodes.entries()) {
+    if (!usedBusIds.has(bid)) el.remove();
+  }
 }
 
 panelBody.addEventListener("click", (e) => {
@@ -1725,7 +1895,7 @@ function selectStop(idx, scrollToTop = false) {
   updateEtaPanel(true, coordinator.getActiveViewSignal(), activeViewSeq);
 }
 
-// 6. Akıcı Otobüs İkonu Güncelleme
+// 6. Akıcı Otobüs İkonu Güncelleme (setIcon DOM yıkımı olmadan yerinde açı ve sınıf güncellemesi)
 function makeBusIcon(routeNo, bearingDeg, isStale) {
   return L.divIcon({
     className: "",
@@ -1740,6 +1910,48 @@ function makeBusIcon(routeNo, bearingDeg, isStale) {
     iconSize: [48, 48],
     iconAnchor: [24, 24]
   });
+}
+
+function unwrapBearing(prevDeg, targetDeg) {
+  const next = Number.isFinite(Number(targetDeg)) ? Number(targetDeg) : 0;
+  if (!Number.isFinite(prevDeg)) return next;
+  const delta = ((((next - prevDeg) % 360) + 540) % 360) - 180;
+  return prevDeg + delta;
+}
+
+function createBusMarkerEntry(lat, lon, routeNo, bearingDeg, isStale, popupHtml) {
+  const initDeg = Math.round(Number(bearingDeg) || 0);
+  const icon = makeBusIcon(routeNo, initDeg, isStale);
+  const marker = L.marker([lat, lon], { icon, zIndexOffset: 500 })
+    .bindPopup(popupHtml, popupOptions())
+    .addTo(busLayer);
+  return {
+    marker,
+    lat,
+    lon,
+    bearingDeg: initDeg,
+    routeNo: String(routeNo),
+    isStale: Boolean(isStale),
+    animId: null
+  };
+}
+
+function updateBusMarkerInPlace(entry, routeNo, bearingDeg, isStale) {
+  const nextDeg = unwrapBearing(entry.bearingDeg, bearingDeg);
+  entry.bearingDeg = nextDeg;
+  entry.isStale = Boolean(isStale);
+  const nextRouteNo = String(routeNo);
+  const el = entry.marker.getElement();
+  if (!el) return;
+  const wrap = el.querySelector(".bus-wrap");
+  if (wrap) wrap.classList.toggle("stale", entry.isStale);
+  const ring = el.querySelector(".bus-arrow-ring");
+  if (ring) ring.style.transform = `rotate(${Math.round(nextDeg)}deg)`;
+  if (entry.routeNo !== nextRouteNo) {
+    entry.routeNo = nextRouteNo;
+    const badge = el.querySelector(".bus-marker");
+    if (badge) badge.textContent = nextRouteNo;
+  }
 }
 
 function animateMarker(entry, toLat, toLon, durationMs = 1100) {
@@ -1936,18 +2148,13 @@ async function fetchLiveBuses(signal, seq) {
         `Hız: <b>${escapeHtml(speedText)}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
         (bus.isStale ? `<br>${Math.round(bus.staleSec / 60)} dk'dır sabit` : "");
 
-      const icon = makeBusIcon(routeSnap.no, bus.bearing, bus.isStale);
-
       if (busMarkers.has(bus.id)) {
         const entry = busMarkers.get(bus.id);
-        entry.marker.setIcon(icon);
+        updateBusMarkerInPlace(entry, routeSnap.no, bus.bearing, bus.isStale);
         entry.marker.setPopupContent(popupHtml);
         animateMarker(entry, bus.lat, bus.lon, 1100);
       } else {
-        const marker = L.marker([bus.lat, bus.lon], { icon, zIndexOffset: 500 })
-          .bindPopup(popupHtml, popupOptions())
-          .addTo(busLayer);
-        busMarkers.set(bus.id, { marker, lat: bus.lat, lon: bus.lon, animId: null });
+        busMarkers.set(bus.id, createBusMarkerEntry(bus.lat, bus.lon, routeSnap.no, bus.bearing, bus.isStale, popupHtml));
       }
     }
 

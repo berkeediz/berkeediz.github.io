@@ -203,4 +203,8 @@ for svg_file in ROOT.rglob("*.svg"):
     if not (svg_txt.startswith("<svg") or svg_txt.startswith("<?xml")):
         fail(f"SVG file does not start with <svg or <?xml: {svg_file.relative_to(ROOT)}")
 
-print(f"Validated {len(html_files)} HTML pages, {len(routes_index)} ESHOT route JSONs, SVG integrity, required project assets, local references and public-data exclusion.")
+sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8", errors="replace")
+if "https://berkeediz.github.io/eshot/" not in sitemap_txt:
+    fail("sitemap.xml is missing https://berkeediz.github.io/eshot/ entry.")
+
+print(f"Validated {len(html_files)} HTML pages, {len(routes_index)} ESHOT route JSONs, SVG integrity, sitemap /eshot/ entry, required project assets, local references and public-data exclusion.")

@@ -1,4 +1,4 @@
-const SHELL_CACHE = "eshot-shell-v2";
+const SHELL_CACHE = "eshot-shell-v3";
 const DATA_CACHE = "eshot-data-v2";
 const SHELL_ASSETS = [
   "./",

@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  post-render:
+    - scripts/ensure_eshot_sitemap.py
   resources:
     - "eshot/**"
     - "eshot-takip.html"
@@ -64,7 +66,7 @@ website:
         href: cv.qmd
     right:
       - text: "Canlı ESHOT"
-        href: eshot/index.html
+        href: eshot/
       - icon: github
         href: https://github.com/berkeediz
         target: _blank

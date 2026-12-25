@@ -1,8 +1,11 @@
 project:
   type: website
   output-dir: _site
+  post-render:
+    - scripts/ensure_eshot_sitemap.py
   resources:
     - "eshot/**"
+    - "eshot-takip.html"
     - "sap2000/sap2000-guide.js"
     - "sap2000/search-index.json"
     - "assets/images/sap2000/**"
@@ -63,7 +66,7 @@ website:
         href: cv.qmd
     right:
       - text: "Canlı ESHOT"
-        href: eshot/index.html
+        href: eshot/
       - icon: github
         href: https://github.com/berkeediz
         target: _blank

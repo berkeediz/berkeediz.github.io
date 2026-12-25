@@ -58,12 +58,23 @@ REQUIRED = [
     "statik-analiz/assets/Berke_Ediz_Betonarme_Proje_Raporu.pdf",
     "statik-analiz/assets/Yuk_Kombinasyonlari.xlsx",
     "eshot/index.html",
+    "eshot-takip.html",
+    "eshot/redirect.js",
     "eshot/manifest.json",
     "eshot/sw.js",
     "eshot/icon.svg",
+    "eshot/icon-192.png",
+    "eshot/icon-512.png",
+    "eshot/icon-maskable-512.png",
+    "eshot/vendor/leaflet.css",
+    "eshot/vendor/leaflet.js",
+    "eshot/p0-core.js",
+    "eshot/eta-engine.js",
+    "eshot/app.js",
     "eshot/data/routes_index.json",
     "eshot/data/stop_routes.json",
     "eshot/data/stops.json",
+    "eshot/data/stop_coords.json",
     "robots.txt",
     "sitemap.xml",
 ]
@@ -153,4 +164,47 @@ index = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
 if "Mühendislik Portfolyosu" not in index or "Berke Ediz" not in index:
     fail("Homepage identity/content check failed.")
 
-print(f"Validated {len(html_files)} HTML pages, required project assets, local references and public-data exclusion.")
+import json
+
+routes_index_path = ROOT / "eshot/data/routes_index.json"
+try:
+    routes_index = json.loads(routes_index_path.read_text(encoding="utf-8"))
+except Exception as exc:
+    fail(f"Failed to parse eshot/data/routes_index.json: {exc}")
+
+if not isinstance(routes_index, list) or len(routes_index) < 400:
+    fail(f"Unexpected route count in eshot/data/routes_index.json: {len(routes_index) if isinstance(routes_index, list) else type(routes_index)}")
+
+missing_routes: list[str] = []
+invalid_routes: list[str] = []
+for entry in routes_index:
+    rno = str(entry.get("no", "")).strip()
+    rfile = ROOT / "eshot/data/routes" / f"{rno}.json"
+    if not rfile.is_file():
+        missing_routes.append(rno)
+        continue
+    try:
+        robj = json.loads(rfile.read_text(encoding="utf-8"))
+        if not isinstance(robj.get("dirs"), dict) or not robj["dirs"]:
+            invalid_routes.append(rno)
+    except Exception:
+        invalid_routes.append(rno)
+
+if missing_routes:
+    fail(f"Missing {len(missing_routes)} ESHOT route JSON files in _site/eshot/data/routes/: {', '.join(missing_routes[:20])}")
+if invalid_routes:
+    fail(f"Invalid ESHOT route JSON structure for: {', '.join(invalid_routes[:20])}")
+
+for svg_file in ROOT.rglob("*.svg"):
+    raw_svg = svg_file.read_bytes()
+    if raw_svg.startswith(b"\x89PNG"):
+        fail(f"SVG file has a binary PNG header instead of vector XML: {svg_file.relative_to(ROOT)}")
+    svg_txt = raw_svg.decode("utf-8", errors="replace").lstrip()
+    if not (svg_txt.startswith("<svg") or svg_txt.startswith("<?xml")):
+        fail(f"SVG file does not start with <svg or <?xml: {svg_file.relative_to(ROOT)}")
+
+sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8", errors="replace")
+if "https://berkeediz.github.io/eshot/" not in sitemap_txt:
+    fail("sitemap.xml is missing https://berkeediz.github.io/eshot/ entry.")
+
+print(f"Validated {len(html_files)} HTML pages, {len(routes_index)} ESHOT route JSONs, SVG integrity, sitemap /eshot/ entry, required project assets, local references and public-data exclusion.")

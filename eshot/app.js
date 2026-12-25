@@ -70,16 +70,14 @@ const labelPane = map.createPane("labels");
 labelPane.style.zIndex = 300;
 labelPane.style.pointerEvents = "none";
 
-const cartoLightBase = L.layerGroup([
-  L.tileLayer(cartoUrl("voyager_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr }),
-  L.tileLayer(cartoUrl("voyager_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" })
-]);
+const cartoLightTiles = L.tileLayer(cartoUrl("voyager_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr });
+const cartoLightLabels = L.tileLayer(cartoUrl("voyager_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" });
+const cartoLightBase = L.layerGroup([cartoLightTiles, cartoLightLabels]);
 
 // CARTO dark_all katmanının etiket ayrıştırılmış karşılığı (trafik şeritleri etiketlerin altında net kalır)
-const cartoDarkBase = L.layerGroup([
-  L.tileLayer(cartoUrl("dark_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr }),
-  L.tileLayer(cartoUrl("dark_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" })
-]);
+const cartoDarkTiles = L.tileLayer(cartoUrl("dark_nolabels"), { maxZoom: 19, subdomains: "abcd", attribution: cartoAttr });
+const cartoDarkLabels = L.tileLayer(cartoUrl("dark_only_labels"), { maxZoom: 19, subdomains: "abcd", pane: "labels" });
+const cartoDarkBase = L.layerGroup([cartoDarkTiles, cartoDarkLabels]);
 
 const osmBase = L.tileLayer(
   "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -90,23 +88,46 @@ function activeCartoLayer() {
   return isDarkTheme ? cartoDarkBase : cartoLightBase;
 }
 
-activeCartoLayer().addTo(map);
-
-let usingCarto = true;
+// CARTO API anahtarı yalnızca berkeediz.github.io Referer başlığına izin verir;
+// yerel geliştirme ortamında veya Referer kırpan tarayıcılarda otomatik OSM altlığına düşülür.
+const isLocalPreview = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+let usingCarto = !isLocalPreview;
 const baseBtn = document.getElementById("baseToggle");
 const baseLbl = document.getElementById("baseLbl");
-baseBtn.addEventListener("click", () => {
-  usingCarto = !usingCarto;
+
+function syncBasemapLayers() {
   map.removeLayer(cartoLightBase);
   map.removeLayer(cartoDarkBase);
   map.removeLayer(osmBase);
   if (usingCarto) {
     activeCartoLayer().addTo(map);
-    baseLbl.textContent = "CARTO Harita";
+    if (baseLbl) baseLbl.textContent = "CARTO Harita";
   } else {
     osmBase.addTo(map);
-    baseLbl.textContent = "OSM Harita";
+    if (baseLbl) baseLbl.textContent = "OSM Harita";
   }
+}
+
+let cartoTileErrors = 0;
+function onCartoTileError() {
+  if (!usingCarto) return;
+  cartoTileErrors += 1;
+  if (cartoTileErrors >= 3) {
+    usingCarto = false;
+    syncBasemapLayers();
+  }
+}
+cartoLightTiles.on("tileerror", onCartoTileError);
+cartoDarkTiles.on("tileerror", onCartoTileError);
+cartoLightTiles.on("tileload", () => { cartoTileErrors = 0; });
+cartoDarkTiles.on("tileload", () => { cartoTileErrors = 0; });
+
+syncBasemapLayers();
+
+baseBtn.addEventListener("click", () => {
+  usingCarto = !usingCarto;
+  cartoTileErrors = 0;
+  syncBasemapLayers();
 });
 
 // ====== CANLI TRAFİK KATMANI (crossOrigin: "anonymous" ile Referer kırpılmalarına dayanıklı) ======

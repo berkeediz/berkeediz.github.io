@@ -1,10 +1,18 @@
-const SHELL_CACHE = "eshot-shell-v1";
-const DATA_CACHE = "eshot-data-v1";
+const SHELL_CACHE = "eshot-shell-v2";
+const DATA_CACHE = "eshot-data-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+  "./vendor/leaflet.css",
+  "./vendor/leaflet.js",
+  "./p0-core.js",
+  "./eta-engine.js",
+  "./app.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,7 +41,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Canlı GPS, TomTom trafik API ve harita karoları (harici kaynaklar) önbelleğe alınmaz.
+  // Canlı GPS, TomTom trafik API ve harici harita karoları Service Worker'da tutulmaz.
   if (url.origin !== self.location.origin) return;
 
   // Statik hat ve durak JSON dosyaları: stale-while-revalidate
@@ -53,7 +61,27 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Uygulama kabuğu (HTML/manifest/ikon): network-first, çevrimdışında önbellekten
+  // Gezinme (HTML sayfa açılışı, ?hat=... sorguları dahil): network-first, çevrimdışında index.html
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put("./index.html", copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const exact = await caches.match(request, { ignoreSearch: true });
+          return exact || (await caches.match("./index.html")) || Response.error();
+        })
+    );
+    return;
+  }
+
+  // Uygulama kabuğu varlıkları (Leaflet JS/CSS, uygulama modülleri, ikonlar):
+  // Önbellek destekli ağ veya anında önbellek düşüşü; HTML asla JS/görsel yerine dönmez.
   event.respondWith(
     fetch(request)
       .then((res) => {
@@ -63,6 +91,9 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html")))
+      .catch(async () => {
+        const hit = await caches.match(request, { ignoreSearch: true });
+        return hit || Response.error();
+      })
   );
 });

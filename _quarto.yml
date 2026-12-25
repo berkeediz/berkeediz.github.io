@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - "eshot/**"
+    - "eshot-takip.html"
     - "sap2000/sap2000-guide.js"
     - "sap2000/search-index.json"
     - "assets/images/sap2000/**"

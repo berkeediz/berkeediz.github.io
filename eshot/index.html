@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://eshot-proxy.berkeediz-ksk.workers.dev; connect-src 'self' https://eshot-proxy.berkeediz-ksk.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini</title>
+  <meta name="description" content="İzmir'deki 439 ESHOT otobüs hattı ve 11.894 durak için canlı GPS konumu, TomTom trafik destekli tahmini varış süresi (ETA) ve duraklama modeli." />
+  <meta name="author" content="Berke Ediz" />
+  <meta name="google-site-verification" content="O_dWMtIjt1sFLoWXTJX_8NQAbugl-w5geSu10DjbXMw" />
+  <link rel="canonical" href="https://berkeediz.github.io/eshot/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Berke Ediz | Mühendislik Portfolyosu" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini" />
+  <meta property="og:description" content="İzmir'deki 439 ESHOT otobüs hattı ve 11.894 durak için canlı otobüs konumu, TomTom trafik destekli varış süresi (ETA) ve duraklama modeli." />
+  <meta property="og:url" content="https://berkeediz.github.io/eshot/" />
+  <meta property="og:image" content="https://berkeediz.github.io/eshot/icon-512.png" />
+  <meta property="og:image:alt" content="İzmir Canlı ESHOT Takip uygulama simgesi" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini" />
+  <meta name="twitter:description" content="439 ESHOT hattı ve 11.894 durak için canlı trafik destekli otobüs varış tahmini." />
+  <meta name="twitter:image" content="https://berkeediz.github.io/eshot/icon-512.png" />
+  <meta id="themeColorMeta" name="theme-color" content="#0e5a6d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ESHOT Canlı" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "İzmir Canlı ESHOT Takip",
+    "url": "https://berkeediz.github.io/eshot/",
+    "description": "İzmir'deki 439 ESHOT otobüs hattı ve 11.894 durak için canlı GPS konumu, TomTom trafik destekli tahmini varış süresi (ETA) ve duraklama süresi modeli.",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "tr-TR",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Berke Ediz",
+      "url": "https://berkeediz.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1 class="sr-only">İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini</h1>
+
+  <div class="map-toolbar">
+    <div id="statusPill" class="live-pill" role="status" aria-live="polite" aria-atomic="true">
+      <span id="pulseDot" class="pulse-dot idle" aria-hidden="true"></span>
+      <span id="statusText">Hat veya durak seçin</span>
+    </div>
+    <div class="tool-group" role="toolbar" aria-label="Harita, tema ve site araçları">
+      <button id="trafficToggle" type="button" class="tool-btn is-warn" title="Trafik katmanı: Yoğunluk / Tümü / Kapalı" aria-label="Trafik görünümünü değiştir">
+        <span class="tool-dot" aria-hidden="true"></span>
+        <span id="trafficLbl" class="lbl">Yoğunluk</span>
+      </button>
+      <button id="baseToggle" type="button" class="tool-btn" title="Harita altlığını değiştir" aria-label="Harita altlığını değiştir">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span id="baseLbl" class="lbl">CARTO Harita</span>
+      </button>
+      <button id="themeToggle" type="button" class="tool-btn" title="Açık / Karanlık görünümü değiştir" aria-label="Açık veya karanlık görünümü değiştir">
+        <svg id="themeIco" class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="themeLbl" class="lbl">Gece Modu</span>
+      </button>
+      <a class="tool-btn back-link" href="../" title="Berke Ediz portfolyo ana sayfasına dön" aria-label="Berke Ediz portfolyo ana sayfasına dön">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span class="lbl">Siteye Dön</span>
+        <span class="lbl-short">Site</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="map-fab-stack" role="group" aria-label="Harita odaklama araçları">
+    <button id="locateBtn" type="button" class="map-fab" title="Konumuma git ve en yakın durağı bul" aria-label="Konumuma git ve en yakın durağı bul">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+    </button>
+    <button id="fitRouteBtn" type="button" class="map-fab is-hidden" title="Güzergâha veya seçili durağa odaklan" aria-label="Güzergâha odaklan">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </div>
+
+  <div id="map" role="application" aria-label="İzmir canlı otobüs ve trafik haritası"></div>
+  <button id="idleResume" type="button">Yenileme duraklatıldı · Devam et</button>
+
+  <aside id="sidebar" class="transit-sidebar" aria-label="Hat, durak ve varış bilgileri paneli">
+    <button id="sheetHandle" type="button" class="sheet-handle" title="Alt panel boyutunu değiştir" aria-label="Alt panel boyutunu değiştir"></button>
+
+    <div class="sidebar-head">
+      <div class="search-row">
+        <div id="routePlaque" class="route-plaque" aria-live="polite">—</div>
+        <div class="search-box">
+          <label for="routeSearch" class="sr-only">Hat numarası, güzergâh veya durak kodu ara</label>
+          <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            id="routeSearch"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions"
+            placeholder="Hat, güzergâh veya durak kodu..."
+            autocomplete="off"
+          />
+          <button id="clearSearch" type="button" class="clear-btn" title="Aramayı temizle" aria-label="Aramayı temizle">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <div id="suggestions" role="listbox" aria-label="Arama önerileri"></div>
+        </div>
+        <button id="favBtn" type="button" class="action-icon-btn" title="Favorilere ekle" aria-label="Seçili hat veya durağı favorilere ekle" disabled>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+      </div>
+      <div id="netBanner" class="net-banner" role="alert" aria-live="polite"></div>
+      <nav id="favStrip" class="fav-strip" aria-label="Favori ve son bakılanlar"></nav>
+    </div>
+
+    <div id="dirSection" class="dir-section">
+      <div id="dirSegment"></div>
+    </div>
+
+    <div id="panelScroll" class="panel-scroll">
+      <div id="etaDrawer" class="eta-drawer">
+        <div class="eta-drawer-head">
+          <div>
+            <h2 id="etaTitle" class="eta-stop-title">Durak</h2>
+            <div id="etaSub" class="eta-stop-sub"></div>
+          </div>
+          <div class="eta-drawer-actions">
+            <button id="etaFavStopBtn" type="button" class="action-icon-btn" title="Bu durağı favorilere ekle" aria-label="Bu durağı favorilere ekle">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button id="etaClose" type="button" class="eta-close" title="Durak panelini kapat" aria-label="Durak panelini kapat">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="etaBody" aria-live="polite"></div>
+      </div>
+
+      <div id="panelBody" class="panel-body">
+        <div class="welcome-state">
+          <h2 class="welcome-title">İzmir ESHOT Canlı</h2>
+          <p class="welcome-desc">Hat numarası, semt veya 5 haneli durak kodu yazıp canlı araçları izleyin.</p>
+          <div id="recentBox" class="recent-box"></div>
+          <div class="quick-label">Hızlı Başlangıç Hatları</div>
+          <div class="quick-grid">
+            <button type="button" class="quick-card" data-quick="330"><div class="quick-no">330</div><div class="quick-name">Bostanlı İskele - Evka 3</div></button>
+            <button type="button" class="quick-card" data-quick="800"><div class="quick-no">800</div><div class="quick-name">Menemen - Bornova Metro</div></button>
+            <button type="button" class="quick-card" data-quick="680"><div class="quick-no">680</div><div class="quick-name">Bozyaka - Lozan Meydanı</div></button>
+            <button type="button" class="quick-card" data-quick="838"><div class="quick-no">838</div><div class="quick-name">Şirinyer Aktarma - Konak</div></button>
+          </div>
+          <p class="welcome-legal">Bağımsız bir ulaştırma mühendisliği çalışmasıdır; ESHOT'un resmî uygulaması değildir. Hat ve durak verileri İzmir BB Açık Veri Portalı'ndan (CC BY 4.0), canlı trafik verileri TomTom API'den alınır.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="vendor/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

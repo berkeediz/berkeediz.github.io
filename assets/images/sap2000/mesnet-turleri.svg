@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" role="img" aria-labelledby="title desc">
+  <title id="title">SAP2000 Mesnet Türleri ve Serbestlik Dereceleri</title>
+  <desc id="desc">Ankastre, sabit mafsallı ve hareketli mesnetlerde kilitlenen öteleme (U1, U2, U3) ve dönme (R1, R2, R3) serbestlik dereceleri.</desc>
+
+  <rect width="880" height="310" fill="#ffffff"/>
+
+  <!-- Card 1: Fixed (Ankastre) -->
+  <rect x="18" y="18" width="268" height="274" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="36" y="45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202b30">1. ANKASTRE (FIXED)</text>
+  <text x="36" y="63" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Temele rijit bağlı betonarme kolon</text>
+
+  <!-- Column + Fixed base symbol -->
+  <g transform="translate(152, 134)">
+    <rect x="-12" y="-52" width="24" height="52" fill="#d7e3e7" stroke="#365f69" stroke-width="1.6"/>
+    <line x1="-46" y1="0" x2="46" y2="0" stroke="#202b30" stroke-width="3"/>
+    <g stroke="#5b6a70" stroke-width="1.3">
+      <line x1="-40" y1="0" x2="-50" y2="12"/>
+      <line x1="-26" y1="0" x2="-36" y2="12"/>
+      <line x1="-12" y1="0" x2="-22" y2="12"/>
+      <line x1="2" y1="0" x2="-8" y2="12"/>
+      <line x1="16" y1="0" x2="6" y2="12"/>
+      <line x1="30" y1="0" x2="20" y2="12"/>
+      <line x1="44" y1="0" x2="34" y2="12"/>
+    </g>
+    <circle cx="0" cy="0" r="3.5" fill="#d92d20"/>
+  </g>
+
+  <!-- DOF Badges -->
+  <g transform="translate(36, 174)" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">
+    <text x="0" y="0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Öteleme (Translation):</text>
+    <rect x="0" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="15" y="25" fill="#ffffff">U1 ✓</text>
+    <rect x="56" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="71" y="25" fill="#ffffff">U2 ✓</text>
+    <rect x="112" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="127" y="25" fill="#ffffff">U3 ✓</text>
+
+    <text x="0" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Dönme (Rotation):</text>
+    <rect x="0" y="64" width="48" height="22" rx="2" fill="#365f69"/><text x="15" y="79" fill="#ffffff">R1 ✓</text>
+    <rect x="56" y="64" width="48" height="22" rx="2" fill="#365f69"/><text x="71" y="79" fill="#ffffff">R2 ✓</text>
+    <rect x="112" y="64" width="48" height="22" rx="2" fill="#365f69"/><text x="127" y="79" fill="#ffffff">R3 ✓</text>
+  </g>
+  <text x="36" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#365f69" font-weight="600">Tepkiler: Fx, Fy, Fz, Mx, My, Mz</text>
+
+  <!-- Card 2: Pinned (Sabit Mafsal) -->
+  <rect x="306" y="18" width="268" height="274" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="324" y="45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202b30">2. SABİT MAFSAL (PINNED)</text>
+  <text x="324" y="63" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Çelik kolon tabanı / mafsallı mesnet</text>
+
+  <g transform="translate(440, 126)">
+    <rect x="-10" y="-44" width="20" height="40" fill="#d7e3e7" stroke="#365f69" stroke-width="1.6"/>
+    <polygon points="0,0 -22,26 22,26" fill="#e8eff1" stroke="#202b30" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#d92d20" stroke-width="2"/>
+    <line x1="-38" y1="26" x2="38" y2="26" stroke="#202b30" stroke-width="2.2"/>
+    <g stroke="#5b6a70" stroke-width="1.2">
+      <line x1="-30" y1="26" x2="-38" y2="35"/>
+      <line x1="-14" y1="26" x2="-22" y2="35"/>
+      <line x1="2" y1="26" x2="-6" y2="35"/>
+      <line x1="18" y1="26" x2="10" y2="35"/>
+      <line x1="34" y1="26" x2="26" y2="35"/>
+    </g>
+  </g>
+
+  <g transform="translate(324, 174)" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">
+    <text x="0" y="0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Öteleme (Translation):</text>
+    <rect x="0" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="15" y="25" fill="#ffffff">U1 ✓</text>
+    <rect x="56" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="71" y="25" fill="#ffffff">U2 ✓</text>
+    <rect x="112" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="127" y="25" fill="#ffffff">U3 ✓</text>
+
+    <text x="0" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Dönme (Rotation):</text>
+    <rect x="0" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="14" y="79" fill="#657279">R1 —</text>
+    <rect x="56" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="70" y="79" fill="#657279">R2 —</text>
+    <rect x="112" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="126" y="79" fill="#657279">R3 —</text>
+  </g>
+  <text x="324" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#365f69" font-weight="600">Tepkiler: Fx, Fy, Fz (Moment = 0)</text>
+
+  <!-- Card 3: Roller (Hareketli) -->
+  <rect x="594" y="18" width="268" height="274" fill="#f8f9f7" stroke="#d5dde0" stroke-width="1"/>
+  <text x="612" y="45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202b30">3. HAREKETLİ (ROLLER)</text>
+  <text x="612" y="63" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6a70">Köprü / tek doğrultuda kayıcı mesnet</text>
+
+  <g transform="translate(728, 122)">
+    <rect x="-44" y="-22" width="88" height="18" fill="#d7e3e7" stroke="#365f69" stroke-width="1.6"/>
+    <polygon points="0,-4 -18,18 18,18" fill="#e8eff1" stroke="#202b30" stroke-width="2"/>
+    <circle cx="0" cy="-4" r="4" fill="#ffffff" stroke="#d92d20" stroke-width="2"/>
+    <circle cx="-11" cy="24" r="5" fill="#ffffff" stroke="#202b30" stroke-width="1.8"/>
+    <circle cx="11" cy="24" r="5" fill="#ffffff" stroke="#202b30" stroke-width="1.8"/>
+    <line x1="-38" y1="30" x2="38" y2="30" stroke="#202b30" stroke-width="2.2"/>
+    <g stroke="#5b6a70" stroke-width="1.2">
+      <line x1="-28" y1="30" x2="-36" y2="39"/>
+      <line x1="-8" y1="30" x2="-16" y2="39"/>
+      <line x1="12" y1="30" x2="4" y2="39"/>
+      <line x1="32" y1="30" x2="24" y2="39"/>
+    </g>
+  </g>
+
+  <g transform="translate(612, 174)" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5">
+    <text x="0" y="0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Öteleme (Translation):</text>
+    <rect x="0" y="10" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="14" y="25" fill="#657279">U1 —</text>
+    <rect x="56" y="10" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="70" y="25" fill="#657279">U2 —</text>
+    <rect x="112" y="10" width="48" height="22" rx="2" fill="#365f69"/><text x="127" y="25" fill="#ffffff">U3 ✓</text>
+
+    <text x="0" y="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#202b30">Dönme (Rotation):</text>
+    <rect x="0" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="14" y="79" fill="#657279">R1 —</text>
+    <rect x="56" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="70" y="79" fill="#657279">R2 —</text>
+    <rect x="112" y="64" width="48" height="22" rx="2" fill="#ffffff" stroke="#b9c6cb"/><text x="126" y="79" fill="#657279">R3 —</text>
+  </g>
+  <text x="612" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#365f69" font-weight="600">Tepkiler: Yalnızca düşey Fz</text>
+</svg>

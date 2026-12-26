@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Berke Ediz">
+<meta name="description" content="İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar.">
+
+<title>Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara – Berke Ediz | Mühendislik Portfolyosu</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d010b00bcb93f57f46484f798ea6ab47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f8c7c61d508828e33db395bad0a15be9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d010b00bcb93f57f46484f798ea6ab47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="google-site-verification" content="O_dWMtIjt1sFLoWXTJX_8NQAbugl-w5geSu10DjbXMw">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara – Berke Ediz | Mühendislik Portfolyosu">
+<meta property="og:description" content="İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar.">
+<meta property="og:image" content="https://berkeediz.github.io/malzeme-bilimi/images/nervurlu-donati-cubugu.jpg">
+<meta property="og:site_name" content="Berke Ediz | Mühendislik Portfolyosu">
+<meta property="og:image:height" content="616">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:alt" content="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu">
+<meta name="twitter:title" content="Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara – Berke Ediz | Mühendislik Portfolyosu">
+<meta name="twitter:description" content="İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar.">
+<meta name="twitter:image" content="https://berkeediz.github.io/malzeme-bilimi/images/nervurlu-donati-cubugu.jpg">
+<meta name="twitter:image:alt" content="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://berkeediz.github.io/malzeme-bilimi/kisaca-malzeme-bilimi.html">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Internet sitesi">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Berke Ediz</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Gezinmeyi değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Ana Sayfa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ulaştırma" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ulaştırma</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ulaştırma">    
+        <li>
+    <a class="dropdown-item" href="../ulastirma.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/braess-paradoksu.html">
+ <span class="dropdown-text">Braess Paradoksu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/yolov8-arac-tespiti.html">
+ <span class="dropdown-text">YOLOv8 ile Araç Tespiti</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/kaza-kaynakli-serit-kapanmasi.html">
+ <span class="dropdown-text">Kaza Kaynaklı Şerit Kapanması</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/ulasimdan-ilginc-notlar.html">
+ <span class="dropdown-text">Ulaştırmadan İlginç Notlar</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-statik-analiz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Statik Analiz</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-statik-analiz">    
+        <li>
+    <a class="dropdown-item" href="../statik-analiz.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sap2000/index.html">
+ <span class="dropdown-text">SAP2000 Rehberi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/betonarme-tasiyici-sistem-analizi.html">
+ <span class="dropdown-text">Altı Katlı Betonarme Yapı</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/autocad-rehberi.html">
+ <span class="dropdown-text">AutoCAD Rehberi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-malzeme-bilimi" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Malzeme Bilimi</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-malzeme-bilimi">    
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi/kisaca-malzeme-bilimi.html">
+ <span class="dropdown-text">Kısaca Malzeme Bilimi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi/beton-teknolojisi.html">
+ <span class="dropdown-text">Beton Teknolojisi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-planlama" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Planlama</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-planlama">    
+        <li>
+    <a class="dropdown-item" href="../planlama.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../planlama/insaat-proje-yonetimi-ve-maliyet-tahmini.html">
+ <span class="dropdown-text">İnşaat Proje Yönetimi ve Maliyet Tahmini</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">Özgeçmiş</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../eshot/"> 
+<span class="menu-text">Canlı ESHOT</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/berkeediz" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/berke-ediz-463a79191/" target="_blank"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:berkeediz.ksk@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="E-posta">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Karanlık modu değiştir" aria-label="Karanlık modu değiştir"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ara"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Bu sayfada</h2>
+   
+  <ul>
+  <li><a href="#malzeme-mühendisliğinin-temelleri-ve-sınıflandırma-çerçevesi" id="toc-malzeme-mühendisliğinin-temelleri-ve-sınıflandırma-çerçevesi" class="nav-link active" data-scroll-target="#malzeme-mühendisliğinin-temelleri-ve-sınıflandırma-çerçevesi">1. Malzeme Mühendisliğinin Temelleri ve Sınıflandırma Çerçevesi</a></li>
+  <li><a href="#malzemelerin-yükler-altındaki-mekanik-davranışı" id="toc-malzemelerin-yükler-altındaki-mekanik-davranışı" class="nav-link" data-scroll-target="#malzemelerin-yükler-altındaki-mekanik-davranışı">2. Malzemelerin Yükler Altındaki Mekanik Davranışı</a>
+  <ul class="collapse">
+  <li><a href="#gerilme-birim-şekil-değiştirme-ve-elastik-sabitler" id="toc-gerilme-birim-şekil-değiştirme-ve-elastik-sabitler" class="nav-link" data-scroll-target="#gerilme-birim-şekil-değiştirme-ve-elastik-sabitler">Gerilme, Birim Şekil Değiştirme ve Elastik Sabitler</a></li>
+  <li><a href="#plastisite-akma-ve-gerilme-şekil-değiştirme-diyagramı" id="toc-plastisite-akma-ve-gerilme-şekil-değiştirme-diyagramı" class="nav-link" data-scroll-target="#plastisite-akma-ve-gerilme-şekil-değiştirme-diyagramı">Plastisite, Akma ve Gerilme-Şekil Değiştirme Diyagramı</a></li>
+  <li><a href="#süneklik-gevreklik-tokluk-ve-rezilyans" id="toc-süneklik-gevreklik-tokluk-ve-rezilyans" class="nav-link" data-scroll-target="#süneklik-gevreklik-tokluk-ve-rezilyans">Süneklik, Gevreklik, Tokluk ve Rezilyans</a></li>
+  <li><a href="#zamanla-değişen-etkiler-sünme-yorulma-ve-sertlik" id="toc-zamanla-değişen-etkiler-sünme-yorulma-ve-sertlik" class="nav-link" data-scroll-target="#zamanla-değişen-etkiler-sünme-yorulma-ve-sertlik">Zamanla Değişen Etkiler: Sünme, Yorulma ve Sertlik</a></li>
+  </ul></li>
+  <li><a href="#metaller-demirli-alaşımlardan-demir-dışı-mühendislik-çözümlerine" id="toc-metaller-demirli-alaşımlardan-demir-dışı-mühendislik-çözümlerine" class="nav-link" data-scroll-target="#metaller-demirli-alaşımlardan-demir-dışı-mühendislik-çözümlerine">3. Metaller: Demirli Alaşımlardan Demir Dışı Mühendislik Çözümlerine</a>
+  <ul class="collapse">
+  <li><a href="#demirli-metaller-pik-demir-dökme-demir-ve-çelik" id="toc-demirli-metaller-pik-demir-dökme-demir-ve-çelik" class="nav-link" data-scroll-target="#demirli-metaller-pik-demir-dökme-demir-ve-çelik">3.1. Demirli Metaller: Pik Demir, Dökme Demir ve Çelik</a></li>
+  <li><a href="#demir-dışı-metaller-ve-alaşımlar" id="toc-demir-dışı-metaller-ve-alaşımlar" class="nav-link" data-scroll-target="#demir-dışı-metaller-ve-alaşımlar">3.2. Demir Dışı Metaller ve Alaşımlar</a></li>
+  </ul></li>
+  <li><a href="#organik-yapı-malzemeleri-polimerler-ve-ahşap" id="toc-organik-yapı-malzemeleri-polimerler-ve-ahşap" class="nav-link" data-scroll-target="#organik-yapı-malzemeleri-polimerler-ve-ahşap">4. Organik Yapı Malzemeleri: Polimerler ve Ahşap</a>
+  <ul class="collapse">
+  <li><a href="#plastikler-sentetik-polimerler" id="toc-plastikler-sentetik-polimerler" class="nav-link" data-scroll-target="#plastikler-sentetik-polimerler">4.1. Plastikler (Sentetik Polimerler)</a></li>
+  <li><a href="#ahşap-anizotropik-bir-doğal-kompozit" id="toc-ahşap-anizotropik-bir-doğal-kompozit" class="nav-link" data-scroll-target="#ahşap-anizotropik-bir-doğal-kompozit">4.2. Ahşap: Anizotropik Bir Doğal Kompozit</a></li>
+  </ul></li>
+  <li><a href="#doğal-taşlar-ve-kil-esaslı-kagir-birimler" id="toc-doğal-taşlar-ve-kil-esaslı-kagir-birimler" class="nav-link" data-scroll-target="#doğal-taşlar-ve-kil-esaslı-kagir-birimler">5. Doğal Taşlar ve Kil Esaslı Kagir Birimler</a>
+  <ul class="collapse">
+  <li><a href="#doğal-yapı-taşları" id="toc-doğal-yapı-taşları" class="nav-link" data-scroll-target="#doğal-yapı-taşları">5.1. Doğal Yapı Taşları</a></li>
+  <li><a href="#kil-tuğlalar-ve-kagir-birimler" id="toc-kil-tuğlalar-ve-kagir-birimler" class="nav-link" data-scroll-target="#kil-tuğlalar-ve-kagir-birimler">5.2. Kil Tuğlalar ve Kagir Birimler</a></li>
+  </ul></li>
+  <li><a href="#bağlayıcı-malzemeler-alçı-kireç-ve-puzolanlar" id="toc-bağlayıcı-malzemeler-alçı-kireç-ve-puzolanlar" class="nav-link" data-scroll-target="#bağlayıcı-malzemeler-alçı-kireç-ve-puzolanlar">6. Bağlayıcı Malzemeler: Alçı, Kireç ve Puzolanlar</a>
+  <ul class="collapse">
+  <li><a href="#alçı-gypsum" id="toc-alçı-gypsum" class="nav-link" data-scroll-target="#alçı-gypsum">6.1. Alçı (Gypsum)</a></li>
+  <li><a href="#kireç-lime" id="toc-kireç-lime" class="nav-link" data-scroll-target="#kireç-lime">6.2. Kireç (Lime)</a></li>
+  <li><a href="#puzolanlar-mineral-katkılar" id="toc-puzolanlar-mineral-katkılar" class="nav-link" data-scroll-target="#puzolanlar-mineral-katkılar">6.3. Puzolanlar (Mineral Katkılar)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Kısaca Malzeme Bilimi: Mekanik Davranıştan Bağlayıcılara</h1>
+<p class="subtitle lead">Yapı malzemelerinin sınıflandırılması, mekanik davranışı ve temel özellikleri</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Malzeme Bilimi</div>
+    <div class="quarto-category">Yapı Malzemeleri</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    İnşaat mühendisliği için malzeme sınıflandırması, gerilme-şekil değiştirme davranışı, metaller, polimerler ve ahşap, doğal taşlar, kil tuğlalar ile alçı, kireç ve puzolanlar.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Yazar</div>
+    <div class="quarto-title-meta-contents">
+             <p>Berke Ediz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Yayınlanma Tarihi</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">15 Aralık 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>İnşaat mühendisliği, İngiltere İnşaat Mühendisleri Enstitüsü’nün (ICE) klasik tanımıyla <em>“doğadaki büyük güç kaynaklarını insanlığın kullanımı ve rahatı için yönlendirme sanatıdır”</em>. Bu sanatın sahadaki karşılığı olan mühendislik yapılarının temel gereksinimleri üç ana eksende toplanır: <strong>güvenli (safe)</strong>, <strong>hizmet verebilir (serviceable)</strong> ve <strong>ekonomik (economical)</strong> olmak. Bir köprünün, barajın veya yüksek katlı bir yapının bu üç koşulu eşzamanlı olarak karşılayabilmesi, doğrudan doğruya malzeme bilimine hâkimiyetle mümkündür.</p>
+<p>Bu yazı, malzeme seçiminin temelini oluşturan mekanik davranıştan başlayıp metallere, polimerlere ve ahşaba, doğal taşlara ve kil esaslı kagir birimlere, ardından alçı, kireç ve puzolan gibi bağlayıcılara kadar yapı malzemelerinin temel esaslarını kısaca özetler. Çimento ve beton konuları kapsam dışında bırakılmıştır; onlar için <a href="../malzeme-bilimi/beton-teknolojisi.html">Beton Teknolojisi</a> yazısına bakabilirsiniz.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/nervurlu-donati-cubugu.jpg" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Yakından çekilmiş bir demet nervürlü inşaat donatı çubuğu"></p>
+<figcaption>Nervürlü donatı çubukları: betonarmede çekme gerilmelerini karşılayan çelik. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg">W.carter, CC BY-SA 4.0 · Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<section id="malzeme-mühendisliğinin-temelleri-ve-sınıflandırma-çerçevesi" class="level2">
+<h2 class="anchored" data-anchor-id="malzeme-mühendisliğinin-temelleri-ve-sınıflandırma-çerçevesi">1. Malzeme Mühendisliğinin Temelleri ve Sınıflandırma Çerçevesi</h2>
+<p>Bir inşaat mühendisinin en kritik görevlerinden biri, belirli bir yapı için en uygun malzemeyi seçmektir. Doğru seçim dört bilgi alanına dayanır: uygun malzemelerin seçimi, malzemelerin mekanik ve çevresel koşullar altındaki özelliklerinin bilinmesi, ilgili standart şartnamelere hâkimiyet ve malzeme kalitesini ölçecek en uygun deney yöntemlerinin uygulanması. Bu süreçte yalnızca malzemenin ilk yatırım maliyeti değil; bakım maliyetleri, üretim veya hazırlama yöntemleri ile standartlara uygun test ve muayene prosedürleri de belirleyicidir.</p>
+<p>Mühendislik kararlarında ilk maliyet ile uzun vadeli performans arasındaki dengeyi görmenin en somut örneklerinden biri beton yol kaplaması ile asfalt kaplamanın karşılaştırılmasıdır. Aşağıdaki tablo, bu iki temel kaplama türünün mühendislik ve ekonomi eksenindeki zıtlıklarını özetlemektedir.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Değerlendirme Kriteri</th>
+<th style="text-align: left;">Beton Kaplama</th>
+<th style="text-align: left;">Asfalt Kaplama</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>İlk Yatırım Maliyeti</strong></td>
+<td style="text-align: left;">Daha yüksek (dezavantajlı)</td>
+<td style="text-align: left;">Daha düşük (avantajlı)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Faydalı Hizmet Ömrü</strong></td>
+<td style="text-align: left;">Daha uzun (avantajlı)</td>
+<td style="text-align: left;">Daha kısa (dezavantajlı)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Onarım Sıklığı</strong></td>
+<td style="text-align: left;">Daha seyrek (avantajlı)</td>
+<td style="text-align: left;">Daha sık (dezavantajlı)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Onarım Maliyeti</strong></td>
+<td style="text-align: left;">Daha yüksek (dezavantajlı)</td>
+<td style="text-align: left;">Daha düşük (avantajlı)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sürüş Konforu</strong></td>
+<td style="text-align: left;">Daha düşük (dezavantajlı)</td>
+<td style="text-align: left;">Daha yüksek (avantajlı)</td>
+</tr>
+</tbody>
+</table>
+<p>Malzemelerin makroskobik davranışlarını anlayabilmek için onları iç yapılarına ve kimyasal bileşimlerine göre beş ana sınıfa ayırmak gerekir. Bu sınıflandırma, atomlar arası bağların doğasından doğrudan etkilenir:</p>
+<ul>
+<li><strong>Metaller:</strong> Metalik bağlarla bir arada tutulan atomlardan oluşur; demir içeren <strong>demirli metaller</strong> (dövme demir, dökme demir, çelik) ve demir içermeyen veya çok az içeren <strong>demir dışı metaller</strong> (alüminyum, bakır, çinko, kurşun) olarak ikiye ayrılır.</li>
+<li><strong>Polimerler:</strong> Karbon (C), hidrojen (H), oksijen (O) ve azot (N) atomlarının kovalent bağlarla oluşturduğu uzun zincirlerden meydana gelir; zincirler birbirine kovalent bağlarla veya Van der Waals kuvvetleriyle bağlanır. Kauçuk, asfalt, reçine ve ahşap <strong>doğal polimerlere</strong>; plastikler ise <strong>yapay polimerlere</strong> örnektir.</li>
+<li><strong>Seramikler:</strong> Esas olarak kovalent ve iyonik bağların karışımıyla oluşan alüminosilikatlardır. Tuğla, kiremit ve boru gibi yapısal kil ürünleri ile porselenler bu gruba girer.</li>
+<li><strong>Kompozit Malzemeler:</strong> Doğal (aglomeralar) veya yapay (Portland çimentosu betonu) olarak birden fazla fazın bir araya gelmesiyle oluşur.</li>
+<li><strong>Donatılı Kompozit Malzemeler:</strong> Betonarme ve elyaf takviyeli plastikler gibi, çekme veya eğilme performansını artırmak amacıyla takviye edilmiş sistemlerdir.</li>
+</ul>
+<p>Bu beş sınıftaki malzemelerin mühendislik performansı sekiz kategori altında değerlendirilir:</p>
+<ul>
+<li><strong>mekanik:</strong> basınç, çekme, kesme, eğilme ve yorulma dayanımı; elastisite modülleri <span class="math inline">\(E\)</span>, <span class="math inline">\(G\)</span>, <span class="math inline">\(K\)</span>; gerilme-şekil değiştirme ilişkisi; plastisite ve akma; süneklik ve gevreklik; sertlik ve aşınma direnci</li>
+<li><strong>fiziksel:</strong> boyut, şekil, yüzey dokusu, yoğunluk/özgül ağırlık, gözeneklilik, nem içeriği ve su emme, makro ve mikro yapı</li>
+<li><strong>kimyasal:</strong> oksit/bileşik bileşimi, asitlik/alkalilik, korozyon, sülfat ve asit direnci</li>
+<li><strong>fiziko-kimyasal:</strong> su emme veya su iticilik, büzülme ve şişme</li>
+<li><strong>termal:</strong> özgül ısı, genleşme, iletkenlik</li>
+<li><strong>elektriksel:</strong> iletkenlik, galvanik etki</li>
+<li><strong>akustik:</strong> ses iletimi ve yansıması</li>
+<li><strong>optik:</strong> renk, ışık geçirgenliği ve yansıması</li>
+</ul>
+<p>Tüm bu özelliklerin zaman içindeki korunumu ise <strong>dayanıklılık (durability)</strong> kavramıyla ifade edilir: bir malzemenin yapının faydalı ömrü boyunca hava koşullarına, kimyasal saldırılara, korozyona, aşınmaya ve diğer yıkıcı kuvvetlere karşı direnç gösterme yeteneğidir.</p>
+</section>
+<section id="malzemelerin-yükler-altındaki-mekanik-davranışı" class="level2">
+<h2 class="anchored" data-anchor-id="malzemelerin-yükler-altındaki-mekanik-davranışı">2. Malzemelerin Yükler Altındaki Mekanik Davranışı</h2>
+<p>Yapı elemanları servis yükleri, imalat süreçleri ve ısıl değişimler nedeniyle farklı kuvvetlere maruz kalır. Doğrultularına göre <strong>basınç kuvvetleri</strong> malzemeyi birbirine yaklaştırmaya çalışırken, <strong>çekme kuvvetleri</strong> malzemeyi ayırmaya eğilimlidir; <strong>kesme kuvvetleri</strong> ise bir makasın yaptığına benzer bir kesme etkisi uygular. Uygulama biçimine göre yükler, zamanla sabit kalan veya çok yavaş değişen <strong>statik kuvvetler</strong> ile darbe, titreşim (alternatif) veya iki sınır arasında tersinir değişen <strong>dinamik kuvvetler</strong> olarak ikiye ayrılır.</p>
+<p>Bir malzemenin yük altındaki tepkisi atomik bağ türüne, atomların yapısal dizilişine ve bünyesindeki kusurların türü ile sayısına bağlıdır. Özellikleri her yönde aynı olan malzemelere <strong>izotrop</strong>, yöne göre değişenlere ise <strong>anizotrop</strong> denir. Bir cisim üzerine etkiyen herhangi bir statik kuvvet; tek eksenli çekme/basınç, iki veya üç eksenli çekme/basınç ve kesme olmak üzere üç birbirine dik asal gerilme ile ifade edilebilir.</p>
+<section id="gerilme-birim-şekil-değiştirme-ve-elastik-sabitler" class="level3">
+<h3 class="anchored" data-anchor-id="gerilme-birim-şekil-değiştirme-ve-elastik-sabitler">Gerilme, Birim Şekil Değiştirme ve Elastik Sabitler</h3>
+<p><strong>Gerilme</strong> (<span class="math inline">\(\sigma\)</span>), malzeme içindeki herhangi bir noktadaki iç kuvvet yoğunluğudur ve kuvvetin kesit alanına bölünmesiyle bulunur:</p>
+<p><span class="math display">\[
+\sigma = \frac{P}{A}
+\]</span></p>
+<p>Birim olarak genellikle MPa veya kgf/cm<sup>2</sup> kullanılır. Gerilmenin yol açtığı boyut değişiminin ilk boya (<span class="math inline">\(L_0\)</span>) oranı ise boyutsuz bir büyüklük olan <strong>birim şekil değiştirme</strong> (<span class="math inline">\(\varepsilon\)</span>) olarak tanımlanır (cm/cm, mm/mm veya %):</p>
+<p><span class="math display">\[
+\varepsilon = \frac{\Delta L}{L_0}
+\]</span></p>
+<p>Uygulanan kuvvet kaldırıldığında oluşan şekil değiştirme tamamen kayboluyorsa malzeme <strong>elastik</strong>tir; belirli bir gerilme seviyesinin üzerinde kalıcı şekil değiştirme başlıyorsa bu sınırın ötesinde malzeme <strong>inelastik</strong> davranış sergiler. <strong>Hooke Yasası</strong>’na göre elastik bir cisimde gerilme, birim şekil değiştirme ile orantılıdır ve zamandan bağımsızdır. Malzemenin elastik davranışını tanımlayan dört temel sabit vardır:</p>
+<ol type="1">
+<li><strong>Elastisite Modülü veya Young Modülü (<span class="math inline">\(E\)</span>):</strong> Normal gerilmenin eksenel birim şekil değiştirmeye oranıdır (<span class="math inline">\(E = \sigma / \varepsilon\)</span>).</li>
+<li><strong>Sıkışabilirlik (Hacim) Modülü (<span class="math inline">\(K\)</span>):</strong> Hacimsel gerilme altında sıkışma direncini ifade eder.</li>
+<li><strong>Kayma (Rijitlik) Modülü (<span class="math inline">\(G\)</span>):</strong> Kesme gerilmesi altındaki rijitliği tanımlar.</li>
+<li><strong>Poisson Oranı (<span class="math inline">\(\mu\)</span>):</strong> Eksenel yükleme altındaki enine birim şekil değiştirmenin eksenel birim şekil değiştirmeye oranının negatifidir (<span class="math inline">\(\mu = -\varepsilon_{\text{enine}} / \varepsilon_{\text{eksenel}}\)</span>).</li>
+</ol>
+<p>İzotrop cisimlerde sistemi tamamen tanımlamak için bu sabitlerden yalnızca <strong>iki bağımsız elastik sabit</strong> yeterlidir. Ancak gerçek mühendislik malzemelerinin çok azı yapısal kusurlar nedeniyle kusursuz elastik davranır. Hooke Yasası genellikle çok küçük şekil değiştirmelerde geçerlidir; büyük deformasyonlarda doğrusal ilişki bozulur. Ayrıca yavaş yükleme ve boşaltma sırasında yükleme ve boşaltma eğrileri çakışmayarak bir <strong>histerezis ilmeği</strong> oluşturabilir. Bu ilmeğin alanı çevrim sırasında açığa çıkan ısıyı temsil eder; yüklemeden kaynaklanan bu ısınma ve soğuma <strong>termoelastik etki</strong>, gecikmeli geri dönüş ise <strong>gecikmeli elastisite (anelastik etki)</strong> olarak adlandırılır.</p>
+</section>
+<section id="plastisite-akma-ve-gerilme-şekil-değiştirme-diyagramı" class="level3">
+<h3 class="anchored" data-anchor-id="plastisite-akma-ve-gerilme-şekil-değiştirme-diyagramı">Plastisite, Akma ve Gerilme-Şekil Değiştirme Diyagramı</h3>
+<p>Belirli bir gerilme sınırını aştığında yük kaldırılsa bile geri dönmeyen kalıcı şekil değiştirmelere <strong>plastik şekil değiştirme</strong> denir. Sabit ve yeterli büyüklükte bir gerilme altında deformasyonların sürekli artması <strong>akma (flow)</strong> olarak adlandırılır ve bu süreci inceleyen bilim dalına <strong>reoloji</strong> adı verilir. Kristal yapılı malzemelerde (metaller) plastik deformasyon belirli kristalografik düzlemler boyunca <strong>kayma (slip)</strong> ile gerçekleşirken, amorf malzemelerde moleküllerin veya molekül gruplarının birbiri üzerinden kaymasıyla oluşur. Akma gerilmesine kadar elastik, bu gerilmenin ötesinde plastik davranış gösteren malzemelere <strong>elastoplastik malzeme</strong> denir.</p>
+<p>Mühendislik malzemelerinin mukavemet ve şekil değiştirme kapasiteleri en net biçimde çekme altındaki <span class="math inline">\(\sigma\)</span>-<span class="math inline">\(\varepsilon\)</span> diyagramından okunur. Yumuşak çeliğin tipik diyagramında altı kritik nokta ayırt edilir:</p>
+<ul>
+<li><strong>Orantı Sınırı (A):</strong> Hooke yasasının geçerli olduğu, gerilmenin birim şekil değiştirmeyle doğrusal orantılı kaldığı en yüksek gerilme.</li>
+<li><strong>Elastik Sınır (B):</strong> Kaldırıldığında kalıcı şekil değiştirme bırakmayan en yüksek gerilme seviyesi (A noktasına çok yakındır).</li>
+<li><strong>Üst ve Alt Akma Noktası (C ve D):</strong> Gerilmede artış olmaksızın büyük inelastik şekil değiştirmelerin başladığı minimum gerilme (<strong>akma dayanımı</strong>, <span class="math inline">\(\sigma_y\)</span>). Kayma düzlemlerinin kilitlenmeye başlamasıyla birlikte deformasyonu sürdürmek zorlaşır; D ile U arasındaki bölgede malzeme <strong>pekleşme (strain hardening)</strong> göstererek dayanımını artırır.</li>
+<li><strong>Çekme Dayanımı / Maksimum Gerilme (U):</strong> Malzemenin taşıyabileceği en yüksek gerilme (<span class="math inline">\(\sigma_u\)</span>).</li>
+<li><strong>Kopma Noktası (F):</strong> Numunenin kırıldığı nokta.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stress_v_strain_A36_2.svg" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Yapı çeliği A36 için gerilme-birim şekil değiştirme diyagramı; akma, pekleşme, çekme dayanımı ve kopma noktaları işaretli"></p>
+<figcaption>Yapı çeliği (A36) için tipik gerilme-şekil değiştirme diyagramı: elastik bölge, akma, pekleşme, maksimum gerilme ve kopma. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:Stress_v_strain_A36_2.svg">Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<p>Doğrusal bir elastik bölge veya belirgin bir akma noktasına sahip olmayan malzemelerde elastisite modülü <strong>%0.2 ofset yöntemiyle</strong> veya betonda olduğu gibi belirli bir gerilmedeki teğet, sekant modülü ve kiriş (chord) modülü yaklaşımlarıyla belirlenir. Çelik plastik bölgede yüklenip boşaltıldığında, boşaltma doğrusu başlangıç elastik eğrisine paralel ilerler; böylece toplam birim şekil değiştirme (<span class="math inline">\(\varepsilon_t\)</span>), elastik geri kazanılan (<span class="math inline">\(\varepsilon_e\)</span>) ve kalıcı plastik (<span class="math inline">\(\varepsilon_p\)</span>) bileşenlerin toplamına eşit olur:</p>
+<p><span class="math display">\[
+\varepsilon_t = \varepsilon_e + \varepsilon_p
+\]</span></p>
+</section>
+<section id="süneklik-gevreklik-tokluk-ve-rezilyans" class="level3">
+<h3 class="anchored" data-anchor-id="süneklik-gevreklik-tokluk-ve-rezilyans">Süneklik, Gevreklik, Tokluk ve Rezilyans</h3>
+<p><strong>Süneklik (ductility)</strong>, malzemenin yük taşırken büyük kalıcı şekil değiştirmeler yapabilme kapasitesidir (örneğin yumuşak çelik). <strong>Gevreklik (brittleness)</strong> ise elastik sınırı aşan bir gerilmeye maruz kalındığında uyarı vermeden kırılma veya parçalanma eğilimidir (örneğin sert yüksek karbonlu çelik, dökme demir, taş).</p>
+<p>Enerji yutma kapasitesi açısından iki temel kavram öne çıkar. <strong>Rezilyans (<span class="math inline">\(R\)</span>)</strong>, malzemenin yalnızca elastik bölgede enerji soğurma kapasitesidir ve <span class="math inline">\(\sigma\)</span>-<span class="math inline">\(\varepsilon\)</span> eğrisinin elastik kısmının altındaki alanla ölçülür:</p>
+<p><span class="math display">\[
+R = \frac{\sigma_y \cdot \varepsilon_y}{2} = \frac{\sigma_y^2}{2E}
+\]</span></p>
+<p><strong>Tokluk (toughness, <span class="math inline">\(T\)</span>)</strong> ise malzemenin kırılmaya kadar plastik deformasyon sırasında birim hacim başına soğurabileceği maksimum toplam enerjidir (N·mm/mm<sup>3</sup> veya kgf·cm/cm<sup>3</sup>) ve darbe gibi dinamik yüklerde hayati önem taşır. <span class="math inline">\(V\)</span> hacmindeki bir elemanın darbe enerjisini soğurma kapasitesi <span class="math inline">\(T \cdot V\)</span> ile ifade edilir. Sünek malzemelerde ve parabolik <span class="math inline">\(\sigma\)</span>-<span class="math inline">\(\varepsilon\)</span> eğrisi gösteren malzemelerde tokluk modülü sırasıyla şu ifadelerle yaklaşık olarak hesaplanır (<span class="math inline">\(\varepsilon_f\)</span>: kopmadaki birim şekil değiştirme):</p>
+<p><span class="math display">\[
+T_{\text{sünek}} = \frac{\sigma_y + \sigma_u}{2}\,\varepsilon_f \qquad , \qquad T_{\text{parabolik}} = \frac{2}{3}\,\sigma_u\,\varepsilon_f
+\]</span></p>
+</section>
+<section id="zamanla-değişen-etkiler-sünme-yorulma-ve-sertlik" class="level3">
+<h3 class="anchored" data-anchor-id="zamanla-değişen-etkiler-sünme-yorulma-ve-sertlik">Zamanla Değişen Etkiler: Sünme, Yorulma ve Sertlik</h3>
+<p>Statik mukavemetin altındaki yüklerde bile malzemeler zaman ve çevrim sayısıyla hasara uğrayabilir:</p>
+<ul>
+<li><strong>Sünme (Creep):</strong> Sabit bir gerilme ve sabit sıcaklık altında zamanla oluşan yavaş ve ilerleyici şekil değiştirmedir. Metaller görece yüksek sıcaklıklarda sünme gösterirken, beton ve amorf malzemeler çok daha düşük (oda) sıcaklıklarda sünmeye uğrar. ASTM E139 standardına göre metallerde sünme deneyleri 1000–3000 saat sürer. Tipik bir sünme eğrisi anı elastik şekil değiştirme (OA) ile başlar; ardından hızı azalan <strong>birincil (geçici) sünme (AB)</strong>, sabit hızlı <strong>ikincil (kararlı durum) sünme (BC)</strong> ve kırılmaya giden <strong>üçüncül (hızlanan) sünme (CD)</strong> aşamaları gelir. İkincil sünme bölgesinin eğimi <strong>minimum sünme hızı</strong> (<span class="math inline">\(V_0 = \Delta\varepsilon / \Delta t\)</span>) olarak tanımlanır.</li>
+<li><strong>Yorulma (Fatigue):</strong> Statik dayanımın çok altındaki tekrarlı gerilmelerin mikro çatlaklar başlatıp ilerleterek ani kırılmaya yol açmasıdır. Deney sonuçları <strong>S-N diyagramlarında</strong> (gerilme genliğine karşı logaritmik çevrim sayısı <span class="math inline">\(N\)</span>) çizilir. Demirli metallerde eğri yataylaşarak sonsuz sayıda çevrimde kırılma yaratmayan bir <strong>yorulma limiti (endurance limit)</strong> sergilerken; beton ve demir dışı metallerde böyle bir yatay sınır yoktur, bu nedenle belirli bir ömür (örneğin beton için <span class="math inline">\(N = 10 \times 10^6\)</span> çevrim) için <strong>yorulma dayanımı</strong> tanımlanır.</li>
+<li><strong>Sertlik (Hardness):</strong> Malzemenin çizilmeye veya batmaya karşı gösterdiği dirençtir. Metallerin sertliğinin belirlenmesinde standart sert bir ucun belirli bir yük altında yüzeye bastırıldığı <strong>Brinell deneyi</strong> en yaygın kullanılan yöntemdir.</li>
+</ul>
+</section>
+</section>
+<section id="metaller-demirli-alaşımlardan-demir-dışı-mühendislik-çözümlerine" class="level2">
+<h2 class="anchored" data-anchor-id="metaller-demirli-alaşımlardan-demir-dışı-mühendislik-çözümlerine">3. Metaller: Demirli Alaşımlardan Demir Dışı Mühendislik Çözümlerine</h2>
+<p>Metaller inşaat mühendisliğinde yüksek çekme dayanımı, süneklik ve rijitlik gerektiren taşıyıcı sistemlerin belkemiğini oluşturur. Demir içeriğine göre iki ana grupta incelenirler.</p>
+<section id="demirli-metaller-pik-demir-dökme-demir-ve-çelik" class="level3">
+<h3 class="anchored" data-anchor-id="demirli-metaller-pik-demir-dökme-demir-ve-çelik">3.1. Demirli Metaller: Pik Demir, Dökme Demir ve Çelik</h3>
+<p>Latince <em>ferrum</em> sözcüğünden türeyen <strong>demirli metaller</strong>, ana bileşeni demir olan alaşımlardır ve yerkabuğunun yaklaşık %4–5’ini oluşturan demir cevherlerinden elde edilir. Başlıca ticari demir cevherleri (%25–70 metalik demir içerir) <strong>Hematit (Fe<sub>2</sub>O<sub>3</sub>)</strong>, <strong>Manyetit (Fe<sub>3</sub>O<sub>4</sub>)</strong>, <strong>Siderit (FeCO<sub>3</sub>)</strong> ve <strong>Limonit (Fe<sub>2</sub>O<sub>3</sub> · <em>n</em>H<sub>2</sub>O)</strong> olup başlıca safsızlıkları kükürt, fosfor, silis ve kildir.</p>
+<p>Yüksek fırında demir cevheri, kok kömürü ve kireçtaşı yüksek sıcaklıklara ısıtılır. Kireçtaşı yaklaşık 900 °C’de CaO ve CO<sub>2</sub>’ye ayrışır; CaO silis, alümina, kükürt ve fosfor gibi safsızlıklarla birleşerek erimiş demirin üzerinde yüzen <strong>cüruf (slag)</strong> tabakasını oluşturur. Bu cüruf hızla soğutulursa camsı/amorf granüle bir yapı kazanır ve öğütülerek Portland çimentosu klinkeriyle karıştırıldığında <strong>yüksek fırın cüruflu çimento</strong> üretiminde mükemmel bir mineral katkı maddesine dönüşür. Fırından çıkan ham metal olan <strong>pik demir</strong>, %3.5–4 oranında çözünmüş karbon ve safsızlık içerdiğinden kırılgandır ve hiçbir sıcaklıkta dövülerek şekillendirilemez.</p>
+<section id="dökme-demirler-1.5-4-karbon" class="level4">
+<h4 class="anchored" data-anchor-id="dökme-demirler-1.5-4-karbon">Dökme Demirler (%1.5 – %4 Karbon)</h4>
+<p>Pik demirin safsızlıklarını azaltmak ve homojenlik sağlamak için özel fırınlarda yeniden eritilip kalıplara dökülmesiyle elde edilir. Karbon oranı %1.5–4 arasındadır. Soğuma hızı iç yapıyı ve mekanik davranışı doğrudan belirler:</p>
+<ul>
+<li><strong>Gri Dökme Demir:</strong> Yavaş soğutulduğunda karbonun büyük kısmı serbest grafit kristalleri halinde katılaşır. Bu grafit pulları malzemeyi zayıf ve gevrek yapar; çekme ve darbe direnci düşüktür, kaynağı zordur ancak basınç dayanımı bazı yumuşak çeliklere yaklaşabilir. Makine parçalarında ve drenaj borularında kullanılır.</li>
+<li><strong>Beyaz Dökme Demir:</strong> Hızlı soğutulduğunda karbon demirle reaksiyona girerek sert ve gevrek olan <strong>sementit (Fe<sub>3</sub>C)</strong> oluşturur. Hızlı soğuma iç gerilmeler doğurur. Çok kırılgan olmasına rağmen yüksek sertliği ve aşınma direnci sayesinde değirmen bilyeleri ve aşınma yüzeylerinde tercih edilir.</li>
+<li><strong>Dövülebilir (Temper) Dökme Demir:</strong> Beyaz dökme demirin yeniden kristalleşme sıcaklığının üzerine ısıtılıp yavaşça soğutulması (<strong>tavlama / annealing</strong>) ile elde edilir; iç gerilmeler giderilir, yapı homojenleşir ve süneklik kazanır. Boru bağlantı parçalarında ve tarım makinelerinde kullanılır.</li>
+</ul>
+<p>Genel olarak dökme demirler sert ve gevrek malzemelerdir (<span class="math inline">\(\sigma_u \approx 1100\text{–}2500\)</span> kgf/cm<sup>2</sup>) ve <span class="math inline">\(\sigma\)</span>-<span class="math inline">\(\varepsilon\)</span> eğrilerinde doğrusal bir bölge bulunmaz. Soğuma sırasında saf demirde %2.5’e varan <strong>büzülme (shrinkage)</strong>, küçük çatlak oluşumu (<strong>checking</strong> — kükürt artırır, fosfor büzülmeyi azaltarak düşürür) ve safsızlıkların yer yer toplanması (<strong>segregation</strong>) gibi kusurlar görülebilir.</p>
+</section>
+<section id="çelik-1.5-karbon" class="level4">
+<h4 class="anchored" data-anchor-id="çelik-1.5-karbon">Çelik (&lt; %1.5 Karbon)</h4>
+<p>Çelik, pik demirin açık ocak, Bessemer konvertörü, elektrik ark veya bazik oksijen fırınlarında yeniden ısıtılıp fazla karbonun CO<sub>2</sub> gazı olarak uçurulması ve cüruf yoluyla safsızlıkların uzaklaştırılmasıyla üretilen, karbon oranı genellikle %0.05–2 (pratikte &lt; %1.5) olan bir demir-karbon alaşımıdır. Erimiş çelik 3–60 tonluk <strong>ingotlara</strong> dökülür, ardından haddelenerek veya dövülerek kütüklere (<strong>billet</strong>), I/H/U/T/L profillere veya kalıptan çekme (<strong>drawing</strong>) yöntemiyle tel ve ince çubuklara dönüştürülür.</p>
+<p>Çeliğin mikro yapısında üç temel faz bulunur: düşük karbonlu çeliklere yumuşaklık ve soğuk işlenebilirlik veren <strong>ferrit</strong>, yüksek karbonlu çeliklerde bulunan çok sert ve gevrek <strong>sementit (Fe<sub>3</sub>C)</strong> ve bu ikisinin karışımı olan <strong>perlit</strong>. Karbon atomları demir kafesi içine yerleşerek kayma düzlemlerini sınırlar. Karbon oranı arttıkça dayanım artar ancak süneklik azalır; buna karşın elastisite modülü tüm çelik sınıfları için sabit kalır (<span class="math inline">\(E = 2.1 \times 10^6\)</span> kgf/cm<sup>2</sup>). Karbon oranına göre üç ticari sınıf tanımlanır:</p>
+<ul>
+<li><strong>Düşük Karbonlu Çelik (<span class="math inline">\(C\)</span> &lt; %0.2):</strong> Yumuşak, çok sünek, kaynaklanabilirliği yüksek ve düşük maliyetli.</li>
+<li><strong>Orta Karbonlu Çelik (%0.2 &lt; <span class="math inline">\(C\)</span> &lt; %0.5):</strong> Yapısal elemanlar, raylar, makine parçaları ve betonarme donatı çubukları.</li>
+<li><strong>Yüksek Karbonlu Çelik (<span class="math inline">\(C\)</span> &gt; %0.5):</strong> Aşırı sertlik gerektiren matkap uçları, testere bıçakları ve kalıplar.</li>
+</ul>
+<p>Çelikteki safsızlıklar kritik sınırların altında tutulmalıdır: <strong>kükürt</strong> (maks. %0.05) yüksek sıcaklıklarda, <strong>fosfor</strong> (maks. %0.05) ise düşük sıcaklıklarda gevrekliğe yol açar; oksijen, hidrojen ve azot da gevrekleştirici etki yapar. Buna karşılık nikel, krom, alüminyum, silisyum, vanadyum, manganez ve tungsten gibi alaşım elementleri süneklikten ödün vermeden dayanımı, ısı ve korozyon direncini artırır. Örneğin <strong>paslanmaz çelik</strong> yaklaşık %20 krom ve %8 nikel içerir.</p>
+<p>İnşaatta yapısal çelik (<span class="math inline">\(C\)</span> &lt; %0.27) kolon, kiriş ve makaslarda I, H, [, T, L profilleri olarak; donatı çeliği ise betonda çekme gerilmelerini karşılamak üzere <strong>düz (plain)</strong>, aderansı artırmak için <strong>nervürlü (deformed)</strong> çubuklar ve döşemelerde <strong>hasır çelik (wire mesh)</strong> olarak kullanılır. Nervürlü çubukların nominal çapı ağırlık (<span class="math inline">\(G\)</span>) ve boy (<span class="math inline">\(L\)</span>) üzerinden şu formülle hesaplanır:</p>
+<p><span class="math display">\[
+D = 12.74\sqrt{\frac{G}{L}}
+\]</span></p>
+<p>Sıcak haddeleme yerine <strong>soğuk haddeleme veya soğuk çekme</strong> uygulandığında çeliğin dayanımı artar ancak sünekliği azalır. Demir ve çeliği korozyondan korumak için <strong>galvanizleme</strong> (çinko kaplama), <strong>kalaylama</strong> (ergimiş kalay banyosu), <strong>emayeleme</strong> (fırında camsı sır kaplama), <strong>elektrokaplama</strong> ve <strong>boyama</strong> yöntemleri uygulanır.</p>
+</section>
+</section>
+<section id="demir-dışı-metaller-ve-alaşımlar" class="level3">
+<h3 class="anchored" data-anchor-id="demir-dışı-metaller-ve-alaşımlar">3.2. Demir Dışı Metaller ve Alaşımlar</h3>
+<p>Demir içermeyen veya çok az içeren metaller; düşük yoğunluk, yüksek elektrik/ısı iletkenliği, korozyon direnci veya estetik görünüm gerektiğinde demirli metallere göre daha ekonomik veya işlevsel hale gelir. Isıl işlemden demirli metallere kıyasla daha az etkilenirler, ancak soğuk şekil verme (cold working) tüm metallerde olduğu gibi dayanımı artırırken sünekliği düşürür.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metal / Alaşım</th>
+<th style="text-align: left;">Özgül Ağırlık</th>
+<th style="text-align: left;">%0.2 Ofset Akma Dayanımı <span class="math inline">\(\sigma_y\)</span> (kgf/cm<sup>2</sup>)</th>
+<th style="text-align: left;">Çekme Dayanımı <span class="math inline">\(\sigma_u\)</span> (kgf/cm<sup>2</sup>)</th>
+<th style="text-align: left;">Öne Çıkan Mühendislik Özelliği</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Magnezyum ve Alaşımları</strong></td>
+<td style="text-align: left;">1.74 – 1.90</td>
+<td style="text-align: left;">200 – 3500</td>
+<td style="text-align: left;">1000 – 4600</td>
+<td style="text-align: left;">Çok düşük yoğunluk</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Alüminyum ve Alaşımları</strong></td>
+<td style="text-align: left;">2.60 – 2.90 (Saf Al: 2.70)</td>
+<td style="text-align: left;">350 – 4400</td>
+<td style="text-align: left;">900 – 4900</td>
+<td style="text-align: left;">Hafiflik, koruyucu oksit filmi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Çinko ve Alaşımları</strong></td>
+<td style="text-align: left;">6.60 – 7.10 (Saf Zn: 7.14)</td>
+<td style="text-align: left;">700 – 1750</td>
+<td style="text-align: left;">1100 – 3000</td>
+<td style="text-align: left;">Galvanizleme, yüksek ısıl genleşme</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kalay Alaşımları</strong></td>
+<td style="text-align: left;">7.30 – 7.80 (Saf Sn: 7.28)</td>
+<td style="text-align: left;">90 – 690</td>
+<td style="text-align: left;">140 – 1000</td>
+<td style="text-align: left;">Kaplama ve lehim alaşımları</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nikel ve Alaşımları</strong></td>
+<td style="text-align: left;">8.30 – 8.90 (Saf Ni: 8.90)</td>
+<td style="text-align: left;">2100 – 5600</td>
+<td style="text-align: left;">4200 – 8000</td>
+<td style="text-align: left;">Gümüşsü görünüm, korozyon direnci</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Bakır</strong></td>
+<td style="text-align: left;">8.94</td>
+<td style="text-align: left;">1000 – 3500</td>
+<td style="text-align: left;">1600 – 3700</td>
+<td style="text-align: left;">Elektrik iletkenliği, deniz suyu direnci</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pirinç (Bakır + Çinko)</strong></td>
+<td style="text-align: left;">8.40 – 8.80</td>
+<td style="text-align: left;">1000 – 3500</td>
+<td style="text-align: left;">2100 – 2800</td>
+<td style="text-align: left;">Mimari ve hırdavat uygulamaları</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Bronz (Bakır + Kalay)</strong></td>
+<td style="text-align: left;">7.00 – 9.00</td>
+<td style="text-align: left;">1400 – 12000</td>
+<td style="text-align: left;">2800 – 14000</td>
+<td style="text-align: left;">Yüksek dayanım, denizcilik</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kurşun ve Alaşımları</strong></td>
+<td style="text-align: left;">10.50 – 11.50 (Saf Pb: 11.34)</td>
+<td style="text-align: left;">100 – 700</td>
+<td style="text-align: left;">140 – 850</td>
+<td style="text-align: left;">Çok yumuşak, ince levha üretimi</td>
+</tr>
+</tbody>
+</table>
+<p>Başlıca demir dışı metaller ve alaşımlar yapı sektöründe şu özellikleriyle yer alır:</p>
+<ul>
+<li><strong>Bakır (Cu):</strong> Başlıca CuFeS<sub>2</sub> cevherinden elde edilir. Atmosferik ve deniz suyu korozyonuna karşı direnci çok yüksektir; nemli havada yüzeyinde koruyucu yeşil bazik karbonat tabakası (patina) oluşturur. Çatı kaplamalarında, boru ve pompalarda kullanılır; ancak içme suyu tesisatlarında kullanımından kaçınılmalıdır.</li>
+<li><strong>Alüminyum (Al):</strong> 655 °C’de erir, Poisson oranı <span class="math inline">\(\mu = 0.33\)</span>’tür. Yüzeyinde oluşan görünmez ve kalıcı oksit filmi korozyonu önler. Hafifliği ve yüksek iletkenliği sayesinde doğrama, profil, levha ve tel üretiminde yaygın kullanılır.</li>
+<li><strong>Çinko (Zn):</strong> Ani soğutulduğunda dövülebilir, yavaş soğutulduğunda sert ve gevrektir; 120 °C civarında ısıtıldığında sünek hale gelerek levha ve tele çekilebilir. Isıl genleşme katsayısı yüksek olduğundan çatı kaplamalarında genleşme payı bırakılmalıdır. En yaygın kullanımı çeliğin galvanizlenmesidir.</li>
+<li><strong>Kurşun (Pb) ve Nikel (Ni):</strong> Galenden (PbS) elde edilen kurşun çok yumuşak ve korozyona dayanıklıdır, ince levha haline getirilebilir ancak tel çekmeye elverişli değildir. Nikel ise yüksek mukavemeti (<span class="math inline">\(\approx 4200\)</span> kgf/cm<sup>2</sup>, soğuk işlenmişte <span class="math inline">\(\approx 8000\)</span> kgf/cm<sup>2</sup>) ve parlaklığıyla kaplama ve alaşım (nikel gümüşü) üretiminde kullanılır (krom kaplama kadar dayanıklı değildir).</li>
+<li><strong>Mühendislik Alaşımları:</strong> <strong>Bronzlar</strong> bakır-kalay alaşımıdır; %90 Cu, %9.5 Sn ve %0.5 P içeren <em>fosfor bronzu</em> yay üretiminde, %56 Cu, %41.5 Zn ve %2.5 Pb içeren (kalaysız) <em>mimari bronz</em> dekoratif işlerde, %10’a kadar Al içeren <em>alüminyum bronzu</em> ise yüksek dayanım gereken denizcilik yapılarında kullanılır. <strong>Pirinçler</strong> bakır-çinko alaşımı olup <em>sarı pirinç</em> (%65–75 Cu, %25–35 Zn) ve <em>kırmızı pirinç</em> (%85 Cu, %15 Zn) olarak vida ve donanım üretiminde yer alır. <strong>Duralumin</strong> ise %4 Cu, %0.5 Mg ve %0.5 Mn içeren bir alüminyum alaşımıdır; saf alüminyumun çekme dayanımı <span class="math inline">\(\approx 90\)</span> MPa iken duralumin 350–400 MPa dayanıma ve %20 uzamaya ulaşır, yani çeliğin yalnızca üçte biri ağırlıkta olmasına rağmen çelikle kıyaslanabilir mekanik performans sunar.</li>
+</ul>
+</section>
+</section>
+<section id="organik-yapı-malzemeleri-polimerler-ve-ahşap" class="level2">
+<h2 class="anchored" data-anchor-id="organik-yapı-malzemeleri-polimerler-ve-ahşap">4. Organik Yapı Malzemeleri: Polimerler ve Ahşap</h2>
+<p>İnorganik metaller ve seramiklerin aksine karbon omurgalı organik malzemeler, düşük yoğunlukları ve kolay işlenebilirlikleriyle yapı teknolojisinde benzersiz roller üstlenir; ancak sıcaklık ve nem değişimlerine karşı çok daha duyarlıdırlar.</p>
+<section id="plastikler-sentetik-polimerler" class="level3">
+<h3 class="anchored" data-anchor-id="plastikler-sentetik-polimerler">4.1. Plastikler (Sentetik Polimerler)</h3>
+<p>Plastikler, kolloidal boyutlarda makromoleküllerden oluşan sentetik malzemelerdir. Odun, petrol, doğalgaz, tuz gibi kaynaklardan elde edilen küçük tekrarlı molekül birimlerinin (<strong>monomer</strong> — örneğin etilen, propilen, vinil klorür, fenol, formaldehit) kimyasal olarak birleşmesi (<strong>polimerizasyon</strong>) ile uzun zincirler (<strong>polimer</strong>) oluşturulur. Isıl davranışlarına ve zincir yapılarına göre iki temel gruba ayrılırlar:</p>
+<ul>
+<li><strong>Termoplastikler:</strong> Doğrusal moleküler zincirlere sahiptirler. Aşırı ısıtılmadıkları sürece ısıtıldıklarında yumuşar, soğutulduklarında sertleşir ve bu işlem zincir kırılması olmadan tekrarlanabilir. PVC, polistiren (PS), polikarbonat (PC), polipropilen (PP), ABS, naylon (poliamid), polietilen (PE) ve akrilikler bu gruptandır.</li>
+<li><strong>Termosetler:</strong> Isıtıldıklarında yumuşamazlar; aksine ısı komşu zincirler arasında çapraz bağlar (<strong>cross-links</strong>) oluşturarak polimerizasyonu ilerletir ve zincirlerin hareket edemediği sert, karmaşık bir ağ yapısı kurar. Tüm termosetler <strong>gevrektir</strong>. Bakelit (fenol-formaldehit), epoksiler, polyesterler ve silikonlar bu sınıftadır; yapılarda esas olarak yapıştırıcı, cam elyaf takviyeli plastik bağlayıcısı ve boya bağlayıcısı olarak kullanılırlar.</li>
+</ul>
+<p>Plastiklerin düşük dayanım, düşük elastisite modülü ve yüksek ısıl genleşme katsayısı gibi dezavantajları; <strong>dolgu maddeleri</strong> (odun unu, silis unu, cam/tekstil elyafları — özellikle termosetlerde dayanım ve aşınma direncini artırır), stabilizatörler, plastikleştiriciler, renklendiriciler ve köpük yapıcı katkı maddeleriyle iyileştirilir. Üretimde basınçlı kalıplama, enjeksiyon kalıplama ve ekstrüzyon yöntemleri kullanılır.</p>
+<p>Düşük yoğunluk, kolay şekillendirilebilme, yüksek kimyasal direnç, iyi ısı/elektrik yalıtımı ve düşük maliyet avantajlarıyla plastikler inşaatta geniş yer bulur. <strong>Düşük Yoğunluklu Polietilen (LDPE)</strong> (özgül ağırlık 0.91–0.93, yumuşama 70–105 °C) nem bariyeri olarak, <strong>Yüksek Yoğunluklu Polietilen (HDPE)</strong> (özgül ağırlık 0.94–0.97) ise yeraltı borularında kullanılır; ancak PE UV ışınlarından korunmalı ve yüksek ısıl genleşmesi nedeniyle sıcak su tesisatında kullanılmamalıdır. Yapısal uygulamalarda ise stadyum/galeri örtüleri için şeffaf kubbeler ve dış yüzeyleri (skin) ahşap/alüminyum/plastik, çekirdeği (core) ise köpük veya petek yapıda olan <strong>sandviç paneller</strong> (giydirme cephelerde) öne çıkar. Ayrıca prekast beton kalıpları, lamine ahşap (glulam) ve kontrplak yapıştırıcıları ile derz dolgu malzemelerinde de plastiklerden yararlanılır.</p>
+</section>
+<section id="ahşap-anizotropik-bir-doğal-kompozit" class="level3">
+<h3 class="anchored" data-anchor-id="ahşap-anizotropik-bir-doğal-kompozit">4.2. Ahşap: Anizotropik Bir Doğal Kompozit</h3>
+<p>Ahşap, doğal yapısı gereği yöne bağlı özellikler gösteren anizotropik bir malzemedir. Ağaçlar özsuyunun en az olduğu sonbahar veya kış aylarında kesilir. Tomrukların yıllık halkalara paralel kesilmesiyle elde edilen keresteler, genişlik yönünde daha düzgün aşınır ve boyayı daha iyi tutar.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Spruce_Log_on_end_%2810867%29-Relic38.JPG" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Uç kesitinden görülen ladin tomruğu ve yıllık halkalar"></p>
+<figcaption>Tomruğun uç kesiti: yıllık halkalar ahşabın yöne bağlı (anizotropik) yapısının kaynağıdır. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:Spruce_Log_on_end_(10867)-Relic38.JPG">Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<p>Biçilmiş taze kerestenin nem oranı %35’e kadar çıkabilir. Kullanım sırasında büyük boyutsal büzülmeleri önlemek için ahşap kurutulmalıdır: doğal hava kurusu kereste iklime bağlı olarak %6–24 nem içerirken, fırın kurutma veya kimyasal işlemle bu oran %6–8’e indirilebilir.</p>
+<section id="nem-büzülme-ve-lif-doygunluk-noktası-fsp" class="level4">
+<h4 class="anchored" data-anchor-id="nem-büzülme-ve-lif-doygunluk-noktası-fsp">Nem, Büzülme ve Lif Doygunluk Noktası (FSP)</h4>
+<p>Ahşaptaki su, hücre duvarlarında emilmiş su (<strong>imbibed water</strong>) ve hücre boşluklarında serbest su (<strong>free water</strong>) olarak iki şekilde bulunur. Hücre duvarları suya tamamen doyduğu, ancak hücre boşluklarında henüz serbest suyun bulunmadığı kritik nem sınırına <strong>Lif Doygunluk Noktası (Fiber Saturation Point - FSP)</strong> denir ve çoğu ağaç türünde <strong>%25–30</strong> aralığındadır.</p>
+<p>FSP, ahşabın hem mekanik dayanımını hem de boyutsal kararlılığını yöneten eşiktir:</p>
+<ul>
+<li>Nem içeriği arttıkça ahşabın dayanımı azalır; ancak bu azalma <strong>FSP’ye kadar</strong> devam eder. FSP’nin üzerindeki nem artışları dayanımı artık değiştirmez.</li>
+<li>Büzülme yalnızca hücre duvarlarının kurumasıyla gerçekleşir; bu nedenle FSP’nin üzerinde büzülme olmaz, maksimum büzülme ise fırın kuru durumda görülür. Ahşapta üç asal yöndeki büzülme eşit değildir: <strong>teğetsel büzülme, radyal büzülmenin yaklaşık iki katıdır</strong>, <strong>boyuna (liflere paralel) büzülme ise pratik olarak sıfırdır</strong>.</li>
+</ul>
+</section>
+<section id="kusurlar-ve-mekanik-özellikler" class="level4">
+<h4 class="anchored" data-anchor-id="kusurlar-ve-mekanik-özellikler">Kusurlar ve Mekanik Özellikler</h4>
+<p><strong>Budaklar (knots)</strong> — kesilen dal kesitleri — lif sürekliliğini bozarak özellikle çekme dayanımını basınç dayanımından daha fazla düşürür; bu yüzden basit bir kirişin alt (çekme) yüzüne yakın bir budak, üst yüzüne yakın budaktan çok daha sakıncalıdır. <strong>Çürüme</strong> (bakteriyel bozulma) ve <strong>çarpılma (warping)</strong> (düzensiz nem değişimiyle oluşan hacimsel bozulma) diğer önemli kusurlardır.</p>
+<p>Ahşabın liflere paralel basınç dayanımı, liflere dik basınç dayanımından çok daha yüksektir (liflere dik yüklemede ince duvarlı hücreler hızla ezilir). Eğilme dayanımı ise ortalama basınç dayanımının yaklaşık üç katıdır. Belirgin bir akma noktası bulunmadığından elastik dayanım ölçüsü olarak orantı sınırı kullanılır. Çam ve Meşe için mekanik özellikler (parantez içi değerler daha düşük nemli/kuru durumu yansıtır) aşağıdaki gibidir:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Özellik</th>
+<th style="text-align: left;">Çam (Pine)</th>
+<th style="text-align: left;">Meşe (Oak)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Liflere Paralel Basınç Dayanımı (MPa)</strong></td>
+<td style="text-align: left;">26 (52.5)</td>
+<td style="text-align: left;">25 (50)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Liflere Dik Basınç Dayanımı (MPa)</strong></td>
+<td style="text-align: left;">3.5 (7.5)</td>
+<td style="text-align: left;">6 (9)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Eğilme Dayanımı (MPa)</strong></td>
+<td style="text-align: left;">55 (95)</td>
+<td style="text-align: left;">58 (99)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Elastisite Modülü (MPa)</strong></td>
+<td style="text-align: left;">10500 (13000)</td>
+<td style="text-align: left;">9000 (12000)</td>
+</tr>
+</tbody>
+</table>
+<p>Masif ahşabın anizotropisini ve büzülme sorununu aşmak için geliştirilen <strong>kontrplak (plywood)</strong>, tomruktan soyulan ince kaplamaların lif yönleri birbirine dik olacak şekilde yapıştırılıp preslenmesiyle üretilir. Dış mekan (su geçirmez) kontrplaklar fenol-formaldehit reçinesiyle, iç mekan (neme dayanıklı) kontrplaklar ise protein tutkalıyla bağlanır; böylece masif ahşaba kıyasla çok daha izotrop ve boyutsal olarak kararlı bir malzeme elde edilir.</p>
+</section>
+</section>
+</section>
+<section id="doğal-taşlar-ve-kil-esaslı-kagir-birimler" class="level2">
+<h2 class="anchored" data-anchor-id="doğal-taşlar-ve-kil-esaslı-kagir-birimler">5. Doğal Taşlar ve Kil Esaslı Kagir Birimler</h2>
+<p>Doğal taşlar ve pişmiş kil tuğlalar, insanlık tarihinin en eski kagir yapı elemanları olmalarının yanında yüksek basınç dayanımları ve mimari estetikleriyle günümüz yapılarında da temel yerini korumaktadır.</p>
+<section id="doğal-yapı-taşları" class="level3">
+<h3 class="anchored" data-anchor-id="doğal-yapı-taşları">5.1. Doğal Yapı Taşları</h3>
+<p>Kayaçlar bir veya daha fazla mineralin birleşiminden oluşurken, “taş” terimi yapı bloğu veya kaplama gibi belirli bir işlev için ocaktan çıkarılmış işlenmiş kayaç parçalarını tanımlar. Jeolojik kökenlerine göre kayaçlar üç ana sınıfa ayrılır:</p>
+<ol type="1">
+<li><strong>Magmatik Kayaçlar:</strong> Erimiş magmanın soğuyup katılaşmasıyla oluşur. Yerin derinliklerinde yavaş soğuyarak iri kristaller oluşturan <strong>derinlik (intrusive) kayaçları</strong> (örneğin granit), yeryüzünde hızla soğuyarak ince kristalli yapı kazanan <strong>yüzey (extrusive) kayaçları</strong> (örneğin bazalt) ve ani patlamalarla ince amorf parçacıklar içeren <strong>piroklastik kayaçlar</strong> (örneğin volkanik kül) olarak alt gruplara ayrılır.</li>
+<li><strong>Tortul (Sedimanter) Kayaçlar:</strong> Taşınan çökeltilerin üstteki katmanların basıncı veya doğal bağlayıcılarla sertleşmesiyle oluşur (kireçtaşı, traverten, kumtaşı).</li>
+<li><strong>Metamorfik (Başkalaşım) Kayaçlar:</strong> Magmatik veya tortul kayaçların yüksek ısı, basınç ve su etkisiyle yapısal değişime uğramasıyla oluşur (kireçtaşının başkalaşımıyla <strong>mermer</strong>, kilin başkalaşımıyla <strong>arduvaz/slate</strong>).</li>
+</ol>
+<p>Taş ocaklarından (quarrying) <span class="math inline">\(1 \times 1.5 \times 3\)</span> m boyutlarında büyük bloklar kama ve vinçlerle çıkarılıp şekillendirilir. Taş <strong>gevrek ve heterojen</strong> bir malzemedir; aynı ocaktan alınan numuneler bile farklı özellikler gösterebileceğinden test edilmesi şarttır. Ayrıca taş duvarların (kagir) dayanımı tekil taşın kendi dayanımından çok daha düşüktür ve derz genişliği ile kullanılan harcın türüne bağlıdır. İnce taneli taşlar (granit, mermer) kaba tanelilere göre daha yoğun, daha az gözenekli, dolayısıyla daha dayanıklı ve güçlüdür. Taşın toplam gözenekliliği açık (geçirgen) ve kapalı (geçirimsiz) gözeneklerin toplamına eşittir:</p>
+<p><span class="math display">\[
+\text{Toplam Gözeneklilik} = \text{Geçirgen Gözeneklilik} + \text{Geçirimsiz Gözeneklilik}
+\]</span></p>
+<p>Açık gözenekler su emme kapasitesini belirler:</p>
+<p><span class="math display">\[
+\%\text{Emme} = \frac{\text{Emilen Su Ağırlığı}}{\text{Kuru Ağırlık}} \times 100
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rix%C3%B6_granitbrott_23.jpg" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Bir granit taş ocağından görünüm"></p>
+<figcaption>Bir granit taş ocağı: bloklar ocakta kama ve vinçlerle çıkarılıp şekillendirilir. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:Rix%C3%B6_granitbrott_23.jpg">Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<p>Su emme, suyun gözeneklerde donup genleşmesiyle oluşan <strong>donma-çözülme direncini</strong> doğrudan belirler. Taşlar ısıtılıp soğutulduğunda eski hacimlerine tam dönemezler ve %0.02–0.04 oranında kalıcı bir şişme gösterirler. Yangın durumunda düzensiz ısınmadan kaynaklanan iç gerilmeler parçalanmaya yol açar: yoğun kumtaşı yangına en dirençli taş iken, granit ve mermer büyük hasar görür; kireçtaşı ise 700 °C’nin üzerinde CO<sub>2</sub> salarak CaO ve MgO’ya ayrışır.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kuru Yapı Taşı</th>
+<th style="text-align: left;">Basınç Dayanımı (MPa)</th>
+<th style="text-align: left;">Birim Hacim Ağırlık (g/cm<sup>3</sup>)</th>
+<th style="text-align: left;">Gözeneklilik (%)</th>
+<th style="text-align: left;">Isıl Genleşme Katsayısı (<span class="math inline">\(10^{-6}\)</span>/°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Granit</strong></td>
+<td style="text-align: left;">100 – 210</td>
+<td style="text-align: left;">2.50 – 2.83</td>
+<td style="text-align: left;">0 – 1</td>
+<td style="text-align: left;">5.58 – 7.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mermer</strong></td>
+<td style="text-align: left;">70 – 180</td>
+<td style="text-align: left;">2.56 – 2.72</td>
+<td style="text-align: left;">0.2 – 0.6</td>
+<td style="text-align: left;">3.6 – 10.08</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kireçtaşı</strong></td>
+<td style="text-align: left;">30 – 140</td>
+<td style="text-align: left;">2.23 – 2.69</td>
+<td style="text-align: left;">0.3 – 2.0</td>
+<td style="text-align: left;">1.8 – 8.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kumtaşı</strong></td>
+<td style="text-align: left;">50 – 140</td>
+<td style="text-align: left;">2.13 – 2.56</td>
+<td style="text-align: left;">5 – 28</td>
+<td style="text-align: left;">0.4 – 4.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Arduvaz (Slate)</strong></td>
+<td style="text-align: left;">50 – 210</td>
+<td style="text-align: left;">2.75 – 2.83</td>
+<td style="text-align: left;">0.1 – 0.7</td>
+<td style="text-align: left;">12.6 – 18</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="kil-tuğlalar-ve-kagir-birimler" class="level3">
+<h3 class="anchored" data-anchor-id="kil-tuğlalar-ve-kagir-birimler">5.2. Kil Tuğlalar ve Kagir Birimler</h3>
+<p>Zeminler tane boyutuna göre kum (0.05–2.00 mm), silt (0.005–0.05 mm) ve kil (&lt; 0.005 mm) olarak sınıflanır. Kum ve siltlerin aksine killer ıslandığında <strong>plastik</strong> hale gelir, kuruduğunda şeklini korur ve pişirildiğinde sertleşir. Tarih boyunca M.Ö. 4500’lerde Mezopotamya’da güneşte kurutulmuş <strong>kerpiç (adobe)</strong> bloklara saman, kum veya kül eklenerek çatlama azaltılmış; M.Ö. 2000’lerden itibaren ise pişmiş kil tuğlalar yaygınlaşmıştır.</p>
+<p>Tuğla üretiminde üç kil türü kullanılır: yeryüzüne yakın bulunan ve en yaygın kullanılan <strong>yüzey killeri</strong> (yerinde oluşan rezidüel ve suyla taşınan sedimanter killer), basınç altında sertleşmiş <strong>şeyller</strong> (başkalaşmış hali olan arduvaz tuğla için uygun değildir) ve yüksek sıcaklığa dayanıklı, &lt; %8 safsızlık içeren kaolinit yapılı <strong>ateş killeri</strong>. Ham maddedeki safsızlıklar ürün kalitesini belirler: saf <strong>kaolin</strong> yüksek plastisiteye sahip olsa da kuruma/pişmede aşırı büzülür (bunu azaltmak için kum eklenir, ancak fazla kum kohezyonu düşürür). <strong>Demir oksit</strong> %2–3 oranında sarımsı, daha yüksek oranlarda kırmızı renk verirken dayanım ve sertliği artırır. <strong>Kalsiyum karbonat (CaCO<sub>3</sub>)</strong> ise pişme sırasında CaO ve CO<sub>2</sub>’ye ayrışır; tuğla içinde CaO topakları kalırsa zamanla havadaki nemle sönüp genleşerek yüzeyde <strong>patlamalara (pop-out)</strong> neden olur.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Claybank_Brick_Plant_Saskatchewan.jpg" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Kanada'nın Saskatchewan eyaletindeki Claybank tuğla fabrikası"></p>
+<figcaption>Claybank Tuğla Fabrikası (Saskatchewan): kil esaslı kagir birimlerin üretildiği tarihî bir tesis. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:Claybank_Brick_Plant_Saskatchewan.jpg">Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<p>Fabrikasyon tuğla üretimi şu aşamaları izler:</p>
+<ol type="1">
+<li><strong>Ham Madde Hazırlama ve Yoğurma (Tempering):</strong> Kırma, öğütme, eleme ve kilin bir karıştırıcıda (<strong>pug mill</strong>) suyla homojenleştirilmesi.</li>
+<li><strong>Şekillendirme:</strong> Su oranına göre üç yöntem uygulanır: <strong>yumuşak çamur yöntemi</strong> (%20–30 su), <strong>kuru pres yöntemi</strong> (&lt; %10 su, yüksek basınç gerektirir) ve en yaygın olan <strong>sert çamur / ekstrüzyon yöntemi</strong> (%12–15 su; kil vakumla havası alınarak kalıptan sürekli çıkarılır ve telle kesilir, böylece yoğunluk ve homojenlik artar).</li>
+<li><strong>Kurutma:</strong> Yaş tuğlalar doğrudan pişirilirse içindeki su buhara dönüşüp tuğlayı patlatabileceği için kurutma fırınlarında 40–200 °C arasında 24–48 saat kurutulur.</li>
+<li><strong>Sırlama, Pişirme ve Soğutma:</strong> İsteğe bağlı sırlamanın ardından fırında pişirilir ve kontrollü soğutulur.</li>
+</ol>
+<p>Hatalı kil bileşimi, yetersiz kurutma veya aşırı hızlı soğutma <strong>çatlaklara</strong>, aşırı pişirme <strong>çarpılmaya (warping)</strong>; yetersiz pişirme ise düşük dayanımlı ve yumuşak tuğlalara yol açar. Tuğladaki çözünür tuzların suyla yüzeye taşıp atmosferik CO<sub>2</sub> ile karbonatlaşması sonucu oluşan beyaz/gri lekelere <strong>çiçeklenme (efflorescence)</strong> denir; uygun kil seçimi, su yalıtımlı harpuşta ve harçta su itici katkılarla önlenir. Kil tuğlalara alternatif olarak <strong>kireç-uçucu kül tuğlaları</strong> (%45–55 uçucu kül, %15–25 kireç, %30–40 kum; 1–2 MPa basınçta kalıplanıp otoklav veya nemli kürle sertleştirilir; kuru birim ağırlık <span class="math inline">\(\approx 1800\)</span> kg/m<sup>3</sup>, basınç dayanımı 20–40 MPa) ile <strong>beton kagir birimler</strong> (birim ağırlık 400–2300 kg/m<sup>3</sup>, basınç dayanımı 3–40 MPa) de yaygın olarak üretilmektedir.</p>
+</section>
+</section>
+<section id="bağlayıcı-malzemeler-alçı-kireç-ve-puzolanlar" class="level2">
+<h2 class="anchored" data-anchor-id="bağlayıcı-malzemeler-alçı-kireç-ve-puzolanlar">6. Bağlayıcı Malzemeler: Alçı, Kireç ve Puzolanlar</h2>
+<p>Yapılarda malzemeleri bir arada tutan bağlayıcılar tutkal/polimerler, bitümlü malzemeler ve kalsiyum esaslı bileşikler olarak üçe ayrılır. Kalsiyum esaslı bağlayıcılar su ile karıştırıldığında sertleşir ve iki gruba ayrılır: yalnızca havada priz alıp sertleşebilen ve suya dayanıksız <strong>hidrolik olmayan bağlayıcılar</strong> (alçı ve hava kireci) ile hem havada hem su altında priz alıp sertleşebilen <strong>hidrolik bağlayıcılar</strong> (hidrolik kireç ve Portland çimentosu).</p>
+<section id="alçı-gypsum" class="level3">
+<h3 class="anchored" data-anchor-id="alçı-gypsum">6.1. Alçı (Gypsum)</h3>
+<p>Saf alçıtaşı (CaSO<sub>4</sub> · 2H<sub>2</sub>O) kırılarak (<span class="math inline">\(\approx 25\)</span> mm) ve öğütülerek kazan veya döner fırınlarda ısıtılır (<strong>kalsinasyon</strong>). Isıtma sıcaklığına göre iki ürün elde edilir:</p>
+<ul>
+<li><strong>Eksik Kalsinasyon (100–190 °C, fırında tipik <span class="math inline">\(\approx 160\)</span> °C):</strong> Kristal suyunun 3/4’ünü kaybederek <strong>Paris Alçısı / Hemihidrat (CaSO<sub>4</sub> · ½H<sub>2</sub>O)</strong> oluşur. Otoklavda basınç altında üretilene <span class="math inline">\(\alpha\)</span>-alçı, atmosfer basıncında üretilene <span class="math inline">\(\beta\)</span>-alçı denir.</li>
+<li><strong>Tam Kalsinasyon (&gt; 190 °C, fırında tipik 200–205 °C):</strong> Tüm kristal suyu uzaklaşır ve <strong>anhidrit (CaSO<sub>4</sub>)</strong> elde edilir.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_gypsum_%28gyprock%29_%28Salina_Group%2C_Upper_Silurian%3B_Ottawa_County%2C_Ohio%2C_USA%29.jpg" class="img-fluid figure-img" style="width:100.0%" loading="lazy" alt="Doğal kaya alçıtaşı (jips) örneği"></p>
+<figcaption>Doğal kaya alçıtaşı (CaSO<sub>4</sub> · 2H<sub>2</sub>O): alçının ham maddesi. <span class="img-credit">Görsel: <a href="https://commons.wikimedia.org/wiki/File:Rock_gypsum_(gyprock)_(Salina_Group,_Upper_Silurian;_Ottawa_County,_Ohio,_USA).jpg">Wikimedia Commons</a></span></figcaption>
+</figure>
+</div>
+<p>Saf alçı hamurunun <strong>priz süresi</strong> yaklaşık 30 dakika iken, anhidrit ve safsızlık içeren alçılarda bu süre 30 dakikanın üzerindedir. Yapışkanlığı azaltmak ve büzülme çatlaklarını önlemek için alçı harçlarına ağırlıkça yaklaşık 2/3 oranında kum katılır. Alçının basınç dayanımı çekme dayanımının <span class="math inline">\(\approx 3\)</span> katı veya daha fazlasıdır ve <span class="math inline">\(\sigma\)</span>-<span class="math inline">\(\varepsilon\)</span> diyagramı kırılmaya kadar doğrusaldır. Şekillendirme için minimum su/alçı oranı yaklaşık <strong>0.6</strong>’dır; su/alçı oranı arttıkça buharlaşan fazla su geride boşluk bırakarak dayanımı düşürür. Kum oranının aşırı artması da bağlayıcı hamur hacmini azalttığından dayanımı düşürür (2 kısım kum / 1 kısım hamur içeren harç, kumsuz karışımın yaklaşık %60’ı kadar dayanım verir).</p>
+</section>
+<section id="kireç-lime" class="level3">
+<h3 class="anchored" data-anchor-id="kireç-lime">6.2. Kireç (Lime)</h3>
+<p>Kireçtaşı (CaCO<sub>3</sub>) yaklaşık 900 °C’de pişirilerek CO<sub>2</sub> uzaklaştırılır ve <strong>sönmemiş kireç</strong> (CaO) elde edilir:</p>
+<p><span class="math display">\[
+\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2
+\]</span></p>
+<p>Bileşimine göre yüksek kalsiyumlu (≥ %90 CaO), kalsiyumlu (&gt; %75 CaO), magnezyumlu (&gt; %20 MgO) ve dolomitik (&gt; %25 MgO) olarak sınıflandırılır.</p>
+<p>İnşaatta kullanılmadan önce sönmemiş kirecin suyla <strong>söndürülmesi (slaking)</strong> gerekir:</p>
+<p><span class="math display">\[
+\text{CaO} + \text{H}_2\text{O} \rightarrow \text{Ca(OH)}_2 + \text{Isı}
+\]</span></p>
+<p>Saf CaO’nun tamamen sönmesi için ağırlıkça <strong>%32.1</strong> su gerekir ve bu sırada hacmi <strong>2.5–3 kat</strong> artar. Söndürülen kireç hamuru havayla temasını kesmek için üzeri kumla örtülerek 2–3 hafta dinlendirilir; iyi sönmemiş CaO parçacıkları kalırsa sonradan havadaki nemi çekip genleşerek <strong>patlamalara</strong> yol açar. Sönmüş kirecin özgül ağırlığı 2.1–2.4, gevşek birim ağırlığı <span class="math inline">\(\approx 560\)</span> kg/m<sup>3</sup>’tür.</p>
+<p>Kireç harcı yavaş priz alır; sertleşmesi havadaki CO<sub>2</sub> ile gerçekleşen <strong>karbonatlaşma</strong> tepkimesine dayanır:</p>
+<p><span class="math display">\[
+\text{Ca(OH)}_2 + \text{CO}_2 \rightarrow \text{CaCO}_3 + \text{H}_2\text{O}
+\]</span></p>
+<p>Havadaki nem yüksek ve CO<sub>2</sub> düşükse priz süresi uzar; yüksek kalsiyumlu kireçler magnezyumlu olanlara göre daha hızlı priz alır. Suda kısmen çözünür ve gözenekli olduğundan nemli dış cephelerde dayanıklılığı artırmak için genellikle bir miktar Portland çimentosu ile karıştırılır. <strong>Hidrolik kireç</strong> ise killi kireçtaşının <span class="math inline">\(\approx 1000\)</span> °C’de pişirilmesiyle elde edilir; bünyesindeki serbest CaO’nun yanı sıra kalsiyum silikatlar suyla tepkimeye girerek <strong>kalsiyum-silikat-hidrat (C-S-H)</strong> oluşturur ve su altında sertleşme özelliği kazandırır.</p>
+</section>
+<section id="puzolanlar-mineral-katkılar" class="level3">
+<h3 class="anchored" data-anchor-id="puzolanlar-mineral-katkılar">6.3. Puzolanlar (Mineral Katkılar)</h3>
+<p><strong>Puzolan</strong>, kendi başına bağlayıcı özelliği hiç olmayan veya çok az olan, ancak ince öğütülmüş halde ve nem varlığında kalsiyum hidroksit (Ca(OH)<sub>2</sub>) ile tepkimeye girerek hidrolik bağlayıcı bileşikler oluşturan silisli veya silisli-alüminli malzemedir:</p>
+<p><span class="math display">\[
+\text{Ca(OH)}_2 + \text{SiO}_2 + \text{H}_2\text{O} \rightarrow \text{C-S-H}
+\]</span></p>
+<p>Puzolanlar <strong>doğal</strong> (volkanik kül [&lt; 2 mm], volkanik tüf, pomza, %94’e kadar SiO<sub>2</sub> içerebilen diyatomit) ve <strong>yapay</strong> (termik santral atığı <strong>uçucu kül</strong>, <strong>silis dumanı</strong> [%85–98 SiO<sub>2</sub>], <strong>granüle yüksek fırın cürufu - GBFS</strong>, pirinç kabuğu külü, kalsine kil/şeyl) olarak ikiye ayrılır. ASTM C618 ve TS 25’e göre doğal puzolanlar ile <strong>F sınıfı uçucu külde</strong> (bitümlü kömürden) <span class="math inline">\(\text{SiO}_2 + \text{Al}_2\text{O}_3 + \text{Fe}_2\text{O}_3\)</span> &gt; %70 olmalıdır; linyitten elde edilen <strong>C sınıfı uçucu külde</strong> ise bu toplam &gt; %50 ve CaO &gt; %10’dur (yüksek CaO içeriği nedeniyle C sınıfı uçucu kül ve GBFS kendi kendine bağlayıcılık gösterir).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bileşen (%)</th>
+<th style="text-align: center;">F Sınıfı Uçucu Kül</th>
+<th style="text-align: center;">C Sınıfı Uçucu Kül</th>
+<th style="text-align: center;">GBFS (Cüruf)</th>
+<th style="text-align: center;">Silis Dumanı</th>
+<th style="text-align: center;">Kalsine Kil</th>
+<th style="text-align: center;">Volkanik Tüf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>SiO<sub>2</sub></strong></td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">53</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Al<sub>2</sub>O<sub>3</sub></strong></td>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Fe<sub>2</sub>O<sub>3</sub></strong></td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CaO</strong></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">1.6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.1</td>
+</tr>
+</tbody>
+</table>
+<p>Puzolanik aktivite üç faktöre bağlıdır: <span class="math inline">\(\text{SiO}_2 + \text{Al}_2\text{O}_3 + \text{Fe}_2\text{O}_3\)</span> miktarı, yapının <strong>amorf (camsı) olma derecesi</strong> ve tane <strong>inceliği</strong>. Performans, <strong>Dayanım Aktivite İndeksi (SAI)</strong> ile ölçülür ve 7 veya 28 günlük dayanımın kontrol numunesinin en az <strong>%75</strong>’ine ulaşması beklenir. Günümüzde puzolanlar ya klinkerle birlikte öğütülerek <strong>katkılı çimento</strong>da ya da betonda çimentonun hidratasyonundan açığa çıkan serbest Ca(OH)<sub>2</sub>’yi ek C-S-H jellerine dönüştürmek için kullanılır.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Karanlık modu değiştir");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Karanlık modu değiştir");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/berkeediz\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Berke Ediz · Mühendislik Portfolyosu</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>İzmir, Türkiye</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

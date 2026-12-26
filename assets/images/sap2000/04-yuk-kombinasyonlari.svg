@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 338" role="img" aria-labelledby="title desc">
+  <title id="title">Load Combination Data — TBDY 2018 ve Envelope</title>
+  <desc id="desc">TBDY 2018 deprem birleşimi ve Envelope zarf kombinasyonu penceresi.</desc>
+  <rect width="880" height="338" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="444" height="310" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="444" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="444" height="6" fill="#202b30"/>
+    <circle cx="442" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="427" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="412" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Load Combination Data — COMB_EX_1</text>
+  </g>  <g>
+    <rect x="474" y="14" width="392" height="310" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="474" y="14" width="392" height="28" rx="3" fill="#202b30"/>
+    <rect x="474" y="36" width="392" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="486" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Load Combination Data — ZARF (Envelope)</text>
+  </g>
+  <rect x="30" y="54" width="412" height="254" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+    <text x="44" y="83" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Combination Name:</text>
+  <rect x="219" y="68" width="206" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="227" y="83" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">COMB_EX_1</text>
+    <text x="44" y="113" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Combination Type:</text>
+  <rect x="219" y="98" width="206" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="227" y="113" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">Linear Add</text>
+  <rect x="44" y="132" width="382" height="132" fill="#f8f9f7" stroke="#c7d2d6"/>
+  <rect x="44" y="132" width="382" height="24" fill="#eef2f3" stroke="#c7d2d6"/>
+  <text x="56" y="148" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#202b30">Case Name             Scale Factor   Not</text>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="10.8" fill="#202b30">
+    <text x="56" y="172">G_OZ + G_KAP + G_DUV    1 + 0.2·SDS  (ör. 1.20)</text>
+    <text x="56" y="194">Q                       1.00</text>
+    <text x="56" y="216">S                       0.20</text>
+    <text x="56" y="238" font-weight="700" fill="#365f69">SPEC_X                 +1.00         (%100 X)</text>
+    <text x="56" y="258" font-weight="700" fill="#365f69">SPEC_Y                 +0.30         (%30 Y)</text>
+  </g>
+  <text x="44" y="290" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.6" fill="#46545a">Tüm ±EX, ±0.3EY ve 0.9G - 0.2·SDS permütasyonları ayrı eklenir.</text>
+
+  <!-- Right: Envelope -->
+  <rect x="490" y="54" width="360" height="254" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+    <text x="504" y="83" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Combination Name:</text>
+  <rect x="656" y="68" width="180" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="664" y="83" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">ZARF</text>
+    <text x="504" y="113" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Combination Type:</text>
+  <rect x="656" y="98" width="180" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="664" y="113" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">Envelope</text>
+  <rect x="504" y="132" width="332" height="132" fill="#f8f9f7" stroke="#c7d2d6"/>
+  <rect x="504" y="132" width="332" height="24" fill="#e6f2f4" stroke="#365f69"/>
+  <text x="516" y="148" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" font-weight="700" fill="#244a53">Kombinasyon             Factor</text>
+  <g font-family='"JetBrains Mono", Consolas, monospace' font-size="10.8" fill="#202b30">
+    <text x="516" y="172">COMB_DUS (1.4G+1.6Q)     1.00</text>
+    <text x="516" y="194">COMB_EX_1 .. COMB_EX_4   1.00</text>
+    <text x="516" y="216">COMB_EY_1 .. COMB_EY_4   1.00</text>
+    <text x="516" y="238">COMB_09_EX / COMB_09_EY  1.00</text>
+  </g>
+  <text x="504" y="290" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.6" fill="#46545a">Envelope tüm birleşimlerin en elverişsiz max/min zarfını üretir.</text>
+
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="İzmir Canlı ESHOT Takip">
+  <rect width="512" height="512" rx="116" fill="#13294b"/>
+  <rect x="96" y="114" width="320" height="246" rx="48" fill="#ffffff"/>
+  <rect x="132" y="148" width="248" height="122" rx="22" fill="#d92d20"/>
+  <circle cx="164" cy="312" r="22" fill="#13294b"/>
+  <circle cx="348" cy="312" r="22" fill="#13294b"/>
+  <rect x="148" y="360" width="44" height="42" rx="12" fill="#ffffff"/>
+  <rect x="320" y="360" width="44" height="42" rx="12" fill="#ffffff"/>
+</svg>

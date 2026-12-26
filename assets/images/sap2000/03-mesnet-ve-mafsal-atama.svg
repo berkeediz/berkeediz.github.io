@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 344" role="img" aria-labelledby="title desc">
+  <title id="title">Joint Restraints ve Frame Releases Pencereleri</title>
+  <desc id="desc">Ankastre/mafsal mesnet atama ve kiriş uçlarında M33 moment release ayarları.</desc>
+  <rect width="880" height="344" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="418" height="316" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="418" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="418" height="6" fill="#202b30"/>
+    <circle cx="416" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="401" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="386" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Joint Restraints (Mesnet Atama)</text>
+  </g>  <g>
+    <rect x="448" y="14" width="418" height="316" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="448" y="14" width="418" height="28" rx="3" fill="#202b30"/>
+    <rect x="448" y="36" width="418" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="460" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Frame Releases / Partial Fixity (Mafsal)</text>
+  </g>
+  <!-- Left: Joint Restraints -->
+  <rect x="32" y="54" width="382" height="122" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="48" y="76" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#202b30">Restraints in Joint Local Directions</text>
+    <rect x="48" y="90" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 51,97 L 54,100.5 L 59.5,94" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="69" y="101" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Translation 1 (U1)</text>
+    <rect x="48" y="116" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 51,123 L 54,126.5 L 59.5,120" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="69" y="127" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Translation 2 (U2)</text>
+    <rect x="48" y="142" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 51,149 L 54,152.5 L 59.5,146" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="69" y="153" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Translation 3 (U3)</text>
+    <rect x="228" y="90" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 231,97 L 234,100.5 L 239.5,94" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="249" y="101" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Rotation about 1 (R1)</text>
+    <rect x="228" y="116" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 231,123 L 234,126.5 L 239.5,120" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="249" y="127" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Rotation about 2 (R2)</text>
+    <rect x="228" y="142" width="14" height="14" rx="2" fill="#365f69" stroke="#365f69" stroke-width="1.2"/>
+  <path d="M 231,149 L 234,152.5 L 239.5,146" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="249" y="153" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Rotation about 3 (R3)</text>
+
+  <rect x="32" y="190" width="382" height="122" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="48" y="212" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#202b30">Fast Restraints (Hızlı Seçim)</text>
+  <rect x="48" y="226" width="80" height="44" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="88" y="246" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="700" fill="#244a53">Ankastre</text>
+  <text x="88" y="261" text-anchor="middle" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#46545a">Fixed</text>
+  <rect x="138" y="226" width="80" height="44" rx="2" fill="#f8f9f7" stroke="#c7d2d6"/>
+  <text x="178" y="246" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="600" fill="#202b30">Mafsal</text>
+  <text x="178" y="261" text-anchor="middle" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#657279">Pinned</text>
+  <rect x="228" y="226" width="80" height="44" rx="2" fill="#f8f9f7" stroke="#c7d2d6"/>
+  <text x="268" y="246" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="600" fill="#202b30">Kayıcı</text>
+  <text x="268" y="261" text-anchor="middle" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#657279">Roller</text>
+  <rect x="318" y="226" width="80" height="44" rx="2" fill="#f8f9f7" stroke="#c7d2d6"/>
+  <text x="358" y="246" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="600" fill="#202b30">Serbest</text>
+  <text x="358" y="261" text-anchor="middle" font-family='"JetBrains Mono", Consolas, monospace' font-size="9.5" fill="#657279">None</text>
+  <text x="48" y="296" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#46545a">Temel kotu (Z = 0) betonarme kolonlar için: Fixed</text>
+
+  <!-- Right: Frame Releases -->
+  <rect x="466" y="54" width="382" height="186" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="482" y="76" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#202b30">Bileşen</text>
+  <text x="688" y="76" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#202b30">Start (i)</text>
+  <text x="768" y="76" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#202b30">End (j)</text>
+  <line x1="482" y1="84" x2="834" y2="84" stroke="#e1e6e4"/>
+  <text x="482" y="106" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Axial Force (P)</text>
+    <rect x="702" y="94" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="723" y="105" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>  <rect x="782" y="94" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="803" y="105" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>
+  <text x="482" y="132" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Shear 2 (V2) &amp; Shear 3 (V3)</text>
+    <rect x="702" y="120" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="723" y="131" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>  <rect x="782" y="120" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="803" y="131" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>
+  <text x="482" y="158" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" font-weight="700" fill="#b42318">Torsion (T) — İki uçta açmayın!</text>
+    <rect x="702" y="146" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="723" y="157" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>  <rect x="782" y="146" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="803" y="157" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>
+  <text x="482" y="184" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Moment 2-2 (Minor)</text>
+    <rect x="702" y="172" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="723" y="183" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>  <rect x="782" y="172" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="803" y="183" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>
+  <rect x="476" y="194" width="362" height="30" rx="2" fill="#e5f2ec"/>
+  <text x="482" y="213" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#1f8b4c">Moment 3-3 (Major — Ana Eğilme)</text>
+    <rect x="702" y="202" width="14" height="14" rx="2" fill="#1f8b4c" stroke="#1f8b4c" stroke-width="1.2"/>
+  <path d="M 705,209 L 708,212.5 L 713.5,206" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="723" y="213" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>  <rect x="782" y="202" width="14" height="14" rx="2" fill="#1f8b4c" stroke="#1f8b4c" stroke-width="1.2"/>
+  <path d="M 785,209 L 788,212.5 L 793.5,206" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="803" y="213" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30"></text>
+
+  <rect x="466" y="252" width="382" height="60" rx="2" fill="#fff5f5" stroke="#d92d20"/>
+  <text x="480" y="274" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="700" fill="#b42318">Stabilite Kuralı</text>
+  <text x="480" y="294" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#46545a">Tali kirişlerde M33 (Start &amp; End) serbest bırakılır; Torsion kapalı kalır.</text>
+
+</svg>

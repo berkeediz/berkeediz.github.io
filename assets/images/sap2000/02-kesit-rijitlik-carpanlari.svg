@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 364" role="img" aria-labelledby="title desc">
+  <title id="title">Frame ve Shell Etkin Kesit Rijitlik Çarpanları</title>
+  <desc id="desc">TBDY 2018 Tablo 4.2 uyarınca kiriş ve perde Property Modifiers ayarları.</desc>
+  <rect width="880" height="364" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="418" height="336" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="418" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="418" height="6" fill="#202b30"/>
+    <circle cx="416" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="401" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="386" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Frame Modifiers — K30x50 (Kiriş)</text>
+  </g>  <g>
+    <rect x="448" y="14" width="418" height="336" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="448" y="14" width="418" height="28" rx="3" fill="#202b30"/>
+    <rect x="448" y="36" width="418" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="460" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Shell Modifiers — P30 (Perde)</text>
+  </g>
+  <g>
+      <rect x="30" y="52" width="226" height="20" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1"/>
+  <text x="143.0" y="66" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#365f69">TBDY 2018 Tablo 4.2 — Kiriş</text>
+      <text x="30" y="97" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Cross-section (axial) Area:</text>
+  <rect x="290" y="82" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="298" y="97" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">1.00</text>
+      <text x="30" y="125" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Shear Area in 2 &amp; 3 dir.:</text>
+  <rect x="290" y="110" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="298" y="125" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">1.00</text>
+      <text x="30" y="153" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Torsional Constant (J):</text>
+  <rect x="290" y="138" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="298" y="153" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">0.10</text>
+      <text x="30" y="181" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Moment of Inertia (I22):</text>
+  <rect x="290" y="166" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="298" y="181" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.35</text>
+      <text x="30" y="209" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Moment of Inertia (I33):</text>
+  <rect x="290" y="194" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="298" y="209" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.35</text>
+      <text x="30" y="237" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Mass Modifier:</text>
+  <rect x="290" y="222" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="298" y="237" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">1.00</text>
+      <text x="30" y="265" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Weight Modifier:</text>
+  <rect x="290" y="250" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="298" y="265" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">1.00</text>
+    <rect x="30" y="284" width="386" height="52" rx="2" fill="#e6f2f4" stroke="#365f69"/>
+    <text x="42" y="304" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="700" fill="#244a53">Kolon için: I22 = 0.70, I33 = 0.70</text>
+    <text x="42" y="323" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#46545a">Mass ve Weight çarpanları her zaman 1.00 kalmalıdır.</text>
+  </g>
+  <g>
+      <rect x="464" y="52" width="240" height="20" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1"/>
+  <text x="584.0" y="66" text-anchor="middle" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.5" font-weight="700" fill="#365f69">TBDY 2018 Tablo 4.2 — Perde</text>
+      <text x="464" y="97" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Membrane f11 (Düzlem içi):</text>
+  <rect x="724" y="82" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="97" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.50</text>
+      <text x="464" y="125" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Membrane f22 (Düzlem içi):</text>
+  <rect x="724" y="110" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="125" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.50</text>
+      <text x="464" y="153" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Membrane f12 (Kayma):</text>
+  <rect x="724" y="138" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="153" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.50</text>
+      <text x="464" y="181" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Bending m11 (Düzlem dışı):</text>
+  <rect x="724" y="166" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="181" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.25</text>
+      <text x="464" y="209" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Bending m22 (Düzlem dışı):</text>
+  <rect x="724" y="194" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="209" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.25</text>
+      <text x="464" y="237" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Bending m12 (Düzlem dışı):</text>
+  <rect x="724" y="222" width="118" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="732" y="237" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">0.25</text>
+      <text x="464" y="265" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Mass &amp; Weight Modifiers:</text>
+  <rect x="724" y="250" width="118" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="732" y="265" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">1.00</text>
+    <rect x="464" y="284" width="386" height="52" rx="2" fill="#fff5f5" stroke="#d92d20"/>
+    <text x="476" y="304" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11" font-weight="700" fill="#b42318">Döşeme için: f11..f12 = 0.25, m11..m12 = 0.25</text>
+    <text x="476" y="323" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#46545a">Çift uygulama yapmayın: yalnızca Define altında verin.</text>
+  </g>
+
+</svg>

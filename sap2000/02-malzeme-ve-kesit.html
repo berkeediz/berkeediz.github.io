@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr" xml:lang="tr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Berke Ediz">
+<meta name="description" content="SAP2000’de C25, C30, C35 beton, B420C donatı, S275/S355 çelik tanımlama, kiriş-kolon-perde-döşeme kesitleri ve TBDY 2018 Tablo 4.2 etkin kesit rijitlik çarpanları.">
+
+<title>02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi – Berke Ediz | Mühendislik Portfolyosu</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../sap2000/03-modelleme-temelleri.html" rel="next">
+<link href="../sap2000/01-giris-ve-arayuz.html" rel="prev">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d010b00bcb93f57f46484f798ea6ab47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f8c7c61d508828e33db395bad0a15be9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d010b00bcb93f57f46484f798ea6ab47.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sonuç yok",
+    "search-matching-documents-text": "eşleşen belgeler",
+    "search-copy-link-title": "Aramak için bağlantıyı kopyalayın",
+    "search-hide-matches-text": "Ek eşleşmeleri gizle",
+    "search-more-match-text": "bu belgede bir tane daha eşleşme",
+    "search-more-matches-text": "bu belgede daha fazla eşleşme",
+    "search-clear-button-title": "Temizle",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "İptal et",
+    "search-submit-button-title": "Gönder",
+    "search-label": "Ara"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="google-site-verification" content="O_dWMtIjt1sFLoWXTJX_8NQAbugl-w5geSu10DjbXMw">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi">
+<meta property="og:description" content="TS 500 malzeme parametreleri, Frame/Shell kesit tanımları ve TBDY 2018 etkin rijitlik çarpanları.">
+<meta property="og:image" content="https://berkeediz.github.io/assets/images/sap2000/02-malzeme-tanimlama-c30.svg">
+<meta property="og:site_name" content="Berke Ediz | Mühendislik Portfolyosu">
+<meta name="twitter:title" content="02. Malzeme ve Kesit Tanımlama | SAP2000 Rehberi">
+<meta name="twitter:description" content="TS 500 malzeme parametreleri, Frame/Shell kesit tanımları ve TBDY 2018 etkin rijitlik çarpanları.">
+<meta name="twitter:image" content="https://berkeediz.github.io/assets/images/sap2000/02-malzeme-tanimlama-c30.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://berkeediz.github.io/sap2000/02-malzeme-ve-kesit.html">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Internet sitesi">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Berke Ediz</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Gezinmeyi değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Ana Sayfa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ulaştırma" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ulaştırma</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ulaştırma">    
+        <li>
+    <a class="dropdown-item" href="../ulastirma.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/braess-paradoksu.html">
+ <span class="dropdown-text">Braess Paradoksu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/yolov8-arac-tespiti.html">
+ <span class="dropdown-text">YOLOv8 ile Araç Tespiti</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/kaza-kaynakli-serit-kapanmasi.html">
+ <span class="dropdown-text">Kaza Kaynaklı Şerit Kapanması</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ulastirma/ulasimdan-ilginc-notlar.html">
+ <span class="dropdown-text">Ulaştırmadan İlginç Notlar</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-statik-analiz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Statik Analiz</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-statik-analiz">    
+        <li>
+    <a class="dropdown-item" href="../statik-analiz.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../sap2000/index.html">
+ <span class="dropdown-text">SAP2000 Rehberi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/betonarme-tasiyici-sistem-analizi.html">
+ <span class="dropdown-text">Altı Katlı Betonarme Yapı</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../statik-analiz/autocad-rehberi.html">
+ <span class="dropdown-text">AutoCAD Rehberi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-malzeme-bilimi" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Malzeme Bilimi</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-malzeme-bilimi">    
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi/kisaca-malzeme-bilimi.html">
+ <span class="dropdown-text">Kısaca Malzeme Bilimi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../malzeme-bilimi/beton-teknolojisi.html">
+ <span class="dropdown-text">Beton Teknolojisi</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-planlama" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Planlama</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-planlama">    
+        <li>
+    <a class="dropdown-item" href="../planlama.html">
+ <span class="dropdown-text">Genel Bakış</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../planlama/insaat-proje-yonetimi-ve-maliyet-tahmini.html">
+ <span class="dropdown-text">İnşaat Proje Yönetimi ve Maliyet Tahmini</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">Özgeçmiş</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../eshot/"> 
+<span class="menu-text">Canlı ESHOT</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/berkeediz" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/berke-ediz-463a79191/" target="_blank"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:berkeediz.ksk@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="E-posta">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Karanlık modu değiştir" aria-label="Karanlık modu değiştir"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Ara"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Araç çubuğu">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Kenar çubuğunu değiştir" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sap2000/01-giris-ve-arayuz.html">Temel Kurulum</a></li><li class="breadcrumb-item"><a href="../sap2000/02-malzeme-ve-kesit.html">02. Malzeme ve Kesit</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Bölüm">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Genel Bakış ve Yol Haritası</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Temel Kurulum</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/01-giris-ve-arayuz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01. Giriş ve Arayüz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/02-malzeme-ve-kesit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">02. Malzeme ve Kesit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Modelleme ve Yükleme</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/03-modelleme-temelleri.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">03. Modelleme Temelleri</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/04-yuk-tanimlari-ve-kombinasyonlar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">04. Yük Tanımları ve Kombinasyonlar</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Analiz ve Uygulama</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/05-analiz-ayarlari.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">05. Analiz Ayarları</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/06-sonuc-okuma-ve-kontroller.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">06. Sonuç Okuma ve Kontroller</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sap2000/07-pratik-ipuclari-ve-hatalar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">07. Pratik İpuçları ve Hatalar</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Bu Sayfada</h2>
+   
+  <ul>
+  <li><a href="#malzeme-tanimlama" id="toc-malzeme-tanimlama" class="nav-link active" data-scroll-target="#malzeme-tanimlama">Beton ve Çelik Malzeme Tanımlama</a>
+  <ul class="collapse">
+  <li><a href="#ts-500-beton-sınıfları-için-sap2000-girdileri" id="toc-ts-500-beton-sınıfları-için-sap2000-girdileri" class="nav-link" data-scroll-target="#ts-500-beton-sınıfları-için-sap2000-girdileri">TS 500 Beton Sınıfları İçin SAP2000 Girdileri</a></li>
+  <li><a href="#donatı-çeliği-rebar-ve-yapı-çeliği-steel-parametreleri" id="toc-donatı-çeliği-rebar-ve-yapı-çeliği-steel-parametreleri" class="nav-link" data-scroll-target="#donatı-çeliği-rebar-ve-yapı-çeliği-steel-parametreleri">Donatı Çeliği (Rebar) ve Yapı Çeliği (Steel) Parametreleri</a></li>
+  </ul></li>
+  <li><a href="#frame-kesitleri" id="toc-frame-kesitleri" class="nav-link" data-scroll-target="#frame-kesitleri">Çerçeve (Frame) Kesit Özellikleri</a>
+  <ul class="collapse">
+  <li><a href="#betonarme-kiriş-ve-kolon-tanımlarken-izlenecek-adımlar" id="toc-betonarme-kiriş-ve-kolon-tanımlarken-izlenecek-adımlar" class="nav-link" data-scroll-target="#betonarme-kiriş-ve-kolon-tanımlarken-izlenecek-adımlar">Betonarme Kiriş ve Kolon Tanımlarken İzlenecek Adımlar</a></li>
+  <li><a href="#çelik-profiller" id="toc-çelik-profiller" class="nav-link" data-scroll-target="#çelik-profiller">Çelik Profiller</a></li>
+  </ul></li>
+  <li><a href="#shell-kesitleri" id="toc-shell-kesitleri" class="nav-link" data-scroll-target="#shell-kesitleri">Kabuk (Shell) Kesit Özellikleri: Döşeme ve Perdeler</a>
+  <ul class="collapse">
+  <li><a href="#shell-thin-shell-thick-ve-membrane-farkı" id="toc-shell-thin-shell-thick-ve-membrane-farkı" class="nav-link" data-scroll-target="#shell-thin-shell-thick-ve-membrane-farkı"><code>Shell-Thin</code>, <code>Shell-Thick</code> ve <code>Membrane</code> Farkı</a></li>
+  </ul></li>
+  <li><a href="#rijitlik-carpanlari" id="toc-rijitlik-carpanlari" class="nav-link" data-scroll-target="#rijitlik-carpanlari">Etkin Kesit Rijitlik Çarpanları (TBDY 2018 Tablo 4.2)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Yol"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sap2000/01-giris-ve-arayuz.html">Temel Kurulum</a></li><li class="breadcrumb-item"><a href="../sap2000/02-malzeme-ve-kesit.html">02. Malzeme ve Kesit</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">02. Malzeme ve Kesit Tanımlama</h1>
+<p class="subtitle lead">TS 500 beton ve donatı çeliği, yapı çeliği, Frame/Shell kesit özellikleri ve TBDY 2018 Tablo 4.2 etkin kesit rijitlik çarpanları</p>
+</div>
+
+<div>
+  <div class="description">
+    SAP2000’de C25, C30, C35 beton, B420C donatı, S275/S355 çelik tanımlama, kiriş-kolon-perde-döşeme kesitleri ve TBDY 2018 Tablo 4.2 etkin kesit rijitlik çarpanları.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Yazar</div>
+    <div class="quarto-title-meta-contents">
+             <p>Berke Ediz </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Yayınlanma Tarihi</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">23 Aralık 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="sap-eyebrow">
+<p>MODÜL 02 · TEMEL KURULUM</p>
+</div>
+<p>Yapının doğrusal elastik davranışını ve deprem altındaki periyodunu doğrudan belirleyen iki temel girdi <strong>malzeme elastisite modülü (<span class="math inline">\(E\)</span>)</strong> ve <strong>kesit atalet momentleridir (<span class="math inline">\(I\)</span>)</strong>. Bu bölümde Türkiye’deki standartlara (<strong>TS 500</strong> ve <strong>TBDY 2018</strong>) göre malzeme ve kesitlerin SAP2000’de nasıl tanımlanacağı adım adım ele alınmaktadır.</p>
+<section id="malzeme-tanimlama" class="level2">
+<h2 class="anchored" data-anchor-id="malzeme-tanimlama">Beton ve Çelik Malzeme Tanımlama</h2>
+<p>Malzeme tanımlama penceresine <strong><code>Define → Materials → Add New Material</code></strong> yolundan ulaşılır.</p>
+<ul>
+<li>Hazır standart listesinde <code>Region: Europe</code> (Eurocode) veya <code>Region: User</code> seçilebilir.</li>
+<li>Türkiye standartlarına (<strong>TS 500</strong>) tam uyum için <strong><code>Region: User</code></strong> seçip malzeme türünü (<code>Concrete</code>, <code>Rebar</code> veya <code>Steel</code>) kendiniz belirlemek ve tüm mekanik sabitleri elle girmek en şeffaf ve hatasız yöntemdir.</li>
+</ul>
+<section id="ts-500-beton-sınıfları-için-sap2000-girdileri" class="level3">
+<h3 class="anchored" data-anchor-id="ts-500-beton-sınıfları-için-sap2000-girdileri">TS 500 Beton Sınıfları İçin SAP2000 Girdileri</h3>
+<p>TS 500’e göre beton elastisite modülü şu bağıntıyla hesaplanır:</p>
+<p><span class="math display">\[E_c = 3250\sqrt{f_{ck}} + 14000 \quad (\text{MPa})\]</span></p>
+<div class="sap-table-wrap">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parametre</th>
+<th style="text-align: right;">C25/30</th>
+<th style="text-align: right;">C30/37</th>
+<th style="text-align: right;">C35/45</th>
+<th>SAP2000 Birimi (<code>kN, m, C</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Karakteristik Basınç Dayanımı (<span class="math inline">\(f_{ck}\)</span>)</strong></td>
+<td style="text-align: right;">25 MPa</td>
+<td style="text-align: right;">30 MPa</td>
+<td style="text-align: right;">35 MPa</td>
+<td><code>25000</code> / <code>30000</code> / <code>35000</code> kN/m²</td>
+</tr>
+<tr class="even">
+<td><strong>Elastisite Modülü (<span class="math inline">\(E_c\)</span>)</strong></td>
+<td style="text-align: right;">30 250 MPa</td>
+<td style="text-align: right;">31 800 MPa</td>
+<td style="text-align: right;">33 227 MPa</td>
+<td><code>30250000</code> / <code>31800000</code> / <code>33227000</code> kN/m²</td>
+</tr>
+<tr class="odd">
+<td><strong>Birim Hacim Ağırlık (<span class="math inline">\(\gamma\)</span>)</strong></td>
+<td style="text-align: right;">25 kN/m³</td>
+<td style="text-align: right;">25 kN/m³</td>
+<td style="text-align: right;">25 kN/m³</td>
+<td><code>25</code> kN/m³ (donatılı betonarme)</td>
+</tr>
+<tr class="even">
+<td><strong>Poisson Oranı (<span class="math inline">\(\nu\)</span>)</strong></td>
+<td style="text-align: right;">0,20</td>
+<td style="text-align: right;">0,20</td>
+<td style="text-align: right;">0,20</td>
+<td><code>0.2</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Isıl Genleşme Katsayısı (<span class="math inline">\(\alpha\)</span>)</strong></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}0 \times 10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}0 \times 10^{-5}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1{,}0 \times 10^{-5}\)</span></td>
+<td><code>0.00001</code> /°C</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Not</span>Yönetmelik Notu — Minimum Beton Sınıfı (TBDY 2018)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>TBDY 2018 Bölüm 7.2.5.1</strong> uyarınca, deprem etkisi altında tasarlanacak tüm yeni betonarme binalarda kullanılabilecek en düşük beton sınıfı <strong>C25/30</strong>’dur (<span class="math inline">\(f_{ck} \ge 25\text{ MPa}\)</span>). Yüksek binalarda ve bazı süneklik sınıfı uygulamalarında C30 ve üzeri tercih edilir.</p>
+</div>
+</div>
+</section>
+<section id="donatı-çeliği-rebar-ve-yapı-çeliği-steel-parametreleri" class="level3">
+<h3 class="anchored" data-anchor-id="donatı-çeliği-rebar-ve-yapı-çeliği-steel-parametreleri">Donatı Çeliği (Rebar) ve Yapı Çeliği (Steel) Parametreleri</h3>
+<div class="sap-table-wrap">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Malzeme</th>
+<th>Tür</th>
+<th style="text-align: right;">Akma Dayanımı (<span class="math inline">\(f_{yk}\)</span> / <span class="math inline">\(F_y\)</span>)</th>
+<th style="text-align: right;">Çekme Dayanımı (<span class="math inline">\(f_{uk}\)</span> / <span class="math inline">\(F_u\)</span>)</th>
+<th style="text-align: right;">Elastisite Modülü (<span class="math inline">\(E_s\)</span>)</th>
+<th style="text-align: right;">Birim Ağırlık (<span class="math inline">\(\gamma\)</span>)</th>
+<th style="text-align: right;">Poisson (<span class="math inline">\(\nu\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>B420C</strong></td>
+<td><code>Rebar</code></td>
+<td style="text-align: right;">420 MPa</td>
+<td style="text-align: right;">500 MPa</td>
+<td style="text-align: right;">200 000 MPa</td>
+<td style="text-align: right;">78,5 kN/m³</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+<tr class="even">
+<td><strong>B500C</strong></td>
+<td><code>Rebar</code></td>
+<td style="text-align: right;">500 MPa</td>
+<td style="text-align: right;">550 MPa</td>
+<td style="text-align: right;">200 000 MPa</td>
+<td style="text-align: right;">78,5 kN/m³</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+<tr class="odd">
+<td><strong>S275</strong></td>
+<td><code>Steel</code></td>
+<td style="text-align: right;">275 MPa</td>
+<td style="text-align: right;">430 MPa</td>
+<td style="text-align: right;">210 000 MPa</td>
+<td style="text-align: right;">78,5 kN/m³</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+<tr class="even">
+<td><strong>S355</strong></td>
+<td><code>Steel</code></td>
+<td style="text-align: right;">355 MPa</td>
+<td style="text-align: right;">510 MPa</td>
+<td style="text-align: right;">210 000 MPa</td>
+<td style="text-align: right;">78,5 kN/m³</td>
+<td style="text-align: right;">0,30</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Uyarı</span>Dikkat — Kütle Yoğunluğu (Mass per Unit Volume)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Weight per Unit Volume</code> kutusuna <code>25 kN/m³</code> yazdığınızda SAP2000, <code>Mass per Unit Volume</code> değerini otomatik olarak <span class="math inline">\(25 / 9{,}80665 \approx 2{,}549\text{ kN}\cdot\text{s}^2/\text{m}^4\)</span> (ton/m³) olarak günceller. Bu kutuya yanlışlıkla tekrar <code>25</code> yazmayın; aksi hâlde deprem kütleleri ~10 kat fazla hesaplanır!</p>
+</div>
+</div>
+<div class="sap-diagram">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/sap2000/02-malzeme-tanimlama-c30.svg" class="img-fluid figure-img"></p>
+<figcaption>Material Property Data penceresinde TS 500 C30 beton parametrelerinin kN-m-C biriminde girişi</figcaption>
+</figure>
+</div>
+<p><strong>Şekil 2.1 — Material Property Data: C30 Beton (Şematik Görünüm).</strong> <code>Weight = 25 kN/m³</code>, otomatik <code>Mass = 2.5493</code>, <span class="math inline">\(E_c = 31\,800\,000\text{ kN/m}^2\)</span> ve <span class="math inline">\(f_{ck} = 30\,000\text{ kN/m}^2\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="frame-kesitleri" class="level2">
+<h2 class="anchored" data-anchor-id="frame-kesitleri">Çerçeve (Frame) Kesit Özellikleri</h2>
+<p>Kiriş, kolon ve çelik profiller <strong><code>Define → Section Properties → Frame Sections → Add New Property</code></strong> üzerinden tanımlanır.</p>
+<section id="betonarme-kiriş-ve-kolon-tanımlarken-izlenecek-adımlar" class="level3">
+<h3 class="anchored" data-anchor-id="betonarme-kiriş-ve-kolon-tanımlarken-izlenecek-adımlar">Betonarme Kiriş ve Kolon Tanımlarken İzlenecek Adımlar</h3>
+<ol type="1">
+<li><strong>Add New Property</strong> → <code>Concrete</code> → <code>Rectangular</code> seçin.</li>
+<li>Anlaşılır, tutarlı bir adlandırma kullanın:
+<ul>
+<li>Kirişler için: <code>K30x50</code>, <code>K25x60</code></li>
+<li>Kolonlar için: <code>C40x60</code>, <code>C50x50</code></li>
+</ul></li>
+<li><strong>Depth (t3)</strong> ve <strong>Width (t2)</strong> boyutlarını girin:
+<ul>
+<li><strong><code>Depth (t3)</code>:</strong> Lokal <strong>2</strong> ekseni doğrultusundaki yükseklik (kirişin derinliği <span class="math inline">\(h\)</span>, örn. <code>0.50 m</code>).</li>
+<li><strong><code>Width (t2)</code>:</strong> Lokal <strong>3</strong> ekseni doğrultusundaki genişlik (kirişin eni <span class="math inline">\(b_w\)</span>, örn. <code>0.30 m</code>).</li>
+</ul></li>
+<li><strong>Concrete Reinforcement</strong> düğmesine tıklayın:
+<ul>
+<li>Kirişlerde <strong><code>Beam (M3 Design Only)</code></strong> seçin; üst/alt paspayını (<code>Cover to Longitudinal Rebar Group Centroid</code>, örn. <code>0.04–0.05 m</code>) ve boyuna donatı malzemesini (<code>B420C</code>) tanımlayın.</li>
+<li>Kolonlarda <strong><code>Column (P-M2-M3 Design)</code></strong> seçin; paspayını (<code>Clear Cover for Confinement Bars</code>, örn. <code>0.04 m</code>), boyuna ve etriye malzemesini (<code>B420C</code>) seçin.</li>
+</ul></li>
+<li><strong>Set Modifiers</strong> düğmesine tıklayarak <strong>TBDY 2018 Tablo 4.2</strong> etkin kesit rijitlik çarpanlarını girin (aşağıdaki bölüme bakın).</li>
+</ol>
+</section>
+<section id="çelik-profiller" class="level3">
+<h3 class="anchored" data-anchor-id="çelik-profiller">Çelik Profiller</h3>
+<p>Çelik projelerde hazır Avrupa profillerini (<code>IPE</code>, <code>HEA</code>, <code>HEB</code>, <code>UPN</code>, <code>CHS</code>, <code>SHS</code>) içe aktarmak için:</p>
+<ul>
+<li><strong><code>Define → Section Properties → Frame Sections → Import New Property</code></strong> → <code>Steel</code> → <code>I/Wide Flange</code> → <code>Euro.pro</code> (SAP2000 kurulum klasöründeki kütüphane) dosyasından kesitleri seçin ve malzeme olarak tanımladığınız <code>S275</code> veya <code>S355</code>’i atayın.</li>
+</ul>
+</section>
+</section>
+<section id="shell-kesitleri" class="level2">
+<h2 class="anchored" data-anchor-id="shell-kesitleri">Kabuk (Shell) Kesit Özellikleri: Döşeme ve Perdeler</h2>
+<p>Döşeme ve betonarme perdeler <strong><code>Define → Section Properties → Area Sections → Shell → Add New Section</code></strong> yoluyla tanımlanır.</p>
+<section id="shell-thin-shell-thick-ve-membrane-farkı" class="level3">
+<h3 class="anchored" data-anchor-id="shell-thin-shell-thick-ve-membrane-farkı"><code>Shell-Thin</code>, <code>Shell-Thick</code> ve <code>Membrane</code> Farkı</h3>
+<div class="sap-table-wrap">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kabuk Türü</th>
+<th>Eğilme (Plate)</th>
+<th>Düzlem İçi (Membrane)</th>
+<th>Düzlem Dışı Kayma Deformasyonu</th>
+<th>Ne Zaman Kullanılır?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>Shell-Thin</code></strong></td>
+<td>Var</td>
+<td>Var</td>
+<td>Yok (Kirchhoff)</td>
+<td>İnce döşemeler (<span class="math inline">\(h/L &lt; 1/15\)</span>) ve standart betonarme perdeler</td>
+</tr>
+<tr class="even">
+<td><strong><code>Shell-Thick</code></strong></td>
+<td>Var</td>
+<td>Var</td>
+<td>Var (Mindlin/Reissner)</td>
+<td>Kalın temel radye plakları, kalın kirişsiz döşemeler ve yüksek kesmeli perdeler</td>
+</tr>
+<tr class="odd">
+<td><strong><code>Membrane</code></strong></td>
+<td><strong>Yok</strong></td>
+<td>Var</td>
+<td>Yok</td>
+<td>Yalnızca düzlem içi yük aktaran veya yalnızca yük dağıtan tek/çift doğrultulu basit döşeme idealleştirmeleri</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">İpucu</span>İpucu — Döşeme ve Perde İçin Pratik Seçim
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Genel betonarme bina analizinde döşemeler için <strong><code>Shell-Thin</code></strong> (örn. <code>D15</code> → Membrane <code>0.15 m</code>, Bending <code>0.15 m</code>), betonarme perdeler ve radye temeller için <strong><code>Shell-Thick</code></strong> kullanmak hem sayısal kararlılık hem de kayma şekil değiştirmelerinin yakalanması açısından güvenilir bir yaklaşımdır.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="rijitlik-carpanlari" class="level2">
+<h2 class="anchored" data-anchor-id="rijitlik-carpanlari">Etkin Kesit Rijitlik Çarpanları (TBDY 2018 Tablo 4.2)</h2>
+<p>Deprem etkisi altında betonarme kesitler çekme bölgesinde çatladığı için brüt (çatlaksız) kesit rijitliğiyle yapılan analiz, yapıyı gerçekte olduğundan <strong>daha rijit</strong> gösterir. Bu da yapay olarak <strong>daha kısa periyot</strong>, <strong>daha küçük deplasman</strong> ve bazen yanlış kuvvet dağılımı üretir.</p>
+<p><strong>TBDY 2018 Bölüm 4.5.8 ve Tablo 4.2</strong>, doğrusal hesapta tüm betonarme taşıyıcı elemanlara <strong>etkin kesit rijitliği çarpanları</strong> uygulanmasını zorunlu kılar.</p>
+<div class="sap-table-wrap">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Betonarme Taşıyıcı Eleman</th>
+<th>Etkin Rijitlik Çarpanı (TBDY 2018 Tablo 4.2)</th>
+<th>SAP2000 <code>Property Modifiers</code> Karşılığı</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Kiriş (Çerçeve)</strong></td>
+<td>Eğilme: <strong>0,35</strong> · Kesme: <strong>1,00</strong></td>
+<td><code>I22 = 0.35</code>, <code>I33 = 0.35</code>, <code>Shear Area 2 &amp; 3 = 1.0</code>, <code>Area = 1.0</code></td>
+</tr>
+<tr class="even">
+<td><strong>Kolon (Çerçeve)</strong></td>
+<td>Eğilme: <strong>0,70</strong> · Kesme: <strong>1,00</strong></td>
+<td><code>I22 = 0.70</code>, <code>I33 = 0.70</code>, <code>Shear Area 2 &amp; 3 = 1.0</code>, <code>Area = 1.0</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Bağ Kirişi (Coupling Beam)</strong></td>
+<td>Eğilme: <strong>0,15</strong> · Kesme: <strong>1,00</strong></td>
+<td><code>I22 = 0.15</code>, <code>I33 = 0.15</code>, <code>Shear Area = 1.0</code></td>
+</tr>
+<tr class="even">
+<td><strong>Perde — Kabuk (Shell)</strong></td>
+<td>Düzlem içi (Eksenel/Kesme): <strong>0,50</strong> · Düzlem dışı (Eğilme): <strong>0,25</strong></td>
+<td><code>f11 = 0.50</code>, <code>f22 = 0.50</code>, <code>f12 = 0.50</code>, <code>m11 = 0.25</code>, <code>m22 = 0.25</code>, <code>m12 = 0.25</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Döşeme — Kabuk (Shell)</strong></td>
+<td>Düzlem içi: <strong>0,25</strong> · Düzlem dışı (Eğilme): <strong>0,25</strong></td>
+<td><code>f11 = 0.25</code>, <code>f22 = 0.25</code>, <code>f12 = 0.25</code>, <code>m11 = 0.25</code>, <code>m22 = 0.25</code>, <code>m12 = 0.25</code></td>
+</tr>
+<tr class="even">
+<td><strong>Bodrum Çevre Perdesi (Kabuk)</strong></td>
+<td>Düzlem içi: <strong>0,80</strong> · Düzlem dışı: <strong>0,50</strong></td>
+<td><code>f11 = f22 = f12 = 0.80</code>, <code>m11 = m22 = m12 = 0.50</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dikkat</span>Kritik Kontrol — Mass ve Weight Çarpanlarına Dokunmayın!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Set Modifiers</code> penceresindeki <strong>Mass</strong> ve <strong>Weight</strong> satırları her zaman <strong><code>1.0</code></strong> kalmalıdır. Rijitlik çatlama nedeniyle azalır, ancak betonun ağırlığı ve deprem kütlesi azalmaz. Burulma sabiti (<code>Torsional Constant</code>) için ise betonarme kirişlerde çatlama sonrası uyumluluk burulmasını azaltmak amacıyla uygulamada sıkça küçük bir çarpan (örn. <code>0.05–0.10</code>, ancak denge burulması olan elemanlarda <code>1.0</code> veya yönetmelik kontrolü) değerlendirilir.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Uyarı</span>Dikkat — Çift Çarpan Uygulama Hatası
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Etkin rijitlik çarpanlarını hem <strong><code>Define → Frame/Area Sections → Set Modifiers</code></strong> içinde hem de eleman seçerek <strong><code>Assign → Frame/Area → Property Modifiers</code></strong> üzerinden <strong>iki kez</strong> uygularsanız, SAP2000 bu iki çarpanı birbirleriyle çarpar (örn. <span class="math inline">\(0{,}35 \times 0{,}35 = 0{,}1225\)</span>!). Çarpanları yalnızca <strong>kesit tanımı (<code>Define</code>)</strong> düzeyinde verin; özel bir istisna (örn. bodrum perdesi veya bağ kirişi) için ayrı bir kesit tanımlayın (<code>P30_Bodrum</code>, <code>BK30x70</code>).</p>
+</div>
+</div>
+<div class="sap-diagram">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/sap2000/02-kesit-rijitlik-carpanlari.svg" class="img-fluid figure-img"></p>
+<figcaption>TBDY 2018 Tablo 4.2 uyarınca kiriş ve perde Property Modifiers ayarları</figcaption>
+</figure>
+</div>
+<p><strong>Şekil 2.2 — Etkin Kesit Rijitlik Çarpanları (Şematik Görünüm).</strong> Kirişlerde <code>I22/I33 = 0.35</code>, perdelerde <code>f11/f22/f12 = 0.50</code> ve <code>m11/m22/m12 = 0.25</code>; kütle ve ağırlık çarpanları <code>1.00</code>.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Karanlık modu değiştir");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Karanlık modu değiştir");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopyalandı");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopyalandı");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/berkeediz\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kaydırılabilir kod","output":"Kaydırılabilir çıktı"};
+  </script>
+<nav class="page-navigation" aria-label="Sayfa">
+  <div class="nav-page nav-page-previous">
+      <a href="../sap2000/01-giris-ve-arayuz.html" class="pagination-link" aria-label="01. Giriş ve Arayüz">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">01. Giriş ve Arayüz</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../sap2000/03-modelleme-temelleri.html" class="pagination-link" aria-label="03. Modelleme Temelleri">
+        <span class="nav-page-text">03. Modelleme Temelleri</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Berke Ediz · Mühendislik Portfolyosu</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>İzmir, Türkiye</p>
+</div>
+  </div>
+</footer>
+<script src="sap2000-guide.js" defer=""></script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

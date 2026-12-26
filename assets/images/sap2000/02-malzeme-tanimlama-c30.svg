@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 354" role="img" aria-labelledby="title desc">
+  <title id="title">Material Property Data — C30 Beton</title>
+  <desc id="desc">TS 500 C30 beton için birim ağırlık, elastisite modülü ve basınç dayanımı girişi.</desc>
+  <rect width="880" height="354" fill="#ffffff"/>
+  <g>
+    <rect x="14" y="14" width="852" height="326" rx="3" fill="#f8f9f7" stroke="#c7d2d6" stroke-width="1.2"/>
+    <rect x="14" y="14" width="852" height="28" rx="3" fill="#202b30"/>
+    <rect x="14" y="36" width="852" height="6" fill="#202b30"/>
+    <circle cx="850" cy="28" r="4.5" fill="#d92d20"/>
+    <circle cx="835" cy="28" r="4.5" fill="#e0a443"/>
+    <circle cx="820" cy="28" r="4.5" fill="#52b788"/>
+    <text x="26" y="32" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="600" fill="#eef3f4">Material Property Data — C30 (TS 500 Beton)</text>
+  </g>
+  <rect x="32" y="56" width="420" height="264" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="48" y="78" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="12" font-weight="700" fill="#202b30">Genel ve Mekanik Özellikler (Birim: kN, m, C)</text>
+    <text x="48" y="107" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Material Name:</text>
+  <rect x="278" y="92" width="152" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="286" y="107" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">C30</text>
+    <text x="48" y="137" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Material Type:</text>
+  <rect x="278" y="122" width="152" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="286" y="137" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">Concrete</text>
+    <text x="48" y="167" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Weight per Unit Volume (γ):</text>
+  <rect x="278" y="152" width="152" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="286" y="167" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">25.00  kN/m³</text>
+    <text x="48" y="197" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Mass per Unit Volume (ρ):</text>
+  <rect x="278" y="182" width="152" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="286" y="197" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">2.5493 (oto)</text>
+    <text x="48" y="227" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Modulus of Elasticity (E):</text>
+  <rect x="278" y="212" width="152" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="286" y="227" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">31800000</text>
+    <text x="48" y="257" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Poisson's Ratio (ν):</text>
+  <rect x="278" y="242" width="152" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="286" y="257" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">0.20</text>
+    <text x="48" y="287" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Coeff. Thermal Exp. (α):</text>
+  <rect x="278" y="272" width="152" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="286" y="287" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">0.00001</text>
+
+  <rect x="468" y="56" width="380" height="148" rx="2" fill="#ffffff" stroke="#c7d2d6"/>
+  <text x="484" y="78" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="12" font-weight="700" fill="#202b30">Beton Tasarım Dayanımı</text>
+    <text x="484" y="111" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Specified Comp. f'c:</text>
+  <rect x="684" y="96" width="148" height="22" rx="2" fill="#e6f2f4" stroke="#365f69" stroke-width="1.6"/>
+  <text x="692" y="111" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="700" fill="#244a53">30000 kN/m²</text>
+    <text x="484" y="143" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.2" fill="#46545a">Expected Comp. f'ce:</text>
+  <rect x="684" y="128" width="148" height="22" rx="2" fill="#ffffff" stroke="#c7d2d6" stroke-width="1"/>
+  <text x="692" y="143" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.2" font-weight="500" fill="#202b30">30000 kN/m²</text>
+    <rect x="484" y="164" width="14" height="14" rx="2" fill="#ffffff" stroke="#8a99a0" stroke-width="1.2"/>
+  
+  <text x="505" y="175" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" fill="#202b30">Lightweight Concrete (Hafif Beton)</text>
+
+  <!-- Warning callout box -->
+  <rect x="468" y="218" width="380" height="102" rx="2" fill="#fff8eb" stroke="#b7791f" stroke-width="1.2"/>
+  <text x="484" y="240" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="11.5" font-weight="700" fill="#925e12">TS 500 Kontrol Formülü</text>
+  <text x="484" y="262" font-family='"JetBrains Mono", Consolas, monospace' font-size="11.5" fill="#202b30">Ec = 3250·√(30) + 14000 = 31 801 MPa</text>
+  <text x="484" y="282" font-family='"JetBrains Mono", Consolas, monospace' font-size="11" fill="#365f69">1 MPa = 1000 kN/m² → 31 800 000 kN/m²</text>
+  <text x="484" y="303" font-family='Inter, "Segoe UI", Arial, sans-serif' font-size="10.8" fill="#925e12">Dikkat: Mass kutusu γ/g ile otomatik dolar, elle 25 yazmayın!</text>
+
+</svg>

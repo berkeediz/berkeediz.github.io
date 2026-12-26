@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light dark" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://eshot-proxy.berkeediz-ksk.workers.dev; connect-src 'self' https://eshot-proxy.berkeediz-ksk.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini</title>
   <meta name="description" content="İzmir'deki 439 ESHOT otobüs hattı ve 11.894 durak için canlı GPS konumu, TomTom trafik destekli tahmini varış süresi (ETA) ve duraklama modeli." />
@@ -22,7 +23,7 @@
   <meta name="twitter:title" content="İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini" />
   <meta name="twitter:description" content="439 ESHOT hattı ve 11.894 durak için canlı trafik destekli otobüs varış tahmini." />
   <meta name="twitter:image" content="https://berkeediz.github.io/eshot/icon-512.png" />
-  <meta id="themeColorMeta" name="theme-color" content="#13294b" />
+  <meta id="themeColorMeta" name="theme-color" content="#0e5a6d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -33,8 +34,9 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,674 +55,6 @@
     }
   }
   </script>
-  <style>
-    :root {
-      --bg-page: #f8f9f7;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f6f6f4;
-      --bg-hover: #efede8;
-      --bg-sticky: rgba(255, 255, 255, 0.96);
-      --ink-primary: #111315;
-      --ink-secondary: #434956;
-      --ink-muted: #5f6672;
-      --border: #dfe2e8;
-      --border-strong: #c4c8d0;
-      --accent: #365f69;
-      --accent-hover: #244a53;
-      --accent-soft: #e7eff1;
-      --crimson: #d92d20;
-      --crimson-ink: #b42318;
-      --crimson-soft: #fef3f2;
-      --crimson-border: #fecaca;
-      --navy: #13294b;
-      --navy-soft: #eef2f6;
-      --green: #047857;
-      --green-dot: #0e9f6e;
-      --green-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-ink: #92400e;
-      --amber-soft: #fffbeb;
-      --amber-border: #fcd34d;
-      --axis-line: #cbd5e1;
-      --sk-a: #edeff2;
-      --sk-b: #f7f8fa;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    }
-
-    body.quarto-dark {
-      --bg-page: #111619;
-      --bg-surface: #182024;
-      --bg-subtle: #111619;
-      --bg-hover: #23333b;
-      --bg-sticky: rgba(24, 32, 36, 0.96);
-      --ink-primary: #e8eef1;
-      --ink-secondary: #c2ced4;
-      --ink-muted: #95a5ae;
-      --border: #28343a;
-      --border-strong: #394a53;
-      --accent: #6eb5c4;
-      --accent-hover: #8fcad6;
-      --accent-soft: #1d2f36;
-      --crimson: #ef4444;
-      --crimson-ink: #fca5a5;
-      --crimson-soft: #2b1618;
-      --crimson-border: #7f1d1d;
-      --navy: #7ec4d3;
-      --navy-soft: #1d2c33;
-      --green: #34d399;
-      --green-dot: #10b981;
-      --green-soft: #102a23;
-      --amber: #fbbf24;
-      --amber-ink: #fde68a;
-      --amber-soft: #2a200f;
-      --amber-border: #92400e;
-      --axis-line: #394a53;
-      --sk-a: #1f2a30;
-      --sk-b: #28363e;
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%; width: 100%; overflow: hidden;
-      font-family: var(--font-sans); color: var(--ink-primary);
-      background: var(--bg-page); -webkit-font-smoothing: antialiased;
-    }
-    #map { height: 100dvh; width: 100%; background: var(--bg-page); }
-
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-
-    .osm-tile { filter: saturate(0.60) brightness(1.04) contrast(0.93); }
-    body.quarto-dark .osm-tile { filter: invert(0.92) hue-rotate(180deg) saturate(0.55) brightness(0.88); }
-
-    svg.ico {
-      width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.85;
-      stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0;
-    }
-
-    button:focus-visible, a:focus-visible, input:focus-visible {
-      outline: 2.5px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* ====== ÜST HARİTA ARAÇ ÇUBUĞU ====== */
-    .map-toolbar {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top, 0px));
-      right: calc(14px + env(safe-area-inset-right, 0px));
-      z-index: 950;
-      display: flex; align-items: center; gap: 8px;
-      pointer-events: none;
-    }
-    .tool-group {
-      pointer-events: auto;
-      display: inline-flex; align-items: center;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 10px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-      overflow: hidden;
-    }
-    .tool-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-width: 44px; min-height: 44px; padding: 0 12px;
-      border: none; border-right: 1px solid var(--border);
-      background: var(--bg-surface); color: var(--ink-primary);
-      font-family: var(--font-sans); font-size: 13px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: background 0.14s, color 0.14s;
-    }
-    .tool-btn:last-child { border-right: none; }
-    a.tool-btn { text-decoration: none; color: var(--accent); }
-    .tool-btn:hover { background: var(--bg-subtle); }
-    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .tool-btn.is-warn { background: var(--amber-soft); color: var(--amber); }
-    .tool-btn.is-ok   { background: var(--green-soft); color: var(--green); }
-
-    .live-pill {
-      pointer-events: auto;
-      display: inline-flex; align-items: center; gap: 7px;
-      min-width: 0; flex: 0 1 auto; overflow: hidden;
-      min-height: 44px; padding: 0 12px; border-radius: 10px;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-      font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums; white-space: nowrap;
-    }
-    #statusText {
-      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .live-pill.warn { border-color: var(--amber-border); background: var(--amber-soft); color: var(--amber); }
-    .live-pill.err  { border-color: var(--crimson-border); background: var(--crimson-soft); color: var(--crimson-ink); }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 999px; background: var(--green-dot);
-      box-shadow: 0 0 0 3px rgba(14, 159, 110, 0.18); flex-shrink: 0;
-    }
-    .pulse-dot.idle { background: var(--ink-muted); box-shadow: none; }
-    .pulse-dot.warn { background: var(--amber); box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18); }
-
-    /* Leaflet kontrolleri & karanlık mod popup uyumu */
-    .leaflet-top.leaflet-right {
-      top: calc(64px + env(safe-area-inset-top, 0px));
-      right: calc(14px + env(safe-area-inset-right, 0px));
-    }
-    .leaflet-top.leaflet-right .leaflet-control { margin: 0; }
-    .leaflet-bar {
-      border: 1px solid var(--border) !important;
-      border-radius: 10px !important;
-      overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
-    }
-    .leaflet-control-zoom a {
-      width: 44px !important; height: 44px !important;
-      line-height: 42px !important; font-size: 20px !important;
-      color: var(--ink-primary) !important; background: var(--bg-surface) !important;
-      border-bottom-color: var(--border) !important;
-    }
-    .leaflet-control-zoom a:hover { background: var(--bg-subtle) !important; }
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: var(--bg-surface) !important;
-      color: var(--ink-primary) !important;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20) !important;
-    }
-    .leaflet-tooltip {
-      background: var(--bg-surface) !important;
-      color: var(--ink-primary) !important;
-      border: 1px solid var(--border) !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
-    }
-    .leaflet-popup-close-button {
-      width: 44px !important; height: 44px !important;
-      line-height: 40px !important; font-size: 20px !important;
-      color: var(--ink-secondary) !important;
-    }
-    .leaflet-popup-content { margin: 13px 38px 13px 14px; line-height: 1.45; }
-
-    /* ====== SOL / ALT TRANSİT PANELİ ====== */
-    .transit-sidebar {
-      position: fixed; top: 14px; left: 14px; bottom: 14px; width: 392px;
-      z-index: 1000; background: var(--bg-surface);
-      border: 1px solid var(--border); border-radius: 13px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-      display: flex; flex-direction: column;
-    }
-    .transit-sidebar.is-dragging { transition: none !important; user-select: none; }
-    .sheet-handle { display: none; }
-
-    .sidebar-head {
-      padding: 12px 14px; border-bottom: 1px solid var(--border);
-      background: var(--bg-surface); flex-shrink: 0;
-      border-radius: 13px 13px 0 0; position: relative; z-index: 20;
-    }
-    .search-row { display: flex; align-items: center; gap: 6px; position: relative; }
-
-    .route-plaque {
-      min-width: 52px; height: 44px; padding: 0 9px;
-      border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border-strong);
-      color: var(--ink-muted); font-family: var(--font-mono);
-      font-size: 14px; font-weight: 700; letter-spacing: -0.02em;
-      display: inline-flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: 0.15s;
-    }
-    .route-plaque.has-route { background: var(--crimson); border-color: var(--crimson); color: #fff; }
-    .route-plaque.has-stop  { background: #047857; border-color: #047857; color: #fff; font-size: 12.5px; }
-
-    .search-box { position: relative; flex: 1; min-width: 0; }
-    .search-box .search-ico {
-      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-      color: var(--ink-muted); pointer-events: none;
-    }
-    #routeSearch {
-      width: 100%; height: 44px; padding: 0 42px 0 36px;
-      border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-subtle); color: var(--ink-primary);
-      font-family: var(--font-sans); font-size: 16px; font-weight: 500;
-      outline: none; transition: border-color 0.15s, background 0.15s;
-    }
-    #routeSearch::placeholder { color: var(--ink-muted); font-weight: 400; font-size: 14px; }
-    #routeSearch:focus { background: var(--bg-surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(54, 95, 105, 0.18); }
-
-    .clear-btn {
-      position: absolute; right: 0; top: 0;
-      width: 44px; height: 44px; border: none; border-radius: 9px;
-      background: transparent; color: var(--ink-muted); cursor: pointer;
-      display: none; align-items: center; justify-content: center;
-    }
-    .clear-btn:hover { color: var(--ink-primary); }
-
-    .action-icon-btn {
-      width: 44px; height: 44px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--bg-surface);
-      color: var(--ink-secondary); cursor: pointer; flex-shrink: 0;
-      display: inline-flex; align-items: center; justify-content: center; transition: 0.15s;
-    }
-    .action-icon-btn:hover:not(:disabled) { background: var(--bg-subtle); color: var(--ink-primary); }
-    .action-icon-btn:disabled { opacity: 0.38; cursor: not-allowed; }
-    .action-icon-btn.is-fav { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-    .action-icon-btn.is-fav svg { fill: currentColor; }
-    .action-icon-btn.is-locating { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-    #suggestions {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 10px; max-height: 290px; overflow-y: auto;
-      display: none; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22); z-index: 1300;
-    }
-    .sug-item {
-      width: 100%; min-height: 44px; border: none; background: transparent;
-      display: flex; align-items: center; gap: 10px;
-      padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--bg-subtle);
-      font-family: var(--font-sans); font-size: 13.5px; color: var(--ink-primary); text-align: left;
-    }
-    .sug-item:last-child { border-bottom: none; }
-    .sug-item:hover, .sug-item.is-active { background: var(--accent-soft); }
-    .sug-no {
-      min-width: 48px; padding: 3px 7px; border-radius: 6px;
-      background: var(--navy-soft); color: var(--navy);
-      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      text-align: center; flex-shrink: 0;
-    }
-    .sug-no.is-stop { background: #ecfdf5; color: #047857; }
-    body.quarto-dark .sug-no.is-stop { background: #102a23; color: #34d399; }
-    .sug-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-
-    /* Ağ / Çevrimdışı / Yoğunluk Uyarı Bandı */
-    .net-banner {
-      display: none; align-items: center; gap: 8px;
-      margin-top: 9px; padding: 8px 11px; border-radius: 8px;
-      background: var(--amber-soft); border: 1px solid var(--amber-border);
-      color: var(--amber-ink); font-size: 12px; font-weight: 600; line-height: 1.4;
-    }
-    .net-banner.is-offline { background: var(--crimson-soft); border-color: var(--crimson-border); color: var(--crimson-ink); }
-
-    /* Favori Hat ve Durak Şeridi */
-    .fav-strip {
-      display: none; align-items: center; gap: 6px; margin-top: 9px;
-      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
-    }
-    .fav-strip::-webkit-scrollbar { display: none; }
-    .fav-pill {
-      display: inline-flex; align-items: stretch; flex-shrink: 0;
-      border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-subtle); overflow: hidden;
-    }
-    .fav-pill.active { background: #365f69; border-color: #365f69; }
-    .fav-pill.is-stop-fav { border-color: var(--green); background: var(--green-soft); }
-    .fav-pill.is-stop-fav.active { background: #047857; border-color: #047857; }
-    .fav-open {
-      min-height: 44px; padding: 0 10px 0 12px; border: none; background: transparent;
-      color: var(--ink-primary); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .fav-pill.is-stop-fav .fav-open { color: var(--green); }
-    .fav-pill.active .fav-open { color: #ffffff; }
-    .fav-del {
-      width: 44px; height: 44px; border: none; border-left: 1px solid var(--border);
-      background: transparent; color: var(--ink-muted); font-size: 16px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .fav-pill.active .fav-del { color: rgba(255, 255, 255, 0.85); border-left-color: rgba(255, 255, 255, 0.22); }
-    .fav-del:hover { background: var(--bg-hover); color: var(--ink-primary); }
-    .fav-pill.active .fav-del:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
-
-    /* Yön Seçici */
-    .dir-section {
-      padding: 9px 14px; border-bottom: 1px solid var(--border);
-      background: var(--bg-surface); flex-shrink: 0; display: none;
-    }
-    .dir-segment {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      padding: 3px; border-radius: 9px; background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-    .dir-segment.single { grid-template-columns: 1fr; }
-    .dir-tab {
-      min-height: 48px; padding: 7px 10px; border: 1px solid transparent; border-radius: 7px;
-      background: transparent; color: var(--ink-secondary);
-      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
-      text-align: left; cursor: pointer; transition: 0.14s;
-      display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0;
-    }
-    .dir-tab span.dir-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .dir-tab span.dir-dest { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dir-tab.active {
-      background: var(--bg-surface); color: var(--ink-primary);
-      border-color: var(--border); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
-    }
-    .dir-tab.active span.dir-sub { color: var(--crimson-ink); }
-
-    /* ====== TEK BİRLEŞİK KAYDIRMA GÖVDESİ ====== */
-    .panel-scroll {
-      flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
-      background: var(--bg-surface); border-radius: 0 0 13px 13px;
-      overscroll-behavior: contain;
-    }
-
-    /* Seçili Durak ETA Çekmecesi */
-    .eta-drawer {
-      padding: 12px 14px; border-bottom: 1px solid var(--border);
-      background: var(--bg-subtle); display: none;
-    }
-    .eta-drawer-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-      margin-bottom: 10px;
-    }
-    .eta-drawer-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .eta-stop-title { font-size: 14px; font-weight: 700; color: var(--ink-primary); line-height: 1.3; }
-    .eta-stop-sub { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 3px; }
-    .eta-close {
-      width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-surface); color: var(--ink-secondary);
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .eta-close:hover { background: var(--bg-hover); color: var(--ink-primary); }
-
-    .bunch-banner {
-      display: flex; align-items: center; gap: 7px;
-      padding: 8px 10px; margin-bottom: 8px; border-radius: 8px;
-      background: var(--amber-soft); border: 1px solid var(--amber-border);
-      color: var(--amber-ink); font-size: 12px; font-weight: 600; line-height: 1.35;
-    }
-
-    .eta-item {
-      width: 100%; text-align: left; font-family: var(--font-sans);
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 9px; padding: 11px 12px; margin-bottom: 7px; display: block;
-    }
-    .eta-item:last-child { margin-bottom: 0; }
-    .stop-bus, .wait-line { cursor: pointer; transition: border-color 0.14s, background 0.14s; }
-    .stop-bus:hover, .wait-line:hover { border-color: var(--border-strong); background: var(--bg-hover); }
-    .wait-line .eta-item-top > div:first-child, .stop-bus .eta-item-top > div:first-child { min-width: 0; }
-    .wait-time { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink-secondary); }
-    .line-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .line-badge {
-      flex-shrink: 0; min-width: 42px; padding: 3px 7px; border-radius: 6px; text-align: center;
-      background: var(--crimson); border: 1.5px solid var(--crimson); color: #fff;
-      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-    }
-    .line-badge.is-waiting { background: transparent; color: var(--crimson-ink); border-color: var(--crimson-ink); }
-    .line-name { min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--ink-primary); }
-
-    .eta-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .eta-bus-id { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink-primary); }
-    .eta-stale { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #b45309; }
-    body.quarto-dark .eta-stale { color: #fbbf24; }
-    .eta-bus-dist { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
-    .eta-time-box { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .eta-val { font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -0.02em; }
-    .eta-val small { font-size: 12px; font-weight: 600; color: var(--ink-secondary); margin-left: 2px; }
-    .eta-arr { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; }
-
-    .time-bar {
-      height: 5px; width: 100%; border-radius: 3px; background: var(--bg-subtle);
-      overflow: hidden; display: flex; margin: 8px 0 6px;
-    }
-    .tb-base  { background: var(--accent); height: 100%; }
-    .tb-delay { background: var(--crimson); height: 100%; }
-    .tb-dwell { background: #64748b; height: 100%; }
-
-    .eta-legend {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      font-size: 11.5px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;
-    }
-    .leg-item { display: inline-flex; align-items: center; gap: 4px; }
-    .leg-dot { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; }
-    .leg-delay-hi { color: var(--crimson-ink); font-weight: 700; }
-
-    .eta-skeleton {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 9px; padding: 12px; margin-bottom: 7px;
-    }
-    .sk-line {
-      height: 11px; border-radius: 5px; margin-bottom: 8px;
-      background: linear-gradient(90deg, var(--sk-a) 25%, var(--sk-b) 50%, var(--sk-a) 75%);
-      background-size: 200% 100%; animation: skShimmer 1.2s infinite;
-    }
-    .sk-line:last-child { margin-bottom: 0; }
-    @keyframes skShimmer {
-      0%   { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .sched-empty {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 9px; padding: 11px 12px; font-size: 13px; color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-    .sched-next {
-      margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 12px; color: var(--ink-primary); font-weight: 600;
-    }
-    .sched-time {
-      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-      color: var(--navy); background: var(--navy-soft); padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
-    }
-
-    /* Bu Duraktan Geçen Diğer Hatlar */
-    .other-routes {
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .other-routes-lbl {
-      font-size: 11px; font-weight: 700; color: var(--ink-muted);
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 7px;
-    }
-    .other-routes-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .other-chip {
-      min-width: 48px; min-height: 44px; padding: 8px 12px;
-      border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg-surface); color: var(--navy);
-      font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: 0.14s; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .other-chip:hover { background: #365f69; border-color: #365f69; color: #fff; }
-
-    /* ====== DİKEY DURAK ŞEMASI ====== */
-    .panel-body { background: var(--bg-surface); }
-
-    .welcome-state { padding: 18px 16px 22px; }
-    .welcome-eyebrow {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
-    }
-    .welcome-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.48; margin-bottom: 10px; }
-    .welcome-title { font-size: 15.5px; font-weight: 700; color: var(--ink-primary); margin-bottom: 6px; letter-spacing: -0.01em; }
-    .welcome-desc { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; margin-bottom: 14px; }
-
-    .recent-box { margin-bottom: 14px; display: none; }
-    .recent-card {
-      width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--border-strong); background: var(--accent-soft);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      cursor: pointer; text-align: left; font-family: var(--font-sans); color: var(--ink-primary);
-    }
-    .recent-card:hover { border-color: var(--accent); }
-    .recent-card-title { font-size: 13px; font-weight: 700; color: var(--accent); }
-    .recent-card-sub { font-size: 11.5px; color: var(--ink-secondary); margin-top: 1px; }
-
-    .quick-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .quick-card {
-      min-width: 0; min-height: 54px; overflow: hidden;
-      padding: 10px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-subtle); text-align: left; cursor: pointer; transition: 0.14s;
-      font-family: var(--font-sans);
-    }
-    .quick-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-    .quick-no { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--crimson-ink); }
-    .quick-name { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .timeline-header {
-      padding: 10px 14px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 11px; font-weight: 700; color: var(--ink-muted);
-      text-transform: uppercase; letter-spacing: 0.04em;
-      position: sticky; top: 0; background: var(--bg-sticky); z-index: 5;
-    }
-    .timeline-header span:first-child { flex-shrink: 0; }
-    .timeline-header span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
-    .timeline-list { padding: 4px 0 22px; }
-
-    .tl-stop {
-      position: relative; width: 100%; min-height: 48px; border: none; background: transparent;
-      display: flex; align-items: center; gap: 12px; text-align: left; font-family: var(--font-sans);
-      padding: 9px 14px 9px 18px; cursor: pointer; transition: background 0.12s;
-    }
-    .tl-stop:hover { background: var(--bg-subtle); }
-    .tl-stop.is-selected { background: var(--accent-soft); }
-
-    .tl-axis {
-      position: relative; width: 18px; align-self: stretch;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .tl-axis::before {
-      content: ""; position: absolute; top: -10px; bottom: -10px; left: 50%;
-      width: 2px; transform: translateX(-50%); background: var(--axis-line);
-    }
-    .tl-stop.is-origin .tl-axis::before { top: 50%; }
-    .tl-stop.is-dest .tl-axis::before   { bottom: 50%; }
-
-    .tl-node {
-      position: relative; z-index: 2; width: 11px; height: 11px;
-      border-radius: 999px; background: var(--bg-surface); border: 2.5px solid var(--accent);
-    }
-    .tl-stop.is-origin .tl-node { width: 13px; height: 13px; border-color: var(--green-dot); background: var(--green-dot); }
-    .tl-stop.is-dest .tl-node   { width: 12px; height: 12px; border-radius: 3px; border-color: var(--crimson); background: var(--crimson); }
-    .tl-stop.is-selected .tl-node {
-      width: 15px; height: 15px; border-width: 3px; border-color: var(--crimson);
-      background: var(--bg-surface); box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.20);
-    }
-
-    .tl-info { flex: 1; min-width: 0; }
-    .tl-name {
-      font-size: 13.5px; font-weight: 500; color: var(--ink-primary);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .tl-stop.is-origin .tl-name,
-    .tl-stop.is-dest .tl-name,
-    .tl-stop.is-selected .tl-name { font-weight: 700; }
-    .tl-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
-
-    .tl-bus-gap {
-      position: relative; width: 100%; min-height: 44px; text-align: left; font-family: var(--font-sans);
-      display: flex; align-items: center; gap: 12px;
-      padding: 8px 14px 8px 18px; background: var(--crimson-soft);
-      border: none; border-top: 1px dashed var(--crimson-border); border-bottom: 1px dashed var(--crimson-border);
-      cursor: pointer;
-    }
-    .tl-bus-gap:hover { filter: brightness(0.97); }
-    .tl-bus-dot {
-      position: relative; z-index: 2; width: 18px; height: 18px; border-radius: 999px;
-      background: var(--crimson); color: #fff; border: 2px solid var(--bg-surface);
-      box-shadow: 0 1px 4px rgba(217, 45, 32, 0.4);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .tl-bus-text { font-size: 12px; font-weight: 700; color: #b42318; display: flex; align-items: center; gap: 7px; }
-    body.quarto-dark .tl-bus-text { color: #fca5a5; }
-    .tl-bus-speed { font-family: var(--font-mono); font-weight: 600; font-size: 11.5px; color: var(--ink-secondary); }
-
-    #idleResume {
-      display: none; position: fixed;
-      top: calc(66px + env(safe-area-inset-top, 0px)); right: 70px; z-index: 1300;
-      min-height: 44px; padding: 10px 15px; border: none; border-radius: 10px; cursor: pointer;
-      background: #365f69; color: #fff; font-family: var(--font-sans); font-size: 13px; font-weight: 700;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Yön Oklu Otobüs İkonu (setIcon yıkımı olmadan yerinde dönüş animasyonu) */
-    .bus-wrap {
-      position: relative; width: 48px; height: 48px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .bus-arrow-ring {
-      position: absolute; inset: 0; pointer-events: none;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .bus-arrow {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 9px solid var(--crimson);
-      filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
-    }
-    .bus-wrap.stale .bus-arrow { border-bottom-color: #64748b; }
-    .bus-marker {
-      position: relative; z-index: 2;
-      min-width: 32px; height: 24px; padding: 0 6px;
-      background: var(--crimson); color: #fff;
-      font-family: var(--font-mono); font-weight: 700; font-size: 11px;
-      border: 2px solid #fff; border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
-    }
-    .bus-wrap.stale .bus-marker { background: #64748b; }
-
-    .user-dot {
-      width: 15px; height: 15px; border-radius: 999px;
-      background: #365f69; border: 3px solid #fff;
-      box-shadow: 0 0 0 5px rgba(54, 95, 105, 0.28);
-    }
-
-    /* ====== TABLET / ORTA EKRAN ====== */
-    @media (max-width: 1140px) and (min-width: 769px) {
-      .transit-sidebar { width: 356px; }
-      .map-toolbar { left: 382px; justify-content: flex-end; flex-wrap: wrap; }
-      .tool-btn span.lbl { display: none; }
-      .tool-btn.back-link span.lbl-short { display: inline; }
-    }
-    .lbl-short { display: none; }
-
-    /* ====== MOBİL TEK EL ALT ÇEKMECE (390x844 OPTİMİZASYONU) ====== */
-    @media (max-width: 768px) {
-      .map-toolbar {
-        top: calc(10px + env(safe-area-inset-top, 0px));
-        left: calc(10px + env(safe-area-inset-left, 0px));
-        right: calc(10px + env(safe-area-inset-right, 0px));
-        justify-content: space-between;
-      }
-      .tool-btn span.lbl { display: none; }
-      .tool-btn.back-link { padding: 0 10px; }
-      .tool-btn.back-link span.lbl-short { display: inline; font-size: 12px; font-weight: 700; }
-      .tool-group { flex-shrink: 0; }
-      .live-pill {
-        font-size: 11.5px; padding: 0 10px;
-      }
-
-      .leaflet-top.leaflet-right {
-        top: calc(64px + env(safe-area-inset-top, 0px));
-        right: calc(10px + env(safe-area-inset-right, 0px));
-      }
-
-      .transit-sidebar {
-        top: auto; left: 0; right: 0; bottom: 0; width: 100%;
-        height: 50dvh; border-radius: 18px 18px 0 0;
-        border-left: none; border-right: none; border-bottom: none;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.20);
-        transition: height 0.22s ease;
-      }
-      .transit-sidebar.sheet-min { height: calc(136px + env(safe-area-inset-bottom, 0px)); }
-      .transit-sidebar.sheet-max { height: 82dvh; }
-
-      .sidebar-head { padding: 4px 12px 10px; border-radius: 0; }
-      .sheet-handle {
-        display: flex; align-items: center; justify-content: center;
-        width: 100%; min-height: 44px; padding: 0;
-        border: none; background: transparent; cursor: grab; flex-shrink: 0;
-        touch-action: none; border-radius: 18px 18px 0 0;
-      }
-      .sheet-handle::before {
-        content: ""; width: 42px; height: 5px; border-radius: 999px; background: var(--border-strong);
-      }
-      #suggestions { left: 0; right: 0; max-height: 44dvh; }
-      .panel-scroll { border-radius: 0; }
-      .leaflet-control-attribution { display: none; }
-    }
-  </style>
 </head>
 <body>
   <h1 class="sr-only">İzmir Canlı ESHOT Takip — Trafik Destekli Otobüs Varış Tahmini</h1>
@@ -732,7 +66,7 @@
     </div>
     <div class="tool-group" role="toolbar" aria-label="Harita, tema ve site araçları">
       <button id="trafficToggle" type="button" class="tool-btn is-warn" title="Trafik katmanı: Yoğunluk / Tümü / Kapalı" aria-label="Trafik görünümünü değiştir">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+        <span class="tool-dot" aria-hidden="true"></span>
         <span id="trafficLbl" class="lbl">Yoğunluk</span>
       </button>
       <button id="baseToggle" type="button" class="tool-btn" title="Harita altlığını değiştir" aria-label="Harita altlığını değiştir">
@@ -751,6 +85,15 @@
     </div>
   </div>
 
+  <div class="map-fab-stack" role="group" aria-label="Harita odaklama araçları">
+    <button id="locateBtn" type="button" class="map-fab" title="Konumuma git ve en yakın durağı bul" aria-label="Konumuma git ve en yakın durağı bul">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+    </button>
+    <button id="fitRouteBtn" type="button" class="map-fab is-hidden" title="Güzergâha veya seçili durağa odaklan" aria-label="Güzergâha odaklan">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </div>
+
   <div id="map" role="application" aria-label="İzmir canlı otobüs ve trafik haritası"></div>
   <button id="idleResume" type="button">Yenileme duraklatıldı · Devam et</button>
 
@@ -761,12 +104,12 @@
       <div class="search-row">
         <div id="routePlaque" class="route-plaque" aria-live="polite">—</div>
         <div class="search-box">
+          <label for="routeSearch" class="sr-only">Hat numarası, güzergâh veya durak kodu ara</label>
           <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             id="routeSearch"
             type="text"
             role="combobox"
-            aria-label="Hat numarası, güzergâh veya 5 haneli durak kodu ara"
             aria-autocomplete="list"
             aria-expanded="false"
             aria-controls="suggestions"
@@ -778,26 +121,23 @@
           </button>
           <div id="suggestions" role="listbox" aria-label="Arama önerileri"></div>
         </div>
-        <button id="locateBtn" type="button" class="action-icon-btn" title="Konumuma en yakın durağı bul" aria-label="Konumuma en yakın durağı bul">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
-        </button>
         <button id="favBtn" type="button" class="action-icon-btn" title="Favorilere ekle" aria-label="Seçili hat veya durağı favorilere ekle" disabled>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </button>
       </div>
       <div id="netBanner" class="net-banner" role="alert" aria-live="polite"></div>
-      <div id="favStrip" class="fav-strip" aria-label="Favori hat ve duraklar"></div>
+      <nav id="favStrip" class="fav-strip" aria-label="Favori ve son bakılanlar"></nav>
     </div>
 
     <div id="dirSection" class="dir-section">
-      <div id="dirSegment" class="dir-segment" role="tablist" aria-label="Hat yönü seçimi"></div>
+      <div id="dirSegment"></div>
     </div>
 
     <div id="panelScroll" class="panel-scroll">
       <div id="etaDrawer" class="eta-drawer">
         <div class="eta-drawer-head">
           <div>
-            <div id="etaTitle" class="eta-stop-title">Durak</div>
+            <h2 id="etaTitle" class="eta-stop-title">Durak</h2>
             <div id="etaSub" class="eta-stop-sub"></div>
           </div>
           <div class="eta-drawer-actions">
@@ -814,10 +154,8 @@
 
       <div id="panelBody" class="panel-body">
         <div class="welcome-state">
-          <div class="welcome-eyebrow">BERKE EDİZ · ULAŞTIRMA MÜHENDİSLİĞİ</div>
-          <div class="welcome-title">Canlı Hat ve Varış Takibi</div>
-          <div class="welcome-note">Bu araç bağımsız bir ulaştırma mühendisliği projesidir; İzmir Büyükşehir Belediyesi veya ESHOT Genel Müdürlüğü'nün resmi uygulaması değildir. Hat, durak ve tarife verileri İzmir Büyükşehir Belediyesi Açık Veri Portalı'ndan (CC BY 4.0) sağlanmaktadır; canlı trafik verileri TomTom API üzerinden üretilir.</div>
-          <div class="welcome-desc">Hat numarası, semt adı veya 5 haneli durak kodu arayın ya da hedef simgesine dokunarak bulunduğunuz konuma en yakın durağı açın.</div>
+          <h2 class="welcome-title">İzmir ESHOT Canlı</h2>
+          <p class="welcome-desc">Hat numarası, semt veya 5 haneli durak kodu yazıp canlı araçları izleyin.</p>
           <div id="recentBox" class="recent-box"></div>
           <div class="quick-label">Hızlı Başlangıç Hatları</div>
           <div class="quick-grid">
@@ -826,6 +164,7 @@
             <button type="button" class="quick-card" data-quick="680"><div class="quick-no">680</div><div class="quick-name">Bozyaka - Lozan Meydanı</div></button>
             <button type="button" class="quick-card" data-quick="838"><div class="quick-no">838</div><div class="quick-name">Şirinyer Aktarma - Konak</div></button>
           </div>
+          <p class="welcome-legal">Bağımsız bir ulaştırma mühendisliği çalışmasıdır; ESHOT'un resmî uygulaması değildir. Hat ve durak verileri İzmir BB Açık Veri Portalı'ndan (CC BY 4.0), canlı trafik verileri TomTom API'den alınır.</p>
         </div>
       </div>
     </div>

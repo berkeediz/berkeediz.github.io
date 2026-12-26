@@ -1,8 +1,9 @@
-const SHELL_CACHE = "eshot-shell-v4";
+const SHELL_CACHE = "eshot-shell-v7";
 const DATA_CACHE = "eshot-data-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./styles.css",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",

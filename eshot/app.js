@@ -36,6 +36,7 @@ const PACE_TTL_MS = 3 * 60 * 1000;
 const ARRIVAL_TTL_MS = 60 * 1000;
 const LEGACY_FAV_KEY = "eshot_fav_routes_v1";
 const FAV_ITEMS_KEY = "eshot_fav_items_v2";
+const RECENT_ITEMS_KEY = "eshot_recent_items_v1";
 const LAST_STATE_KEY = "eshot_last_state_v1";
 const QUARTO_THEME_KEY = "quarto-color-scheme";
 
@@ -231,6 +232,7 @@ const favBtn = document.getElementById("favBtn");
 const favStrip = document.getElementById("favStrip");
 const netBanner = document.getElementById("netBanner");
 const locateBtn = document.getElementById("locateBtn");
+const fitRouteBtn = document.getElementById("fitRouteBtn");
 const dirSection = document.getElementById("dirSection");
 const dirSegment = document.getElementById("dirSegment");
 const etaDrawer = document.getElementById("etaDrawer");
@@ -253,12 +255,50 @@ const MOON_SVG_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
 const SUN_SVG_PATH = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
 
 function routeAccentHex() {
-  return isDarkTheme ? "#6eb5c4" : "#365f69";
+  return isDarkTheme ? "#56c2ce" : "#0e5a6d";
+}
+
+function renderSelectedStopMarker(lat, lon, tooltipText = null) {
+  selectedStopLayer.clearLayers();
+  const pinIcon = L.divIcon({
+    className: "",
+    html: `<div class="stop-pin-pulse"><div class="stop-pin-core"></div></div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+  const marker = L.marker([lat, lon], { icon: pinIcon, zIndexOffset: 460, interactive: Boolean(tooltipText) });
+  if (tooltipText) {
+    marker.bindTooltip(tooltipText, { permanent: true, direction: "top", offset: [0, -14] });
+  }
+  marker.addTo(selectedStopLayer);
+}
+
+function getMapFitPadding() {
+  const mobile = window.innerWidth <= 768;
+  if (mobile) {
+    const rect = sidebar.getBoundingClientRect();
+    const sheetH = Math.max(150, Math.round(window.innerHeight - rect.top));
+    return {
+      paddingTopLeft: [20, 74],
+      paddingBottomRight: [66, sheetH + 22]
+    };
+  }
+  const rect = sidebar.getBoundingClientRect();
+  return {
+    paddingTopLeft: [Math.round(rect.right) + 28, 72],
+    paddingBottomRight: [74, 42]
+  };
+}
+
+function updateFitRouteBtn() {
+  if (!fitRouteBtn) return;
+  const visible = Boolean(currentRoute || (stopView && Number.isFinite(stopView.lat)));
+  fitRouteBtn.classList.toggle("is-hidden", !visible);
 }
 
 function syncThemeUi() {
   document.body.classList.toggle("quarto-dark", isDarkTheme);
-  if (themeColorMeta) themeColorMeta.setAttribute("content", isDarkTheme ? "#111619" : "#365f69");
+  if (themeColorMeta) themeColorMeta.setAttribute("content", isDarkTheme ? "#0b0f13" : "#0e5a6d");
   trafficPane.style.mixBlendMode = isDarkTheme ? "normal" : "multiply";
   if (themeBtn) {
     themeBtn.setAttribute("aria-pressed", isDarkTheme ? "true" : "false");
@@ -288,8 +328,7 @@ function applyTheme(nextDark, persist = false) {
     drawDirection(false);
     if (savedIdx !== null && currentRoute.dirs[currentDir]?.stops?.[savedIdx]) {
       const s = currentRoute.dirs[currentDir].stops[savedIdx];
-      L.circleMarker([s[2], s[3]], { radius: 13, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
-      L.circleMarker([s[2], s[3]], { radius: 5.5, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 }).addTo(selectedStopLayer);
+      renderSelectedStopMarker(s[2], s[3]);
     }
   }
   if (userCoords) {
@@ -395,33 +434,68 @@ function popupOptions() {
 
 // ====== VERİ TAZELİK SAYACI & AĞ UYARI BANDI ======
 function formatFreshnessAge(ageSec) {
-  if (ageSec < 5) return "Az önce";
-  if (ageSec < 60) return `Son güncelleme ${ageSec} sn önce`;
+  if (ageSec < 3) return "Az önce";
+  if (ageSec < 60) return `${ageSec} sn önce`;
   const min = Math.floor(ageSec / 60);
-  return `Son güncelleme ${min} dk önce`;
+  return `${min} dk önce`;
 }
 
 function refreshLiveStatusTicker() {
   if (!lastLiveSuccessMs || (!currentRoute && !stopView) || idle || document.hidden) return;
   const ageSec = Math.max(0, Math.round((Date.now() - lastLiveSuccessMs) / 1000));
+  const cycleSec = Math.round((stopView ? STOP_REFRESH_MS : REFRESH_MS) / 1000);
   const staleWarn = ageSec >= 25 || !navigator.onLine;
-  statusText.textContent = `${lastLiveCount} araç · ${formatFreshnessAge(ageSec)}`;
+  const nextIn = Math.max(0, cycleSec - ageSec);
+  const tail = !staleWarn && nextIn > 0 ? ` · ${nextIn} sn` : "";
+  statusText.textContent = `${lastLiveCount} araç · ${formatFreshnessAge(ageSec)}${tail}`;
   statusPill.className = !navigator.onLine ? "live-pill err" : (staleWarn ? "live-pill warn" : "live-pill");
   pulseDot.className = !navigator.onLine ? "pulse-dot idle" : (staleWarn ? "pulse-dot warn" : "pulse-dot");
 }
 
 setInterval(refreshLiveStatusTicker, 1000);
 
-function showNetBanner(msg, isOffline = false) {
+function showNetBanner(msg, isOffline = false, showRetry = true) {
   if (!msg) {
     netBanner.style.display = "none";
-    netBanner.textContent = "";
+    netBanner.innerHTML = "";
     netBanner.classList.remove("is-offline");
     return;
   }
-  netBanner.textContent = msg;
   netBanner.classList.toggle("is-offline", isOffline);
+  netBanner.innerHTML = `<span class="net-banner-msg">${escapeHtml(msg)}</span>${showRetry ? `<button type="button" class="retry-inline-btn" data-retry-now="1">Tekrar Dene</button>` : ""}`;
   netBanner.style.display = "flex";
+}
+
+function triggerManualRetry() {
+  nextRetryAllowedAt = 0;
+  if (!navigator.onLine) {
+    showNetBanner("İnternet bağlantısı yok · Bağlantıyı kontrol edip tekrar deneyin.", true, true);
+    return;
+  }
+  showNetBanner("");
+  setStatus("Yenileniyor...", "idle");
+  if (currentRoute && coordinator.isCurrentView(activeViewSeq)) {
+    startPolling(activeViewSeq);
+  } else if (stopView && coordinator.isCurrentView(activeViewSeq)) {
+    startStopPolling(activeViewSeq);
+  }
+}
+
+netBanner.addEventListener("click", (e) => {
+  if (e.target.closest("[data-retry-now]")) triggerManualRetry();
+});
+
+if (fitRouteBtn) {
+  fitRouteBtn.addEventListener("click", () => {
+    if (stopView && Number.isFinite(stopView.lat) && Number.isFinite(stopView.lon)) {
+      focusStop(stopView.lat, stopView.lon, 16);
+      return;
+    }
+    const dirData = currentRoute?.dirs?.[currentDir];
+    if (dirData && dirData.shape.length) {
+      map.fitBounds(L.latLngBounds(dirData.shape), getMapFitPadding());
+    }
+  });
 }
 
 function markLiveSuccess(vehicleCount) {
@@ -639,6 +713,66 @@ function saveLastState(state) {
   } catch {}
 }
 
+function loadRecentItems() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(RECENT_ITEMS_KEY) || "[]");
+    if (Array.isArray(arr)) {
+      return arr.filter((f) =>
+        f &&
+        (f.type === "route" || f.type === "stop") &&
+        typeof f.id === "string" &&
+        (f.type === "stop" ? /^\d{5}$/.test(f.id) : /^[0-9A-Za-z-]{1,8}$/.test(f.id))
+      );
+    }
+  } catch {}
+  return [];
+}
+
+function recordRecentItem(type, id, name = "") {
+  const cleanId = String(id).trim();
+  if (!cleanId) return;
+  const list = [
+    { type, id: cleanId, name: String(name || "") },
+    ...loadRecentItems().filter((f) => !(f.type === type && f.id === cleanId))
+  ].slice(0, 6);
+  try {
+    localStorage.setItem(RECENT_ITEMS_KEY, JSON.stringify(list));
+  } catch {}
+}
+
+function renderTimelineSkeleton() {
+  return `
+    <div class="tl-skeleton-list" aria-busy="true" aria-label="Duraklar yükleniyor">
+      ${Array.from({ length: 6 }, (_, i) => `
+        <div class="tl-skeleton-row">
+          <div class="sk-dot"></div>
+          <div style="flex:1">
+            <div class="sk-line" style="width:${58 + (i % 3) * 14}%"></div>
+            <div class="sk-line" style="width:34%;height:9px"></div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderStopSkeleton(stopId) {
+  return `
+    <div class="welcome-state" aria-busy="true" aria-label="Durak verileri yükleniyor">
+      <div class="welcome-title">Durak #${escapeHtml(stopId)}</div>
+      <div class="welcome-desc">Durak ve yaklaşan araçlar yükleniyor...</div>
+      <div class="eta-skeleton">
+        <div class="sk-line" style="width:42%"></div>
+        <div class="sk-line" style="width:76%"></div>
+      </div>
+      <div class="eta-skeleton">
+        <div class="sk-line" style="width:38%"></div>
+        <div class="sk-line" style="width:68%"></div>
+      </div>
+    </div>
+  `;
+}
+
 function loadLastState() {
   try {
     const obj = JSON.parse(localStorage.getItem(LAST_STATE_KEY) || "null");
@@ -721,7 +855,10 @@ function updateFavControls() {
 
 function renderFavStrip() {
   const favs = loadFavItems();
-  if (!favs.length) {
+  const favKeys = new Set(favs.map((f) => `${f.type}:${f.id}`));
+  const recents = loadRecentItems().filter((r) => !favKeys.has(`${r.type}:${r.id}`)).slice(0, 4);
+
+  if (!favs.length && !recents.length) {
     favStrip.style.display = "none";
     favStrip.innerHTML = "";
     return;
@@ -734,7 +871,7 @@ function renderFavStrip() {
         ? String(currentRoute.dirs[currentDir]?.stops?.[selectedStopIdx]?.[0] || "")
         : "");
 
-  favStrip.innerHTML = favs
+  const favHtml = favs
     .map((f) => {
       const isStop = f.type === "stop";
       const isActive = isStop ? f.id === curStopId && Boolean(stopView) : f.id === curRouteNo;
@@ -745,6 +882,7 @@ function renderFavStrip() {
       return `
         <span class="fav-pill ${isStop ? "is-stop-fav" : ""} ${isActive ? "active" : ""}">
           <button type="button" class="fav-open" data-fav-type="${isStop ? "stop" : "route"}" data-fav-id="${safeId}" title="${safeName}">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span>${prefix}${safeId}</span>
           </button>
           <button type="button" class="fav-del" data-del-type="${isStop ? "stop" : "route"}" data-del-id="${safeId}" title="${delLabel}" aria-label="${delLabel}">&times;</button>
@@ -752,6 +890,26 @@ function renderFavStrip() {
       `;
     })
     .join("");
+
+  const recentHtml = recents
+    .map((r) => {
+      const isStop = r.type === "stop";
+      const isActive = isStop ? r.id === curStopId && Boolean(stopView) : r.id === curRouteNo;
+      const safeId = escapeHtml(r.id);
+      const safeName = escapeHtml(r.name || (isStop ? `Durak ${r.id}` : `Hat ${r.id}`));
+      const prefix = isStop ? "D·" : "";
+      return `
+        <span class="fav-pill is-recent ${isStop ? "is-stop-fav" : ""} ${isActive ? "active" : ""}">
+          <button type="button" class="fav-open" data-fav-type="${isStop ? "stop" : "route"}" data-fav-id="${safeId}" title="Son bakılan: ${safeName}">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span>${prefix}${safeId}</span>
+          </button>
+        </span>
+      `;
+    })
+    .join("");
+
+  favStrip.innerHTML = favHtml + recentHtml;
 }
 
 favBtn.addEventListener("click", () => {
@@ -1027,13 +1185,14 @@ async function selectStopCode(stopId, walkDistM = null) {
     walkDistM
   });
 
-  panelBody.innerHTML = `<div class="welcome-state"><div class="welcome-title">Durak #${escapeHtml(safeStopId)}</div><div class="welcome-desc">Durak ve hat verileri yükleniyor...</div></div>`;
+  panelBody.innerHTML = renderStopSkeleton(safeStopId);
 
   await Promise.all([ensureStopsLoaded(), ensureStopRoutesLoaded()]);
   if (!coordinator.isCurrentView(session.seq) || stopView !== view) return;
 
   const title = (stopNames && stopNames[safeStopId]) || "Durak";
   saveLastState({ type: "stop", durak: safeStopId, name: title });
+  recordRecentItem("stop", safeStopId, title);
   updateFavControls();
   renderFavStrip();
 
@@ -1091,10 +1250,8 @@ async function selectStopCode(stopId, walkDistM = null) {
   if (view.walkDistM === null && userCoords) {
     view.walkDistM = haversineM(userCoords.lat, userCoords.lon, view.lat, view.lon);
   }
-  L.circleMarker([view.lat, view.lon], { radius: 14, color: "#d92d20", weight: 2.5, fillColor: "#d92d20", fillOpacity: 0.16 }).addTo(selectedStopLayer);
-  L.circleMarker([view.lat, view.lon], { radius: 6.5, color: "#ffffff", weight: 2, fillColor: "#d92d20", fillOpacity: 1 })
-    .bindTooltip(`${escapeHtml(title)} (${escapeHtml(safeStopId)})`, { permanent: true, direction: "top", offset: [0, -10] })
-    .addTo(selectedStopLayer);
+  renderSelectedStopMarker(view.lat, view.lon, `${escapeHtml(title)} (${escapeHtml(safeStopId)})`);
+  updateFitRouteBtn();
   focusStop(view.lat, view.lon);
   startStopPolling(session.seq);
 }
@@ -1309,14 +1466,16 @@ function renderStopBuses(view) {
   const seen = new Set();
   for (const r of view.rows) {
     seen.add(r.key);
+    const tooltipText = `Hat ${r.rno} · ${Number(r.stopsLeft) || 0} durak kaldı`;
     const popup = `<b>Hat ${escapeHtml(r.rno)}</b> · Araç #${escapeHtml(r.id)}<br>${Number(r.stopsLeft) || 0} durak kaldı`;
     const entry = busMarkers.get(r.key);
     if (entry) {
-      updateBusMarkerInPlace(entry, r.rno, r.bearing, r.isStale);
+      updateBusMarkerInPlace(entry, r.rno, r.bearing, r.isStale, true);
       entry.marker.setPopupContent(popup);
+      entry.marker.setTooltipContent(tooltipText);
       animateMarker(entry, r.lat, r.lon, 1100);
     } else {
-      busMarkers.set(r.key, createBusMarkerEntry(r.lat, r.lon, r.rno, r.bearing, r.isStale, popup));
+      busMarkers.set(r.key, createBusMarkerEntry(r.lat, r.lon, r.rno, r.bearing, r.isStale, popup, true, tooltipText));
     }
   }
   for (const [key, entry] of busMarkers.entries()) {
@@ -1340,22 +1499,30 @@ function drawStopApproach(view) {
 
 function renderStopPanel(view, failed) {
   const items = view.rows
-    .map((r) => {
+    .map((r, idx) => {
       const atStop = r.line ? (r.remM < 35 && !r.isStale) : (r.stopsLeft === 0 && !r.isStale);
       const veryNear = r.line ? (r.remM < 120 && !atStop) : false;
-      const source = !r.line ? "durak sayısından tahmin" : r.live ? "canlı trafik" : "yaklaşık";
+      const source = !r.line ? "Durak tahmini" : r.live ? "Canlı trafik" : "Yaklaşık";
       const dist = r.line ? `${formatDist(r.remM)} · ` : "";
       const valText = atStop ? "Durakta" : veryNear ? "Yakın" : `${Math.max(1, Math.round(r.etaSec / 60))}<small>dk</small>`;
       const arrText = atStop ? "Şimdi" : veryNear ? "Durağa yaklaşıyor" : formatClockAfter(r.etaSec);
+      const badgeHtml = atStop
+        ? `<span class="status-badge is-live">Durakta</span>`
+        : veryNear
+          ? `<span class="status-badge is-near">Yaklaşıyor</span>`
+          : r.isStale
+            ? `<span class="status-badge is-delay">Konum sabit</span>`
+            : `<span class="status-badge ${r.live ? "is-live" : "is-muted"}">${source}</span>`;
       return `
-        <button type="button" class="eta-item stop-bus" data-key="${escapeHtml(r.key)}">
+        <button type="button" class="eta-item stop-bus ${idx === 0 ? "is-hero" : ""}" data-key="${escapeHtml(r.key)}">
           <div class="eta-item-top">
             <div>
               <div class="line-head"><span class="line-badge">${escapeHtml(r.rno)}</span><span class="line-name">${escapeHtml(r.name)}</span></div>
-              <div class="eta-bus-dist">${dist}${Number(r.stopsLeft) || 0} durak kaldı · ${source}</div>
+              <div class="eta-badges-row">${badgeHtml}</div>
+              <div class="eta-bus-dist">${dist}${Number(r.stopsLeft) || 0} durak kaldı</div>
             </div>
             <div class="eta-time-box">
-              <div class="eta-val">${valText}</div>
+              <div class="eta-val ${atStop ? "is-now" : ""}">${valText}</div>
               <div class="eta-arr">${arrText}</div>
             </div>
           </div>
@@ -1378,7 +1545,7 @@ function renderStopPanel(view, failed) {
           <div class="eta-item-top">
             <div>
               <div class="line-head"><span class="line-badge is-waiting">${escapeHtml(l.rno)}</span><span class="line-name">${escapeHtml(l.dirData.to)}</span></div>
-              <div class="eta-bus-dist">Kalkış yeri: ${escapeHtml(l.dirData.from)}</div>
+              <div class="eta-bus-dist">Kalkış: ${escapeHtml(l.dirData.from)}</div>
             </div>
             <div class="eta-time-box">
               <div class="wait-time">${l.dep ? escapeHtml(l.dep.time) : "—"}</div>
@@ -1394,8 +1561,8 @@ function renderStopPanel(view, failed) {
     : "";
 
   const empty = failed
-    ? `<div class="sched-empty">Canlı veri alınamadı, otomatik yeniden denenecek.</div>`
-    : `<div class="sched-empty">Bu durağa yaklaşan aktif araç görünmüyor.</div>`;
+    ? `<div class="sched-empty"><div>Canlı araç verisi şu an alınamıyor. İnternet bağlantınızı kontrol edip yeniden deneyebilirsiniz.</div><button type="button" class="retry-cta-btn" data-retry-now="1">Tekrar Dene</button></div>`
+    : `<div class="sched-empty"><div>Bu durağa yaklaşan aktif araç görünmüyor.</div><button type="button" class="retry-cta-btn" data-retry-now="1">Yenile</button></div>`;
   const scroll = panelScroll.scrollTop;
   panelBody.innerHTML = `
     <div class="welcome-state">
@@ -1429,6 +1596,7 @@ function resetRouteView(stopPoll = true) {
   routePlaque.classList.remove("has-route", "has-stop");
   updateFavControls();
   renderFavStrip();
+  updateFitRouteBtn();
   setStatus("Durak seçildi", "idle");
 }
 
@@ -1518,6 +1686,7 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   routePlaque.classList.remove("has-stop");
 
   setStatus(`Hat ${cleanNo} yükleniyor...`, "idle");
+  panelBody.innerHTML = renderTimelineSkeleton();
 
   let loadedRoute;
   const { signal, cleanup } = coordinator.createScopedSignal(session.signal, CLIENT_TIMEOUT_MS);
@@ -1526,6 +1695,14 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   } catch {
     if (!coordinator.isCurrentView(session.seq) || session.signal.aborted) return;
     setStatus(`Hat ${cleanNo} bulunamadı`, "err");
+    panelBody.innerHTML = `
+      <div class="welcome-state">
+        <div class="sched-empty">
+          <div>Hat ${escapeHtml(cleanNo)} verisi yüklenemedi.</div>
+          <button type="button" class="retry-cta-btn" data-retry-route="${escapeHtml(cleanNo)}">Tekrar Dene</button>
+        </div>
+      </div>
+    `;
     return;
   } finally {
     cleanup();
@@ -1543,6 +1720,7 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
   currentDir = preferredDir !== null && dirKeys.includes(String(preferredDir)) ? String(preferredDir) : (dirKeys[0] || "0");
 
   saveLastState({ type: "route", hat: currentRoute.no, yon: currentDir, name: currentRoute.name });
+  recordRecentItem("route", currentRoute.no, currentRoute.name);
 
   try {
     const nextUrl = new URL(location.href);
@@ -1554,6 +1732,7 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
 
   updateFavControls();
   renderFavStrip();
+  updateFitRouteBtn();
   renderDirSegment(dirKeys);
   drawDirection(!userCoords && !preserveStopId);
   renderTimeline();
@@ -1572,25 +1751,34 @@ async function selectRoute(hatNo, preferredDir = null, preserveStopId = null) {
 
 function renderDirSegment(dirKeys) {
   dirSection.style.display = "block";
-  dirSegment.className = dirKeys.length <= 1 ? "dir-segment single" : "dir-segment";
-  dirSegment.innerHTML = dirKeys
-    .map((d) => {
-      const info = currentRoute.dirs[d];
-      const safeDir = escapeHtml(d);
-      const safeTitle = escapeHtml(`${info.from} → ${info.to}`);
-      const isAct = d === currentDir;
-      return `
-        <button type="button" role="tab" aria-selected="${isAct ? "true" : "false"}" class="dir-tab ${isAct ? "active" : ""}" data-dir="${safeDir}" title="${safeTitle}">
-          <span class="dir-sub">Yön ${Number(d) + 1} · Hedef</span>
-          <span class="dir-dest">${escapeHtml(info.to)}</span>
+  const info = currentRoute.dirs[currentDir] || currentRoute.dirs[dirKeys[0]];
+  if (!info) return;
+  const curIdx = Math.max(0, dirKeys.indexOf(currentDir));
+  const nextDir = dirKeys.length > 1 ? dirKeys[(curIdx + 1) % dirKeys.length] : null;
+  const nextInfo = nextDir !== null ? currentRoute.dirs[nextDir] : null;
+  const dirLabel = dirKeys.length <= 1 ? "Tek Yön" : (curIdx === 0 ? "Gidiş" : "Dönüş");
+
+  dirSegment.innerHTML = `
+    <div class="dir-swap-bar">
+      <div class="dir-swap-info">
+        <div class="dir-swap-kicker">
+          <span>${escapeHtml(dirLabel)}</span>
+          <span class="dir-swap-from">· ${escapeHtml(info.from)}</span>
+        </div>
+        <div class="dir-swap-dest" title="${escapeHtml(`${info.from} → ${info.to}`)}">→ ${escapeHtml(info.to)}</div>
+      </div>
+      ${nextDir !== null ? `
+        <button type="button" class="dir-swap-btn" data-dir="${escapeHtml(nextDir)}" title="Yönü değiştir: ${escapeHtml(nextInfo?.to || "")}" aria-label="Yönü değiştir (${escapeHtml(nextInfo?.to || "")} yönüne geç)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>Yön</span>
         </button>
-      `;
-    })
-    .join("");
+      ` : ""}
+    </div>
+  `;
 }
 
 dirSegment.addEventListener("click", (e) => {
-  const btn = e.target.closest(".dir-tab");
+  const btn = e.target.closest(".dir-swap-btn");
   if (!btn || !currentRoute || btn.dataset.dir === currentDir) return;
   currentDir = btn.dataset.dir;
 
@@ -1628,12 +1816,16 @@ etaClose.addEventListener("click", () => {
 });
 
 etaBody.addEventListener("click", (e) => {
+  if (e.target.closest("[data-retry-now]")) {
+    triggerManualRetry();
+    return;
+  }
   const chip = e.target.closest(".other-chip");
   if (!chip) return;
   selectRoute(chip.dataset.rno, chip.dataset.dir, Number(chip.dataset.stopId));
 });
 
-// 4. Harita Güzergâh & Durak Çizimi (Geniş dokunma halkası ile tek elle kolay seçim)
+// 4. Harita Güzergâh & Durak Çizimi (Yüksek kontrastlı casing + dinamik görünüm odaklama)
 function drawDirection(fitBounds) {
   routeLayer.clearLayers();
   approachLayer.clearLayers();
@@ -1646,10 +1838,11 @@ function drawDirection(fitBounds) {
   stopDistList = computeStopDistances(dirData.stops, dirData.shape, shapeCumDist);
 
   const lineHex = routeAccentHex();
-  const stopFillBg = isDarkTheme ? "#182024" : "#ffffff";
+  const casingHex = isDarkTheme ? "#0b0f13" : "#ffffff";
+  const stopFillBg = isDarkTheme ? "#12181e" : "#ffffff";
 
-  L.polyline(dirData.shape, { color: lineHex, weight: 7, opacity: isDarkTheme ? 0.24 : 0.18 }).addTo(routeLayer);
-  const poly = L.polyline(dirData.shape, { color: lineHex, weight: 3.6, opacity: isDarkTheme ? 0.90 : 0.82 }).addTo(routeLayer);
+  L.polyline(dirData.shape, { color: casingHex, weight: 8.5, opacity: 0.94, lineCap: "round", lineJoin: "round" }).addTo(routeLayer);
+  const poly = L.polyline(dirData.shape, { color: lineHex, weight: 4.2, opacity: 0.96, lineCap: "round", lineJoin: "round" }).addTo(routeLayer);
 
   dirData.stops.forEach((s, idx) => {
     const isFirst = idx === 0;
@@ -1666,21 +1859,17 @@ function drawDirection(fitBounds) {
       .addTo(stopLayer);
 
     L.circleMarker([s[2], s[3]], {
-      radius: isFirst || isLast ? 6.5 : 4.5,
-      color: isFirst ? "#0e9f6e" : isLast ? "#ef4444" : lineHex,
-      weight: 2,
-      fillColor: isFirst ? "#10b981" : isLast ? "#d92d20" : stopFillBg,
+      radius: isFirst || isLast ? 6.5 : 3.3,
+      color: isFirst ? "#059669" : isLast ? "#d92d20" : lineHex,
+      weight: isFirst || isLast ? 2.2 : 1.8,
+      fillColor: isFirst ? "#10b981" : isLast ? "#ef4444" : stopFillBg,
       fillOpacity: 1,
       interactive: false
     }).addTo(stopLayer);
   });
 
   if (fitBounds && dirData.shape.length) {
-    const isMobile = window.innerWidth <= 768;
-    map.fitBounds(poly.getBounds(), {
-      paddingTopLeft: isMobile ? [24, 74] : [424, 66],
-      paddingBottomRight: isMobile ? [68, Math.round(window.innerHeight * 0.54)] : [72, 44]
-    });
+    map.fitBounds(poly.getBounds(), getMapFitPadding());
   }
 }
 
@@ -1694,30 +1883,33 @@ function formatTimelineBusSpeed(b) {
 function createTimelineBusNode(b) {
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "tl-bus-gap";
+  btn.className = `tl-bus-gap${b.isStale ? " is-stale" : ""}`;
   btn.dataset.busId = String(b.id);
   btn.dataset.busLat = String(Number(b.lat));
   btn.dataset.busLon = String(Number(b.lon));
   btn.innerHTML = `
-    <div class="tl-bus-dot" aria-hidden="true">
-      <svg class="ico" style="width:10px;height:10px;stroke-width:2.2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v2m8-2v2"/></svg>
+    <div class="tl-axis" aria-hidden="true">
+      <div class="tl-bus-dot">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M4 10h16M8 17v2m8-2v2"/></svg>
+      </div>
     </div>
-    <div class="tl-bus-text">
-      <span class="tl-bus-id-lbl"></span>
+    <div class="tl-bus-row-body">
       <span class="tl-bus-speed"></span>
+      <span class="tl-bus-id-lbl"></span>
     </div>
   `;
-  btn.querySelector(".tl-bus-id-lbl").textContent = `Araç #${b.id}`;
   btn.querySelector(".tl-bus-speed").textContent = formatTimelineBusSpeed(b);
+  btn.querySelector(".tl-bus-id-lbl").textContent = `#${b.id}`;
   return btn;
 }
 
 function patchTimelineBusNode(btn, b) {
   btn.dataset.busLat = String(Number(b.lat));
   btn.dataset.busLon = String(Number(b.lon));
+  btn.classList.toggle("is-stale", Boolean(b.isStale));
   const idLbl = btn.querySelector(".tl-bus-id-lbl");
   const spLbl = btn.querySelector(".tl-bus-speed");
-  const nextIdText = `Araç #${b.id}`;
+  const nextIdText = `#${b.id}`;
   const nextSpText = formatTimelineBusSpeed(b);
   if (idLbl && idLbl.textContent !== nextIdText) idLbl.textContent = nextIdText;
   if (spLbl && spLbl.textContent !== nextSpText) spLbl.textContent = nextSpText;
@@ -1825,6 +2017,15 @@ function renderTimeline() {
 }
 
 panelBody.addEventListener("click", (e) => {
+  if (e.target.closest("[data-retry-now]")) {
+    triggerManualRetry();
+    return;
+  }
+  const retryRoute = e.target.closest("[data-retry-route]");
+  if (retryRoute) {
+    selectRoute(retryRoute.dataset.retryRoute);
+    return;
+  }
   const recentRoute = e.target.closest("[data-recent-route]");
   if (recentRoute) {
     selectRoute(recentRoute.dataset.recentRoute, recentRoute.dataset.recentDir);
@@ -1881,21 +2082,7 @@ function selectStop(idx, scrollToTop = false) {
   selectedStopIdx = idx;
 
   const s = dirData.stops[idx];
-  selectedStopLayer.clearLayers();
-  L.circleMarker([s[2], s[3]], {
-    radius: 13,
-    color: "#d92d20",
-    weight: 2.5,
-    fillColor: "#d92d20",
-    fillOpacity: 0.16
-  }).addTo(selectedStopLayer);
-  L.circleMarker([s[2], s[3]], {
-    radius: 5.5,
-    color: "#ffffff",
-    weight: 2,
-    fillColor: "#d92d20",
-    fillOpacity: 1
-  }).addTo(selectedStopLayer);
+  renderSelectedStopMarker(s[2], s[3]);
 
   etaTitle.textContent = `${s[1]} (${idx + 1}. durak)`;
   if (userCoords) {
@@ -1916,20 +2103,29 @@ function selectStop(idx, scrollToTop = false) {
   updateEtaPanel(true, coordinator.getActiveViewSignal(), activeViewSeq);
 }
 
-// 6. Akıcı Otobüs İkonu Güncelleme (setIcon DOM yıkımı olmadan yerinde açı ve sınıf güncellemesi)
-function makeBusIcon(routeNo, bearingDeg, isStale) {
+// 6. Yönlü Canlı Otobüs İşaretçisi (Sculpted Directional Beacon, setIcon yıkımı olmadan yerinde dönüş)
+const BUS_GLYPH_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="4.5" y="3.5" width="15" height="13.5" rx="3.2" fill="currentColor"/><rect x="6.5" y="6" width="11" height="5.2" rx="1.2" fill="#0f172a" fill-opacity="0.34"/><circle cx="8.3" cy="14" r="1.2" fill="#0f172a" fill-opacity="0.45"/><circle cx="15.7" cy="14" r="1.2" fill="#0f172a" fill-opacity="0.45"/><rect x="6.8" y="17.2" width="2.5" height="2.3" rx="0.8" fill="currentColor"/><rect x="14.7" y="17.2" width="2.5" height="2.3" rx="0.8" fill="currentColor"/></svg>`;
+const BUS_STALE_PAUSE_SVG = `<svg viewBox="0 0 12 12" width="7" height="7" aria-hidden="true" fill="currentColor"><rect x="2.5" y="2" width="2.3" height="8" rx="0.7"/><rect x="7.2" y="2" width="2.3" height="8" rx="0.7"/></svg>`;
+
+function makeBusIcon(routeNo, bearingDeg, isStale, showLineTag = false) {
+  const lineTagHtml = showLineTag ? `<span class="bus-line-tag">${escapeHtml(routeNo)}</span>` : "";
   return L.divIcon({
     className: "",
     html: `
       <div class="bus-wrap ${isStale ? "stale" : ""}">
-        <div class="bus-arrow-ring" style="transform: rotate(${Math.round(Number(bearingDeg) || 0)}deg)">
-          <div class="bus-arrow"></div>
+        <div class="bus-halo" aria-hidden="true"></div>
+        <div class="bus-heading-ring" style="transform: rotate(${Math.round(Number(bearingDeg) || 0)}deg)">
+          <svg class="bus-beacon-svg" viewBox="0 0 44 44" aria-hidden="true">
+            <path class="bus-beacon-body" d="M22 2.5 L29.8 13.8 A13.2 13.2 0 1 1 14.2 13.8 Z"/>
+          </svg>
         </div>
-        <div class="bus-marker">${escapeHtml(routeNo)}</div>
+        <div class="bus-glyph" aria-hidden="true">${BUS_GLYPH_SVG}</div>
+        <span class="bus-stale-badge" aria-hidden="true">${BUS_STALE_PAUSE_SVG}</span>
+        ${lineTagHtml}
       </div>
     `,
-    iconSize: [48, 48],
-    iconAnchor: [24, 24]
+    iconSize: [44, 44],
+    iconAnchor: [22, 22]
   });
 }
 
@@ -1940,12 +2136,15 @@ function unwrapBearing(prevDeg, targetDeg) {
   return prevDeg + delta;
 }
 
-function createBusMarkerEntry(lat, lon, routeNo, bearingDeg, isStale, popupHtml) {
+function createBusMarkerEntry(lat, lon, routeNo, bearingDeg, isStale, popupHtml, showLineTag = false, tooltipText = "") {
   const initDeg = Math.round(Number(bearingDeg) || 0);
-  const icon = makeBusIcon(routeNo, initDeg, isStale);
+  const icon = makeBusIcon(routeNo, initDeg, isStale, showLineTag);
   const marker = L.marker([lat, lon], { icon, zIndexOffset: 500 })
-    .bindPopup(popupHtml, popupOptions())
-    .addTo(busLayer);
+    .bindPopup(popupHtml, popupOptions());
+  if (tooltipText) {
+    marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -18] });
+  }
+  marker.addTo(busLayer);
   return {
     marker,
     lat,
@@ -1953,25 +2152,27 @@ function createBusMarkerEntry(lat, lon, routeNo, bearingDeg, isStale, popupHtml)
     bearingDeg: initDeg,
     routeNo: String(routeNo),
     isStale: Boolean(isStale),
+    showLineTag: Boolean(showLineTag),
     animId: null
   };
 }
 
-function updateBusMarkerInPlace(entry, routeNo, bearingDeg, isStale) {
+function updateBusMarkerInPlace(entry, routeNo, bearingDeg, isStale, showLineTag = entry.showLineTag) {
   const nextDeg = unwrapBearing(entry.bearingDeg, bearingDeg);
   entry.bearingDeg = nextDeg;
   entry.isStale = Boolean(isStale);
+  entry.showLineTag = Boolean(showLineTag);
   const nextRouteNo = String(routeNo);
   const el = entry.marker.getElement();
   if (!el) return;
   const wrap = el.querySelector(".bus-wrap");
   if (wrap) wrap.classList.toggle("stale", entry.isStale);
-  const ring = el.querySelector(".bus-arrow-ring");
+  const ring = el.querySelector(".bus-heading-ring");
   if (ring) ring.style.transform = `rotate(${Math.round(nextDeg)}deg)`;
   if (entry.routeNo !== nextRouteNo) {
     entry.routeNo = nextRouteNo;
-    const badge = el.querySelector(".bus-marker");
-    if (badge) badge.textContent = nextRouteNo;
+    const tag = el.querySelector(".bus-line-tag");
+    if (tag) tag.textContent = nextRouteNo;
   }
 }
 
@@ -2164,6 +2365,7 @@ async function fetchLiveBuses(signal, seq) {
       const speedText = bus.speedKmh
         ? `${Math.round(bus.speedKmh)} km/sa`
         : (bus.confirmedMove ? "Ölçülüyor" : "Konum izleniyor");
+      const tooltipText = `Hat ${routeSnap.no} · ${speedText}`;
       const popupHtml =
         `<b>Hat ${escapeHtml(routeSnap.no)}</b> · Araç #${escapeHtml(bus.id)}<br>` +
         `Hız: <b>${escapeHtml(speedText)}</b> · ${(bus.distM / 1000).toFixed(1)}. km` +
@@ -2171,11 +2373,12 @@ async function fetchLiveBuses(signal, seq) {
 
       if (busMarkers.has(bus.id)) {
         const entry = busMarkers.get(bus.id);
-        updateBusMarkerInPlace(entry, routeSnap.no, bus.bearing, bus.isStale);
+        updateBusMarkerInPlace(entry, routeSnap.no, bus.bearing, bus.isStale, false);
         entry.marker.setPopupContent(popupHtml);
+        entry.marker.setTooltipContent(tooltipText);
         animateMarker(entry, bus.lat, bus.lon, 1100);
       } else {
-        busMarkers.set(bus.id, createBusMarkerEntry(bus.lat, bus.lon, routeSnap.no, bus.bearing, bus.isStale, popupHtml));
+        busMarkers.set(bus.id, createBusMarkerEntry(bus.lat, bus.lon, routeSnap.no, bus.bearing, bus.isStale, popupHtml, false, tooltipText));
       }
     }
 
@@ -2308,6 +2511,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
       <div class="sched-empty">
         <div>Bu durağa yaklaşan aktif araç görünmüyor.</div>
         ${schedHtml}
+        <button type="button" class="retry-cta-btn" data-retry-now="1">Tekrar Dene</button>
       </div>
       ${otherRoutesHtml}
     `;
@@ -2419,7 +2623,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
   etaBody.innerHTML =
     warnHtml +
     results
-      .map((r) => {
+      .map((r, idx) => {
         const sum = Math.max(1, r.baseDriveSec + r.delaySec + r.dwell.totalDwellSec);
         const pBase = Math.round((r.baseDriveSec / sum) * 100);
         const pDelay = Math.round((r.delaySec / sum) * 100);
@@ -2431,29 +2635,44 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
         const clockStr = atStop ? "Şimdi" : veryNear ? "Durağa yaklaşıyor" : formatClockAfter(r.etaSec);
         const stopsText = r.dwell.count === 0 ? "Sonraki durak" : `${r.dwell.count} ara durak`;
 
+        const stateBadge = atStop
+          ? `<span class="status-badge is-live">Durakta</span>`
+          : veryNear
+            ? `<span class="status-badge is-near">Yaklaşıyor</span>`
+            : r.isStale
+              ? `<span class="status-badge is-delay">Konum sabit</span>`
+              : r.mode === "live" && r.delayMin >= 1
+                ? `<span class="status-badge is-delay">Trafik +${r.delayMin} dk</span>`
+                : r.mode === "live"
+                  ? `<span class="status-badge is-live">Trafik akıcı</span>`
+                  : `<span class="status-badge is-muted">Canlı takip</span>`;
+
         const delayText = r.mode === "live"
           ? (r.delayMin >= 1
               ? `<span class="leg-item leg-delay-hi"><span class="leg-dot" style="background:var(--crimson)"></span>Trafik +${r.delayMin} dk</span>`
-              : `<span class="leg-item"><span class="leg-dot" style="background:var(--green-dot)"></span>Trafik akıcı</span>`)
+              : `<span class="leg-item"><span class="leg-dot" style="background:var(--green-dot)"></span>Akıcı</span>`)
           : r.mode === "gps"
-            ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son GPS hareketi</span>`
+            ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>GPS hızı</span>`
             : r.mode === "pace"
               ? `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Son trafik hızı</span>`
-              : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Genel ortalama hız</span>`;
+              : `<span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Ortalama hız</span>`;
 
         const dwellText = r.dwell.count === 0
           ? ""
           : `<span class="leg-item"><span class="leg-dot" style="background:#64748b"></span>Duraklama +${r.dwellMin >= 1 ? `${r.dwellMin} dk` : `${r.dwell.totalDwellSec} sn`}</span>`;
 
         return `
-          <div class="eta-item">
+          <div class="eta-item ${idx === 0 ? "is-hero" : ""}">
             <div class="eta-item-top">
               <div>
-                <div class="eta-bus-id">ARAÇ #${escapeHtml(r.id)}</div>
+                <div class="eta-badges-row">
+                  ${stateBadge}
+                  <span class="eta-bus-id">#${escapeHtml(r.id)}</span>
+                </div>
                 <div class="eta-bus-dist">${formatDist(r.remM)} · ${stopsText}</div>
               </div>
               <div class="eta-time-box">
-                <div class="eta-val">${arrivalVal}</div>
+                <div class="eta-val ${atStop ? "is-now" : ""}">${arrivalVal}</div>
                 <div class="eta-arr">${clockStr}</div>
               </div>
             </div>
@@ -2464,7 +2683,7 @@ async function updateEtaPanel(showSkeleton = false, parentSignal = null, viewSeq
               <div class="tb-dwell" style="width:${pDwell}%"></div>
             </div>
             <div class="eta-legend">
-              <span class="leg-item"><span class="leg-dot" style="background:var(--navy)"></span>Yol ${r.baseDriveMin} dk</span>
+              <span class="leg-item"><span class="leg-dot" style="background:var(--accent)"></span>Yol ${r.baseDriveMin} dk</span>
               ${delayText}
               ${dwellText}
             </div>
